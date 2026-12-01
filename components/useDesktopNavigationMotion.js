@@ -5,7 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 const CLOSED = { value: '', visualValue: 'consumer', phase: 'closed', input: 'pointer' };
 
 /** Radix owns navigation/focus. This owns only the persistent desktop visual frame. */
-export function useDesktopNavigationMotion() {
+/** Phase lengths (ms) must match the CSS transitions they wait for; variants with slower CSS pass their own. */
+export function useDesktopNavigationMotion({ openMs = 200, switchMs = 500, closeMs = 180 } = {}) {
   const [state, setState] = useState(CLOSED);
   const current = useRef(CLOSED);
   const timer = useRef(null);
@@ -31,7 +32,7 @@ export function useDesktopNavigationMotion() {
     if (!instant) {
       timer.current = setTimeout(() => {
         publish({ ...current.current, phase: current.current.value ? 'open' : 'closed' });
-      }, value ? (opening ? 200 : 500) : 180);
+      }, value ? (opening ? openMs : switchMs) : closeMs);
     }
   };
   const close = () => changeValue('');

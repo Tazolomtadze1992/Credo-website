@@ -1,11 +1,12 @@
 'use client';
 
-// Homepage header. `?nav=a|b|c` swaps in a navigation proposal and shows the variant picker;
-// `?nav=current` shows today's header with the picker. Without the query the page is unchanged.
+// Homepage header. Without a query it shows J · Menu J, the default proposal.
+// `?nav=current|a|b|c|j` picks a header and shows the variant picker.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import SiteHeader from '../SiteHeader';
 import { BusinessAskHeader, DesignHeader } from './VariantHeader';
 import { MarketingHeader } from './MarketingHeader';
+import { MenuJHeader } from './MenuJHeader';
 import '../../app/prototypes/dayavi/picker.css';
 import './nav-variants.css';
 
@@ -14,6 +15,7 @@ const VARIANTS = [
   { id: 'a', label: 'A · Marketing', Header: MarketingHeader },
   { id: 'b', label: 'B · Business ask', Header: BusinessAskHeader },
   { id: 'c', label: 'C · Design team', Header: DesignHeader },
+  { id: 'j', label: 'J · Menu J', Header: MenuJHeader },
 ];
 
 export default function HeaderSwitch() {
@@ -54,7 +56,7 @@ export default function HeaderSwitch() {
     url.searchParams.set('nav', VARIANTS[index].id);
     window.history.replaceState(null, '', url);
   }
-  if (selected === null) return <SiteHeader />;
+  if (selected === null) return <MenuJHeader />;
   const { Header } = VARIANTS[selected];
   return <>
     <Header key={selected} />

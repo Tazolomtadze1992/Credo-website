@@ -1,0 +1,2850 @@
+{
+ "_source": "claude.ai/artifact/BHk843Qzwa4f9aebQNhthV · W-Menu-J.dc.html (მენიუ J). Product urls matched by name from menu-v2.json; empty url = not in that inventory.",
+ "segments": [
+  {
+   "k": "personal",
+   "label": "ფიზიკური პირები",
+   "url": "/personal",
+   "icon": "person"
+  },
+  {
+   "k": "business",
+   "label": "ბიზნესი",
+   "url": "/business",
+   "icon": "case"
+  },
+  {
+   "k": "emigrants",
+   "label": "ემიგრანტები",
+   "url": "/emigrants",
+   "icon": "plane"
+  },
+  {
+   "k": "expats",
+   "label": "ექსპატები",
+   "url": "/expats",
+   "icon": "globe"
+  },
+  {
+   "k": "students",
+   "label": "სტუდენტები",
+   "url": "/students",
+   "icon": "cap"
+  },
+  {
+   "k": "rcheuli",
+   "label": "რჩეული",
+   "url": "/rcheuli",
+   "icon": "star"
+  }
+ ],
+ "accents": {
+  "business": "#0D283B",
+  "rcheuli": "#2E5660"
+ },
+ "intro": {
+  "personal": {
+   "kick": "ფიზიკური პირები",
+   "title": "პროდუქტები",
+   "line": "შეარჩიე შენს საჭიროებაზე მორგებული პროდუქტი."
+  },
+  "business": {
+   "kick": "ბიზნესი",
+   "title": "პროდუქტები",
+   "line": "ყველაფერი შენი ბიზნესის დასაფინანსებლად და სამართავად."
+  },
+  "emigrants": {
+   "kick": "ემიგრანტები",
+   "title": "პროდუქტები",
+   "line": "საქართველოში ანგარიში, გზავნილები და სესხი - დისტანციურად."
+  },
+  "expats": {
+   "kick": "ექსპატები",
+   "title": "პროდუქტები",
+   "line": "საბანკო მომსახურება საქართველოში მცხოვრები უცხოელებისთვის."
+  },
+  "rcheuli": {
+   "kick": "რჩეული",
+   "title": "პროდუქტები",
+   "line": "გამორჩეული პირობები და პერსონალური მომსახურება."
+  },
+  "students": {
+   "kick": "სტუდენტები",
+   "title": "პროდუქტები",
+   "line": "სტუდენტური სესხი და ყოველდღიური საბანკო მომსახურება."
+  }
+ },
+ "totals": {
+  "personal": 64,
+  "business": 34,
+  "emigrants": 21,
+  "expats": 46,
+  "rcheuli": 48,
+  "students": 6
+ },
+ "packs": [
+  {
+   "name": "დიჯითალი",
+   "short": "ციფრული შესაძლებლობები",
+   "c1": "#2A4A86",
+   "c2": "#141F3C",
+   "url": "/packages/digital"
+  },
+  {
+   "name": "კრედოელი",
+   "short": "ბაზისური მომსახურება ყველასთვის",
+   "c1": "#E2705A",
+   "c2": "#A33520",
+   "url": "/packages/credoeli"
+  },
+  {
+   "name": "პარტნიორი",
+   "short": "შეთავაზებები და შეღავათები",
+   "c1": "#C9A33A",
+   "c2": "#5A4415",
+   "url": "/packages/partniori"
+  },
+  {
+   "name": "რჩეული",
+   "short": "პერსონალური მომსახურება",
+   "c1": "#2E5660",
+   "c2": "#0E2630",
+   "url": "/packages/rcheuli"
+  }
+ ],
+ "sections": {
+  "personal": [
+   {
+    "key": "services",
+    "title": "სერვისები",
+    "url": "/services",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "მობაილ ბანკი Mycredo - ფიზიკური პირებისთვის",
+       "ბინოთეკა",
+       "კრედო უნივერსალი",
+       "ვიდეო ბანკინგი"
+      ]
+     },
+     {
+      "name": "",
+      "items": [
+       "კრედო კონსული",
+       "პლასტიკური ბარათების უსაფრთხოება",
+       "Email Banking - კრედო რჩეული მომხმარებლებისთვის"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "promotions",
+    "title": "შეთავაზებები",
+    "url": "/promotions",
+    "dd": false,
+    "cols": [
+     {
+      "name": "საბანკო შეთავაზებები",
+      "items": [
+       "მიიღეთ ქეშბექი კრედო ბანკის VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე 20% კარტლისის ქსელში კრედო ბანკის Mastercard-ით",
+       "მიიღე ქეშბექი კრედოს ციფრული VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+       "ყველა საბანკო შეთავაზება →"
+      ]
+     },
+     {
+      "name": "შოპინგი და და-ყა-ვი",
+      "items": [
+       "Zoommer - 4 თვემდე",
+       "ee.ge - 6 თვემდე",
+       "Alta - 4 თვემდე",
+       "iPlus - 8 თვემდე",
+       "iSpace - 4 თვემდე",
+       "Senses - სტანდარტული",
+       "Amboli - 4 თვემდე",
+       "iTechnics - 8 თვემდე",
+       "ყველა პარტნიორი მაღაზია (16) →"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "packages",
+    "title": "პაკეტები",
+    "url": "/packages",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "პაკეტები სრულად",
+       "დიჯითალი",
+       "პარტნიორი",
+       "რჩეული"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "title": "კონტაქტი",
+    "url": "/contact",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "media",
+    "title": "მედია",
+    "url": "/media-and-blog",
+    "dd": false,
+    "cols": [
+     {
+      "name": "სიახლეები",
+      "items": [
+       "[პრეს-რელიზები და სიახლეები]"
+      ]
+     },
+     {
+      "name": "ბლოგები",
+      "items": [
+       "საბარათე სერვისები და ოპერაციები",
+       "თანხის განაღდება სმარტფონითაც შეგიძლია",
+       "შეცვალე ბარათის PIN კოდი Mycredo მობაილ ბანკიდან",
+       "ციფრული კუთხე"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "eco",
+    "title": "ეკო-სოციალური ჰაბი",
+    "url": "/social-responsibility",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   }
+  ],
+  "business": [
+   {
+    "key": "services",
+    "title": "სერვისები",
+    "url": "/services",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "Mycredo Business - ინტერნეტ და მობაილ ბანკი",
+       "სახელფასო მომსახურება",
+       "ბინოთეკა"
+      ]
+     },
+     {
+      "name": "",
+      "items": [
+       "კრედო უნივერსალი",
+       "Email Banking - კრედო რჩეული მომხმარებლებისთვის",
+       "პლასტიკური ბარათების უსაფრთხოება"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "promotions",
+    "title": "შეთავაზებები",
+    "url": "/promotions",
+    "dd": false,
+    "cols": [
+     {
+      "name": "საბანკო შეთავაზებები",
+      "items": [
+       "მიიღეთ ქეშბექი კრედო ბანკის VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე 20% კარტლისის ქსელში კრედო ბანკის Mastercard-ით",
+       "მიიღე ქეშბექი კრედოს ციფრული VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+       "ყველა საბანკო შეთავაზება →"
+      ]
+     },
+     {
+      "name": "შოპინგი და და-ყა-ვი",
+      "items": [
+       "Zoommer - 4 თვემდე",
+       "ee.ge - 6 თვემდე",
+       "Alta - 4 თვემდე",
+       "iPlus - 8 თვემდე",
+       "iSpace - 4 თვემდე",
+       "Senses - სტანდარტული",
+       "Amboli - 4 თვემდე",
+       "iTechnics - 8 თვემდე",
+       "ყველა პარტნიორი მაღაზია (16) →"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "packages",
+    "title": "პაკეტები",
+    "url": "/packages",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "პაკეტები სრულად",
+       "დიჯითალი",
+       "პარტნიორი",
+       "რჩეული"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "title": "კონტაქტი",
+    "url": "/contact",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "media",
+    "title": "მედია",
+    "url": "/media-and-blog",
+    "dd": false,
+    "cols": [
+     {
+      "name": "სიახლეები",
+      "items": [
+       "[პრეს-რელიზები და სიახლეები]"
+      ]
+     },
+     {
+      "name": "ბლოგები",
+      "items": [
+       "თანხის განაღდება სმარტფონითაც შეგიძლია",
+       "შეცვალე ბარათის PIN კოდი Mycredo მობაილ ბანკიდან",
+       "ციფრული კუთხე"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "eco",
+    "title": "ეკო-სოციალური ჰაბი",
+    "url": "/social-responsibility",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   }
+  ],
+  "emigrants": [
+   {
+    "key": "services",
+    "title": "სერვისები",
+    "url": "/services",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "მობაილ ბანკი Mycredo - ფიზიკური პირებისთვის",
+       "ბინოთეკა",
+       "ვიდეო ბანკინგი",
+       "პლასტიკური ბარათების უსაფრთხოება"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "promotions",
+    "title": "შეთავაზებები",
+    "url": "/promotions",
+    "dd": false,
+    "cols": [
+     {
+      "name": "საბანკო შეთავაზებები",
+      "items": [
+       "მიიღეთ ქეშბექი კრედო ბანკის VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე 20% კარტლისის ქსელში კრედო ბანკის Mastercard-ით",
+       "მიიღე ქეშბექი კრედოს ციფრული VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+       "ყველა საბანკო შეთავაზება →"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "packages",
+    "title": "პაკეტები",
+    "url": "/packages",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "პაკეტები სრულად",
+       "დიჯითალი",
+       "პარტნიორი",
+       "რჩეული"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "title": "კონტაქტი",
+    "url": "/contact",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "media",
+    "title": "მედია",
+    "url": "/media-and-blog",
+    "dd": false,
+    "cols": [
+     {
+      "name": "სიახლეები",
+      "items": [
+       "[პრეს-რელიზები და სიახლეები]"
+      ]
+     },
+     {
+      "name": "ბლოგები",
+      "items": [
+       "საბარათე სერვისები და ოპერაციები",
+       "თანხის განაღდება სმარტფონითაც შეგიძლია",
+       "შეცვალე ბარათის PIN კოდი Mycredo მობაილ ბანკიდან"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "eco",
+    "title": "ეკო-სოციალური ჰაბი",
+    "url": "/social-responsibility",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   }
+  ],
+  "expats": [
+   {
+    "key": "services",
+    "title": "სერვისები",
+    "url": "/services",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "მობაილ ბანკი Mycredo - ფიზიკური პირებისთვის",
+       "ბინოთეკა",
+       "ვიდეო ბანკინგი"
+      ]
+     },
+     {
+      "name": "",
+      "items": [
+       "პლასტიკური ბარათების უსაფრთხოება",
+       "Email Banking - კრედო რჩეული მომხმარებლებისთვის"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "promotions",
+    "title": "შეთავაზებები",
+    "url": "/promotions",
+    "dd": false,
+    "cols": [
+     {
+      "name": "საბანკო შეთავაზებები",
+      "items": [
+       "მიიღეთ ქეშბექი კრედო ბანკის VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე 20% კარტლისის ქსელში კრედო ბანკის Mastercard-ით",
+       "მიიღე ქეშბექი კრედოს ციფრული VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+       "ყველა საბანკო შეთავაზება →"
+      ]
+     },
+     {
+      "name": "შოპინგი და და-ყა-ვი",
+      "items": [
+       "Zoommer - 4 თვემდე",
+       "ee.ge - 6 თვემდე",
+       "Alta - 4 თვემდე",
+       "iPlus - 8 თვემდე",
+       "iSpace - 4 თვემდე",
+       "Senses - სტანდარტული",
+       "Amboli - 4 თვემდე",
+       "iTechnics - 8 თვემდე",
+       "ყველა პარტნიორი მაღაზია (16) →"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "packages",
+    "title": "პაკეტები",
+    "url": "/packages",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "პაკეტები სრულად",
+       "დიჯითალი",
+       "პარტნიორი",
+       "რჩეული"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "title": "კონტაქტი",
+    "url": "/contact",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "media",
+    "title": "მედია",
+    "url": "/media-and-blog",
+    "dd": false,
+    "cols": [
+     {
+      "name": "სიახლეები",
+      "items": [
+       "[პრეს-რელიზები და სიახლეები]"
+      ]
+     },
+     {
+      "name": "ბლოგები",
+      "items": [
+       "თანხის განაღდება სმარტფონითაც შეგიძლია",
+       "შეცვალე ბარათის PIN კოდი Mycredo მობაილ ბანკიდან"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "eco",
+    "title": "ეკო-სოციალური ჰაბი",
+    "url": "/social-responsibility",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   }
+  ],
+  "rcheuli": [
+   {
+    "key": "services",
+    "title": "სერვისები",
+    "url": "/services",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "მობაილ ბანკი Mycredo - ფიზიკური პირებისთვის",
+       "ბინოთეკა",
+       "ვიდეო ბანკინგი",
+       "Email Banking - კრედო რჩეული მომხმარებლებისთვის"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "promotions",
+    "title": "შეთავაზებები",
+    "url": "/promotions",
+    "dd": false,
+    "cols": [
+     {
+      "name": "საბანკო შეთავაზებები",
+      "items": [
+       "მიიღეთ ქეშბექი კრედო ბანკის VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე 20% კარტლისის ქსელში კრედო ბანკის Mastercard-ით",
+       "მიიღე ქეშბექი კრედოს ციფრული VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+       "ყველა საბანკო შეთავაზება →"
+      ]
+     },
+     {
+      "name": "შოპინგი და და-ყა-ვი",
+      "items": [
+       "Zoommer - 4 თვემდე",
+       "ee.ge - 6 თვემდე",
+       "Alta - 4 თვემდე",
+       "iPlus - 8 თვემდე",
+       "iSpace - 4 თვემდე",
+       "Senses - სტანდარტული",
+       "Amboli - 4 თვემდე",
+       "iTechnics - 8 თვემდე",
+       "ყველა პარტნიორი მაღაზია (16) →"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "packages",
+    "title": "პაკეტები",
+    "url": "/packages",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "პაკეტები სრულად",
+       "დიჯითალი",
+       "პარტნიორი",
+       "რჩეული"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "title": "კონტაქტი",
+    "url": "/contact",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "media",
+    "title": "მედია",
+    "url": "/media-and-blog",
+    "dd": false,
+    "cols": [
+     {
+      "name": "სიახლეები",
+      "items": [
+       "[პრეს-რელიზები და სიახლეები]"
+      ]
+     },
+     {
+      "name": "ბლოგები",
+      "items": [
+       "საბარათე სერვისები და ოპერაციები",
+       "თანხის განაღდება სმარტფონითაც შეგიძლია",
+       "შეცვალე ბარათის PIN კოდი Mycredo მობაილ ბანკიდან"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "eco",
+    "title": "ეკო-სოციალური ჰაბი",
+    "url": "/social-responsibility",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   }
+  ],
+  "students": [
+   {
+    "key": "services",
+    "title": "სერვისები",
+    "url": "/services",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "მობაილ ბანკი Mycredo - ფიზიკური პირებისთვის",
+       "ბინოთეკა",
+       "კრედო უნივერსალი",
+       "ვიდეო ბანკინგი"
+      ]
+     },
+     {
+      "name": "",
+      "items": [
+       "კრედო კონსული",
+       "პლასტიკური ბარათების უსაფრთხოება",
+       "Email Banking - კრედო რჩეული მომხმარებლებისთვის"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "promotions",
+    "title": "შეთავაზებები",
+    "url": "/promotions",
+    "dd": false,
+    "cols": [
+     {
+      "name": "საბანკო შეთავაზებები",
+      "items": [
+       "მიიღეთ ქეშბექი კრედო ბანკის VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე 20% კარტლისის ქსელში კრედო ბანკის Mastercard-ით",
+       "მიიღე ქეშბექი კრედოს ციფრული VISA საკრედიტო ბარათით გადახდისას",
+       "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+       "ყველა საბანკო შეთავაზება →"
+      ]
+     },
+     {
+      "name": "შოპინგი და და-ყა-ვი",
+      "items": [
+       "Zoommer - 4 თვემდე",
+       "ee.ge - 6 თვემდე",
+       "Alta - 4 თვემდე",
+       "iPlus - 8 თვემდე",
+       "iSpace - 4 თვემდე",
+       "Senses - სტანდარტული",
+       "Amboli - 4 თვემდე",
+       "iTechnics - 8 თვემდე",
+       "ყველა პარტნიორი მაღაზია (16) →"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "packages",
+    "title": "პაკეტები",
+    "url": "/packages",
+    "dd": true,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "პაკეტები სრულად",
+       "დიჯითალი",
+       "პარტნიორი",
+       "რჩეული"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "title": "კონტაქტი",
+    "url": "/contact",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "media",
+    "title": "მედია",
+    "url": "/media-and-blog",
+    "dd": false,
+    "cols": [
+     {
+      "name": "სიახლეები",
+      "items": [
+       "[პრეს-რელიზები და სიახლეები]"
+      ]
+     },
+     {
+      "name": "ბლოგები",
+      "items": [
+       "საბარათე სერვისები და ოპერაციები",
+       "თანხის განაღდება სმარტფონითაც შეგიძლია",
+       "შეცვალე ბარათის PIN კოდი Mycredo მობაილ ბანკიდან",
+       "ციფრული კუთხე"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "eco",
+    "title": "ეკო-სოციალური ჰაბი",
+    "url": "/social-responsibility",
+    "dd": false,
+    "cols": [
+     {
+      "name": "",
+      "items": [
+       "არსებული / ძველი კონტენტი"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "grouped": {
+  "personal": [
+   {
+    "label": "საკრედიტო პროდუქტები",
+    "n": 36,
+    "cats": [
+     {
+      "name": "სესხები",
+      "n": 15,
+      "icon": "coins",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "სესხი ციფრულად",
+          "url": "/products/digital-loan"
+         },
+         {
+          "name": "სესხი საკრედიტო ისტორიის გასაუმჯობესებლად",
+          "url": "/products/loan-to-improve-your-credit-history"
+         },
+         {
+          "name": "ავტო სესხი",
+          "url": "/products/auto-loan"
+         },
+         {
+          "name": "ავტო სესხი ახალი ავტომობილის შესაძენად",
+          "url": "/products/new-car-loan"
+         },
+         {
+          "name": "იპოთეკური სესხი",
+          "url": "/products/mortgage-loan"
+         },
+         {
+          "name": "სტუდენტური სესხი",
+          "url": "/products/student-loan"
+         },
+         {
+          "name": "სესხი აგრო შემოსავლის საფუძველზე",
+          "url": "/products/agro-loan"
+         },
+         {
+          "name": "შეღავათიანი აგროკრედიტი",
+          "url": "/products/preferential-agrocredit"
+         },
+         {
+          "name": "სამომხმარებლო სესხი",
+          "url": "/products/consumer-loan"
+         },
+         {
+          "name": "ანაბრით უზრუნველყოფილი სესხი",
+          "url": "/products/deposit-secured-loan"
+         },
+         {
+          "name": "ფულადი გზავნილით უზრუნველყოფილი სესხი",
+          "url": "/products/remittance-secured-loan"
+         },
+         {
+          "name": "სახელფასო ოვერდრაფტი",
+          "url": "/products/overdraft"
+         },
+         {
+          "name": "ბიზნეს სესხი ინდ. მეწარმეებისთვის",
+          "url": "/products/business-loan"
+         },
+         {
+          "name": "სტარტ-აპ სესხი",
+          "url": "/products/startup-business-loan"
+         },
+         {
+          "name": "ტურისტული სესხი",
+          "url": "/products/turistuli-biznes-sesxi"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/loans"
+     },
+     {
+      "name": "და-ყა-ვი",
+      "n": 7,
+      "icon": "percent",
+      "subs": [
+       {
+        "t": "შოპინგის განვადება",
+        "items": [
+         {
+          "name": "და-ყა-ვი",
+          "url": "/products/split"
+         },
+         {
+          "name": "განვადება",
+          "url": "/products/consumer-installment"
+         },
+         {
+          "name": "ონლაინ განვადება",
+          "url": "/products/online-installment"
+         }
+        ]
+       },
+       {
+        "t": "აგროგანვადება",
+        "items": [
+         {
+          "name": "აგრო და-ყა-ვი",
+          "url": "/products/agro-dakavi"
+         },
+         {
+          "name": "აგრო განვადება",
+          "url": "/products/agro-installment"
+         }
+        ]
+       },
+       {
+        "t": "განვადების ლიმიტი",
+        "items": [
+         {
+          "name": "განვადების ლიმიტი",
+          "url": "/products/installment-limit"
+         }
+        ]
+       },
+       {
+        "t": "განვადებით გაყიდვა",
+        "items": [
+         {
+          "name": "განვადებით გაყიდვის შესაძლებლობა ფიზიკური პირებისთვის",
+          "url": ""
+         }
+        ]
+       }
+      ],
+      "url": "/personal/installments"
+     },
+     {
+      "name": "საკრედიტო ბარათები",
+      "n": 2,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/credit-card"
+         },
+         {
+          "name": "Mastercard World Elite საკრედიტო ბარათი",
+          "url": "/products/credit-card-mastercard"
+         }
+        ]
+       }
+      ],
+      "url": ""
+     },
+     {
+      "name": "დაზღვევა",
+      "n": 12,
+      "icon": "shield",
+      "subs": [
+       {
+        "t": "ჯანმრთელობის დაზღვევა",
+        "items": [
+         {
+          "name": "ჯანმრთელობის დაზღვევა - მედ მაქსი",
+          "url": "/products/insurance-med-max"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - მედ+",
+          "url": "/products/insurance-med-plus"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - ვიტამინი",
+          "url": "/products/health-insurance-vitamini"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - პულსი",
+          "url": "/products/puls"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - WELCOMER",
+          "url": "/products/insurance-welcomer"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა- ვიზიტორი",
+          "url": "/products/visitors-insurance"
+         }
+        ]
+       },
+       {
+        "t": "ავტოდაზღვევა",
+        "items": [
+         {
+          "name": "ავტომობილის დაზღვევა",
+          "url": "/products/car-insurance-castco"
+         },
+         {
+          "name": "მესამე პირის წინაშე პასუხისმგებლობის დაზღვევა",
+          "url": "/products/car-insurance-tpl"
+         }
+        ]
+       },
+       {
+        "t": "ქონების დაზღვევა",
+        "items": [
+         {
+          "name": "ქონების დაზღვევა",
+          "url": "/products/property-insurance"
+         }
+        ]
+       },
+       {
+        "t": "აგროდაზღვევა",
+        "items": [
+         {
+          "name": "მოსავლის დაზღვევა",
+          "url": "/products/crop-insurance"
+         },
+         {
+          "name": "მსხვილფეხა რქოსანი პირუტყვის დაზღვევა",
+          "url": "/products/cattle-insurance"
+         },
+         {
+          "name": "დაზღვევა და მეტი",
+          "url": "/products/benefits-and-more"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/insurance"
+     }
+    ]
+   },
+   {
+    "label": "არასაკრედიტო პროდუქტები",
+    "n": 30,
+    "cats": [
+     {
+      "name": "ბარათები",
+      "n": 8,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "სადებეტო ბარათები",
+        "items": [
+         {
+          "name": "Mastercard სადებეტო ბარათი ექსპატებისთვის",
+          "url": "/products/mastercard-debit-card-for-expats"
+         },
+         {
+          "name": "Mastercard სადებეტო ბარათი",
+          "url": "/products/mastercard-debit-cards"
+         },
+         {
+          "name": "Mastercard სადებეტო ბარათი ემიგრანტებისთვის",
+          "url": "/products/mastercard-debit-card-for-emigrants"
+         },
+         {
+          "name": "Mastercard უნივერსალი",
+          "url": "/products/mastercard-universal"
+         }
+        ]
+       },
+       {
+        "t": "საკრედიტო ბარათები",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/credit-card"
+         },
+         {
+          "name": "Mastercard World Elite საკრედიტო ბარათი",
+          "url": "/products/credit-card-mastercard"
+         }
+        ]
+       },
+       {
+        "t": "პრემიუმ ბარათები",
+        "items": [
+         {
+          "name": "Mastercard World Elite სადებეტო ბარათი",
+          "url": "/products/mastercard-world-elite"
+         },
+         {
+          "name": "VISA პლატინუმ სადებეტო ბარათი",
+          "url": "/products/visa-platinum-card"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/cards"
+     },
+     {
+      "name": "ანაბრები",
+      "n": 7,
+      "icon": "piggy",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ვადიანი ანაბარი",
+          "url": "/products/term-deposit-pro"
+         },
+         {
+          "name": "ზრდადი ანაბარი",
+          "url": "/products/growing-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი",
+          "url": "/products/certificate-of-deposit"
+         },
+         {
+          "name": "მოთხოვნამდე ანაბარი",
+          "url": "/products/saving-deposit"
+         },
+         {
+          "name": "საბავშვო ანაბარი",
+          "url": "/products/kids-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი \"მწვანე ანაბარი\"",
+          "url": "/products/green-deposit-certificate"
+         },
+         {
+          "name": "ელექტრონული ყულაბა",
+          "url": "/services/electronic-money-box"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/deposits"
+     },
+     {
+      "name": "გადარიცხვები",
+      "n": 6,
+      "icon": "swap",
+      "subs": [
+       {
+        "t": "საქართველოში",
+        "items": [
+         {
+          "name": "ნებისმიერი ბანკის ბარათზე გადარიცხვა 24/7-ზე",
+          "url": "/products/card-to-card-transfer"
+         },
+         {
+          "name": "თანხის სხვა ბანკში მომენტალური გადარიცხვა - 24/7",
+          "url": "/services/instant-transfer"
+         }
+        ]
+       },
+       {
+        "t": "საერთაშორისო",
+        "items": [
+         {
+          "name": "საერთაშორისო გადარიცხვა მიმდინარე ანგარიშზე",
+          "url": "/products/fast-international-transfers"
+         },
+         {
+          "name": "SWIFT - საერთაშორისო გადარიცხვა და ჩარიცხვა",
+          "url": "/products/swift-international-transfers"
+         },
+         {
+          "name": "გადარიცხვა საერთაშორისო ანგარიშზე ბარათის ნომრით",
+          "url": "/products/international-transfers-foreign-accounts"
+         },
+         {
+          "name": "ევროპიდან საქართველოში თანხის მომენტალური ჩარიცხვა",
+          "url": "/products/finci-universal"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/transfers"
+     },
+     {
+      "name": "გადახდები",
+      "n": 5,
+      "icon": "wallet",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Keepz QR ტერმინალი - ფიზიკური პირებისა და ინდ. მეწარმეებისთვის",
+          "url": "/services/keepz-qr-terminal"
+         },
+         {
+          "name": "Pay Box ჩასარიცხი აპარატი",
+          "url": "/services/pay-box-cash-register"
+         },
+         {
+          "name": "Apple Pay",
+          "url": "/services/apple-pay"
+         },
+         {
+          "name": "Google Pay",
+          "url": "/services/google-pay"
+         },
+         {
+          "name": "გადაიხადე Keepz QR ტერმინალით",
+          "url": ""
+         }
+        ]
+       }
+      ],
+      "url": "/personal/payments"
+     },
+     {
+      "name": "ფულადი გზავნილები",
+      "n": 2,
+      "icon": "globe",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "საერთაშორისო ფულადი გზავნილები",
+          "url": "/products/international-remittance"
+         },
+         {
+          "name": "საერთაშორისო სავალუტო ჩარიცხვები Ria-ს სისტემით",
+          "url": "/services/ria-international-transfers"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/remittances"
+     },
+     {
+      "name": "Mycredo",
+      "n": 2,
+      "icon": "phone",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ფინანსების ჟურნალი",
+          "url": "/services/financial-journal"
+         },
+         {
+          "name": "აგროვე",
+          "url": "/services/agrove"
+         }
+        ]
+       }
+      ],
+      "url": "/personal/mycredo"
+     }
+    ]
+   }
+  ],
+  "business": [
+   {
+    "label": "საკრედიტო პროდუქტები",
+    "n": 21,
+    "cats": [
+     {
+      "name": "სესხები",
+      "n": 11,
+      "icon": "coins",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ავტო სესხი",
+          "url": "/products/auto-loan"
+         },
+         {
+          "name": "ავტო სესხი ახალი ავტომობილის შესაძენად",
+          "url": "/products/new-car-loan"
+         },
+         {
+          "name": "სესხი აგრობიზნესისთვის",
+          "url": "/products/agro-loan"
+         },
+         {
+          "name": "შეღავათიანი აგროკრედიტი (სასოფლო-სამეურნეო საქმიანობის განსავითარებლად)",
+          "url": "/products/preferential-agrocredit"
+         },
+         {
+          "name": "ანაბრით უზრუნველყოფილი სესხი",
+          "url": "/products/deposit-secured-loan"
+         },
+         {
+          "name": "ბიზნეს სესხი",
+          "url": "/products/business-loan"
+         },
+         {
+          "name": "სტარტ-აპ სესხი",
+          "url": "/products/startup-business-loan"
+         },
+         {
+          "name": "სესხი ტურისტული ბიზნესისთვის",
+          "url": "/products/turistuli-biznes-sesxi"
+         },
+         {
+          "name": "ბიზნეს უნივერსალი",
+          "url": "/products/business-universal"
+         },
+         {
+          "name": "ბიზნეს ოვერდრაფტი",
+          "url": "/products/business-overdraft"
+         },
+         {
+          "name": "საბანკო გარანტია",
+          "url": "/products/banking-guarantee"
+         }
+        ]
+       }
+      ],
+      "url": "/business/loans"
+     },
+     {
+      "name": "განვადება",
+      "n": 5,
+      "icon": "percent",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "განვადების ლიმიტი",
+          "url": "/products/installment-limit"
+         },
+         {
+          "name": "აგრო და-ყა-ვი",
+          "url": "/products/agro-dakavi"
+         },
+         {
+          "name": "აგრო განვადება",
+          "url": "/products/agro-installment"
+         },
+         {
+          "name": "ონლაინ განვადება",
+          "url": "/products/online-installment"
+         },
+         {
+          "name": "განვადებით გაყიდვის შესაძლებლობა ბიზნესისთვის",
+          "url": "/products/installment-for-merchants"
+         }
+        ]
+       }
+      ],
+      "url": "/business/installments"
+     },
+     {
+      "name": "დაზღვევა",
+      "n": 5,
+      "icon": "shield",
+      "subs": [
+       {
+        "t": "ავტოდაზღვევა",
+        "items": [
+         {
+          "name": "მესამე პირის წინაშე პასუხისმგებლობის დაზღვევა",
+          "url": "/products/car-insurance-tpl"
+         },
+         {
+          "name": "ავტომობილის დაზღვევა",
+          "url": "/products/car-insurance-castco"
+         }
+        ]
+       },
+       {
+        "t": "ქონების დაზღვევა",
+        "items": [
+         {
+          "name": "ქონების დაზღვევა",
+          "url": "/products/property-insurance"
+         }
+        ]
+       },
+       {
+        "t": "აგროდაზღვევა",
+        "items": [
+         {
+          "name": "მოსავლის დაზღვევა",
+          "url": "/products/crop-insurance"
+         },
+         {
+          "name": "მსხვილფეხა რქოსანი პირუტყვის დაზღვევა",
+          "url": "/products/cattle-insurance"
+         }
+        ]
+       }
+      ],
+      "url": "/business/insurance"
+     }
+    ]
+   },
+   {
+    "label": "არასაკრედიტო პროდუქტები",
+    "n": 13,
+    "cats": [
+     {
+      "name": "ბარათები",
+      "n": 1,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "VISA ბიზნეს ბარათი",
+          "url": "/products/visa-business-card"
+         }
+        ]
+       }
+      ],
+      "url": "/business/cards"
+     },
+     {
+      "name": "ანაბრები",
+      "n": 5,
+      "icon": "piggy",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ზრდადი ანაბარი ბიზნესისთვის",
+          "url": "/products/target-deposit-for-buiness"
+         },
+         {
+          "name": "ვადიანი ანაბარი ბიზნესისთვის",
+          "url": "/products/business-term-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი ბიზნესისთვის",
+          "url": "/products/deposit-certificate"
+         },
+         {
+          "name": "მოთხოვნამდე ანაბარი ბიზნესისთვის",
+          "url": "/products/saving-account"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი \"მწვანე ანაბარი\"",
+          "url": "/products/green-deposit-certificate-business"
+         }
+        ]
+       }
+      ],
+      "url": "/business/deposits"
+     },
+     {
+      "name": "ანგარიშები",
+      "n": 1,
+      "icon": "doc",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ნომინალური მფლობელობის ანგარიში",
+          "url": "/products/nominal-ownership-account"
+         }
+        ]
+       }
+      ],
+      "url": "/business/accounts"
+     },
+     {
+      "name": "გადარიცხვები",
+      "n": 1,
+      "icon": "swap",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "SWIFT - საერთაშორისო გადარიცხვა და ჩარიცხვა",
+          "url": "/products/swift-international-transfers"
+         }
+        ]
+       }
+      ],
+      "url": "/business/transfers"
+     },
+     {
+      "name": "გადახდები",
+      "n": 4,
+      "icon": "wallet",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ანდროიდ-ტერმინალი",
+          "url": "/services/android-terminal"
+         },
+         {
+          "name": "Keepz-ის QR ტერმინალი (Keepz QR - ბიზნესისთვის)",
+          "url": "/services/keepz-qr-business"
+         },
+         {
+          "name": "Pay Box ჩასარიცხი აპარატი",
+          "url": "/services/pay-box-cash-register"
+         },
+         {
+          "name": "პოს-ტერმინალი",
+          "url": "/products/pos-terminal"
+         }
+        ]
+       }
+      ],
+      "url": "/business/payments"
+     },
+     {
+      "name": "Mycredo",
+      "n": 1,
+      "icon": "phone",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ფინანსების ჟურნალი",
+          "url": "/services/financial-journal"
+         }
+        ]
+       }
+      ],
+      "url": "/business/mycredo"
+     }
+    ]
+   }
+  ],
+  "emigrants": [
+   {
+    "label": "საკრედიტო პროდუქტები",
+    "n": 4,
+    "cats": [
+     {
+      "name": "სესხები",
+      "n": 4,
+      "icon": "coins",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "სესხი საკრედიტო ისტორიის გასაუმჯობესებლად",
+          "url": "/products/loan-to-improve-your-credit-history"
+         },
+         {
+          "name": "იპოთეკური სესხი",
+          "url": "/products/mortgage-loan-emigrants"
+         },
+         {
+          "name": "სამომხმარებლო სესხი",
+          "url": "/products/consumer-loan-for-emigrants"
+         },
+         {
+          "name": "ანაბრით უზრუნველყოფილი სესხი",
+          "url": "/products/deposit-secured-loan"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/loans"
+     }
+    ]
+   },
+   {
+    "label": "არასაკრედიტო პროდუქტები",
+    "n": 17,
+    "cats": [
+     {
+      "name": "ბარათები",
+      "n": 1,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Mastercard სადებეტო ბარათი ემიგრანტებისთვის",
+          "url": "/products/mastercard-debit-card-for-emigrants"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/cards"
+     },
+     {
+      "name": "ანაბრები",
+      "n": 4,
+      "icon": "piggy",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ვადიანი ანაბარი",
+          "url": "/products/term-deposit-pro"
+         },
+         {
+          "name": "ზრდადი ანაბარი",
+          "url": "/products/growing-deposit"
+         },
+         {
+          "name": "მოთხოვნამდე ანაბარი",
+          "url": "/products/saving-deposit"
+         },
+         {
+          "name": "ელექტრონული ყულაბა",
+          "url": "/services/electronic-money-box"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/deposits"
+     },
+     {
+      "name": "გადარიცხვები",
+      "n": 5,
+      "icon": "swap",
+      "subs": [
+       {
+        "t": "საქართველოში",
+        "items": [
+         {
+          "name": "თანხის სხვა ბანკში მომენტალური გადარიცხვა - 24/7",
+          "url": "/services/instant-transfer"
+         }
+        ]
+       },
+       {
+        "t": "საერთაშორისო",
+        "items": [
+         {
+          "name": "საერთაშორისო გადარიცხვა მიმდინარე ანგარიშზე",
+          "url": "/products/fast-international-transfers"
+         },
+         {
+          "name": "SWIFT - საერთაშორისო გადარიცხვა და ჩარიცხვა",
+          "url": "/products/swift-international-transfers"
+         },
+         {
+          "name": "გადარიცხვა საერთაშორისო ანგარიშზე ბარათის ნომრით",
+          "url": "/products/international-transfers-foreign-accounts"
+         },
+         {
+          "name": "ევროპიდან საქართველოში თანხის მომენტალური ჩარიცხვა",
+          "url": "/products/finci-universal"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/transfers"
+     },
+     {
+      "name": "გადახდები",
+      "n": 3,
+      "icon": "wallet",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Keepz QR ტერმინალი - ფიზიკური პირებისა და ინდ. მეწარმეებისთვის",
+          "url": "/services/keepz-qr-terminal"
+         },
+         {
+          "name": "Apple Pay",
+          "url": "/services/apple-pay"
+         },
+         {
+          "name": "Google Pay",
+          "url": "/services/google-pay"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/payments"
+     },
+     {
+      "name": "ფულადი გზავნილები",
+      "n": 2,
+      "icon": "globe",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "საერთაშორისო ფულადი გზავნილები",
+          "url": "/products/international-remittance"
+         },
+         {
+          "name": "საერთაშორისო სავალუტო ჩარიცხვები Ria-ს სისტემით",
+          "url": "/services/ria-international-transfers"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/remittances"
+     },
+     {
+      "name": "Mycredo",
+      "n": 2,
+      "icon": "phone",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ფინანსების ჟურნალი",
+          "url": "/services/financial-journal"
+         },
+         {
+          "name": "აგროვე",
+          "url": "/services/agrove"
+         }
+        ]
+       }
+      ],
+      "url": "/emigrants/mycredo"
+     }
+    ]
+   }
+  ],
+  "expats": [
+   {
+    "label": "საკრედიტო პროდუქტები",
+    "n": 24,
+    "cats": [
+     {
+      "name": "სესხები",
+      "n": 11,
+      "icon": "coins",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ავტო სესხი",
+          "url": "/products/auto-loan-for-expats"
+         },
+         {
+          "name": "ავტო სესხი ახალი ავტომობილის შესაძენად",
+          "url": "/products/new-car-loan-for-expats"
+         },
+         {
+          "name": "იპოთეკური სესხი",
+          "url": "/products/mortgage-loan-for-expats"
+         },
+         {
+          "name": "სესხი აგრო შემოსავლის საფუძველზე",
+          "url": "/products/agro-loan-for-expats"
+         },
+         {
+          "name": "შეღავათიანი აგროკრედიტი",
+          "url": "/products/preferential-agrocredit"
+         },
+         {
+          "name": "სამომხმარებლო სესხი",
+          "url": "/products/consumer-loan-for-expats"
+         },
+         {
+          "name": "ანაბრით უზრუნველყოფილი სესხი",
+          "url": "/products/deposit-secured-loan"
+         },
+         {
+          "name": "ფულადი გზავნილით უზრუნველყოფილი სესხი",
+          "url": "/products/remittance-secured-loan"
+         },
+         {
+          "name": "ბიზნეს სესხი ინდ. მეწარმეებისთვის",
+          "url": "/products/business-loan-for-expats"
+         },
+         {
+          "name": "სტარტ-აპ სესხი",
+          "url": "/products/startup-business-loan"
+         },
+         {
+          "name": "ტურისტული სესხი",
+          "url": "/products/turist-loan-for-expats"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/loans"
+     },
+     {
+      "name": "და-ყა-ვი",
+      "n": 3,
+      "icon": "percent",
+      "subs": [
+       {
+        "t": "შოპინგის განვადება",
+        "items": [
+         {
+          "name": "და-ყა-ვი",
+          "url": "/products/split"
+         },
+         {
+          "name": "განვადება",
+          "url": "/products/consumer-installment"
+         },
+         {
+          "name": "ონლაინ განვადება",
+          "url": "/products/online-installment"
+         }
+        ]
+       },
+       {
+        "t": "აგროგანვადება",
+        "items": [
+         {
+          "name": "აგრო და-ყა-ვი",
+          "url": "/products/agro-dakavi"
+         },
+         {
+          "name": "აგრო განვადება",
+          "url": "/products/agro-installment"
+         }
+        ]
+       },
+       {
+        "t": "განვადების ლიმიტი",
+        "items": [
+         {
+          "name": "განვადების ლიმიტი",
+          "url": "/products/installment-limit"
+         }
+        ]
+       },
+       {
+        "t": "განვადებით გაყიდვა",
+        "items": [
+         {
+          "name": "განვადებით გაყიდვის შესაძლებლობა ფიზიკური პირებისთვის",
+          "url": ""
+         }
+        ]
+       }
+      ],
+      "url": "/expats/installments"
+     },
+     {
+      "name": "საკრედიტო ბარათები",
+      "n": 1,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/full-card-expats"
+         }
+        ]
+       }
+      ],
+      "url": ""
+     },
+     {
+      "name": "დაზღვევა",
+      "n": 9,
+      "icon": "shield",
+      "subs": [
+       {
+        "t": "ჯანმრთელობის დაზღვევა",
+        "items": [
+         {
+          "name": "ჯანმრთელობის დაზღვევა - მედ მაქსი",
+          "url": "/products/insurance-med-max"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - მედ+",
+          "url": "/products/insurance-med-plus"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - ვიტამინი",
+          "url": "/products/vitamini-for-expats"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - პულსი",
+          "url": "/products/puls"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა - WELCOMER",
+          "url": "/products/insurance-welcomer"
+         },
+         {
+          "name": "ჯანმრთელობის დაზღვევა- ვიზიტორი",
+          "url": "/products/visitors-insurance"
+         }
+        ]
+       },
+       {
+        "t": "ავტოდაზღვევა",
+        "items": [
+         {
+          "name": "ავტომობილის დაზღვევა",
+          "url": "/products/car-insurance-castco"
+         },
+         {
+          "name": "მესამე პირის წინაშე პასუხისმგებლობის დაზღვევა",
+          "url": "/products/car-insurance-tpl"
+         }
+        ]
+       },
+       {
+        "t": "ქონების დაზღვევა",
+        "items": [
+         {
+          "name": "ქონების დაზღვევა",
+          "url": "/products/property-insurance"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/insurance"
+     }
+    ]
+   },
+   {
+    "label": "არასაკრედიტო პროდუქტები",
+    "n": 23,
+    "cats": [
+     {
+      "name": "ბარათები",
+      "n": 4,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "სადებეტო ბარათები",
+        "items": [
+         {
+          "name": "Mastercard სადებეტო ბარათი ექსპატებისთვის",
+          "url": "/products/mastercard-debit-card-for-expats"
+         }
+        ]
+       },
+       {
+        "t": "საკრედიტო ბარათები",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/full-card-expats"
+         }
+        ]
+       },
+       {
+        "t": "პრემიუმ ბარათები",
+        "items": [
+         {
+          "name": "Mastercard World Elite სადებეტო ბარათი",
+          "url": "/products/mastercard-world-elite"
+         },
+         {
+          "name": "VISA პლატინუმ სადებეტო ბარათი",
+          "url": "/products/visa-platinum-card"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/cards"
+     },
+     {
+      "name": "ანაბრები",
+      "n": 7,
+      "icon": "piggy",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ვადიანი ანაბარი",
+          "url": "/products/term-deposit-pro"
+         },
+         {
+          "name": "ზრდადი ანაბარი",
+          "url": "/products/growing-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი",
+          "url": "/products/certificate-of-deposit"
+         },
+         {
+          "name": "მოთხოვნამდე ანაბარი",
+          "url": "/products/saving-deposit"
+         },
+         {
+          "name": "საბავშვო ანაბარი",
+          "url": "/products/kids-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი \"მწვანე ანაბარი\"",
+          "url": "/products/green-deposit-certificate"
+         },
+         {
+          "name": "ელექტრონული ყულაბა",
+          "url": "/services/electronic-money-box"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/deposits"
+     },
+     {
+      "name": "გადარიცხვები",
+      "n": 5,
+      "icon": "swap",
+      "subs": [
+       {
+        "t": "საქართველოში",
+        "items": [
+         {
+          "name": "თანხის სხვა ბანკში მომენტალური გადარიცხვა - 24/7",
+          "url": "/services/instant-transfer"
+         }
+        ]
+       },
+       {
+        "t": "საერთაშორისო",
+        "items": [
+         {
+          "name": "საერთაშორისო გადარიცხვა მიმდინარე ანგარიშზე",
+          "url": "/products/fast-international-transfers"
+         },
+         {
+          "name": "SWIFT - საერთაშორისო გადარიცხვა და ჩარიცხვა",
+          "url": "/products/swift-international-transfers"
+         },
+         {
+          "name": "გადარიცხვა საერთაშორისო ანგარიშზე ბარათის ნომრით",
+          "url": "/products/international-transfers-foreign-accounts"
+         },
+         {
+          "name": "ევროპიდან საქართველოში თანხის მომენტალური ჩარიცხვა",
+          "url": "/products/finci-universal"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/transfers"
+     },
+     {
+      "name": "გადახდები",
+      "n": 3,
+      "icon": "wallet",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Keepz QR ტერმინალი - ფიზიკური პირებისა და ინდ. მეწარმეებისთვის",
+          "url": "/services/keepz-qr-terminal"
+         },
+         {
+          "name": "Apple Pay",
+          "url": "/services/apple-pay"
+         },
+         {
+          "name": "Google Pay",
+          "url": "/services/google-pay"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/payments"
+     },
+     {
+      "name": "ფულადი გზავნილები",
+      "n": 2,
+      "icon": "globe",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "საერთაშორისო ფულადი გზავნილები",
+          "url": "/products/international-remittance"
+         },
+         {
+          "name": "საერთაშორისო სავალუტო ჩარიცხვები Ria-ს სისტემით",
+          "url": "/services/ria-international-transfers"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/remittances"
+     },
+     {
+      "name": "Mycredo",
+      "n": 2,
+      "icon": "phone",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ფინანსების ჟურნალი",
+          "url": "/services/financial-journal"
+         },
+         {
+          "name": "აგროვე",
+          "url": "/services/agrove"
+         }
+        ]
+       }
+      ],
+      "url": "/expats/mycredo"
+     }
+    ]
+   }
+  ],
+  "rcheuli": [
+   {
+    "label": "საკრედიტო პროდუქტები",
+    "n": 27,
+    "cats": [
+     {
+      "name": "სესხები",
+      "n": 13,
+      "icon": "coins",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "სესხი ციფრულად",
+          "url": "/products/digital-loan"
+         },
+         {
+          "name": "ავტო სესხი",
+          "url": "/products/auto-loan"
+         },
+         {
+          "name": "ავტო სესხი ახალი ავტომობილის შესაძენად",
+          "url": "/products/new-car-loan"
+         },
+         {
+          "name": "იპოთეკური სესხი",
+          "url": "/products/mortgage-loan"
+         },
+         {
+          "name": "სესხი აგრო შემოსავლის საფუძველზე",
+          "url": "/products/agro-loan"
+         },
+         {
+          "name": "შეღავათიანი აგროკრედიტი",
+          "url": "/products/preferential-agrocredit"
+         },
+         {
+          "name": "სამომხმარებლო სესხი",
+          "url": "/products/consumer-loan"
+         },
+         {
+          "name": "ანაბრით უზრუნველყოფილი სესხი",
+          "url": "/products/deposit-secured-loan"
+         },
+         {
+          "name": "ფულადი გზავნილით უზრუნველყოფილი სესხი",
+          "url": "/products/remittance-secured-loan"
+         },
+         {
+          "name": "სახელფასო ოვერდრაფტი",
+          "url": "/products/overdraft"
+         },
+         {
+          "name": "ბიზნეს სესხი ინდ. მეწარმეებისთვის",
+          "url": "/products/business-loan"
+         },
+         {
+          "name": "სტარტ-აპ სესხი",
+          "url": "/products/startup-business-loan"
+         },
+         {
+          "name": "ტურისტული სესხი",
+          "url": "/products/turistuli-biznes-sesxi"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/loans"
+     },
+     {
+      "name": "და-ყა-ვი",
+      "n": 6,
+      "icon": "percent",
+      "subs": [
+       {
+        "t": "შოპინგის განვადება",
+        "items": [
+         {
+          "name": "და-ყა-ვი",
+          "url": "/products/split"
+         },
+         {
+          "name": "განვადება",
+          "url": "/products/consumer-installment"
+         },
+         {
+          "name": "ონლაინ განვადება",
+          "url": "/products/online-installment"
+         }
+        ]
+       },
+       {
+        "t": "აგროგანვადება",
+        "items": [
+         {
+          "name": "აგრო და-ყა-ვი",
+          "url": "/products/agro-dakavi"
+         },
+         {
+          "name": "აგრო განვადება",
+          "url": "/products/agro-installment"
+         }
+        ]
+       },
+       {
+        "t": "განვადების ლიმიტი",
+        "items": [
+         {
+          "name": "განვადების ლიმიტი",
+          "url": "/products/installment-limit"
+         }
+        ]
+       },
+       {
+        "t": "განვადებით გაყიდვა",
+        "items": [
+         {
+          "name": "განვადებით გაყიდვის შესაძლებლობა ფიზიკური პირებისთვის",
+          "url": ""
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/installments"
+     },
+     {
+      "name": "საკრედიტო ბარათები",
+      "n": 2,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/credit-card"
+         },
+         {
+          "name": "Mastercard World Elite საკრედიტო ბარათი",
+          "url": "/products/credit-card-mastercard"
+         }
+        ]
+       }
+      ],
+      "url": ""
+     },
+     {
+      "name": "დაზღვევა",
+      "n": 6,
+      "icon": "shield",
+      "subs": [
+       {
+        "t": "ჯანმრთელობის დაზღვევა",
+        "items": [
+         {
+          "name": "ჯანმრთელობის დაზღვევა - ვიტამინი",
+          "url": "/products/health-insurance-vitamini"
+         }
+        ]
+       },
+       {
+        "t": "ავტოდაზღვევა",
+        "items": [
+         {
+          "name": "ავტომობილის დაზღვევა",
+          "url": "/products/car-insurance-castco"
+         },
+         {
+          "name": "მესამე პირის წინაშე პასუხისმგებლობის დაზღვევა",
+          "url": "/products/car-insurance-tpl"
+         }
+        ]
+       },
+       {
+        "t": "ქონების დაზღვევა",
+        "items": [
+         {
+          "name": "ქონების დაზღვევა",
+          "url": "/products/property-insurance"
+         }
+        ]
+       },
+       {
+        "t": "აგროდაზღვევა",
+        "items": [
+         {
+          "name": "მოსავლის დაზღვევა",
+          "url": "/products/crop-insurance"
+         },
+         {
+          "name": "მსხვილფეხა რქოსანი პირუტყვის დაზღვევა",
+          "url": "/products/cattle-insurance"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/insurance"
+     }
+    ]
+   },
+   {
+    "label": "არასაკრედიტო პროდუქტები",
+    "n": 23,
+    "cats": [
+     {
+      "name": "ბარათები",
+      "n": 7,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "სადებეტო ბარათები",
+        "items": [
+         {
+          "name": "Mastercard სადებეტო ბარათი ექსპატებისთვის",
+          "url": "/products/mastercard-debit-card-for-expats"
+         },
+         {
+          "name": "Mastercard სადებეტო ბარათი",
+          "url": "/products/mastercard-debit-cards"
+         },
+         {
+          "name": "Mastercard სადებეტო ბარათი ემიგრანტებისთვის",
+          "url": "/products/mastercard-debit-card-for-emigrants"
+         }
+        ]
+       },
+       {
+        "t": "საკრედიტო ბარათები",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/credit-card"
+         },
+         {
+          "name": "Mastercard World Elite საკრედიტო ბარათი",
+          "url": "/products/credit-card-mastercard"
+         }
+        ]
+       },
+       {
+        "t": "პრემიუმ ბარათები",
+        "items": [
+         {
+          "name": "Mastercard World Elite სადებეტო ბარათი",
+          "url": "/products/mastercard-world-elite"
+         },
+         {
+          "name": "VISA პლატინუმ სადებეტო ბარათი",
+          "url": "/products/visa-platinum-card"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/cards"
+     },
+     {
+      "name": "ანაბრები",
+      "n": 5,
+      "icon": "piggy",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ვადიანი ანაბარი",
+          "url": "/products/term-deposit-pro"
+         },
+         {
+          "name": "ზრდადი ანაბარი",
+          "url": "/products/growing-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი",
+          "url": "/products/certificate-of-deposit"
+         },
+         {
+          "name": "მოთხოვნამდე ანაბარი",
+          "url": "/products/saving-deposit"
+         },
+         {
+          "name": "სადეპოზიტო სერტიფიკატი \"მწვანე ანაბარი\"",
+          "url": "/products/green-deposit-certificate"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/deposits"
+     },
+     {
+      "name": "გადარიცხვები",
+      "n": 5,
+      "icon": "swap",
+      "subs": [
+       {
+        "t": "საქართველოში",
+        "items": [
+         {
+          "name": "თანხის სხვა ბანკში მომენტალური გადარიცხვა - 24/7",
+          "url": "/services/instant-transfer"
+         }
+        ]
+       },
+       {
+        "t": "საერთაშორისო",
+        "items": [
+         {
+          "name": "საერთაშორისო გადარიცხვა მიმდინარე ანგარიშზე",
+          "url": "/products/fast-international-transfers"
+         },
+         {
+          "name": "SWIFT - საერთაშორისო გადარიცხვა და ჩარიცხვა",
+          "url": "/products/swift-international-transfers"
+         },
+         {
+          "name": "გადარიცხვა საერთაშორისო ანგარიშზე ბარათის ნომრით",
+          "url": "/products/international-transfers-foreign-accounts"
+         },
+         {
+          "name": "ევროპიდან საქართველოში თანხის მომენტალური ჩარიცხვა",
+          "url": "/products/finci-universal"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/transfers"
+     },
+     {
+      "name": "გადახდები",
+      "n": 3,
+      "icon": "wallet",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "Keepz QR ტერმინალი - ფიზიკური პირებისა და ინდ. მეწარმეებისთვის",
+          "url": "/services/keepz-qr-terminal"
+         },
+         {
+          "name": "Apple Pay",
+          "url": "/services/apple-pay"
+         },
+         {
+          "name": "Google Pay",
+          "url": "/services/google-pay"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/payments"
+     },
+     {
+      "name": "ფულადი გზავნილები",
+      "n": 1,
+      "icon": "globe",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "საერთაშორისო ფულადი გზავნილები",
+          "url": "/products/international-remittance"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/remittances"
+     },
+     {
+      "name": "Mycredo",
+      "n": 2,
+      "icon": "phone",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "ფინანსების ჟურნალი",
+          "url": "/services/financial-journal"
+         },
+         {
+          "name": "აგროვე",
+          "url": "/services/agrove"
+         }
+        ]
+       }
+      ],
+      "url": "/rcheuli/mycredo"
+     }
+    ]
+   }
+  ],
+  "students": [
+   {
+    "label": "საკრედიტო პროდუქტები",
+    "n": 4,
+    "cats": [
+     {
+      "name": "სესხები",
+      "n": 1,
+      "icon": "coins",
+      "subs": [
+       {
+        "t": "",
+        "items": [
+         {
+          "name": "სტუდენტური სესხი",
+          "url": "/products/student-loan"
+         }
+        ]
+       }
+      ],
+      "url": "/students/loans"
+     },
+     {
+      "name": "და-ყა-ვი",
+      "n": 3,
+      "icon": "percent",
+      "subs": [
+       {
+        "t": "შოპინგის განვადება",
+        "items": [
+         {
+          "name": "და-ყა-ვი",
+          "url": "/products/split"
+         },
+         {
+          "name": "განვადება",
+          "url": "/products/consumer-installment"
+         },
+         {
+          "name": "ონლაინ განვადება",
+          "url": "/products/online-installment"
+         }
+        ]
+       },
+       {
+        "t": "აგროგანვადება",
+        "items": [
+         {
+          "name": "აგრო და-ყა-ვი",
+          "url": "/products/agro-dakavi"
+         },
+         {
+          "name": "აგრო განვადება",
+          "url": "/products/agro-installment"
+         }
+        ]
+       },
+       {
+        "t": "განვადების ლიმიტი",
+        "items": [
+         {
+          "name": "განვადების ლიმიტი",
+          "url": "/products/installment-limit"
+         }
+        ]
+       },
+       {
+        "t": "განვადებით გაყიდვა",
+        "items": [
+         {
+          "name": "განვადებით გაყიდვის შესაძლებლობა ფიზიკური პირებისთვის",
+          "url": ""
+         }
+        ]
+       }
+      ],
+      "url": "/students/installments"
+     }
+    ]
+   },
+   {
+    "label": "არასაკრედიტო პროდუქტები",
+    "n": 2,
+    "cats": [
+     {
+      "name": "ბარათები",
+      "n": 2,
+      "icon": "card",
+      "subs": [
+       {
+        "t": "სადებეტო ბარათები",
+        "items": [
+         {
+          "name": "Mastercard სადებეტო ბარათი",
+          "url": "/products/mastercard-debit-cards"
+         }
+        ]
+       },
+       {
+        "t": "საკრედიტო ბარათები",
+        "items": [
+         {
+          "name": "Full Card",
+          "url": "/products/credit-card"
+         }
+        ]
+       }
+      ],
+      "url": "/students/cards"
+     }
+    ]
+   }
+  ]
+ },
+ "verticals": [
+  {
+   "k": "agro",
+   "label": "აგრო და ფერმერები",
+   "url": "/business/agro",
+   "n": 6,
+   "short": "აგრო",
+   "icon": "tractor",
+   "cards": [
+    {
+     "name": "სესხები",
+     "n": 2,
+     "icon": "coins",
+     "url": "/business/agro/loans",
+     "items": [
+      {
+       "name": "სესხი აგრობიზნესისთვის",
+       "url": "/products/agro-loan"
+      },
+      {
+       "name": "შეღავათიანი აგროკრედიტი (სასოფლო-სამეურნეო საქმიანობის განსავითარებლად)",
+       "url": "/products/preferential-agrocredit"
+      }
+     ]
+    },
+    {
+     "name": "განვადება",
+     "n": 2,
+     "icon": "percent",
+     "url": "/business/agro/installments",
+     "items": [
+      {
+       "name": "აგრო და-ყა-ვი",
+       "url": "/products/agro-dakavi"
+      },
+      {
+       "name": "აგრო განვადება",
+       "url": "/products/agro-installment"
+      }
+     ]
+    },
+    {
+     "name": "დაზღვევა",
+     "n": 2,
+     "icon": "shield",
+     "url": "/business/agro/insurance",
+     "items": [
+      {
+       "name": "მოსავლის დაზღვევა",
+       "url": "/products/crop-insurance"
+      },
+      {
+       "name": "მსხვილფეხა რქოსანი პირუტყვის დაზღვევა",
+       "url": "/products/cattle-insurance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "merchants",
+   "label": "პარტნიორი მერჩანტები",
+   "url": "/business/merchants",
+   "n": 6,
+   "short": "მერჩანტები",
+   "icon": "cart",
+   "cards": [
+    {
+     "name": "განვადება",
+     "n": 1,
+     "icon": "percent",
+     "url": "/business/merchants/installments",
+     "items": [
+      {
+       "name": "განვადებით გაყიდვის შესაძლებლობა ბიზნესისთვის",
+       "url": "/products/installment-for-merchants"
+      }
+     ]
+    },
+    {
+     "name": "ანგარიშები",
+     "n": 1,
+     "icon": "doc",
+     "url": "/business/merchants/accounts",
+     "items": [
+      {
+       "name": "ნომინალური მფლობელობის ანგარიში",
+       "url": "/products/nominal-ownership-account"
+      }
+     ]
+    },
+    {
+     "name": "გადახდები",
+     "n": 4,
+     "icon": "wallet",
+     "url": "/business/merchants/payments",
+     "items": [
+      {
+       "name": "ანდროიდ-ტერმინალი",
+       "url": "/services/android-terminal"
+      },
+      {
+       "name": "Keepz-ის QR ტერმინალი (Keepz QR - ბიზნესისთვის)",
+       "url": "/services/keepz-qr-business"
+      },
+      {
+       "name": "Pay Box ჩასარიცხი აპარატი",
+       "url": "/services/pay-box-cash-register"
+      },
+      {
+       "name": "პოს-ტერმინალი",
+       "url": "/products/pos-terminal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "horeca",
+   "label": "HoReCa და ტურიზმი",
+   "url": "/business/horeca",
+   "n": 1,
+   "short": "HoReCa",
+   "icon": "cup",
+   "cards": [
+    {
+     "name": "სესხები",
+     "n": 1,
+     "icon": "coins",
+     "url": "/business/horeca/loans",
+     "items": [
+      {
+       "name": "სესხი ტურისტული ბიზნესისთვის",
+       "url": "/products/turistuli-biznes-sesxi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "startup",
+   "label": "ახალი ბიზნესი",
+   "url": "/business/startup",
+   "n": 1,
+   "short": "სტარტაპი",
+   "icon": "rocket2",
+   "cards": [
+    {
+     "name": "სესხები",
+     "n": 1,
+     "icon": "coins",
+     "url": "/business/startup/loans",
+     "items": [
+      {
+       "name": "სტარტ-აპ სესხი",
+       "url": "/products/startup-business-loan"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "icons": {
+  "coins": "<ellipse cx=\"12\" cy=\"6.4\" rx=\"7\" ry=\"3\"></ellipse><path d=\"M5 6.4v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5\"></path><path d=\"M5 11.4v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5\"></path>",
+  "card": "<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"3\"></rect><path d=\"M2.5 10h19\"></path><path d=\"M6 14.5h3.5\"></path>",
+  "piggy": "<path d=\"M18 9.5c1.2.8 2 2.1 2 3.6 0 2.8-2.7 5-6 5h-1.5L9 21v-3.2C6.6 17 5 15.2 5 13.1c0-2.8 2.7-5 6-5h2\"></path><path d=\"M16 6.5h3\"></path><path d=\"M12.5 12h.01\"></path>",
+  "shield": "<path d=\"M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6z\"></path><path d=\"M9 12.2l2.2 2.2L15.5 10\"></path>",
+  "percent": "<path d=\"M6 18L18 6\"></path><circle cx=\"7.6\" cy=\"7.6\" r=\"2.4\"></circle><circle cx=\"16.4\" cy=\"16.4\" r=\"2.4\"></circle>",
+  "swap": "<path d=\"M4 8.5h13\"></path><path d=\"M14 5.5l3 3-3 3\"></path><path d=\"M20 15.5H7\"></path><path d=\"M10 12.5l-3 3 3 3\"></path>",
+  "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M3 10h18\"></path><path d=\"M17 14.5h1.5\"></path>",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18\"></path><path d=\"M12 3c2.5 2.6 2.5 15.4 0 18\"></path><path d=\"M12 3c-2.5 2.6-2.5 15.4 0 18\"></path>",
+  "phone": "<rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"3\"></rect><path d=\"M10.5 18.5h3\"></path>",
+  "doc": "<path d=\"M6 3h8l4 4v14H6z\"></path><path d=\"M14 3v4h4\"></path><path d=\"M9 12h6\"></path><path d=\"M9 16h6\"></path>",
+  "person": "<circle cx=\"12\" cy=\"8\" r=\"3.6\"></circle><path d=\"M5 20c0-3.9 3.1-6.6 7-6.6s7 2.7 7 6.6\"></path>",
+  "case": "<rect x=\"3\" y=\"7.5\" width=\"18\" height=\"12.5\" rx=\"2.5\"></rect><path d=\"M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5\"></path><path d=\"M3 13h18\"></path>",
+  "plane": "<path d=\"M3 11.5l18-7-7 18-2.6-7.4z\"></path><path d=\"M11.4 15.1L21 4.5\"></path>",
+  "cap": "<path d=\"M12 4l9 4.2-9 4.2-9-4.2z\"></path><path d=\"M6 10.5v4.2c0 1.7 2.7 3.1 6 3.1s6-1.4 6-3.1v-4.2\"></path>",
+  "star": "<path d=\"M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z\"></path>",
+  "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12.5\" rx=\"2.5\"></rect><path d=\"M8.5 20.5h7\"></path><path d=\"M12 16.5v4\"></path>",
+  "video": "<rect x=\"3\" y=\"7\" width=\"12\" height=\"10\" rx=\"2\"></rect><path d=\"M15 11l6-3v8l-6-3z\"></path>",
+  "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"M20 20l-3.6-3.6\"></path>",
+  "arrow": "<path d=\"M4 12h15\"></path><path d=\"M13 6l6 6-6 6\"></path>",
+  "wheat": "<path d=\"M12 21V9\"></path><path d=\"M12 9c0-2 1.3-3.6 3.2-4.2C15.2 7 14 8.6 12 9z\"></path><path d=\"M12 9c0-2-1.3-3.6-3.2-4.2C8.8 7 10 8.6 12 9z\"></path><path d=\"M12 13.5c0-2 1.3-3.6 3.2-4.2 0 2.2-1.2 3.8-3.2 4.2z\"></path><path d=\"M12 13.5c0-2-1.3-3.6-3.2-4.2 0 2.2 1.2 3.8 3.2 4.2z\"></path>",
+  "cart": "<circle cx=\"9.5\" cy=\"19\" r=\"1.4\"></circle><circle cx=\"17\" cy=\"19\" r=\"1.4\"></circle><path d=\"M3 4h2.2l2.3 11h10l2-7.5H6.4\"></path>",
+  "cup": "<path d=\"M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"></path><path d=\"M16 9.5h2.2a2.3 2.3 0 0 1 0 4.6H16\"></path><path d=\"M6 4.5v1.2\"></path><path d=\"M10 4v1.7\"></path><path d=\"M14 4.5v1.2\"></path>",
+  "rocket": "<path d=\"M12 3c3 1.8 5 5.3 5 9.3L12 17l-5-4.7C7 8.3 9 4.8 12 3z\"></path><circle cx=\"12\" cy=\"10\" r=\"1.8\"></circle><path d=\"M9 16.5l-2 4 4-1.6\"></path><path d=\"M15 16.5l2 4-4-1.6\"></path>",
+  "tractor": "<circle cx=\"7.2\" cy=\"16.8\" r=\"4\"></circle><circle cx=\"17.6\" cy=\"18\" r=\"2.8\"></circle><path d=\"M3.4 12.8V8.6h5.2l1.8 4.2\"></path><path d=\"M10.4 12.8h6.9l1.2 4.4\"></path><path d=\"M12.2 8.6V5.4h3v3.2\"></path><path d=\"M5.6 6.2V3.6\"></path>",
+  "rocket2": "<g transform=\"rotate(38 12 12)\"><path d=\"M12 3c3 1.8 5 5.3 5 9.3L12 17l-5-4.7C7 8.3 9 4.8 12 3z\"></path><circle cx=\"12\" cy=\"10\" r=\"1.8\"></circle><path d=\"M9 16.5l-2 4 4-1.6\"></path><path d=\"M15 16.5l2 4-4-1.6\"></path></g>"
+ }
+}

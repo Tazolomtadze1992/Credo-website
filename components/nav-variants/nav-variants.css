@@ -111,3 +111,257 @@
 }
 @media(max-width:1399px){.nvm-header .site-nav-list>.site-desktop-item .nvm-count{display:none}}
 @media(max-width:1199px){.nvm-top{border-radius:0;background:transparent;padding:10px 16px}}
+
+/* J: Menu J — the prototype's structure in the production header's language (tokens and classes from app/navigation.css) */
+.nvj-header{height:auto}
+.nvj-header .site-nav-backdrop{inset:0}
+.nvj-top{display:flex;align-items:center;gap:32px;height:64px;padding:0 16px}
+.nvj-top>.site-brand{flex:none}
+.nvj-segrow{height:48px;padding:0 16px;border-bottom:1px solid var(--nav-line)}
+.nvj-segments{gap:24px;overflow-x:auto;scrollbar-width:none}
+.nvj-segments::-webkit-scrollbar{display:none}
+.nvj-segments .nvx-segment{flex:none}
+.nvj-segment-divider{flex:none;align-self:center;width:1px;height:16px;background:var(--nav-line)}
+.nvj-header .site-nav-list{gap:28px}
+.nvj-header .site-nav-frame{margin-top:6px}
+
+/* Products panel: category list in the mist rail, the chosen category's products beside it */
+.nvj-products{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:420px}
+.nvj-rail{display:flex;flex-direction:column;gap:20px;padding:24px 16px;background:var(--nav-mist);border-right:1px solid var(--nav-line)}
+.nvj-cats{display:flex;flex-direction:column;gap:24px}
+.nvj-search{position:relative;display:flex;align-items:center;height:40px;border:1px solid var(--nav-line);border-radius:999px;background:#fff;color:var(--nav-muted);transition:border-color 150ms ease,box-shadow 150ms ease}
+.nvj-search:focus-within{border-color:#1e6e9166;box-shadow:0 0 0 2px #1e6e9126}
+.nvj-search-icon{position:absolute;left:14px;width:16px;height:16px;pointer-events:none}
+.nvj-search input{width:100%;height:100%;min-width:0;padding:0 40px;border:0;outline:none;background:transparent;color:var(--nav-ink);font:inherit;font-size:14px;line-height:1.4;appearance:none}
+.nvj-search input::placeholder{color:var(--nav-muted);opacity:1}
+.nvj-search input::-webkit-search-cancel-button{display:none}
+.nvj-search-clear{position:absolute;right:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:999px;background:transparent;color:var(--nav-muted)}
+.nvj-search-clear svg{width:14px;height:14px}
+.nvj-cat:disabled{opacity:.4;cursor:default}
+.nvj-results{columns:3 220px;column-gap:40px}
+.nvj-results .nvj-sub{break-inside:avoid;margin-bottom:32px}
+.nvj-sub h3 span{margin-left:4px;color:var(--nav-muted);font-variant-numeric:tabular-nums}
+.nvj-mark{background:linear-gradient(transparent 58%,#ffb18c73 58%);color:inherit}
+.nvj-link-button{padding:0;background:transparent;color:var(--nav-blue);font:inherit}
+.nvj-empty{display:flex;flex-direction:column;align-items:flex-start}
+.nvj-empty .nvj-list-head{margin-bottom:16px}
+.nvj-empty-text{margin:0 0 12px;color:var(--nav-muted);font-size:14px;line-height:1.4}
+.nvj-empty-list{list-style:none;display:grid;gap:8px;margin:0 0 24px;padding:0}
+.nvj-empty-list button{padding:0;background:transparent}
+.nvj-empty-list span{color:var(--nav-muted)}
+.nvj-empty-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.nvj-group-head{display:flex;justify-content:space-between;gap:12px;padding:0 12px 8px;color:var(--nav-muted);font-size:12px;white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
+.nvj-cat{display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 12px;border-radius:4px;background:transparent;color:var(--nav-ink);font-size:14px;font-weight:500;line-height:1.4;text-align:left;transition:background-color 150ms ease,color 150ms ease,box-shadow 150ms ease}
+.nvj-cat-icon{flex:none;color:var(--nav-muted);transition:color 150ms ease}
+.nvj-cat-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvj-cat-n{flex:none;color:var(--nav-muted);font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.nvj-cat[aria-selected=true]{background:#fff;color:var(--nav-blue);box-shadow:0 1px 2px #1937461a}
+.nvj-cat[aria-selected=true] .nvj-cat-icon{color:var(--nav-blue)}
+.nvj-list{display:grid;grid-template-rows:1fr auto;min-width:0}
+.nvj-list-body{padding:32px}
+.nvj-list-head{display:flex;align-items:baseline;gap:12px;margin:0 0 32px;color:var(--nav-ink);font-size:18px;font-weight:500;line-height:1.3}
+.nvj-list-head span{color:var(--nav-muted);font-size:14px;font-weight:400}
+.nvj-list-grid{display:grid;grid-template-columns:repeat(var(--nvj-cols,1),minmax(0,1fr));gap:32px 40px;align-items:start}
+.nvj-sub h3{position:relative;margin:0 0 24px;color:var(--nav-ink);font-size:14px;font-weight:400;line-height:1.2}
+.nvj-sub h3::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:1px;background:var(--nav-line)}
+.nvj-sub ul{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.nvj-list-footer{grid-column:auto;grid-row:auto}
+
+/* Packages panel: four cards, the segment's intro in the compact aside */
+.nvj-packs{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.nvj-pack-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:32px}
+.nvj-pack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--nav-blue);border-radius:4px;outline-offset:4px}
+.nvj-plastic{position:relative;display:block;width:100%;aspect-ratio:1.586;margin-bottom:12px;border-radius:8px;box-shadow:0 13.5px 27px -12.4px #19374633,0 8px 16px -8px #1937461a;transition:transform 250ms var(--ease-out,cubic-bezier(.19,1,.22,1))}
+.nvj-plastic-brand{position:absolute;left:12px;top:12px;color:#ffffffd9;font-size:8px;font-weight:700;letter-spacing:.09em}
+.nvj-plastic-chip{position:absolute;left:12px;top:34px;width:26px;height:19px;border-radius:4px;background:#e7dcc2}
+.nvj-plastic-mark{position:absolute;right:12px;bottom:10px;display:flex}
+.nvj-plastic-mark>i{width:16px;height:16px;border-radius:50%;background:#e8613c}
+.nvj-plastic-mark>i+i{margin-left:-6px;background:#f3a72e}
+.nvj-pack-short{color:var(--nav-muted);font-size:14px;line-height:1.4}
+.nvj-kick{display:block;margin-bottom:8px;color:var(--nav-muted);font-size:13px;line-height:1.4}
+
+@media(hover:hover) and (pointer:fine){
+ .nvj-cat[aria-selected=false]:hover{color:var(--nav-blue)}
+ .nvj-pack:hover .site-hover-arrow,.nvj-empty-list button:hover .site-hover-arrow{opacity:1;transform:translateX(0)}
+ .nvj-search-clear:hover{background:#eff6f8;color:var(--nav-blue)}
+ .nvj-link-button:hover{text-decoration:underline}
+ .nvj-pack:hover .nvj-plastic{transform:translateY(-4px)}
+}
+.nvj-pack:focus-visible .site-hover-arrow{opacity:1;transform:translateX(0)}
+@media(max-width:1399px){
+ .nvj-products{grid-template-columns:248px minmax(0,1fr)}
+ .nvj-list-grid{gap:24px}
+ .nvj-pack-grid{gap:16px}
+ .nvj-header .site-nav-list{gap:20px}
+}
+@media(max-width:1199px){
+ .nvj-header .site-nav-frame,.nvj-header .nvx-desktop-only{display:none}
+ .nvj-top{height:auto;min-height:64px;padding:10px 16px}
+}
+@media(max-width:760px){.nvj-header .site-header-layout{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){.nvj-plastic{transition:none}}
+/* J mobile: catalog search above the segment control; results replace the root list */
+.nvj-mobile-intro{display:grid;gap:12px}
+.site-mobile-dialog .nvj-search{height:48px}
+.site-mobile-dialog .nvj-search input{font-size:16px}
+.nvj-mobile-results{padding:16px 16px 24px}
+.nvj-mobile-results>.nvj-list-head{margin:8px 0 24px}
+.nvj-mobile-results .site-mobile-products{padding:0}
+.nvj-mobile-results .nvj-list-body{padding:8px 0 0}
+.nvj-mobile-results .nvj-empty-actions .site-action{height:44px}
+/* J mobile segment pills: one row that scrolls sideways, bleeding to the drawer edges */
+.nvj-toggle{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:2px 16px;border-radius:0;background:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nvj-toggle::-webkit-scrollbar{display:none}
+.nvj-toggle button{flex:none;height:36px;padding:0 16px;border:1px solid var(--nav-line,#e5edf0);border-radius:999px;background:#fff;color:var(--nav-ink,#193746);scroll-snap-align:start}
+.nvj-toggle button[aria-pressed=true],.nvj-toggle button[aria-pressed=true]:not(:disabled):hover{border-color:var(--nav-blue,#1e6e91);background:var(--nav-blue,#1e6e91);color:#fff;box-shadow:none}
+@media(hover:hover) and (pointer:fine){.nvj-toggle button[aria-pressed=false]:hover{border-color:#c9d9e0;color:var(--nav-blue,#1e6e91)}}
+/* Mobile drawer, dropdown mode: sections expand in place */
+.site-mobile-root-list[data-mode=dropdown] .site-chevron{rotate:none}
+.nvx-collapse{overflow:hidden}
+.nvx-acc-groups{list-style:none;margin:0 0 8px;padding:0}
+.nvx-acc-groups>li>button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0;background:none;color:inherit;font-size:16px;font-weight:500;line-height:1.4;text-align:left}
+.nvx-acc-links{display:grid;list-style:none;margin:0 0 8px;padding:0 0 0 16px}
+.nvx-acc-links .site-product-link{display:flex;min-height:0;padding:10px 0}
+.nvx-acc-all{display:inline-flex;align-items:center;gap:8px;padding:10px 0;font-weight:500}
+.nvx-acc-all .site-hover-arrow{opacity:1;transform:none}
+
+/* J drawer type system (after Revolut's: one text colour, hierarchy from size and weight).
+   Sizes: 18 sections · 16 categories and links · 14 controls. Weights: 500 labels · 400 links and counts.
+   Colours: ink for all text, muted for counts, blue only on filled controls (active pill, primary button).
+   Digits and Latin used to fall back to Söhne (a single heavy cut), so "Mycredo", "English" and counts
+   looked bold. The Georgian file carries its own Latin and digits at matching weight; this face uses
+   it without the Georgian-only unicode-range. */
+@font-face{font-family:GeorgianText;src:url('/assets/georgian.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+.nvj-drawer{--nav-font:GeorgianText,Georgian,Arial,sans-serif;font-family:var(--nav-font);color:var(--nav-ink,#193746)}
+.nvj-drawer .site-mobile-root-list>li>a,.nvj-drawer .site-mobile-root-list>li>button{color:var(--nav-ink,#193746);font-size:18px;font-weight:500}
+.nvj-drawer .site-chevron,.nvj-drawer .site-mobile-root-list .site-hover-arrow,.nvj-drawer .nvx-acc-groups .site-chevron{color:var(--nav-ink,#193746)}
+.nvj-drawer .site-mobile-language{font-weight:500}
+.nvj-drawer .site-product-link,.nvj-drawer .site-product-title{color:var(--nav-ink,#193746);font-size:16px;font-weight:400}
+.nvj-drawer .nvx-acc-all{color:var(--nav-ink,#193746);font-size:16px}
+.nvj-drawer .nvx-count,.nvj-drawer .site-group-count{color:var(--nav-muted,#617580);font-weight:400}
+.nvj-drawer .site-mobile-products .site-product-group h3{display:flex;align-items:baseline;gap:6px;font-size:16px;font-weight:500;line-height:1.4}
+.nvj-drawer .site-mobile-products .site-product-group ul{gap:0;margin-top:20px}
+.nvj-drawer .site-mobile-products .site-product-group .site-product-link{display:flex;min-height:0;padding:10px 0}
+.nvj-drawer .site-group-heading-link{color:inherit}
+.nvj-drawer .site-back-button{color:var(--nav-ink,#193746);font-size:14px;font-weight:500}
+.nvj-drawer .nvj-search input{color:var(--nav-ink,#193746)}
+.nvj-drawer .nvj-search input::placeholder{color:var(--nav-muted,#617580)}
+
+/* Floating switcher between the two drawer proposals (sits above the drawer's footer buttons) */
+.nvj-mode-picker{bottom:calc(92px + env(safe-area-inset-bottom))}
+.nvj-mode-picker .proto-picker-item[data-active]{background:rgba(255,255,255,.14)}
+.site-mobile-dialog:has(.nvj-mode-picker) .site-mobile-stage>nav{padding-bottom:64px}
+/* Opening the J drawer must not move the logo or the menu button: its heading copies the header's
+   geometry (76px tall, items centred at 38px, 16px edges on phones, 34px on tablets). */
+@media(max-width:1199px){.nvj-header .nvx-mobile-only{display:flex}}
+.nvj-drawer .site-mobile-heading{height:76px;padding:0 16px}
+.nvj-drawer .site-mobile-stage{top:76px}
+@media(min-width:761px){.nvj-drawer .site-mobile-heading{padding:0 34px}}
+/* Phone-frame showcase (?embed=1): plain white page, like the drawer */
+html[data-embed],html[data-embed] body{background:#fff}
+/* Drawer open/close (variant headers' MobileMenu).
+   The heading (logo + button) sits exactly where the page header's does, so it never animates: the white
+   backdrop fades in under it and only the content below moves. Closing reverses it, faster.
+   Radix keeps the dialog mounted while its own closed-state animation runs, hence the hold keyframe. */
+/* Soft, Revolut/Stripe pace: a steep-start, long-settle curve (iOS sheet) at ~380ms in, 260ms out. Set on the
+   overlay too: it's the dialog's sibling, so it can't inherit these. */
+.nvx-mobile-overlay,.site-mobile-dialog.nvx-mobile-dialog{--menu-ease:cubic-bezier(.32,.72,0,1);--menu-in:380ms;--menu-out:260ms}
+.site-mobile-dialog.nvx-mobile-dialog{background:transparent;animation:none}
+.nvx-mobile-dialog .site-mobile-heading{background:transparent}
+.nvx-mobile-overlay[data-state=open]{animation:nvx-fade-in var(--menu-in) var(--menu-ease)}
+.nvx-mobile-overlay[data-state=closed]{animation:nvx-fade-out var(--menu-out) var(--menu-ease) forwards}
+.nvx-mobile-dialog[data-state=open] .nvx-mobile-body{animation:nvx-menu-in var(--menu-in) var(--menu-ease)}
+.nvx-mobile-dialog[data-state=open] .site-mobile-footer{animation:nvx-fade-in var(--menu-in) var(--menu-ease)}
+.nvx-mobile-dialog[data-state=closed]{animation:nvx-hold var(--menu-out) linear forwards}
+.nvx-mobile-dialog[data-state=closed] .nvx-mobile-body{animation:nvx-menu-out var(--menu-out) var(--menu-ease) forwards}
+.nvx-mobile-dialog[data-state=closed] .site-mobile-footer{animation:nvx-fade-out var(--menu-out) var(--menu-ease) forwards}
+.nvx-mobile-dialog[data-state=closed]{pointer-events:none}
+@keyframes nvx-fade-in{from{opacity:0}}
+@keyframes nvx-fade-out{to{opacity:0}}
+@keyframes nvx-menu-in{from{opacity:0;translate:0 -8px}}
+@keyframes nvx-menu-out{to{opacity:0;translate:0 -8px}}
+@keyframes nvx-hold{from{opacity:1}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .nvx-mobile-dialog[data-state=open] .nvx-mobile-body{animation-name:nvx-fade-in}
+ .nvx-mobile-dialog[data-state=closed] .nvx-mobile-body{animation-name:nvx-fade-out}
+}
+.nvx-mobile-body{position:absolute;inset:0;pointer-events:none}
+.nvx-mobile-body>.site-mobile-stage{pointer-events:auto}
+/* Review round 2 */
+/* ☰↔✕ and section arrows change shape on screen, so they ease in and out. The outer lines slide into
+   the middle as they fade, so the icon reads as one shape turning into another. */
+.nvx-mobile-dialog{--morph-ease:cubic-bezier(.645,.045,.355,1)}
+.nvx-mobile-dialog .site-hamburger-line{transition-duration:320ms;transition-timing-function:var(--morph-ease)}
+.nvx-mobile-dialog[data-state=closed] .site-hamburger-line{transition-duration:var(--menu-out)}
+.nvx-mobile-dialog .site-hamburger[data-open=true] .line-1{transform:translateY(10px)}
+.nvx-mobile-dialog .site-hamburger[data-open=true] .line-4{transform:translateY(-10px)}
+.nvx-mobile-dialog .site-chevron path{transition:transform 380ms var(--morph-ease)}
+.nvx-mobile-dialog .site-mobile-root-list [aria-expanded=false]>.site-chevron path{transition-duration:300ms}
+/* Heading slot: logo and უკან overlap while they crossfade. */
+.nvx-heading-slot{position:relative;width:140px;height:40px}
+.nvx-heading-item{position:absolute;inset:0 auto 0 0;display:flex;align-items:center}
+.nvx-heading-item .site-back-button{margin-left:-8px}
+/* Pushed screens carry their own white so the covering one hides the one beneath, plus a soft shadow on
+   their left edge. The clip lets it out on the left only (blur would otherwise bleed above and below);
+   at rest it falls off-screen. */
+.nvx-mobile-dialog .site-mobile-stage{background:#fff;box-shadow:-12px 0 32px -8px rgba(25,55,70,.16);clip-path:inset(0 0 0 -48px)}
+/* Press feedback: rows get a soft tint behind them (instant on, 150ms off); buttons and pills shrink to 97%. */
+.nvx-mobile-dialog .site-mobile-root-list>li>a,.nvx-mobile-dialog .site-mobile-root-list>li>button,.nvx-mobile-dialog .nvx-acc-groups>li>button,.nvx-mobile-dialog .nvx-acc-links a,.nvx-mobile-dialog .site-mobile-products .site-product-link{position:relative;isolation:isolate}
+.nvx-mobile-dialog .site-mobile-root-list>li>a::before,.nvx-mobile-dialog .site-mobile-root-list>li>button::before,.nvx-mobile-dialog .nvx-acc-groups>li>button::before,.nvx-mobile-dialog .nvx-acc-links a::before,.nvx-mobile-dialog .site-mobile-products .site-product-link::before{content:'';position:absolute;inset:2px -12px;z-index:-1;border-radius:999px;background:var(--nav-mist,#f5f9fa);opacity:0;transition:opacity 150ms ease}
+.nvx-mobile-dialog .site-mobile-root-list>li>a:active::before,.nvx-mobile-dialog .site-mobile-root-list>li>button:active::before,.nvx-mobile-dialog .nvx-acc-groups>li>button:active::before,.nvx-mobile-dialog .nvx-acc-links a:active::before,.nvx-mobile-dialog .site-mobile-products .site-product-link:active::before{opacity:1;transition-duration:0s}
+.nvx-mobile-dialog .site-action,.nvx-mobile-dialog .site-mobile-close,.nvx-mobile-dialog .site-back-button,.nvx-mobile-dialog .nvx-toggle button{transition-property:background-color,color,border-color,transform;transition-duration:150ms;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
+.nvx-mobile-dialog .site-action:active,.nvx-mobile-dialog .site-mobile-close:active,.nvx-mobile-dialog .site-back-button:active,.nvx-mobile-dialog .nvx-toggle button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.nvx-mobile-dialog .site-hamburger[data-open=true] .line-1,.nvx-mobile-dialog .site-hamburger[data-open=true] .line-4{transform:none}}
+/* Bottom safe area. In the phone-frame showcase the site runs in an iframe, where env() reports 0, so the
+   footer buttons sat on the home indicator; embed mode stands in iOS's 34px inset. */
+html[data-embed] .nvx-mobile-dialog{--safe-bottom:34px}
+.nvx-mobile-dialog .site-mobile-footer{padding-bottom:calc(16px + max(env(safe-area-inset-bottom), var(--safe-bottom, 0px)))}
+.nvx-mobile-dialog .site-mobile-stage{bottom:calc(76px + max(env(safe-area-inset-bottom), var(--safe-bottom, 0px)))}
+/* J mobile shapes: pills like the segment tabs and the homepage/mycredo primary buttons. */
+.nvj-drawer .nvj-search-icon{left:16px}
+.nvj-drawer .nvj-search input{padding:0 44px}
+.nvj-drawer .nvj-search-clear{right:8px}
+.nvj-drawer .site-mobile-footer .site-action{border-radius:999px}
+/* Menu button without a tile, ink like the search icon beside it. Header and drawer copies change together
+   (and shift 12px into the gutter together, so the icon's edge lines up with the 16px margin) so opening stays still. */
+.nvj-header .site-mobile-toggle,.nvj-drawer .site-mobile-close{background:transparent;color:var(--nav-ink,#193746);margin-right:-12px}
+.nvj-header .site-hamburger-bg,.nvj-drawer .site-hamburger-bg{fill:transparent}
+/* Menu J desktop mega-menu: the same softer pace. Production (app/navigation.css) keeps its timing.
+   Phase lengths here must match the timings MenuJHeader passes to useDesktopNavigationMotion. */
+.nvj-header{--nvj-soft:cubic-bezier(.32,.72,0,1)}
+.nvj-header .site-nav-backdrop{transition-duration:450ms}
+.nvj-header .site-nav-viewport{transition:height 420ms var(--nav-ease),opacity 260ms var(--nvj-soft),clip-path 260ms var(--nvj-soft)}
+.nvj-header .site-nav-frame[data-expanded=true] .site-nav-viewport{transition:height 420ms var(--nav-ease),opacity 320ms var(--nvj-soft),clip-path 320ms var(--nvj-soft)}
+.nvj-header .site-nav-frame[data-phase=opening] .site-nav-viewport{transition-property:opacity,clip-path;transition-duration:320ms;transition-timing-function:var(--nvj-soft)}
+.nvj-header .site-nav-content{transition:opacity 320ms cubic-bezier(.4,0,.2,1),transform 600ms cubic-bezier(.4,0,.2,1),visibility 0ms linear 320ms}
+.nvj-header .site-nav-content[data-visible=true]{transition-delay:0ms}
+.nvj-header .site-nav-frame[data-phase=opening] .site-nav-content{transition:none}
+.nvj-header .site-chevron path{transition-duration:320ms}
+/* Hovering another category crossfades its products in instead of swapping them in one frame. */
+.nvj-list-swap{animation:nvj-list-in 260ms var(--nvj-soft,ease)}
+@keyframes nvj-list-in{from{opacity:0}}
+/* J drawer vertical rhythm, measured from ink: one 24px line between groups, half a line inside one.
+   Logo ink → search 24 · search → pills 12 · pills → first label 24.
+   The heading box stays 76px (it mirrors the page header, so opening doesn't jump); the stage starts
+   4px under it instead and the intro drops its own top margin. */
+.nvj-drawer .site-mobile-stage{top:72px}
+.nvj-drawer .nvx-mobile-intro{margin-top:0}
+.nvj-drawer .nvj-mobile-intro{gap:10px} /* + the pill row's 2px padding = 12px to the pills */
+.nvj-drawer .nvx-mobile-intro~.site-mobile-root-list{margin-top:9px} /* + 2px row padding + 13px row inset = 24px to the label */
+/* The logo artwork draws its globe 7px inside its box; pull it onto the 16px column (page header and drawer together). */
+@media(max-width:1199px){.nvj-header .site-brand,.nvj-drawer .site-mobile-heading .site-brand{margin-left:-7px}}
+/* Slide-in section screens follow the same rule: back label ink → first group heading = 24px. */
+.nvj-drawer .site-mobile-products{padding-top:8px}
+/* Category rail: the selected/hovered row is a pill like the search above it. 14px sides put the category
+   icons in one column with the search magnifier and keep them clear of the curve. */
+.nvj-cat{padding:0 14px;border-radius:999px}
+.nvj-group-head{padding-left:14px;padding-right:14px}
+/* J desktop: every hover/press surface is a pill, like the mobile drawer and the category rail.
+   EN gets real side padding so its hover fill clears the curve; the negative margin keeps the text where it was. */
+.nvj-header .site-action{border-radius:999px;padding-inline:18px}
+.nvj-header .site-language{padding:0 12px;margin-inline:-8px;border-radius:999px;transition:background-color 150ms ease,transform 150ms ease}
+.nvj-header .site-action,.nvj-header .nvj-search-clear{transition-property:background-color,color,border-color,box-shadow,transform}
+.nvj-header .site-action:active,.nvj-header .site-language:active,.nvj-header .nvj-search-clear:active{transform:scale(.97)}
+/* Search icon button: a 40px circle instead of a 32×40 tile; the margin keeps the icon where it was. */
+.nvj-header .site-icon-button{width:40px;margin-inline:-4px;border-radius:999px;transition:background-color 150ms ease,transform 150ms ease}
+.nvj-header .site-icon-button:active{transform:scale(.97)}

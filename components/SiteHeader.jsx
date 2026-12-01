@@ -39,7 +39,7 @@ export function Group({ group, desktop = false, onChoose }) {
     event.currentTarget.style.setProperty('--entry-side', event.clientX < bounds.x + bounds.width / 2 ? 'left' : 'right');
   };
   return <section className="site-product-group" onPointerEnter={trackSide} aria-labelledby={`nav-${desktop ? 'desktop' : 'mobile'}-${group.id}`}>
-    <h3 id={`nav-${desktop ? 'desktop' : 'mobile'}-${group.id}`}>{group.href ? (desktop ? <NavigationMenu.Link asChild><Destination className="site-group-heading-link" href={group.href} onClick={onChoose}>{group.label}</Destination></NavigationMenu.Link> : <Destination className="site-group-heading-link" href={group.href} onClick={onChoose}>{group.label}</Destination>) : group.label}</h3>
+    <h3 id={`nav-${desktop ? 'desktop' : 'mobile'}-${group.id}`}>{group.href ? (desktop ? <NavigationMenu.Link asChild><Destination className="site-group-heading-link" href={group.href} onClick={onChoose}>{group.label}</Destination></NavigationMenu.Link> : <Destination className="site-group-heading-link" href={group.href} onClick={onChoose}>{group.label}</Destination>) : group.label}{group.count != null && <span className="site-group-count">{group.count}</span>}</h3>
     <ul>{group.links.map(item => <li key={item.href}><MenuLink item={item} desktop={desktop} onChoose={onChoose} showDetail={false} /></li>)}</ul>
   </section>;
 }
