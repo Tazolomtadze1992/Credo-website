@@ -6,6 +6,7 @@
 // drawn in the production header's language: its actions, links, hover arrows, gradient underline, panels and motion.
 import { useEffect, useRef, useState } from 'react';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
+import { usePathname } from 'next/navigation';
 import { Cross2Icon, GlobeIcon, MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import Search from '../SiteSearch';
 import { Arrow, Brand, Chevron, Destination, Group, MenuLink } from '../SiteHeader';
@@ -303,6 +304,7 @@ export function MenuJHeader() {
     window.history.replaceState(null, '', url);
   };
   const [seg, setSeg] = useState('personal');
+  const pathname = usePathname();
   const [vert, setVert] = useState('');
   const [query, setQuery] = useState('');
   const nav = useDesktopNavigationMotion({ openMs: 320, switchMs: 600, closeMs: 260 });
@@ -363,7 +365,7 @@ export function MenuJHeader() {
               {trigger('packages', s.title)}
               {panel('packages', <PackagesPanel seg={seg} onChoose={nav.close} />)}
             </NavigationMenu.Item>
-          : <NavigationMenu.Item key={s.key} className="site-desktop-item"><NavigationMenu.Link asChild><Destination className="site-nav-link" href={href(s.url)} onClick={nav.close}>{s.title}</Destination></NavigationMenu.Link></NavigationMenu.Item>)}
+          : <NavigationMenu.Item key={s.key} className="site-desktop-item"><NavigationMenu.Link asChild><Destination className="site-nav-link" href={href(s.url)} aria-current={href(s.url) === pathname ? 'page' : undefined} onClick={nav.close}>{s.title}</Destination></NavigationMenu.Link></NavigationMenu.Item>)}
       </Frame>
     </div>
   </header>;

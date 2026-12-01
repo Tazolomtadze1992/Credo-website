@@ -365,3 +365,4 @@ html[data-embed] .nvx-mobile-dialog{--safe-bottom:34px}
 /* Search icon button: a 40px circle instead of a 32×40 tile; the margin keeps the icon where it was. */
 .nvj-header .site-icon-button{width:40px;margin-inline:-4px;border-radius:999px;transition:background-color 150ms ease,transform 150ms ease}
 .nvj-header .site-icon-button:active{transform:scale(.97)}
+.nvj-header .site-nav-link[aria-current=page]{color:var(--nav-blue)}

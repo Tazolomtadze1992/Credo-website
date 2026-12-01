@@ -1,0 +1,390 @@
+{
+ "lines": [
+  [
+   "l0",
+   "სესხები"
+  ],
+  [
+   "l1",
+   "და-ყა-ვი"
+  ],
+  [
+   "l2",
+   "ბარათები"
+  ],
+  [
+   "l3",
+   "ანაბრები"
+  ],
+  [
+   "l4",
+   "ფულადი გზავნილები"
+  ],
+  [
+   "l5",
+   "დაზღვევა"
+  ],
+  [
+   "l6",
+   "გადარიცხვები"
+  ],
+  [
+   "l7",
+   "გადახდები"
+  ],
+  [
+   "l8",
+   "Mycredo"
+  ]
+ ],
+ "products": [
+  [
+   "l0_2",
+   "l0",
+   "ავტო სესხი"
+  ],
+  [
+   "l0_3",
+   "l0",
+   "ავტო სესხი ახალი ავტომობილის შესაძენად"
+  ],
+  [
+   "l0_4",
+   "l0",
+   "იპოთეკური სესხი"
+  ],
+  [
+   "l1_0",
+   "l1",
+   "და-ყა-ვი"
+  ],
+  [
+   "l2_1",
+   "l2",
+   "Mastercard სადებეტო ბარათი"
+  ],
+  [
+   "l2_3",
+   "l2",
+   "Mastercard უნივერსალი"
+  ],
+  [
+   "l2_4",
+   "l2",
+   "Full Card"
+  ],
+  [
+   "l3_1",
+   "l3",
+   "ზრდადი ანაბარი"
+  ],
+  [
+   "l4_1",
+   "l4",
+   "საერთაშორისო სავალუტო ჩარიცხვები Ria-ს სისტემით"
+  ],
+  [
+   "l5_2",
+   "l5",
+   "ჯანმრთელობის დაზღვევა - ვიტამინი"
+  ],
+  [
+   "l6_3",
+   "l6",
+   "SWIFT - საერთაშორისო გადარიცხვა და ჩარიცხვა"
+  ],
+  [
+   "l7_2",
+   "l7",
+   "Apple Pay"
+  ]
+ ],
+ "segs": [
+  [
+   "emigrants",
+   "ემიგრანტები"
+  ],
+  [
+   "expats",
+   "ექსპატები"
+  ]
+ ],
+ "status": [
+  [
+   "live",
+   "მიმდინარე"
+  ],
+  [
+   "done",
+   "დასრულებული"
+  ]
+ ],
+ "offers": [
+  {
+   "id": "b0",
+   "title": "მიიღეთ ქეშბექი VISA საკრედიტო ბარათით გადახდისას",
+   "line": "l2",
+   "product": "l2_4",
+   "status": "live",
+   "end": "25 დეკ",
+   "segs": [],
+   "pkg": [
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "დაიბრუნე 20% კარტლისის ქსელში Mastercard-ით",
+   "line": "l2",
+   "product": "l2_3",
+   "status": "live",
+   "end": "31 დეკ",
+   "segs": [],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "ქეშბექი ციფრული VISA საკრედიტო ბარათით",
+   "line": "l2",
+   "product": "l2_1",
+   "status": "live",
+   "end": "20 იან",
+   "segs": [
+    "expats"
+   ],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "დაიბრუნე გადახდილი თანხის 50% DRESSARIUM-ში",
+   "line": "l2",
+   "product": "l2_1",
+   "status": "live",
+   "end": "15 დეკ",
+   "segs": [],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "50% ქეშბექი Mastercard ბარათით დრესაპში",
+   "line": "l2",
+   "product": "l2_3",
+   "status": "done",
+   "end": "30 ნოე",
+   "segs": [],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b5",
+   "title": "ავტო სესხი შემცირებული საკომისიოთი",
+   "line": "l0",
+   "product": "l0_2",
+   "status": "live",
+   "end": "31 იან",
+   "segs": [],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal",
+    "small",
+    "medium"
+   ]
+  },
+  {
+   "id": "b6",
+   "title": "ახალი ავტომობილი 0%-იანი შენატანით",
+   "line": "l0",
+   "product": "l0_3",
+   "status": "live",
+   "end": "28 თებ",
+   "segs": [],
+   "pkg": [
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b7",
+   "title": "იპოთეკური სესხი ემიგრანტებისთვის - შეღავათიანი პირობები",
+   "line": "l0",
+   "product": "l0_4",
+   "status": "live",
+   "end": "31 დეკ",
+   "segs": [
+    "emigrants"
+   ],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b8",
+   "title": "ზრდადი ანაბარი გაზრდილი განაკვეთით",
+   "line": "l3",
+   "product": "l3_1",
+   "status": "live",
+   "end": "31 დეკ",
+   "segs": [
+    "expats"
+   ],
+   "pkg": [
+    "rcheuli"
+   ],
+   "aud": [
+    "personal",
+    "small",
+    "medium"
+   ]
+  },
+  {
+   "id": "b9",
+   "title": "უფასო საერთაშორისო გადარიცხვა SWIFT-ით",
+   "line": "l6",
+   "product": "l6_3",
+   "status": "live",
+   "end": "20 დეკ",
+   "segs": [
+    "emigrants",
+    "expats"
+   ],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal",
+    "small",
+    "medium"
+   ]
+  },
+  {
+   "id": "b10",
+   "title": "ფულადი გზავნილი Ria-ს სისტემით უსაქმისოდ",
+   "line": "l4",
+   "product": "l4_1",
+   "status": "live",
+   "end": "15 იან",
+   "segs": [
+    "emigrants"
+   ],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b11",
+   "title": "ჯანმრთელობის დაზღვევა ვიტამინი - 15% ფასდაკლება",
+   "line": "l5",
+   "product": "l5_2",
+   "status": "live",
+   "end": "31 დეკ",
+   "segs": [
+    "expats"
+   ],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal",
+    "small",
+    "medium"
+   ]
+  },
+  {
+   "id": "b12",
+   "title": "Apple Pay-ით პირველი გადახდა საჩუქრით",
+   "line": "l7",
+   "product": "l7_2",
+   "status": "done",
+   "end": "10 ნოე",
+   "segs": [],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  },
+  {
+   "id": "b13",
+   "title": "და-ყა-ვი 0%-იანი პერიოდით",
+   "line": "l1",
+   "product": "l1_0",
+   "status": "live",
+   "end": "31 დეკ",
+   "segs": [],
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ],
+   "aud": [
+    "personal"
+   ]
+  }
+ ],
+ "pkgs": [
+  [
+   "partniori",
+   "პარტნიორი"
+  ],
+  [
+   "rcheuli",
+   "რჩეული"
+  ]
+ ],
+ "auds": [
+  [
+   "personal",
+   "ფიზიკური პირი"
+  ],
+  [
+   "small",
+   "მცირე ბიზნესი"
+  ],
+  [
+   "medium",
+   "საშუალო ბიზნესი"
+  ]
+ ]
+}

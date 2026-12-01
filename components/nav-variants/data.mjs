@@ -4,7 +4,7 @@ import { menuInventory } from '../../data/menu-inventory.mjs';
 
 const SITE = 'https://credobank.ge';
 // Pages that already exist in this site.
-const LOCAL = { '/products/auto-loan': '/auto-loan', '/products/split': '/prototypes/dayavi', '/products/insurance': '/insurance', '/emigrants': '/emigrants' };
+const LOCAL = { '/promotions': '/promotions', '/products/auto-loan': '/auto-loan', '/products/split': '/prototypes/dayavi', '/products/insurance': '/insurance', '/emigrants': '/emigrants' };
 export const href = path => (!path ? '#' : path.startsWith('http') || path.startsWith('/#') ? path : LOCAL[path] ?? `${SITE}${path}`);
 
 // Meeting rule (57:51): personal installments are called და-ყა-ვი; business keeps განვადება.
