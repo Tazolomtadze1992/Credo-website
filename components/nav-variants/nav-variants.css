@@ -115,15 +115,69 @@
 /* J: Menu J — the prototype's structure in the production header's language (tokens and classes from app/navigation.css) */
 .nvj-header{height:auto}
 .nvj-header .site-nav-backdrop{inset:0}
+/* Both layouts: the logo row (the ≤1199px rules further down take over on tablets and phones) */
 .nvj-top{display:flex;align-items:center;gap:32px;height:64px;padding:0 16px}
 .nvj-top>.site-brand{flex:none}
-.nvj-segrow{height:48px;padding:0 16px;border-bottom:1px solid var(--nav-line)}
-.nvj-segments{gap:24px;overflow-x:auto;scrollbar-width:none}
-.nvj-segments::-webkit-scrollbar{display:none}
-.nvj-segments .nvx-segment{flex:none}
+
+/* classic (yesterday's): logo + actions, a segment row with a hairline under it, then the sections, all on white */
+.nvj-classic .nvj-segrow{height:48px;padding:0 16px;border-bottom:1px solid var(--nav-line)}
+.nvj-classic .nvj-segments{gap:24px;overflow-x:auto;scrollbar-width:none}
+.nvj-classic .nvj-segments::-webkit-scrollbar{display:none}
+.nvj-classic .nvj-segments .nvx-segment{flex:none}
 .nvj-segment-divider{flex:none;align-self:center;width:1px;height:16px;background:var(--nav-line)}
-.nvj-header .site-nav-list{gap:28px}
-.nvj-header .site-nav-frame{margin-top:6px}
+.nvj-classic .site-nav-list{gap:28px}
+.nvj-classic .site-nav-frame{margin-top:6px}
+.nvj-classic .site-nav-link[aria-current=page]{color:var(--nav-blue)}
+
+/* bar (BOG-style): white row with logo · segments · search, EN, ინტერნეტბანკი; sections on a Credo-blue bar */
+@media(min-width:1200px){
+ .nvj-bar-header .site-header-layout{padding-block:0}
+ .nvj-bar-header .nvj-top{gap:40px;height:72px}
+}
+.nvj-segwrap{align-self:stretch;min-width:0}
+.nvj-bar-header .nvj-segments{gap:28px;height:100%}
+.nvj-bar-header .nvj-segments .nvx-segment{flex:none;color:var(--nav-muted);font-size:14px;font-weight:400}
+/* Current segment: Credo blue, bold, and a tab underline that touches the section bar below */
+.nvj-bar-header .nvj-segments .nvx-segment[aria-pressed=true]{color:var(--nav-blue);font-weight:600}
+.nvj-bar-header .nvj-segments .nvx-segment::after{bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--nav-blue)}
+/* The label reserves its bold width, so picking a segment doesn't shift the row */
+.nvj-seg-label{display:inline-flex;flex-direction:column}
+.nvj-seg-label::after{content:attr(data-label);height:0;overflow:hidden;visibility:hidden;font-weight:600;pointer-events:none}
+/* Latin labels (HoReCa) fall back to Söhne, which draws heavier than the Georgian face at the same weight */
+.nvj-seg-label[data-latin]{font-weight:350}
+.nvx-segment[aria-pressed=true] .nvj-seg-label[data-latin]{font-weight:550}
+/* მეტი: the business verticals */
+.nvj-more{position:relative;display:flex}
+.nvj-more-trigger{gap:4px}
+.nvj-more-trigger .site-chevron{width:14px;height:14px;transition:transform 200ms ease}
+.nvj-more-trigger[aria-expanded=true] .site-chevron{transform:rotate(180deg)}
+.nvj-more-menu{position:absolute;top:calc(100% - 10px);left:-14px;z-index:5;min-width:180px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--nav-line);border-radius:12px;box-shadow:0 16px 32px -16px #23455959;transform-origin:top left;animation:nvj-pop 160ms cubic-bezier(.23,1,.32,1)}
+.nvj-more-menu button{display:block;width:100%;padding:10px 12px;border-radius:8px;background:transparent;color:var(--nav-ink);font-size:14px;line-height:1.4;text-align:left;transition:background-color 120ms ease}
+.nvj-more-menu button[aria-pressed=true]{color:var(--nav-blue);font-weight:600}
+@keyframes nvj-pop{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+
+/* Section bar: solid Credo blue, white links, a coral underline on the current or open section */
+.nvj-bar{background:var(--nav-blue)}
+.nvj-bar-inner{position:relative;display:flex;align-items:center;gap:32px;max-width:1298px;height:52px;margin-inline:auto;padding:0 34px}
+/* The panel spans the whole bar, not just the links: the frame stops being the positioning box.
+   navigation.css whitens the frame on hover and when open, which would cover the white links. */
+.nvj-bar-header .site-nav-frame{position:static;flex:1;min-width:0}
+.nvj-bar-header .site-nav-frame,.nvj-bar-header .site-nav-frame:hover,.nvj-bar-header .site-nav-frame[data-open=true]{background:transparent;box-shadow:none}
+.nvj-bar-header .site-nav-list{height:52px;padding:0;gap:32px}
+.nvj-bar .site-nav-link{position:relative;height:52px;color:#ffffffde;font-weight:500}
+.nvj-bar .site-nav-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#fc6250;transform:scaleX(0);transition:transform 250ms ease-out}
+.nvj-bar .site-nav-link[aria-current=page]{color:#fff;font-weight:600}
+.nvj-bar .site-nav-link[aria-current=page]::after,.nvj-bar .site-nav-link[data-state=open]::after{transform:scaleX(1)}
+.nvj-bar .site-nav-link[data-state=open]{color:#fff}
+.nvj-bar-link{flex:none;display:inline-flex;align-items:center;height:52px;color:#ffffffde;font-size:14px;font-weight:500;white-space:nowrap;transition:color 150ms ease}
+.nvj-bar a:focus-visible,.nvj-bar button:focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){
+ .nvj-bar-header .nvj-segments .nvx-segment:hover{color:var(--nav-ink)}
+ .nvj-bar-header .nvj-segments .nvx-segment[aria-pressed=true]:hover{color:var(--nav-blue)}
+ .nvj-more-menu button:hover{background:var(--nav-mist)}
+ .nvj-bar .site-nav-link:hover,.nvj-bar-link:hover{color:#fff}
+}
+@media(prefers-reduced-motion:reduce){.nvj-more-menu{animation:none}}
 
 /* Products panel: category list in the mist rail, the chosen category's products beside it */
 .nvj-products{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:420px}
@@ -365,4 +419,5 @@ html[data-embed] .nvx-mobile-dialog{--safe-bottom:34px}
 /* Search icon button: a 40px circle instead of a 32×40 tile; the margin keeps the icon where it was. */
 .nvj-header .site-icon-button{width:40px;margin-inline:-4px;border-radius:999px;transition:background-color 150ms ease,transform 150ms ease}
 .nvj-header .site-icon-button:active{transform:scale(.97)}
-.nvj-header .site-nav-link[aria-current=page]{color:var(--nav-blue)}
+/* Narrow desktops (bar layout): segments and sections tighten so both rows still fit */
+@media(min-width:1200px) and (max-width:1339px){.nvj-bar-header .nvj-top{gap:24px}.nvj-bar-header .nvj-segments{gap:14px}.nvj-bar-header .nvj-segments .nvx-segment{font-size:13px}.nvj-bar-header .site-nav-list{gap:22px}}

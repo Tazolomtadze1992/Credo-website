@@ -257,7 +257,39 @@ function PackagesPanel({ seg, onChoose }) {
 }
 
 /* ---------- Header ---------- */
+function SegmentLabel({ label }) {
+  return <span className="nvj-seg-label" data-label={label} data-latin={/^[A-Za-z]/.test(label) || undefined}>{label}</span>;
+}
+
+// The six segments sit beside the logo; the four business verticals open from "მეტი" (BOG's "···"), which takes the
+// chosen vertical's name while one is active.
 function Segments({ seg, vert, onPick }) {
+  const [more, setMore] = useState(false);
+  const moreRef = useRef(null);
+  useEffect(() => {
+    if (!more) return undefined;
+    const outside = event => { if (!moreRef.current?.contains(event.target)) setMore(false); };
+    const escape = event => { if (event.key === 'Escape') setMore(false); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
+  }, [more]);
+  const active = VERTICALS.find(v => seg === 'business' && vert === v.vert);
+  return <nav className="nvx-segments nvj-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
+    {SEGMENTS.map(item => <button key={item.key} type="button" className="nvx-segment" aria-pressed={item.key === seg && !vert} onClick={() => onPick(item)}><SegmentLabel label={item.label} /></button>)}
+    <div className="nvj-more" ref={moreRef}>
+      <button type="button" className="nvx-segment nvj-more-trigger" aria-pressed={Boolean(active)} aria-expanded={more} aria-haspopup="true" onClick={() => setMore(m => !m)}>
+        <SegmentLabel label={active?.label ?? 'მეტი'} /><Chevron />
+      </button>
+      {more && <ul className="nvj-more-menu">
+        {VERTICALS.map(v => <li key={v.key}><button type="button" aria-pressed={v === active} onClick={() => { setMore(false); onPick(v); }}>{v.label}</button></li>)}
+      </ul>}
+    </div>
+  </nav>;
+}
+
+// Yesterday's row: all ten segments in a line, the business verticals after a divider.
+function ClassicSegments({ seg, vert, onPick }) {
   const tab = item => {
     const on = item.vert ? seg === 'business' && vert === item.vert : item.key === seg && !vert;
     return <button key={item.key} type="button" className="nvx-segment" aria-pressed={on} onClick={() => onPick(item)}>{item.label}</button>;
@@ -279,7 +311,9 @@ function mobileSections(seg, vert) {
 // Two mobile drawer proposals, switchable from a floating picker inside the drawer; `?menu=slide|dropdown` picks one.
 const MOBILE_MODES = [{ id: 'slide', label: 'Slide-in' }, { id: 'dropdown', label: 'Dropdown' }];
 
-export function MenuJHeader() {
+// layout="bar" (default): white row with logo + segments, sections on a Credo-blue bar (BOG-style).
+// layout="classic": yesterday's version, logo + actions, a segment row, then the sections, all on white.
+export function MenuJHeader({ layout = 'bar' }) {
   const [mobileMode, setMobileMode] = useState('slide');
   // `?embed=1` comes from the phone-frame showcase (/prototypes/mobile-menu): menu open, no floating switcher, mode set by postMessage.
   const [embedded, setEmbedded] = useState(false);
@@ -326,12 +360,38 @@ export function MenuJHeader() {
     changeValue: value => { if (!value && (overSegments.current || searchFocused())) return; nav.changeValue(value); },
     onKeyDownCapture: event => { if (event.key === 'Escape' && event.target.closest?.('.nvj-search') && event.target.value) return; nav.onKeyDownCapture(event); },
   };
-  const leaveSegments = event => { overSegments.current = false; const to = event.relatedTarget; if (!(to instanceof Node && nav.frameRef.current?.contains(to))) nav.close(); };
+  // Segments sit above the section bar: crossing the logo or the bar on the way down to the panel keeps it open; leaving the header closes it.
+  const leaveSegments = event => { overSegments.current = false; const to = event.relatedTarget; if (!(to instanceof Node && event.currentTarget.closest('header')?.contains(to))) nav.close(); };
   const keepOpen = event => { if (event.target.closest?.('[data-nvj-keep-open]')) event.preventDefault(); };
   const panel = (id, body) => nav.presented && <NavigationMenu.Content forceMount ref={nav.registerPanel} className="site-nav-content" data-panel={id} data-visible={id === nav.visualValue} data-side={PANEL_IDS.indexOf(id) < visualIndex ? 'start' : 'end'} inert={id !== nav.value ? true : undefined} aria-hidden={id !== nav.value} onInteractOutside={keepOpen}>{body}</NavigationMenu.Content>;
   const trigger = (id, label) => <NavigationMenu.Trigger className="site-nav-link" data-nav-trigger={id}>{label}<Chevron /></NavigationMenu.Trigger>;
 
-  return <header className="site-header nvx-header nvj-header" id="site-top" data-variant="j" data-nav-input={nav.input}>
+  const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={embedded} className="nvj-drawer"
+      toolbar={!embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
+        {MOBILE_MODES.map(m => <button key={m.id} type="button" className="proto-picker-item" data-active={m.id === mobileMode ? '' : undefined} aria-pressed={m.id === mobileMode} onClick={() => chooseMode(m.id)}>{m.label}</button>)}
+      </nav>}
+      intro={<div className="nvj-mobile-intro">
+        <SearchField query={query} onQuery={setQuery} label={current?.label ?? SEGMENTS[0].label} />
+        <div className="nvx-toggle nvj-toggle" role="group" aria-label="სეგმენტი">
+          {[...SEGMENTS, ...VERTICALS].map(item => <button key={item.key} type="button" aria-pressed={item === current} onClick={() => pick(item)}>{item.label}</button>)}
+        </div>
+      </div>}
+      results={close => (query.trim() ? <MobileResults seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={close} /> : null)} /></span>;
+  const sectionFrame = <Frame nav={frameNav} label="მთავარი ნავიგაცია">
+    <NavigationMenu.Item value="products" className="site-desktop-item">
+      {trigger('products', 'პროდუქტები')}
+      {panel('products', <ProductsPanel key={`${seg}-${vert}`} seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={nav.close} />)}
+    </NavigationMenu.Item>
+    {sections.map(s => s.key === 'packages'
+      ? <NavigationMenu.Item key={s.key} value="packages" className="site-desktop-item">
+          {trigger('packages', s.title)}
+          {panel('packages', <PackagesPanel seg={seg} onChoose={nav.close} />)}
+        </NavigationMenu.Item>
+      : <NavigationMenu.Item key={s.key} className="site-desktop-item"><NavigationMenu.Link asChild><Destination className="site-nav-link" href={href(s.url)} aria-current={href(s.url) === pathname ? 'page' : undefined} onClick={nav.close}>{s.title}</Destination></NavigationMenu.Link></NavigationMenu.Item>)}
+  </Frame>;
+  const segmentProps = { onPointerEnter: () => { overSegments.current = true; }, onPointerLeave: leaveSegments };
+
+  if (layout === 'classic') return <header className="site-header nvx-header nvj-header nvj-classic" id="site-top" data-variant="j" data-nav-input={nav.input}>
     <div className="site-nav-backdrop" data-open={Boolean(nav.value)} aria-hidden="true" onPointerDown={nav.close} />
     <div className="site-header-layout">
       <div className="nvj-top">
@@ -341,32 +401,35 @@ export function MenuJHeader() {
           <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
           <Search onOpen={nav.close} />
           <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
-          <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={embedded} className="nvj-drawer"
-            toolbar={!embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
-              {MOBILE_MODES.map(m => <button key={m.id} type="button" className="proto-picker-item" data-active={m.id === mobileMode ? '' : undefined} aria-pressed={m.id === mobileMode} onClick={() => chooseMode(m.id)}>{m.label}</button>)}
-            </nav>}
-            intro={<div className="nvj-mobile-intro">
-              <SearchField query={query} onQuery={setQuery} label={current?.label ?? SEGMENTS[0].label} />
-              <div className="nvx-toggle nvj-toggle" role="group" aria-label="სეგმენტი">
-                {[...SEGMENTS, ...VERTICALS].map(item => <button key={item.key} type="button" aria-pressed={item === current} onClick={() => pick(item)}>{item.label}</button>)}
-              </div>
-            </div>}
-            results={close => (query.trim() ? <MobileResults seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={close} /> : null)} /></span>
+          {mobileMenu}
         </div>
       </div>
-      <div className="nvj-segrow nvx-desktop-only" onPointerEnter={() => { overSegments.current = true; }} onPointerLeave={leaveSegments}><Segments seg={seg} vert={vert} onPick={pick} /></div>
-      <Frame nav={frameNav} label="მთავარი ნავიგაცია">
-        <NavigationMenu.Item value="products" className="site-desktop-item">
-          {trigger('products', 'პროდუქტები')}
-          {panel('products', <ProductsPanel key={`${seg}-${vert}`} seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={nav.close} />)}
-        </NavigationMenu.Item>
-        {sections.map(s => s.key === 'packages'
-          ? <NavigationMenu.Item key={s.key} value="packages" className="site-desktop-item">
-              {trigger('packages', s.title)}
-              {panel('packages', <PackagesPanel seg={seg} onChoose={nav.close} />)}
-            </NavigationMenu.Item>
-          : <NavigationMenu.Item key={s.key} className="site-desktop-item"><NavigationMenu.Link asChild><Destination className="site-nav-link" href={href(s.url)} aria-current={href(s.url) === pathname ? 'page' : undefined} onClick={nav.close}>{s.title}</Destination></NavigationMenu.Link></NavigationMenu.Item>)}
-      </Frame>
+      <div className="nvj-segrow nvx-desktop-only" {...segmentProps}><ClassicSegments seg={seg} vert={vert} onPick={pick} /></div>
+      {sectionFrame}
+    </div>
+  </header>;
+
+  return <header className="site-header nvx-header nvj-header nvj-bar-header" id="site-top" data-variant="j" data-nav-input={nav.input}>
+    <div className="site-nav-backdrop" data-open={Boolean(nav.value)} aria-hidden="true" onPointerDown={nav.close} />
+    {/* Top row (white): logo, who you are (segments) and the actions. */}
+    <div className="site-header-layout">
+      <div className="nvj-top">
+        <Brand onClick={nav.close} />
+        <div className="nvj-segwrap nvx-desktop-only" {...segmentProps}><Segments seg={seg} vert={vert} onPick={pick} /></div>
+        <div className="nvx-row-actions">
+          <Search onOpen={nav.close} />
+          <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
+          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
+          {mobileMenu}
+        </div>
+      </div>
+    </div>
+    {/* Section bar (Credo blue, desktop): where to go, with ვიდეო ბანკი at the end. Panels open full-width beneath it. */}
+    <div className="nvj-bar nvx-desktop-only">
+      <div className="nvj-bar-inner">
+        {sectionFrame}
+        <Destination className="nvj-bar-link" href={videoHref}>ვიდეო ბანკი</Destination>
+      </div>
     </div>
   </header>;
 }

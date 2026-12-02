@@ -1,7 +1,7 @@
 'use client';
 
 // შეთავაზებები — საბანკო (claude.ai/artifact/BHk843Qzwa4f9aebQNhthV, W-Promo-Bank): the prototype's offers with three
-// filter presentations to compare (?v=1 Drawer like და-ყა-ვი, ?v=2 Sidebar rail, ?v=3 Chips row). Cards, tabs, search and sort are shared.
+// filter presentations to compare (?v=1 Drawer like და-ყა-ვი, ?v=2 Sidebar rail, ?v=3 Chips: the offer-type tabs as chips). Cards, search and sort are shared.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import HeaderSwitch from '../../components/nav-variants/HeaderSwitch';
 import { normaliseSearch } from '../../data/site-search.mjs';
@@ -15,6 +15,7 @@ import '../prototypes/dayavi/picker.css';
 const L = Object.fromEntries(D.lines.map(([k, v]) => [k, v]));
 const P = Object.fromEntries(D.products.map(([k, , v]) => [k, v]));
 const S = Object.fromEntries(D.status);
+const TABS = [['/promotions', 'საბანკო'], ['#shopping-later', 'პარტნიორები'], ['#dayavi-later', 'და-ყა-ვის აქციები']];
 
 // Product-line icon for the card's chip (one ink, one surface; campaign images can take this slot later).
 const LINE_ICON = { l0: 'coins', l1: 'percent', l2: 'card', l3: 'piggy', l4: 'globe', l5: 'shield', l6: 'swap', l7: 'wallet', l8: 'phone' };
@@ -173,10 +174,6 @@ export default function Promotions({ initial }) {
     .map(g => ({ ...g, label: g.id === 'line' ? 'კატეგორია' : g.label, options: g.options.filter(o => o.v === 'all' || OFFERS.some(x => x.aud.includes(aud) && matches(x, { ...BASE, status: [], [g.id]: Array.isArray(BASE[g.id]) ? [o.v] : o.v }, aud, ''))) })).filter(usable)
     // პროდუქტი → კონკრეტული პროდუქტი: a checked category opens its products.
     .map(g => g.id !== 'line' ? g : { ...g, options: g.options.map(o => ({ ...o, kids: D.products.filter(([k, line]) => line === o.v && OFFERS.some(x => x.aud.includes(aud) && x.product === k)).map(([k, , label]) => ({ v: k, label })) })) });
-  // Chips: one category at a time as chips, its products as a second row; the rest (status, audience, size, package) sit in the drawer.
-  const cats = [['all', 'ყველა'], ...D.lines.filter(([k]) => f.line.includes(k) || countFor('line', k) > 0)];
-  const subcats = f.line.length === 1 ? D.products.filter(([k, line]) => line === f.line[0] && (f.product.includes(k) || countFor('product', k) > 0)) : [];
-  const chipsGroups = drawerGroups.filter(g => g.id !== 'line');
 
   const applied = [
     ...WHO.filter(([v]) => v !== 'all' && v === f.seg).map(([, label]) => ({ key: 'seg', label, remove: () => setF(x => ({ ...x, seg: 'all' })) })),
@@ -188,7 +185,6 @@ export default function Promotions({ initial }) {
     ...D.products.filter(([v]) => f.product.includes(v)).map(([v, , label]) => ({ key: 'product', label, remove: () => setF(x => toggle(x, 'product', v)) })),
   ];
   // The chip rows already show the category and product.
-  const barChips = view === 'Chips' ? applied.filter(a => a.key !== 'line' && a.key !== 'product') : applied;
 
   // Keep the address bar in step with the filters and the variant, so either can be shared.
   const qs = useMemo(() => {
@@ -231,8 +227,8 @@ export default function Promotions({ initial }) {
     </div>}
     <div className={s.bar}>
       <h2 id="promo-count" className={s.countLabel} aria-live="polite">{results.length} შეთავაზება</h2>
-      {barChips.map(c => <button key={`${c.key}:${c.label}`} type="button" className={s.chip} onClick={c.remove} aria-label={`${c.label} — მოხსნა`}>{c.label}<span aria-hidden="true">×</span></button>)}
-      {view !== 'Sidebar' && barChips.length > 0 && <button type="button" className={s.clearLink} onClick={clearAll}>გასუფთავება</button>}
+      {applied.map(c => <button key={`${c.key}:${c.label}`} type="button" className={s.chip} onClick={c.remove} aria-label={`${c.label} — მოხსნა`}>{c.label}<span aria-hidden="true">×</span></button>)}
+      {view !== 'Sidebar' && applied.length > 0 && <button type="button" className={s.clearLink} onClick={clearAll}>გასუფთავება</button>}
       <label className={s.sort}>
         <span>დალაგება:</span>
         <select value={sort} onChange={e => setSort(e.target.value)}>{SORTS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
@@ -261,14 +257,12 @@ export default function Promotions({ initial }) {
 
   return <div className={s.root}>
     <a className="skip-link" href="#promotions-main">გადასვლა შინაარსზე</a>
-    <HeaderSwitch />
+    <HeaderSwitch position="above" />
     <main id="promotions-main" className={s.main}>
       <div className={s.head}>
         <h1 className={s.title}>შეთავაზებები</h1>
-        <nav className={s.tabs} aria-label="შეთავაზებების ტიპი">
-          <a className={s.tab} aria-current="page" href="/promotions">საბანკო</a>
-          <a className={s.tab} href="#shopping-later">პარტნიორები</a>
-          <a className={s.tab} href="#dayavi-later">და-ყა-ვის აქციები</a>
+        <nav className={view === 'Chips' ? s.tabChips : s.tabs} aria-label="შეთავაზებების ტიპი">
+          {TABS.map(([href, label], i) => <a key={href} className={view === 'Chips' ? s.cat : s.tab} aria-current={i === 0 ? 'page' : undefined} href={href}>{label}</a>)}
         </nav>
       </div>
 
@@ -277,19 +271,9 @@ export default function Promotions({ initial }) {
         {results$}
       </div> : <>
         <div className={s.toolbar} data-view={view}>
-          {view === 'Chips'
-            ? <>
-                <PromoFilterDrawer applied={f} groups={chipsGroups} count={barChips.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} />
-                <div className={s.cats} role="group" aria-label="კატეგორია">
-                  {cats.map(([v, label]) => <button key={v} type="button" className={s.cat} aria-pressed={v === 'all' ? !f.line.length : f.line.length === 1 && f.line[0] === v} onClick={() => setF(x => ({ ...x, line: v === 'all' ? [] : [v], product: [] }))}>{label}</button>)}
-                </div>
-              </>
-            : <PromoFilterDrawer applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />}
+          <PromoFilterDrawer applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
           {search}
         </div>
-        {view === 'Chips' && subcats.length > 1 && <div className={s.subcats} role="group" aria-label="პროდუქტი">
-          {subcats.map(([k, , label]) => <button key={k} type="button" className={s.sub} aria-pressed={f.product.includes(k)} onClick={() => setF(x => toggle(x, 'product', k))}>{label}</button>)}
-        </div>}
         {results$}
       </>}
     </main>

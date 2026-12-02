@@ -16,23 +16,16 @@
 .tab[aria-current]{color:var(--p-ink);font-weight:600}
 .tab[aria-current]::after{transform:none}
 
-/* Toolbar: category chips touch the page; search sits quietly at the end */
+/* Toolbar: the filters button, search at the end */
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
-.cats{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
 .cat{flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:var(--p-soft);color:var(--p-ink);font-size:var(--t-body);font-weight:500;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 150ms ease}
 .cat:hover{background:var(--p-hover)}
 .cat:active{transform:scale(.97)}
-.cat[aria-pressed=true]{background:var(--p-ink);color:#fff;font-weight:600}
-/* Chips: the drawer trigger leads the row, a category's products sit on a quieter second row */
-.toolbar[data-view=Chips]>button{height:36px;min-height:36px;padding:0 14px}
-.toolbar[data-view=Chips] .cats{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);padding-right:24px}
-.subcats{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
-.subcats::-webkit-scrollbar{display:none}
-.sub{flex-shrink:0;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--p-line);background:#fff;color:var(--p-muted);font-size:var(--t-small);font-weight:500;white-space:nowrap;transition:border-color 150ms ease,color 150ms ease,background-color 150ms ease,transform 150ms ease}
-.sub:hover{border-color:#cfdce2;color:var(--p-ink)}
-.sub:active{transform:scale(.97)}
-.sub[aria-pressed=true]{border-color:var(--p-ink);background:var(--p-soft);color:var(--p-ink);font-weight:600}
+.cat[aria-pressed=true],.cat[aria-current]{background:var(--p-ink);color:#fff;font-weight:600}
+/* Chips view: the offer-type tabs as a row of chips */
+.tabChips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabChips::-webkit-scrollbar{display:none}
+.tabChips .cat{display:inline-flex;align-items:center;height:40px;padding:0 18px}
 
 .search{flex:none;width:240px;display:flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 14px;border-radius:999px;background:var(--p-soft);color:var(--p-muted);transition:width 250ms var(--p-ease),background-color 150ms ease,box-shadow 150ms ease}
 .search[data-wide]{width:auto;height:44px;padding-left:16px}
@@ -152,12 +145,10 @@
 }
 @media(max-width:599px){
   .main{padding-top:20px}
-  .tabs,.subcats{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+  .tabs,.tabChips{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
   .toolbar{flex-wrap:wrap;gap:12px;margin-top:20px}
   .search,.search:focus-within{width:auto;height:44px}
-  .toolbar[data-view=Drawer] .search{flex:1;min-width:0}
-  .toolbar[data-view=Chips] .search{order:-1;flex-basis:100%}
-  .toolbar[data-view=Chips] .cats{margin-right:calc(var(--gutter)*-1);padding-right:var(--gutter)}
+  .toolbar .search{flex:1;min-width:0}
   .sort>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .grid,.body .grid,.body[data-collapsed] .grid{grid-template-columns:minmax(0,1fr)}
 }

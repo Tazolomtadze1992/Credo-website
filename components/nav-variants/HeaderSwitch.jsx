@@ -1,24 +1,21 @@
 'use client';
 
-// Homepage header. Without a query it shows J · Menu J, the default proposal.
-// `?nav=current|a|b|c|j` picks a header and shows the variant picker.
+// Homepage header. Without a query it shows J · Blue bar, the default proposal.
+// `?nav=j-classic|j` picks a header and shows the variant picker (yesterday's Menu J vs the blue bar). `position="above"` lifts the picker
+// over a page's own one (the offers page has its Drawer · Sidebar · Chips picker at the bottom).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import SiteHeader from '../SiteHeader';
-import { BusinessAskHeader, DesignHeader } from './VariantHeader';
-import { MarketingHeader } from './MarketingHeader';
 import { MenuJHeader } from './MenuJHeader';
 import '../../app/prototypes/dayavi/picker.css';
 import './nav-variants.css';
 
+const MenuJClassicHeader = () => <MenuJHeader layout="classic" />;
+
 const VARIANTS = [
-  { id: 'current', label: 'Current', Header: SiteHeader },
-  { id: 'a', label: 'A · Marketing', Header: MarketingHeader },
-  { id: 'b', label: 'B · Business ask', Header: BusinessAskHeader },
-  { id: 'c', label: 'C · Design team', Header: DesignHeader },
-  { id: 'j', label: 'J · Menu J', Header: MenuJHeader },
+  { id: 'j-classic', label: 'J · Before', Header: MenuJClassicHeader },
+  { id: 'j', label: 'J · Blue bar', Header: MenuJHeader },
 ];
 
-export default function HeaderSwitch() {
+export default function HeaderSwitch({ position }) {
   const [selected, setSelected] = useState(null);
   const [ready, setReady] = useState(false);
   const itemRefs = useRef([]), highlightRef = useRef(null);
@@ -32,7 +29,8 @@ export default function HeaderSwitch() {
     let second;
     const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setReady(true)); });
     const keyDown = event => {
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable || event.metaKey || event.ctrlKey || event.altKey) return;
+      // Stacked over a page's own picker, the number keys belong to that one.
+      if (position || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable || event.metaKey || event.ctrlKey || event.altKey) return;
       const number = Number.parseInt(event.key, 10);
       if (number >= 0 && number < VARIANTS.length) choose(number);
     };
@@ -60,7 +58,7 @@ export default function HeaderSwitch() {
   const { Header } = VARIANTS[selected];
   return <>
     <Header key={selected} />
-    <nav className="proto-picker" aria-label="Navigation variants" data-ready={ready ? '' : undefined}>
+    <nav className="proto-picker" aria-label="Navigation variants" data-position={position} data-ready={ready ? '' : undefined}>
       <span ref={highlightRef} className="proto-picker-highlight" aria-hidden="true" />
       {VARIANTS.map((v, index) => <button key={v.id} ref={el => { itemRefs.current[index] = el; }} className="proto-picker-item" data-active={index === selected ? '' : undefined} aria-current={index === selected ? 'true' : undefined} onClick={() => choose(index)}>{v.label.replaceAll(' ', ' ')}</button>)}
     </nav>
