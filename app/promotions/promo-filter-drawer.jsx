@@ -1,0 +1,115 @@
+'use client';
+
+// The და-ყა-ვი filter drawer (app/prototypes/dayavi/shop-filter-drawer) for offers: same look, motion and draft → apply flow.
+// Groups arrive as data: { id, label, kind: 'check' | 'radio', options: [{ v, label, icon?, kids? }] }.
+// A checked option with kids (a category's products) opens them underneath, like the rail.
+import { useId, useRef, useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { CloseIcon, FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
+import styles from '../prototypes/dayavi/shop-filter-drawer.module.css';
+
+const EASE = [.32, .72, 0, 1];
+const panelMotion = {
+  hidden: ({ reduced, instant }) => ({ transform: reduced || instant ? 'translateX(0px)' : 'translateX(calc(100% + 16px))', opacity: reduced || instant ? 0 : 1 }),
+  visible: ({ instant }) => ({ transform: 'translateX(0px)', opacity: 1, transition: { duration: instant ? 0 : .28, ease: EASE } }),
+  exit: ({ reduced, instant }) => ({ transform: reduced || instant ? 'translateX(0px)' : 'translateX(calc(100% + 16px))', opacity: reduced || instant ? 0 : 1, transition: { duration: instant ? 0 : .2, ease: EASE } }),
+};
+const overlayMotion = {
+  hidden: { opacity: 0 },
+  visible: ({ instant }) => ({ opacity: 1, transition: { duration: instant ? 0 : .2, ease: 'easeOut' } }),
+  exit: ({ instant }) => ({ opacity: 0, transition: { duration: instant ? 0 : .18, ease: 'easeOut' } }),
+};
+
+function Row({ type, name, option, checked, onChange, renderIcon }) {
+  return <label className={styles.option}>
+    <input type={type} name={name} checked={checked} onChange={onChange} />
+    <span className={styles.check} style={type === 'radio' ? { borderRadius: '50%' } : undefined} aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="m2.5 6 2.3 2.3 4.7-4.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+    {option.icon && <span className={styles.optionIcon} aria-hidden="true">{renderIcon(option.icon)}</span>}
+    <span>{option.label}</span>
+  </label>;
+}
+
+const isOn = (value, v) => (Array.isArray(value) ? value.includes(v) : value === v);
+const chosenCount = (group, value) => (Array.isArray(value) ? value.length : value === 'all' ? 0 : 1);
+
+function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }) {
+  const contentId = useId();
+  const chosen = group.options.filter(o => o.v !== 'all' && isOn(value, o.v));
+  const n = chosenCount(group, value);
+  return <section className={styles.group}>
+    <h3><button type="button" className={styles.groupTrigger} aria-expanded={expanded} aria-controls={contentId} onClick={onExpand}>
+      <span>{group.label}{n > 0 && <span className={styles.groupCount}>{n}</span>}</span>
+      <svg className={styles.chevron} data-expanded={expanded} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </button></h3>
+    {!expanded && chosen.length > 0 && <p className={styles.selectionSummary}>{chosen.map(o => o.label).join(' · ')}</p>}
+    <div id={contentId} hidden={!expanded} className={styles.groupContent}>
+      <div role={group.kind === 'radio' ? 'radiogroup' : 'group'} aria-label={group.label} className={styles.optionList}>
+        {group.options.map(o => <div key={o.v}>
+          <Row type={group.kind === 'radio' ? 'radio' : 'checkbox'} name={contentId} option={o} checked={isOn(value, o.v)} onChange={() => onPick(group, o.v)} renderIcon={renderIcon} />
+          {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} style={{ display: 'flex', flexDirection: 'column', gap: 2, margin: '0 0 6px 9px', paddingLeft: 21, borderLeft: '1px solid #e5edf0' }}>
+            {o.kids.map(k => <Row key={k.v} type="checkbox" option={k} checked={draft.product.includes(k.v)} onChange={() => onPick({ id: 'product', kind: 'check' }, k.v)} renderIcon={renderIcon} />)}
+          </div>}
+        </div>)}
+      </div>
+    </div>
+  </section>;
+}
+
+// applied/draft are the page's filter object; groups[0] is shown open-ended (no accordion), like the drawer's სტატუსი.
+export default function PromoFilterDrawer({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {} }) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(applied);
+  const [expanded, setExpanded] = useState(groups[1]?.id ?? '');
+  const [instant, setInstant] = useState(false);
+  const openRef = useRef(false);
+  const reduced = useReducedMotion();
+  const motionSettings = { reduced, instant };
+  const [first, ...rest] = groups;
+
+  function changeOpen(value) {
+    openRef.current = value;
+    if (value) setDraft(applied);
+    setOpen(value);
+  }
+  function apply(event) {
+    setInstant(event.detail === 0);
+    onApply(draft);
+    changeOpen(false);
+  }
+  const onPick = (group, v) => setDraft(d => pick(d, group, v));
+
+  return <Dialog.Root open={open} onOpenChange={changeOpen}>
+    <Dialog.Trigger asChild><button type="button" className={styles.trigger} onClick={event => setInstant(event.detail === 0)}>
+      <FilterIcon /><span>ფილტრები</span>{count > 0 && <span className={styles.triggerCount} aria-label={`${count} არჩეული`}>{count}</span>}
+    </button></Dialog.Trigger>
+    <AnimatePresence custom={motionSettings}>
+      {open && <Dialog.Portal forceMount key="promo-filters">
+        <Dialog.Overlay forceMount asChild><motion.div className={styles.overlay} custom={motionSettings} variants={overlayMotion} initial="hidden" animate="visible" exit="exit" /></Dialog.Overlay>
+        <Dialog.Content forceMount asChild aria-describedby={undefined}
+          onKeyDown={event => event.stopPropagation()}
+          onEscapeKeyDown={() => setInstant(true)}
+          onPointerDownOutside={() => setInstant(false)}
+          onCloseAutoFocus={event => { if (openRef.current) event.preventDefault(); }}>
+          <motion.div className={styles.drawer} custom={motionSettings} variants={panelMotion} initial="hidden" animate="visible" exit="exit">
+            <header className={styles.header}>
+              <Dialog.Title className={styles.title}>ფილტრები</Dialog.Title>
+              <Dialog.Close asChild><button type="button" className={styles.close} aria-label="ფილტრების დახურვა" onClick={event => setInstant(event.detail === 0)}><CloseIcon size={20} /></button></Dialog.Close>
+            </header>
+            <div className={styles.scrollArea}>
+              {first && <fieldset className={styles.statusGroup}>
+                <legend>{first.label}</legend>
+                <div className={styles.optionList}>{first.options.map(o => <Row key={o.v} type={first.kind === 'radio' ? 'radio' : 'checkbox'} name={first.id} option={o} checked={isOn(draft[first.id], o.v)} onChange={() => onPick(first, o.v)} renderIcon={renderIcon} />)}</div>
+              </fieldset>}
+              {rest.map(g => <Section key={g.id} group={g} value={draft[g.id]} draft={draft} expanded={expanded === g.id} onExpand={() => setExpanded(e => (e === g.id ? '' : g.id))} onPick={onPick} renderIcon={renderIcon} />)}
+            </div>
+            <footer className={styles.footer}>
+              <button type="button" className={`action ${styles.apply}`} onClick={apply}>შეთავაზებების ჩვენება <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
+              <button type="button" className={styles.clear} disabled={!groups.some(g => chosenCount(g, draft[g.id]) > 0 && !(g.id === 'status' && draft.status.join() === 'live'))} onClick={() => setDraft(d => ({ ...d, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }))}>გასუფთავება</button>
+            </footer>
+          </motion.div>
+        </Dialog.Content>
+      </Dialog.Portal>}
+    </AnimatePresence>
+  </Dialog.Root>;
+}
