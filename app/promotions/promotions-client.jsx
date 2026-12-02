@@ -9,6 +9,7 @@ import J from '../../components/nav-variants/menu-j.json';
 import D from './promo-bank.json';
 import PromoFilterDrawer from './promo-filter-drawer';
 import PromoSidebar, { PanelIcon } from './promo-sidebar';
+import PromoGrid from './promo-grid';
 import s from './promotions.module.css';
 import '../prototypes/dayavi/picker.css';
 
@@ -126,6 +127,7 @@ function VariantPicker({ groups }) {
 
 export default function Promotions({ initial }) {
   const [variant, setVariant] = useState(initial.v ?? 0);
+  const [layout, setLayout] = useState(initial.layout === 'grid' ? 1 : 0);
   const view = VARIANTS[variant];
   const aud = initial.aud;
   const biz = aud === 'business';
@@ -190,6 +192,7 @@ export default function Promotions({ initial }) {
   const qs = useMemo(() => {
     const p = new URLSearchParams();
     p.set('v', variant + 1);
+    if (layout) p.set('layout', 'grid');
     if (biz) p.set('audience', 'business');
     if (biz && f.size !== 'all') p.set('size', f.size);
     if (f.seg !== 'all') p.set('filter', f.seg);
@@ -200,7 +203,7 @@ export default function Promotions({ initial }) {
     if (sort !== 'popular') p.set('sort', sort);
     if (query.trim()) p.set('q', query.trim());
     return p.toString().replaceAll('%2C', ',');
-  }, [variant, biz, f, sort, query]);
+  }, [variant, layout, biz, f, sort, query]);
   useEffect(() => {
     const url = new URL(window.location.href);
     url.search = qs;
@@ -210,7 +213,7 @@ export default function Promotions({ initial }) {
   const items = results.map(o => {
     const left = o.status === 'live' ? daysLeft(o, today) : Infinity;
     const badge = o.status === 'done' ? { tone: 'done', label: S.done } : left <= SOON_DAYS ? { tone: 'soon', label: left === 0 ? 'მთავრდება დღეს' : `დარჩა ${left} დღე` } : null;
-    return { id: o.id, title: o.title, href: `#offer-${o.id}`, cat: L[o.line], icon: LINE_ICON[o.line] ?? 'wallet', done: o.status === 'done', badge, date: o.status === 'done' ? 'დასრულდა' : until(o.end) };
+    return { id: o.id, title: o.title, href: `#offer-${o.id}`, line: o.line, cat: L[o.line], icon: LINE_ICON[o.line] ?? 'wallet', done: o.status === 'done', badge, date: o.status === 'done' ? 'დასრულდა' : until(o.end) };
   });
 
   const search = <form className={s.search} data-wide={view === 'Sidebar' || undefined} role="search" onSubmit={e => e.preventDefault()}>
@@ -236,7 +239,7 @@ export default function Promotions({ initial }) {
       </label>
     </div>
 
-    {results.length ? <ul className={s.grid}>
+    {results.length ? layout ? <PromoGrid items={items} narrow={view === 'Sidebar' && railOpen} /> : <ul className={s.grid}>
       {items.map(it => <li key={it.id}>
         <a className={s.card} href={it.href} data-done={it.done || undefined}>
           <div className={s.cardTop}>
@@ -279,6 +282,7 @@ export default function Promotions({ initial }) {
     </main>
     <VariantPicker groups={[
       { id: 'filters', label: 'ფილტრები', items: VARIANTS, selected: variant, onChoose: setVariant },
+      { id: 'layout', label: 'განლაგება', items: ['ბარათები', 'ბადე'], selected: layout, onChoose: setLayout },
     ]} />
   </div>;
 }
