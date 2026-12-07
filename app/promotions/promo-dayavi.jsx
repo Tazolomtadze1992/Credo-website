@@ -108,7 +108,8 @@ function Row({ label, summary, children }) {
     <button type="button" className={m.rowHead} aria-expanded={open} onClick={() => setOpen(!open)}>
       <span className={m.rowLabel}>{label}{summary && <small>{summary}</small>}</span><Caret open={open} />
     </button>
-    {open && <div className={m.rowBody}>{children}</div>}
+    {/* Height eases open with the caret (grid 0fr → 1fr), so the sheet grows instead of jumping. */}
+    <div className={m.rowPanel} data-open={open || undefined} inert={!open}><div className={m.rowInner}><div className={m.rowBody}>{children}</div></div></div>
   </div>;
 }
 
@@ -136,12 +137,17 @@ const LIMIT_URL = 'https://lending.credo.ge/loans/loan-limits';
 // Reads top to bottom as: what (cover, merchant, title), the deal at a glance (term, deadline, where),
 // details on demand (addresses, terms), then the action. The limit pitch is one line under the button.
 export function DayaviModal({ id, onClose }) {
-  const offer = D.offers.find(o => o.id === id);
+  const current = D.offers.find(o => o.id === id);
+  // On close the id goes to null at once, but the sheet / dialog still animates out for a moment:
+  // keep showing the last offer so it leaves with its content instead of as an empty box.
+  const [last, setLast] = useState(current);
+  if (current && current !== last) setLast(current);
+  const offer = current ?? last;
   const p = offer ? partnerOf(offer) : null;
   const online = p && p.ch !== 'offline';
   // Phones get a Vaul bottom sheet (drag down to close); larger screens a centred dialog. Same parts, same API.
   const K = usePhone() ? Drawer : Dialog;
-  return <K.Root open={!!offer} onOpenChange={open => { if (!open) onClose(); }}>
+  return <K.Root open={!!current} onOpenChange={open => { if (!open) onClose(); }}>
     <K.Portal>
       <K.Overlay className={m.overlay} />
       <K.Content className={m.modal} aria-describedby={undefined}>

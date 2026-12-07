@@ -5,7 +5,7 @@
 // group is visible without accordions. A chosen option with kids (ოფლაინი → cities, a category → its
 // sub-categories or products) opens them in a tinted row underneath. With `sorts`, დალაგება leads the sheet:
 // on phones the order lives here instead of on the count row, and applies with the filters.
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Drawer } from 'vaul';
 import { CloseIcon, FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
 import d from '../prototypes/dayavi/shop-filter-drawer.module.css';
@@ -18,16 +18,16 @@ const subscribe = onChange => { const mq = window.matchMedia(PHONE); mq.addEvent
 export const usePhone = () => useSyncExternalStore(subscribe, () => window.matchMedia(PHONE).matches, () => false);
 
 const isOn = (value, v) => (Array.isArray(value) ? value.includes(v) : value === v);
-const Tick = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6 2.3 2.3 4.7-4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 function Chip({ option, on, radio, onClick, renderIcon }) {
   return <button type="button" className={s.chip} role={radio ? 'radio' : undefined} aria-checked={radio ? on : undefined} aria-pressed={radio ? undefined : on} onClick={onClick}>
-    {on ? <Tick /> : option.icon ? renderIcon(option.icon) : null}{option.label}
+    {option.icon ? renderIcon(option.icon) : null}{option.label}
   </button>;
 }
 
 export default function PromoFilterSheet({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება', sort, sorts, onSort }) {
   const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
   const [draft, setDraft] = useState(applied);
   const [draftSort, setDraftSort] = useState(sort);
   const defaultSort = sorts?.[0][0];
@@ -36,8 +36,18 @@ export default function PromoFilterSheet({ applied, groups, count, countFor, onA
   const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k])) || (sorts && draftSort !== defaultSort);
   const reset = () => { setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset })); if (sorts) setDraftSort(defaultSort); };
 
+  const apply = () => {
+    onApply(draft);
+    if (sorts) onSort(draftSort);
+    // If the list was scrolled past its top, start the new results from the top (instantly: the sheet is still covering it).
+    const bar = trigger.current?.closest('[data-view]');
+    const top = bar?.previousElementSibling?.getBoundingClientRect().top;
+    if (bar?.hasAttribute('data-stuck') && top < 0) window.scrollBy({ top, behavior: 'instant' });
+    setOpen(false);
+  };
+
   return <Drawer.Root open={open} onOpenChange={changeOpen}>
-    <Drawer.Trigger asChild><button type="button" className={d.trigger}>
+    <Drawer.Trigger asChild><button ref={trigger} type="button" className={d.trigger}>
       <FilterIcon /><span>ფილტრები</span>{count > 0 && <span className={d.triggerCount} aria-label={`${count} არჩეული`}>{count}</span>}
     </button></Drawer.Trigger>
     <Drawer.Portal>
@@ -63,15 +73,21 @@ export default function PromoFilterSheet({ applied, groups, count, countFor, onA
               <div className={s.chips} role={g.kind === 'radio' ? 'radiogroup' : 'group'} aria-labelledby={`sheet-${g.id}`}>
                 {g.options.map(o => <Chip key={o.v} option={o} on={isOn(draft[g.id], o.v)} radio={g.kind === 'radio'} onClick={() => onPick(g, o.v)} renderIcon={renderIcon} />)}
               </div>
-              {g.options.filter(o => o.kids?.length > 1 && isOn(draft[g.id], o.v)).map(o => <div key={o.v} className={s.kids} role="group" aria-label={o.label}>
-                <span className={s.kidsLabel}>{o.label}</span>
-                <div className={s.chips}>{o.kids.map(k => <Chip key={k.v} option={k} on={draft[kidsKey].includes(k.v)} onClick={() => onPick({ id: kidsKey, kind: 'check' }, k.v)} renderIcon={renderIcon} />)}</div>
-              </div>)}
+              {/* Kids stay mounted and ease open/closed (grid 0fr → 1fr), so the groups below slide instead of jumping. */}
+              {g.options.filter(o => o.kids?.length > 1).map(o => {
+                const shown = isOn(draft[g.id], o.v);
+                return <div key={o.v} className={s.reveal} data-open={shown || undefined} inert={!shown}><div className={s.revealInner}>
+                  <div className={s.kids} role="group" aria-label={o.label}>
+                    <span className={s.kidsLabel}>{o.label}</span>
+                    <div className={s.chips}>{o.kids.map(k => <Chip key={k.v} option={k} on={draft[kidsKey].includes(k.v)} onClick={() => onPick({ id: kidsKey, kind: 'check' }, k.v)} renderIcon={renderIcon} />)}</div>
+                  </div>
+                </div></div>;
+              })}
             </section>;
           })}
         </div>
         <footer className={s.footer}>
-          <button type="button" className={`action ${d.apply}`} onClick={() => { onApply(draft); if (sorts) onSort(draftSort); setOpen(false); }}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
+          <button type="button" className={`action ${d.apply}`} onClick={apply}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
         </footer>
       </Drawer.Content>
     </Drawer.Portal>
