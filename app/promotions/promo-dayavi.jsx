@@ -166,8 +166,8 @@ export function DayaviModal({ id, onClose }) {
           </div>
           <div className={m.actions}>
             {online
-              ? <a className={m.primary} href="#go">გადადი მაღაზიაში <span aria-hidden="true">↗</span></a>
-              : <a className={m.primary} href={LIMIT_URL}>მოითხოვე განვადების ლიმიტი</a>}
+              ? <a className="action" href="#go">გადადი მაღაზიაში</a>
+              : <a className="action" href={LIMIT_URL}>მოითხოვე განვადების ლიმიტი</a>}
             <p className={m.limit}>{online
               ? <>არ გაქვს ლიმიტი? <a href={LIMIT_URL}>მიიღე 12 000 ₾-მდე</a>, ნებისმიერი შემოსავლით.</>
               : <>12 000 ₾-მდე, ნებისმიერი შემოსავლით.</>}</p>

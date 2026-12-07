@@ -71,13 +71,12 @@
 .rowBody p:last-child{margin:0}
 
 .actions{flex-shrink:0;display:flex;flex-direction:column;gap:10px;padding:16px 28px 14px;border-top:1px solid var(--p-line);background:#fff}
-.primary,.secondary{display:flex;align-items:center;justify-content:center;gap:6px;height:52px;border-radius:999px;font-size:14.5px;font-weight:700;transition:background-color 150ms ease,transform 150ms ease}
-.primary{background:var(--p-blue);color:#fff}
-.primary:hover{background:#185a77}
+/* The main button is the site's primary (.action, the coral gradient), the same on desktop and phones. */
+.secondary{display:flex;align-items:center;justify-content:center;gap:6px;height:52px;border-radius:999px;font-size:14.5px;font-weight:700;transition:background-color 150ms ease,transform 150ms ease}
 .secondary{border:1.5px solid var(--p-blue);color:var(--p-blue)}
 .secondary:hover{background:var(--p-soft)}
-.primary:active,.secondary:active{transform:scale(.98)}
-.primary:focus-visible,.secondary:focus-visible{outline:3px solid var(--p-blue);outline-offset:3px}
+.secondary:active{transform:scale(.98)}
+.actions .action:focus-visible,.secondary:focus-visible{outline:3px solid var(--p-blue);outline-offset:3px}
 /* No limit yet: one line instead of the limit pitch */
 .limit{margin:2px 0 0;text-align:center;font-size:13px;color:var(--p-muted)}
 .limit a{color:var(--p-blue);font-weight:600;text-decoration:underline;text-underline-offset:2px}
