@@ -109,3 +109,6 @@
   .proto-picker::-webkit-scrollbar { display: none; }
   .proto-picker-item { flex: none; }
 }
+
+/* Steps aside while a dialog (an offer, the mobile menu) is open. */
+body:has([role="dialog"][data-state="open"]) .proto-picker { visibility: hidden; }

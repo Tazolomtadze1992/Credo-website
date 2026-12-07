@@ -1,0 +1,386 @@
+{
+ "offers": [
+  {
+   "id": "o1",
+   "title": "და-ყა-ვი გადახდა EA7 Emporio Armani-ში",
+   "partner": "zoommer",
+   "term": "m10",
+   "end": "14 იან",
+   "status": "live"
+  },
+  {
+   "id": "o2",
+   "title": "სარეცხი მანქანები 20% ფასდაკლებით",
+   "partner": "beko",
+   "term": "m10",
+   "end": "31 დეკ",
+   "status": "live"
+  },
+  {
+   "id": "o3",
+   "title": "სმარტფონები 8 თვემდე განვადებით",
+   "partner": "ispace",
+   "term": "m8",
+   "end": "20 იან",
+   "status": "live"
+  },
+  {
+   "id": "o4",
+   "title": "ტელევიზორები - მეორე ნახევარფასად",
+   "partner": "technoboom",
+   "term": "m4",
+   "end": "15 დეკ",
+   "status": "live"
+  },
+  {
+   "id": "o5",
+   "title": "თმის ტექნიკა 15% ფასდაკლებით",
+   "partner": "senses",
+   "term": "std",
+   "end": "20 დეკ",
+   "status": "live"
+  },
+  {
+   "id": "o6",
+   "title": "სამზარეულოს ტექნიკა განვადებით",
+   "partner": "gorgia",
+   "term": "m4",
+   "end": "31 დეკ",
+   "status": "live"
+  },
+  {
+   "id": "o7",
+   "title": "სმარტ საათები 0%-ით",
+   "partner": "citrus",
+   "term": "std",
+   "end": "12 იან",
+   "status": "live"
+  },
+  {
+   "id": "o8",
+   "title": "კონსოლები 12 თვემდე",
+   "partner": "veli",
+   "term": "m12",
+   "end": "25 დეკ",
+   "status": "live"
+  },
+  {
+   "id": "o9",
+   "title": "მაცივრები - ზამთრის შეთავაზება",
+   "partner": "extra",
+   "term": "m8",
+   "end": "30 ნოე",
+   "status": "done"
+  },
+  {
+   "id": "o10",
+   "title": "საპარსები საჩუქრად",
+   "partner": "senses",
+   "term": "std",
+   "end": "24 დეკ",
+   "status": "live"
+  },
+  {
+   "id": "o11",
+   "title": "სმარტ საათები 4 თვემდე",
+   "partner": "iplus",
+   "term": "m4",
+   "end": "8 იან",
+   "status": "live"
+  },
+  {
+   "id": "o12",
+   "title": "კონდიციონერები",
+   "partner": "megatechnica",
+   "term": "m4",
+   "end": "15 თებ",
+   "status": "live"
+  },
+  {
+   "id": "o13",
+   "title": "დივნები და საწოლები",
+   "partner": "amboli",
+   "term": "m4",
+   "end": "20 იან",
+   "status": "live"
+  },
+  {
+   "id": "o14",
+   "title": "საბურავების სეზონური შეთავაზება",
+   "partner": "teget",
+   "term": "m8",
+   "end": "10 დეკ",
+   "status": "live"
+  }
+ ],
+ "partners": {
+  "zoommer": {
+   "name": "Paradisi.ge",
+   "ch": "both",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ყაზბეგის 34"
+    },
+    {
+     "city": "tbilisi",
+     "addr": "აღმაშენებლის 148"
+    },
+    {
+     "city": "batumi",
+     "addr": "ჭავჭავაძის 62"
+    }
+   ]
+  },
+  "eege": {
+   "name": "ee.ge",
+   "ch": "online",
+   "branches": []
+  },
+  "alta": {
+   "name": "Alta",
+   "ch": "online",
+   "branches": []
+  },
+  "iplus": {
+   "name": "iPlus",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "batumi",
+     "addr": "ჭავჭავაძის 62"
+    }
+   ]
+  },
+  "ispace": {
+   "name": "iSpace",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "batumi",
+     "addr": "ჭავჭავაძის 62"
+    },
+    {
+     "city": "kutaisi",
+     "addr": "რუსთაველის 34"
+    }
+   ]
+  },
+  "senses": {
+   "name": "Senses",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    }
+   ]
+  },
+  "amboli": {
+   "name": "Amboli",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "kutaisi",
+     "addr": "რუსთაველის 34"
+    },
+    {
+     "city": "rustavi",
+     "addr": "მეგობრობის 18"
+    },
+    {
+     "city": "senaki",
+     "addr": "წერეთლის 2"
+    }
+   ]
+  },
+  "itechnics": {
+   "name": "iTechnics",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "gori",
+     "addr": "სტალინის 22"
+    }
+   ]
+  },
+  "gorgia": {
+   "name": "Gorgia",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "tbilisi",
+     "addr": "აღმაშენებლის 148"
+    },
+    {
+     "city": "kutaisi",
+     "addr": "რუსთაველის 34"
+    },
+    {
+     "city": "batumi",
+     "addr": "ჭავჭავაძის 62"
+    },
+    {
+     "city": "rustavi",
+     "addr": "მეგობრობის 18"
+    },
+    {
+     "city": "zugdidi",
+     "addr": "ზვიადის 9"
+    },
+    {
+     "city": "poti",
+     "addr": "დავით აღმაშენებლის 7"
+    },
+    {
+     "city": "telavi",
+     "addr": "ალაზნის 4"
+    },
+    {
+     "city": "akhaltsikhe",
+     "addr": "კოსტავას 11"
+    }
+   ]
+  },
+  "technoboom": {
+   "name": "Technoboom",
+   "ch": "online",
+   "branches": []
+  },
+  "citrus": {
+   "name": "Citrus",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "tbilisi",
+     "addr": "აღმაშენებლის 148"
+    },
+    {
+     "city": "rustavi",
+     "addr": "მეგობრობის 18"
+    },
+    {
+     "city": "marneuli",
+     "addr": "რუსთაველის 56"
+    }
+   ]
+  },
+  "veli": {
+   "name": "Veli",
+   "ch": "online",
+   "branches": []
+  },
+  "extra": {
+   "name": "Extra",
+   "ch": "online",
+   "branches": []
+  },
+  "teget": {
+   "name": "Teget Motors",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    }
+   ]
+  },
+  "megatechnica": {
+   "name": "Megatechnica",
+   "ch": "offline",
+   "branches": [
+    {
+     "city": "partskhanakanevi",
+     "addr": "ცენტრალური გზა 4"
+    },
+    {
+     "city": "kutaisi",
+     "addr": "რუსთაველის 34"
+    },
+    {
+     "city": "samtredia",
+     "addr": "ჭავჭავაძის 3"
+    },
+    {
+     "city": "zestaponi",
+     "addr": "წერეთლის 19"
+    },
+    {
+     "city": "ozurgeti",
+     "addr": "რუსთაველის 8"
+    }
+   ]
+  },
+  "beko": {
+   "name": "Beko",
+   "ch": "both",
+   "branches": [
+    {
+     "city": "tbilisi",
+     "addr": "ვაჟა-ფშაველას 76"
+    },
+    {
+     "city": "tbilisi",
+     "addr": "აღმაშენებლის 148"
+    },
+    {
+     "city": "batumi",
+     "addr": "ჭავჭავაძის 62"
+    },
+    {
+     "city": "khashuri",
+     "addr": "თავისუფლების 12"
+    }
+   ]
+  }
+ },
+ "terms": {
+  "m12": "12 თვემდე",
+  "m10": "10 თვემდე",
+  "m8": "8 თვემდე",
+  "m6": "6 თვემდე",
+  "m4": "4 თვემდე"
+ },
+ "cities": {
+  "tbilisi": "თბილისი",
+  "batumi": "ბათუმი",
+  "kutaisi": "ქუთაისი",
+  "rustavi": "რუსთავი",
+  "gori": "გორი",
+  "zugdidi": "ზუგდიდი",
+  "telavi": "თელავი",
+  "poti": "ფოთი",
+  "akhaltsikhe": "ახალციხე",
+  "samtredia": "სამტრედია",
+  "zestaponi": "ზესტაფონი",
+  "ozurgeti": "ოზურგეთი",
+  "partskhanakanevi": "სოფ. ფარცხანაყანევი",
+  "marneuli": "მარნეული",
+  "khashuri": "ხაშური",
+  "senaki": "სენაკი"
+ }
+}

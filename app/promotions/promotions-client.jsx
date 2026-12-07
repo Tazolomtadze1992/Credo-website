@@ -10,13 +10,15 @@ import D from './promo-bank.json';
 import PromoFilterDrawer from './promo-filter-drawer';
 import PromoSidebar, { PanelIcon } from './promo-sidebar';
 import PromoGrid from './promo-grid';
+import { DayaviGrid, DayaviModal, useDayaviOffers } from './promo-dayavi';
 import s from './promotions.module.css';
 import '../prototypes/dayavi/picker.css';
 
 const L = Object.fromEntries(D.lines.map(([k, v]) => [k, v]));
 const P = Object.fromEntries(D.products.map(([k, , v]) => [k, v]));
 const S = Object.fromEntries(D.status);
-const TABS = [['/promotions', 'საბანკო'], ['#shopping-later', 'პარტნიორები'], ['#dayavi-later', 'და-ყა-ვის აქციები']];
+// [id, label]: საბანკო and და-ყა-ვი switch in place; პარტნიორები is not designed yet.
+const TABS = [['bank', 'საბანკო'], ['partners', 'პარტნიორები'], ['dayavi', 'და-ყა-ვის აქციები']];
 
 // Product-line icon for the card's chip (one ink, one surface; campaign images can take this slot later).
 const LINE_ICON = { l0: 'coins', l1: 'percent', l2: 'card', l3: 'piggy', l4: 'globe', l5: 'shield', l6: 'swap', l7: 'wallet', l8: 'phone' };
@@ -128,6 +130,9 @@ function VariantPicker({ groups }) {
 export default function Promotions({ initial }) {
   const [variant, setVariant] = useState(initial.v ?? 0);
   const [layout, setLayout] = useState(initial.layout === 'grid' ? 1 : 0);
+  // და-ყა-ვი offers open in a modal; banking offers go to their lending page.
+  const [tab, setTab] = useState(initial.tab === 'dayavi' ? 'dayavi' : 'bank');
+  const [offerId, setOfferId] = useState(initial.tab === 'dayavi' ? initial.offer ?? null : null);
   const view = VARIANTS[variant];
   const aud = initial.aud;
   const biz = aud === 'business';
@@ -149,6 +154,7 @@ export default function Promotions({ initial }) {
   const clearAll = () => { setF(BASE); setQuery(''); };
 
   let results = run(f);
+  const dayavi = useDayaviOffers(needle, normaliseSearch);
   if (sort === 'ending') results = [...results].sort((a, b) => endKey(a) - endKey(b));
   // No publish date in the CMS yet — newest-added stands in for it.
   else if (sort === 'new') results = [...results].reverse();
@@ -192,6 +198,8 @@ export default function Promotions({ initial }) {
   const qs = useMemo(() => {
     const p = new URLSearchParams();
     p.set('v', variant + 1);
+    if (tab === 'dayavi') p.set('tab', 'dayavi');
+    if (tab === 'dayavi' && offerId) p.set('offer', offerId);
     if (layout) p.set('layout', 'grid');
     if (biz) p.set('audience', 'business');
     if (biz && f.size !== 'all') p.set('size', f.size);
@@ -203,7 +211,7 @@ export default function Promotions({ initial }) {
     if (sort !== 'popular') p.set('sort', sort);
     if (query.trim()) p.set('q', query.trim());
     return p.toString().replaceAll('%2C', ',');
-  }, [variant, layout, biz, f, sort, query]);
+  }, [variant, layout, tab, offerId, biz, f, sort, query]);
   useEffect(() => {
     const url = new URL(window.location.href);
     url.search = qs;
@@ -265,11 +273,19 @@ export default function Promotions({ initial }) {
       <div className={s.head}>
         <h1 className={s.title}>შეთავაზებები</h1>
         <nav className={view === 'Chips' ? s.tabChips : s.tabs} aria-label="შეთავაზებების ტიპი">
-          {TABS.map(([href, label], i) => <a key={href} className={view === 'Chips' ? s.cat : s.tab} aria-current={i === 0 ? 'page' : undefined} href={href}>{label}</a>)}
+          {TABS.map(([id, label]) => <a key={id} className={view === 'Chips' ? s.cat : s.tab} aria-current={id === tab ? 'page' : undefined} href={id === 'partners' ? '#partners-later' : id === 'dayavi' ? '?tab=dayavi' : '/promotions'}
+            onClick={id === 'partners' ? undefined : e => { e.preventDefault(); setTab(id); setOfferId(null); }}>{label}</a>)}
         </nav>
       </div>
 
-      {view === 'Sidebar' ? <div className={s.body} data-collapsed={!railOpen || undefined}>
+      {tab === 'dayavi' ? <>
+        <div className={s.toolbar} data-view="Drawer">{search}</div>
+        <section className={s.results} aria-labelledby="dayavi-count">
+          <div className={s.bar}><h2 id="dayavi-count" className={s.countLabel} aria-live="polite">{dayavi.length} აქცია</h2></div>
+          {dayavi.length ? <DayaviGrid offers={dayavi} onOpen={setOfferId} /> : <div className={s.empty}><p>აქცია ვერ მოიძებნა</p><button type="button" className={s.emptyAction} onClick={() => setQuery('')}>ყველას ჩვენება</button></div>}
+        </section>
+        <DayaviModal id={offerId} onClose={() => setOfferId(null)} />
+      </> : view === 'Sidebar' ? <div className={s.body} data-collapsed={!railOpen || undefined}>
         {railOpen && <PromoSidebar groups={sidebarGroups} appliedCount={applied.length} onPick={(g, v) => setF(x => pick(x, g, v))} onClear={clearAll} onHide={() => setRailOpen(false)} />}
         {results$}
       </div> : <>

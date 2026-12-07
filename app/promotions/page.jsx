@@ -13,7 +13,7 @@ export default async function Page({ searchParams }) {
   // ?v=1 Drawer · 2 Sidebar · 3 Chips (the filter presentations to compare); ?layout=grid shows the ბადე layout.
   const v = Number.parseInt(q?.v, 10);
   return <Promotions initial={{
-    v: v >= 1 && v <= 3 ? v - 1 : 0, layout: q?.layout,
+    v: v >= 1 && v <= 3 ? v - 1 : 0, layout: q?.layout, tab: q?.tab, offer: q?.offer,
     aud: q?.audience === 'business' ? 'business' : 'personal',
     size: q?.size, seg: q?.filter, pkg: q?.pkg, sort: q?.sort, q: q?.q,
     status: list(q?.status), line: list(q?.category), product: list(q?.product),
