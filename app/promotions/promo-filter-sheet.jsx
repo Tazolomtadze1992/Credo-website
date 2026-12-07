@@ -3,14 +3,16 @@
 // Phones: the filters as a Vaul bottom sheet (vaul.emilkowal.ski) — drag it down or tap outside to close.
 // Same props and draft → apply flow as the side drawer (promo-filter-drawer); options are chips, so every
 // group is visible without accordions. A chosen option with kids (ოფლაინი → cities, a category → its
-// sub-categories or products) opens them in a tinted row underneath.
+// sub-categories or products) opens them in a tinted row underneath. With `sorts`, დალაგება leads the sheet:
+// on phones the order lives here instead of on the count row, and applies with the filters.
 import { useState, useSyncExternalStore } from 'react';
 import { Drawer } from 'vaul';
 import { CloseIcon, FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
 import d from '../prototypes/dayavi/shop-filter-drawer.module.css';
 import s from './promo-filter-sheet.module.css';
 
-const PHONE = '(max-width: 640px)';
+// Same breakpoint as the page's phone layout (promotions.module.css).
+const PHONE = '(max-width: 599px)';
 const subscribe = onChange => { const mq = window.matchMedia(PHONE); mq.addEventListener('change', onChange); return () => mq.removeEventListener('change', onChange); };
 // Server and first paint render the desktop version; phones switch right after hydration.
 export const usePhone = () => useSyncExternalStore(subscribe, () => window.matchMedia(PHONE).matches, () => false);
@@ -24,13 +26,15 @@ function Chip({ option, on, radio, onClick, renderIcon }) {
   </button>;
 }
 
-export default function PromoFilterSheet({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება' }) {
+export default function PromoFilterSheet({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება', sort, sorts, onSort }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(applied);
-  const changeOpen = value => { if (value) setDraft(applied); setOpen(value); };
+  const [draftSort, setDraftSort] = useState(sort);
+  const defaultSort = sorts?.[0][0];
+  const changeOpen = value => { if (value) { setDraft(applied); setDraftSort(sort); } setOpen(value); };
   const onPick = (group, v) => setDraft(x => pick(x, group, v));
-  const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k]));
-  const reset = () => setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }));
+  const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k])) || (sorts && draftSort !== defaultSort);
+  const reset = () => { setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset })); if (sorts) setDraftSort(defaultSort); };
 
   return <Drawer.Root open={open} onOpenChange={changeOpen}>
     <Drawer.Trigger asChild><button type="button" className={d.trigger}>
@@ -46,6 +50,12 @@ export default function PromoFilterSheet({ applied, groups, count, countFor, onA
           <Drawer.Close className={s.close} aria-label="ფილტრების დახურვა"><CloseIcon size={16} /></Drawer.Close>
         </header>
         <div className={s.body}>
+          {sorts && <section className={s.group} aria-labelledby="sheet-sort">
+            <h3 id="sheet-sort">დალაგება</h3>
+            <div className={s.chips} role="radiogroup" aria-labelledby="sheet-sort">
+              {sorts.map(([v, label]) => <Chip key={v} option={{ v, label }} on={draftSort === v} radio onClick={() => setDraftSort(v)} renderIcon={renderIcon} />)}
+            </div>
+          </section>}
           {groups.map(g => {
             const kidsKey = g.kidsId ?? 'product';
             return <section key={g.id} className={s.group} aria-labelledby={`sheet-${g.id}`}>
@@ -61,7 +71,7 @@ export default function PromoFilterSheet({ applied, groups, count, countFor, onA
           })}
         </div>
         <footer className={s.footer}>
-          <button type="button" className={`action ${d.apply}`} onClick={() => { onApply(draft); setOpen(false); }}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
+          <button type="button" className={`action ${d.apply}`} onClick={() => { onApply(draft); if (sorts) onSort(draftSort); setOpen(false); }}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
         </footer>
       </Drawer.Content>
     </Drawer.Portal>

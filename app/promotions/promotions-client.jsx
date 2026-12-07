@@ -80,6 +80,24 @@ function toggle(f, key, v) {
 }
 const pick = (f, group, v) => (group.kind === 'radio' ? { ...f, [group.id]: v } : toggle(f, group.id, v));
 
+// The filter + search row. On phones it is sticky (CSS); a sentinel just above it tells when it has stuck,
+// so it can show a hairline under itself only while it floats over the cards.
+function StickyBar({ view, children }) {
+  const sentinel = useRef(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <>
+    <span ref={sentinel} className={s.sentinel} aria-hidden="true" />
+    <div className={s.toolbar} data-view={view} data-stuck={stuck || undefined}>{children}</div>
+  </>;
+}
+
 function Icon({ name, size = 18 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: J.icons[name] }} />;
 }
@@ -136,8 +154,11 @@ export default function Promotions({ initial }) {
   const [tab, setTab] = useState(initial.tab === 'dayavi' ? 'dayavi' : 'bank');
   const [offerId, setOfferId] = useState(initial.tab === 'dayavi' ? initial.offer ?? null : null);
   const view = VARIANTS[variant];
-  // Phones open the filters as a Vaul bottom sheet instead of the side drawer.
-  const Filters = usePhone() ? PromoFilterSheet : PromoFilterDrawer;
+  // Phones open the filters as a Vaul bottom sheet instead of the side drawer, and sort moves into it
+  // (a lone "პოპულარული" on the count row read like another filter). The Sidebar view keeps its own layout.
+  const phone = usePhone();
+  const Filters = phone ? PromoFilterSheet : PromoFilterDrawer;
+  const sortInSheet = phone && view !== 'Sidebar';
   const aud = initial.aud;
   const biz = aud === 'business';
   // The URL's filters belong to the tab it was shared from.
@@ -157,9 +178,9 @@ export default function Promotions({ initial }) {
   // An option's count is what the list would hold with that option alone chosen in its group.
   const countFor = (key, v) => run({ ...f, [key]: Array.isArray(f[key]) ? [v] : v, ...(key === 'line' ? { product: [] } : {}) }).length;
   const update = next => setF(next);
-  const clearAll = () => { setF(BASE); setQuery(''); };
+  const clearAll = () => { setF(BASE); setQuery(''); if (sortInSheet) setSort('popular'); };
   const dv = useDayaviFilters(initial, needle, normaliseSearch, sort);
-  const clearDayavi = () => { dv.clear(); setQuery(''); };
+  const clearDayavi = () => { dv.clear(); setQuery(''); if (sortInSheet) setSort('popular'); };
 
   let results = run(f);
   if (sort === 'ending') results = [...results].sort((a, b) => endKey(a) - endKey(b));
@@ -200,6 +221,11 @@ export default function Promotions({ initial }) {
     ...D.products.filter(([v]) => f.product.includes(v)).map(([v, , label]) => ({ key: 'product', label, remove: () => setF(x => toggle(x, 'product', v)) })),
   ];
   // The chip rows already show the category and product.
+  // In the sheet, a non-default order is shown and removed like a filter, so the order is never a hidden state.
+  const sortChip = sortInSheet && sort !== 'popular' ? [{ key: 'sort', label: SORTS.find(([v]) => v === sort)[1], remove: () => setSort('popular') }] : [];
+  const bankChips = [...applied, ...sortChip];
+  const dayaviChips = [...dv.applied, ...sortChip];
+  const sortProps = { sort, sorts: SORTS, onSort: setSort };
 
   // Keep the address bar in step with the filters and the variant, so either can be shared.
   const dvKey = JSON.stringify(dv.params);
@@ -253,16 +279,16 @@ export default function Promotions({ initial }) {
       <h2 id={id} className={s.countLabel} aria-live="polite">{label}</h2>
       {chips.map(c => <button key={`${c.key}:${c.label}`} type="button" className={s.chip} onClick={c.remove} aria-label={`${c.label} — მოხსნა`}>{c.label}<span aria-hidden="true">×</span></button>)}
       {view !== 'Sidebar' && chips.length > 0 && <button type="button" className={s.clearLink} onClick={onClear}>გასუფთავება</button>}
-      <label className={s.sort}>
+      {!sortInSheet && <label className={s.sort}>
         <span>დალაგება:</span>
         <select value={sort} onChange={e => setSort(e.target.value)}>{SORTS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </label>
+      </label>}
     </div>
     {body}
   </section>;
 
-  const results$ = resultsFor({ id: 'promo-count', label: `${results.length} შეთავაზება`, chips: applied, onClear: clearAll, body:
+  const results$ = resultsFor({ id: 'promo-count', label: `${results.length} შეთავაზება`, chips: bankChips, onClear: clearAll, body:
     results.length ? layout ? <PromoGrid items={items} narrow={view === 'Sidebar' && railOpen} /> : <ul className={s.grid}>
       {items.map(it => <li key={it.id}>
         <a className={s.card} href={it.href} data-done={it.done || undefined}>
@@ -280,7 +306,7 @@ export default function Promotions({ initial }) {
       <button type="button" className={s.emptyAction} onClick={clearAll}>ყველას ჩვენება</button>
     </div> });
 
-  const dayavi$ = resultsFor({ id: 'dayavi-count', label: `${dv.results.length} აქცია`, chips: dv.applied, onClear: clearDayavi, body:
+  const dayavi$ = resultsFor({ id: 'dayavi-count', label: `${dv.results.length} აქცია`, chips: dayaviChips, onClear: clearDayavi, body:
     dv.results.length ? <DayaviGrid offers={dv.results} onOpen={setOfferId} />
       : <div className={s.empty}><p>აქცია ვერ მოიძებნა</p><button type="button" className={s.emptyAction} onClick={clearDayavi}>ყველას ჩვენება</button></div> });
 
@@ -301,10 +327,10 @@ export default function Promotions({ initial }) {
           {railOpen && <PromoSidebar groups={dv.sidebarGroups} appliedCount={dv.applied.length} onPick={(g, v) => dv.setF(x => pickDayavi(x, g, v))} onClear={clearDayavi} onHide={() => setRailOpen(false)} />}
           {dayavi$}
         </div> : <>
-          <div className={s.toolbar} data-view={view}>
-            <Filters key="dayavi" applied={dv.f} groups={dv.drawerGroups} count={dv.applied.length} countFor={dv.countAll} onApply={dv.setF} pick={pickDayavi} renderIcon={name => <Icon name={name} size={18} />} extraReset={dv.extraReset} applyLabel="აქციების ჩვენება" />
+          <StickyBar view={view}>
+            <Filters key="dayavi" {...sortProps} applied={dv.f} groups={dv.drawerGroups} count={dayaviChips.length} countFor={dv.countAll} onApply={dv.setF} pick={pickDayavi} renderIcon={name => <Icon name={name} size={18} />} extraReset={dv.extraReset} applyLabel="აქციების ჩვენება" />
             {search}
-          </div>
+          </StickyBar>
           {dayavi$}
         </>}
         <DayaviModal id={offerId} onClose={() => setOfferId(null)} />
@@ -312,10 +338,10 @@ export default function Promotions({ initial }) {
         {railOpen && <PromoSidebar groups={sidebarGroups} appliedCount={applied.length} onPick={(g, v) => setF(x => pick(x, g, v))} onClear={clearAll} onHide={() => setRailOpen(false)} />}
         {results$}
       </div> : <>
-        <div className={s.toolbar} data-view={view}>
-          <Filters key="bank" applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
+        <StickyBar view={view}>
+          <Filters key="bank" {...sortProps} applied={f} groups={drawerGroups} count={bankChips.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
           {search}
-        </div>
+        </StickyBar>
         {results$}
       </>}
     </main>

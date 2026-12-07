@@ -18,6 +18,11 @@
 
 /* Toolbar: the filters button, search at the end */
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+/* Marks where the toolbar sits, so the phone version knows when it has stuck (see StickyBar). */
+.sentinel{display:block;height:0}
+/* The filters button and the search pill are both controls on the background: one fill. */
+.toolbar>button{background:var(--p-soft)}
+@media(hover:hover) and (pointer:fine){.toolbar>button:hover{background:var(--p-hover)}}
 .cat{flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:var(--p-soft);color:var(--p-ink);font-size:var(--t-body);font-weight:500;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 150ms ease}
 .cat:hover{background:var(--p-hover)}
 .cat:active{transform:scale(.97)}
@@ -146,8 +151,14 @@
 @media(max-width:599px){
   .main{padding-top:20px}
   .tabs,.tabChips{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
-  .toolbar{flex-wrap:wrap;gap:12px;margin-top:20px}
+  /* The filter + search bar stays in reach on a long list: it pins to the top (the mobile header scrolls away)
+     and gains a hairline once it is stuck. The sentinel carries the gap above it. */
+  .sentinel{height:12px}
+  .toolbar{position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:12px;margin:0 calc(var(--gutter)*-1);padding:8px var(--gutter);background:#fff;transition:box-shadow 200ms ease}
+  .toolbar[data-stuck]{box-shadow:0 1px 0 var(--p-line)}
   .search,.search:focus-within{width:auto;height:44px}
+  /* 16px keeps iOS Safari from zooming the page when the field is focused. */
+  .search input{font-size:16px}
   .toolbar .search{flex:1;min-width:0}
   .sort>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .grid,.body .grid,.body[data-collapsed] .grid{grid-template-columns:minmax(0,1fr)}
