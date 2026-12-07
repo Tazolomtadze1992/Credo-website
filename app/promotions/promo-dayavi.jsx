@@ -9,7 +9,24 @@ import D from './promo-dayavi.json';
 import s from './promotions.module.css';
 import m from './promo-dayavi.module.css';
 
-const COVER = { o1: '/promotions/dayavi-o1.jpg' };
+// Stand-in photos (Unsplash, hotlinked) until marketing sends each partner's campaign image.
+const U = id => `https://images.unsplash.com/photo-${id}?w=1200&q=70&auto=format&fit=crop`;
+const COVER = {
+  o1: '/promotions/dayavi-o1.jpg',
+  o2: U('1626806787461-102c1bfaaea1'),  // washing machine
+  o3: U('1592890288564-76628a30a657'),  // smartphone
+  o4: U('1593784991251-92ded75ea290'),  // TV
+  o5: U('1522336284037-91f7da073525'),  // hair dryer
+  o6: U('1556911220-bff31c812dba'),     // kitchen
+  o7: U('1579586337278-3befd40fd17a'),  // smartwatch
+  o8: U('1493711662062-fa541adb3fc8'),  // console
+  o9: U('1536353284924-9220c464e262'),  // fridge
+  o10: U('1762542646947-9ec79964f738'), // shaver
+  o11: U('1434493789847-2f02dc6ca35d'), // watch
+  o12: U('1762341123870-d706f257a12e'), // air conditioner
+  o13: U('1555041469-a586c61ea9bc'),    // sofa
+  o14: U('1578844251758-2f71da64c96f'), // tyres
+};
 const MI = { იან: 1, თებ: 2, მარ: 3, აპრ: 4, მაი: 5, ივნ: 6, ივლ: 7, აგვ: 8, სექ: 9, ოქტ: 10, ნოე: 11, დეკ: 12 };
 const MONTH = { იან: 'იანვრამდე', თებ: 'თებერვლამდე', მარ: 'მარტამდე', აპრ: 'აპრილამდე', მაი: 'მაისამდე', ივნ: 'ივნისამდე', ივლ: 'ივლისამდე', აგვ: 'აგვისტომდე', სექ: 'სექტემბრამდე', ოქტ: 'ოქტომბრამდე', ნოე: 'ნოემბრამდე', დეკ: 'დეკემბრამდე' };
 const pad = n => String(n).padStart(2, '0');
