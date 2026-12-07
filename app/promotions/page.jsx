@@ -17,5 +17,7 @@ export default async function Page({ searchParams }) {
     aud: q?.audience === 'business' ? 'business' : 'personal',
     size: q?.size, seg: q?.filter, pkg: q?.pkg, sort: q?.sort, q: q?.q,
     status: list(q?.status), line: list(q?.category), product: list(q?.product),
+    // და-ყა-ვი only: channel (ოფლაინი → city), sub-category, installment term.
+    channel: list(q?.channel), city: list(q?.city), subcat: list(q?.subcat), term: list(q?.term),
   }} />;
 }

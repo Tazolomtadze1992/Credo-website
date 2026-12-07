@@ -10,7 +10,8 @@ import D from './promo-bank.json';
 import PromoFilterDrawer from './promo-filter-drawer';
 import PromoSidebar, { PanelIcon } from './promo-sidebar';
 import PromoGrid from './promo-grid';
-import { DayaviGrid, DayaviModal, useDayaviOffers } from './promo-dayavi';
+import { DayaviGrid, DayaviModal } from './promo-dayavi';
+import { pickDayavi, useDayaviFilters } from './promo-dayavi-filters';
 import s from './promotions.module.css';
 import '../prototypes/dayavi/picker.css';
 
@@ -136,9 +137,11 @@ export default function Promotions({ initial }) {
   const view = VARIANTS[variant];
   const aud = initial.aud;
   const biz = aud === 'business';
+  // The URL's filters belong to the tab it was shared from.
+  const bi = initial.tab === 'dayavi' ? {} : initial;
   const [f, setF] = useState(() => ({
-    seg: pickOf(WHO, initial.seg), pkg: pickOf(PKG, initial.pkg), size: biz ? pickOf(SIZE, initial.size) : 'all',
-    status: initial.status?.filter(v => S[v]) ?? BASE.status, line: (initial.line ?? []).filter(v => L[v]), product: (initial.product ?? []).filter(v => P[v]),
+    seg: pickOf(WHO, bi.seg), pkg: pickOf(PKG, bi.pkg), size: biz ? pickOf(SIZE, bi.size) : 'all',
+    status: bi.status?.filter(v => S[v]) ?? BASE.status, line: (bi.line ?? []).filter(v => L[v]), product: (bi.product ?? []).filter(v => P[v]),
   }));
   const [sort, setSort] = useState(SORTS.some(([v]) => v === initial.sort) ? initial.sort : 'popular');
   const [query, setQuery] = useState(initial.q ?? '');
@@ -152,9 +155,10 @@ export default function Promotions({ initial }) {
   const countFor = (key, v) => run({ ...f, [key]: Array.isArray(f[key]) ? [v] : v, ...(key === 'line' ? { product: [] } : {}) }).length;
   const update = next => setF(next);
   const clearAll = () => { setF(BASE); setQuery(''); };
+  const dv = useDayaviFilters(initial, needle, normaliseSearch, sort);
+  const clearDayavi = () => { dv.clear(); setQuery(''); };
 
   let results = run(f);
-  const dayavi = useDayaviOffers(needle, normaliseSearch);
   if (sort === 'ending') results = [...results].sort((a, b) => endKey(a) - endKey(b));
   // No publish date in the CMS yet — newest-added stands in for it.
   else if (sort === 'new') results = [...results].reverse();
@@ -195,6 +199,7 @@ export default function Promotions({ initial }) {
   // The chip rows already show the category and product.
 
   // Keep the address bar in step with the filters and the variant, so either can be shared.
+  const dvKey = JSON.stringify(dv.params);
   const qs = useMemo(() => {
     const p = new URLSearchParams();
     p.set('v', variant + 1);
@@ -202,16 +207,19 @@ export default function Promotions({ initial }) {
     if (tab === 'dayavi' && offerId) p.set('offer', offerId);
     if (layout) p.set('layout', 'grid');
     if (biz) p.set('audience', 'business');
-    if (biz && f.size !== 'all') p.set('size', f.size);
-    if (f.seg !== 'all') p.set('filter', f.seg);
-    if (f.pkg !== 'all') p.set('pkg', f.pkg);
-    if (f.status.join() !== 'live') p.set('status', f.status.join(','));
-    if (f.line.length) p.set('category', f.line.join(','));
-    if (f.product.length) p.set('product', f.product.join(','));
+    if (tab === 'dayavi') dv.params.forEach(([k, v]) => { if (v) p.set(k, v); });
+    else {
+      if (biz && f.size !== 'all') p.set('size', f.size);
+      if (f.seg !== 'all') p.set('filter', f.seg);
+      if (f.pkg !== 'all') p.set('pkg', f.pkg);
+      if (f.status.join() !== 'live') p.set('status', f.status.join(','));
+      if (f.line.length) p.set('category', f.line.join(','));
+      if (f.product.length) p.set('product', f.product.join(','));
+    }
     if (sort !== 'popular') p.set('sort', sort);
     if (query.trim()) p.set('q', query.trim());
     return p.toString().replaceAll('%2C', ',');
-  }, [variant, layout, tab, offerId, biz, f, sort, query]);
+  }, [variant, layout, tab, offerId, biz, f, dvKey, sort, query]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const url = new URL(window.location.href);
     url.search = qs;
@@ -231,23 +239,27 @@ export default function Promotions({ initial }) {
     {query && <button type="button" className={s.clear} aria-label="ძებნის გასუფთავება" onClick={() => setQuery('')}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></button>}
   </form>;
 
-  const results$ = <section className={s.results} aria-labelledby="promo-count">
+  // The results column both tabs share: rail toggle + search (Sidebar), count, applied chips, sort, then the list.
+  const resultsFor = ({ id, label, chips, onClear, body }) => <section className={s.results} aria-labelledby={id}>
     {view === 'Sidebar' && <div className={s.railBar}>
-      {!railOpen && <button type="button" className={s.showRail} aria-expanded={false} onClick={() => setRailOpen(true)}><PanelIcon /><span>ფილტრები</span>{applied.length > 0 && <span className={s.showRailCount}>{applied.length}</span>}</button>}
+      {!railOpen && <button type="button" className={s.showRail} aria-expanded={false} onClick={() => setRailOpen(true)}><PanelIcon /><span>ფილტრები</span>{chips.length > 0 && <span className={s.showRailCount}>{chips.length}</span>}</button>}
       {search}
     </div>}
     <div className={s.bar}>
-      <h2 id="promo-count" className={s.countLabel} aria-live="polite">{results.length} შეთავაზება</h2>
-      {applied.map(c => <button key={`${c.key}:${c.label}`} type="button" className={s.chip} onClick={c.remove} aria-label={`${c.label} — მოხსნა`}>{c.label}<span aria-hidden="true">×</span></button>)}
-      {view !== 'Sidebar' && applied.length > 0 && <button type="button" className={s.clearLink} onClick={clearAll}>გასუფთავება</button>}
+      <h2 id={id} className={s.countLabel} aria-live="polite">{label}</h2>
+      {chips.map(c => <button key={`${c.key}:${c.label}`} type="button" className={s.chip} onClick={c.remove} aria-label={`${c.label} — მოხსნა`}>{c.label}<span aria-hidden="true">×</span></button>)}
+      {view !== 'Sidebar' && chips.length > 0 && <button type="button" className={s.clearLink} onClick={onClear}>გასუფთავება</button>}
       <label className={s.sort}>
         <span>დალაგება:</span>
         <select value={sort} onChange={e => setSort(e.target.value)}>{SORTS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </label>
     </div>
+    {body}
+  </section>;
 
-    {results.length ? layout ? <PromoGrid items={items} narrow={view === 'Sidebar' && railOpen} /> : <ul className={s.grid}>
+  const results$ = resultsFor({ id: 'promo-count', label: `${results.length} შეთავაზება`, chips: applied, onClear: clearAll, body:
+    results.length ? layout ? <PromoGrid items={items} narrow={view === 'Sidebar' && railOpen} /> : <ul className={s.grid}>
       {items.map(it => <li key={it.id}>
         <a className={s.card} href={it.href} data-done={it.done || undefined}>
           <div className={s.cardTop}>
@@ -262,9 +274,11 @@ export default function Promotions({ initial }) {
     </ul> : <div className={s.empty}>
       <p>შეთავაზება ვერ მოიძებნა</p>
       <button type="button" className={s.emptyAction} onClick={clearAll}>ყველას ჩვენება</button>
-    </div>}
+    </div> });
 
-  </section>;
+  const dayavi$ = resultsFor({ id: 'dayavi-count', label: `${dv.results.length} აქცია`, chips: dv.applied, onClear: clearDayavi, body:
+    dv.results.length ? <DayaviGrid offers={dv.results} onOpen={setOfferId} />
+      : <div className={s.empty}><p>აქცია ვერ მოიძებნა</p><button type="button" className={s.emptyAction} onClick={clearDayavi}>ყველას ჩვენება</button></div> });
 
   return <div className={s.root}>
     <a className="skip-link" href="#promotions-main">გადასვლა შინაარსზე</a>
@@ -279,18 +293,23 @@ export default function Promotions({ initial }) {
       </div>
 
       {tab === 'dayavi' ? <>
-        <div className={s.toolbar} data-view="Drawer">{search}</div>
-        <section className={s.results} aria-labelledby="dayavi-count">
-          <div className={s.bar}><h2 id="dayavi-count" className={s.countLabel} aria-live="polite">{dayavi.length} აქცია</h2></div>
-          {dayavi.length ? <DayaviGrid offers={dayavi} onOpen={setOfferId} /> : <div className={s.empty}><p>აქცია ვერ მოიძებნა</p><button type="button" className={s.emptyAction} onClick={() => setQuery('')}>ყველას ჩვენება</button></div>}
-        </section>
+        {view === 'Sidebar' ? <div className={s.body} data-collapsed={!railOpen || undefined}>
+          {railOpen && <PromoSidebar groups={dv.sidebarGroups} appliedCount={dv.applied.length} onPick={(g, v) => dv.setF(x => pickDayavi(x, g, v))} onClear={clearDayavi} onHide={() => setRailOpen(false)} />}
+          {dayavi$}
+        </div> : <>
+          <div className={s.toolbar} data-view={view}>
+            <PromoFilterDrawer key="dayavi" applied={dv.f} groups={dv.drawerGroups} count={dv.applied.length} countFor={dv.countAll} onApply={dv.setF} pick={pickDayavi} renderIcon={name => <Icon name={name} size={18} />} extraReset={dv.extraReset} applyLabel="აქციების ჩვენება" />
+            {search}
+          </div>
+          {dayavi$}
+        </>}
         <DayaviModal id={offerId} onClose={() => setOfferId(null)} />
       </> : view === 'Sidebar' ? <div className={s.body} data-collapsed={!railOpen || undefined}>
         {railOpen && <PromoSidebar groups={sidebarGroups} appliedCount={applied.length} onPick={(g, v) => setF(x => pick(x, g, v))} onClear={clearAll} onHide={() => setRailOpen(false)} />}
         {results$}
       </div> : <>
         <div className={s.toolbar} data-view={view}>
-          <PromoFilterDrawer applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
+          <PromoFilterDrawer key="bank" applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
           {search}
         </div>
         {results$}

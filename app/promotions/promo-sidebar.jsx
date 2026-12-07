@@ -47,7 +47,7 @@ export default function PromoSidebar({ groups, appliedCount, onPick, onClear, on
                 ? <div key={o.v}>
                     <button type="button" className={s.option} aria-pressed={o.on} onClick={() => onPick(g, o.v)}><Check on={o.on} /><span className={s.optionLabel}>{o.label}</span><span className={s.count}>{o.count}</span></button>
                     {o.kids?.length > 0 && <div className={s.kids}>
-                      {o.kids.map(k => <button key={k.v} type="button" className={s.option} data-kid aria-pressed={k.on} onClick={() => onPick({ id: 'product', kind: 'check' }, k.v)}><Check on={k.on} small /><span className={s.optionLabel}>{k.label}</span><span className={s.count}>{k.count}</span></button>)}
+                      {o.kids.map(k => <button key={k.v} type="button" className={s.option} data-kid aria-pressed={k.on} onClick={() => onPick({ id: g.kidsId ?? 'product', kind: 'check' }, k.v)}><Check on={k.on} small /><span className={s.optionLabel}>{k.label}</span><span className={s.count}>{k.count}</span></button>)}
                     </div>}
                   </div>
                 : <button key={o.v} type="button" role="radio" className={s.radio} aria-checked={o.on} disabled={o.off} style={o.color ? { '--tone': o.color } : undefined} onClick={() => onPick(g, o.v)}>

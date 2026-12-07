@@ -32,32 +32,26 @@ const MONTH = { იან: 'იანვრამდე', თებ: 'თებ�
 const pad = n => String(n).padStart(2, '0');
 
 // "14 იან" ends at the close of the next 14 January.
-function endOf(d, now) {
+export function endOf(d, now) {
   const [n, mon] = (d ?? '').split(' ');
   if (!MI[mon]) return null;
   let end = new Date(now.getFullYear(), MI[mon] - 1, parseInt(n, 10) || 1, 23, 59, 59);
   if (end < now && end.getMonth() < now.getMonth()) end = new Date(now.getFullYear() + 1, MI[mon] - 1, parseInt(n, 10) || 1, 23, 59, 59);
   return end;
 }
-function countdown(o, now) {
+export function countdown(o, now) {
   const end = endOf(o.end, now);
   const sec = end ? Math.floor((end - now) / 1000) : 0;
   return sec > 0 ? { d: Math.floor(sec / 86400), h: Math.floor(sec % 86400 / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 } : null;
 }
 const termLabel = t => (D.terms[t] ? `და-ყა-ვი ${D.terms[t]}` : 'სტანდარტული განვადება');
-const partnerOf = o => D.partners[o.partner] ?? { name: '', ch: 'offline', branches: [] };
+export const partnerOf = o => D.partners[o.partner] ?? { name: '', ch: 'offline', branches: [] };
 
 function Keepz() {
   return <span className={m.keepz}><svg width="15" height="15" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="2.7" r="1.6" fill="#6A5CF5" /><circle cx="2" cy="9.3" r="1.6" fill="#6A5CF5" /><circle cx="6.3" cy="6" r="1.5" fill="#6A5CF5" /><circle cx="10" cy="2.7" r="1.5" fill="#3DBE8B" /><circle cx="10" cy="9.3" r="1.5" fill="#F2C230" /></svg>keepz</span>;
 }
 const PhotoIcon = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="8.5" cy="9.5" r="1.6" /><path d="M21 16l-5-5-6 6" /></svg>;
 const Caret = ({ open }) => <svg className={m.caret} data-open={open || undefined} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-
-export function useDayaviOffers(needle, normalise) {
-  const live = D.offers.filter(o => o.status !== 'done' && (!needle || normalise(`${o.title} ${partnerOf(o).name}`).includes(needle)));
-  const done = D.offers.filter(o => o.status === 'done' && (!needle || normalise(`${o.title} ${partnerOf(o).name}`).includes(needle)));
-  return [...live, ...done];
-}
 
 export function DayaviGrid({ offers, onOpen }) {
   const [now, setNow] = useState(null);

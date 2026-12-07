@@ -2,7 +2,7 @@
 
 // The და-ყა-ვი filter drawer (app/prototypes/dayavi/shop-filter-drawer) for offers: same look, motion and draft → apply flow.
 // Groups arrive as data: { id, label, kind: 'check' | 'radio', options: [{ v, label, icon?, kids? }] }.
-// A checked option with kids (a category's products) opens them underneath, like the rail.
+// A checked option with kids (a category's products) opens them underneath, like the rail; group.kidsId names their key (default product).
 import { useId, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -48,7 +48,7 @@ function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }
         {group.options.map(o => <div key={o.v}>
           <Row type={group.kind === 'radio' ? 'radio' : 'checkbox'} name={contentId} option={o} checked={isOn(value, o.v)} onChange={() => onPick(group, o.v)} renderIcon={renderIcon} />
           {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} style={{ display: 'flex', flexDirection: 'column', gap: 2, margin: '0 0 6px 9px', paddingLeft: 21, borderLeft: '1px solid #e5edf0' }}>
-            {o.kids.map(k => <Row key={k.v} type="checkbox" option={k} checked={draft.product.includes(k.v)} onChange={() => onPick({ id: 'product', kind: 'check' }, k.v)} renderIcon={renderIcon} />)}
+            {o.kids.map(k => <Row key={k.v} type="checkbox" option={k} checked={draft[group.kidsId ?? 'product'].includes(k.v)} onChange={() => onPick({ id: group.kidsId ?? 'product', kind: 'check' }, k.v)} renderIcon={renderIcon} />)}
           </div>}
         </div>)}
       </div>
@@ -57,7 +57,7 @@ function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }
 }
 
 // applied/draft are the page's filter object; groups[0] is shown open-ended (no accordion), like the drawer's სტატუსი.
-export default function PromoFilterDrawer({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {} }) {
+export default function PromoFilterDrawer({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება' }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(applied);
   const [expanded, setExpanded] = useState(groups[1]?.id ?? '');
@@ -104,8 +104,8 @@ export default function PromoFilterDrawer({ applied, groups, count, countFor, on
               {rest.map(g => <Section key={g.id} group={g} value={draft[g.id]} draft={draft} expanded={expanded === g.id} onExpand={() => setExpanded(e => (e === g.id ? '' : g.id))} onPick={onPick} renderIcon={renderIcon} />)}
             </div>
             <footer className={styles.footer}>
-              <button type="button" className={`action ${styles.apply}`} onClick={apply}>შეთავაზებების ჩვენება <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
-              <button type="button" className={styles.clear} disabled={!groups.some(g => chosenCount(g, draft[g.id]) > 0 && !(g.id === 'status' && draft.status.join() === 'live'))} onClick={() => setDraft(d => ({ ...d, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }))}>გასუფთავება</button>
+              <button type="button" className={`action ${styles.apply}`} onClick={apply}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
+              <button type="button" className={styles.clear} disabled={!groups.some(g => chosenCount(g, draft[g.id]) > 0 && String(draft[g.id]) !== String(g.reset))} onClick={() => setDraft(d => ({ ...d, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }))}>გასუფთავება</button>
             </footer>
           </motion.div>
         </Dialog.Content>

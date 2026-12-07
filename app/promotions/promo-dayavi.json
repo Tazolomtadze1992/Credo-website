@@ -6,7 +6,12 @@
    "partner": "zoommer",
    "term": "m10",
    "end": "14 იან",
-   "status": "live"
+   "status": "live",
+   "cat": "cloth",
+   "subcat": null,
+   "pkg": [
+    "rcheuli"
+   ]
   },
   {
    "id": "o2",
@@ -14,7 +19,13 @@
    "partner": "beko",
    "term": "m10",
    "end": "31 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o3",
@@ -22,7 +33,13 @@
    "partner": "ispace",
    "term": "m8",
    "end": "20 იან",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o4",
@@ -30,7 +47,13 @@
    "partner": "technoboom",
    "term": "m4",
    "end": "15 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o5",
@@ -38,7 +61,13 @@
    "partner": "senses",
    "term": "std",
    "end": "20 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "beauty",
+   "subcat": "beauty_care",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o6",
@@ -46,7 +75,12 @@
    "partner": "gorgia",
    "term": "m4",
    "end": "31 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "home",
+   "subcat": "home_kitchen",
+   "pkg": [
+    "rcheuli"
+   ]
   },
   {
    "id": "o7",
@@ -54,7 +88,13 @@
    "partner": "citrus",
    "term": "std",
    "end": "12 იან",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o8",
@@ -62,7 +102,13 @@
    "partner": "veli",
    "term": "m12",
    "end": "25 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_pc",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o9",
@@ -70,7 +116,13 @@
    "partner": "extra",
    "term": "m8",
    "end": "30 ნოე",
-   "status": "done"
+   "status": "done",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o10",
@@ -78,7 +130,13 @@
    "partner": "senses",
    "term": "std",
    "end": "24 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "beauty",
+   "subcat": "beauty_care",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o11",
@@ -86,7 +144,13 @@
    "partner": "iplus",
    "term": "m4",
    "end": "8 იან",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o12",
@@ -94,7 +158,13 @@
    "partner": "megatechnica",
    "term": "m4",
    "end": "15 თებ",
-   "status": "live"
+   "status": "live",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   },
   {
    "id": "o13",
@@ -102,7 +172,12 @@
    "partner": "amboli",
    "term": "m4",
    "end": "20 იან",
-   "status": "live"
+   "status": "live",
+   "cat": "home",
+   "subcat": "home_furn",
+   "pkg": [
+    "rcheuli"
+   ]
   },
   {
    "id": "o14",
@@ -110,7 +185,13 @@
    "partner": "teget",
    "term": "m8",
    "end": "10 დეკ",
-   "status": "live"
+   "status": "live",
+   "cat": "auto",
+   "subcat": "auto_parts",
+   "pkg": [
+    "partniori",
+    "rcheuli"
+   ]
   }
  ],
  "partners": {
@@ -382,5 +463,153 @@
   "marneuli": "მარნეული",
   "khashuri": "ხაშური",
   "senaki": "სენაკი"
- }
+ },
+ "status": [
+  [
+   "live",
+   "მიმდინარე"
+  ],
+  [
+   "soon",
+   "სრულდება მალე"
+  ],
+  [
+   "done",
+   "დასრულებული"
+  ]
+ ],
+ "channels": [
+  [
+   "online",
+   "ონლაინ განვადება"
+  ],
+  [
+   "offline",
+   "ოფლაინ განვადება"
+  ]
+ ],
+ "cats": [
+  [
+   "tech",
+   "ტექნიკა და ელექტრონიკა"
+  ],
+  [
+   "home",
+   "სახლი და ავეჯი"
+  ],
+  [
+   "build",
+   "სამშენებლო და რემონტი"
+  ],
+  [
+   "cloth",
+   "ტანსაცმელი და აქსესუარები"
+  ],
+  [
+   "beauty",
+   "თავის მოვლა და სილამაზე"
+  ],
+  [
+   "auto",
+   "ავტომობილი და ნაწილები"
+  ],
+  [
+   "agro",
+   "აგრო და მეურნეობა"
+  ],
+  [
+   "health",
+   "ჯანმრთელობა და აფთიაქი"
+  ],
+  [
+   "sport",
+   "სპორტი და დასვენება"
+  ],
+  [
+   "kids",
+   "ბავშვები და სათამაშოები"
+  ],
+  [
+   "edu",
+   "განათლება და კურსები"
+  ],
+  [
+   "travel",
+   "მოგზაურობა და ტურიზმი"
+  ],
+  [
+   "pets",
+   "შინაური ცხოველები"
+  ],
+  [
+   "estate",
+   "უძრავი ქონება"
+  ],
+  [
+   "services",
+   "სერვისები და ღონისძიებები"
+  ]
+ ],
+ "subcats": [
+  [
+   "tech_phone",
+   "tech",
+   "სმარტფონები და გაჯეტები"
+  ],
+  [
+   "tech_big",
+   "tech",
+   "დიდი ტექნიკა"
+  ],
+  [
+   "tech_small",
+   "tech",
+   "მცირე ტექნიკა"
+  ],
+  [
+   "tech_pc",
+   "tech",
+   "კომპიუტერები"
+  ],
+  [
+   "home_furn",
+   "home",
+   "ავეჯი"
+  ],
+  [
+   "home_kitchen",
+   "home",
+   "სამზარეულო"
+  ],
+  [
+   "build_tools",
+   "build",
+   "ხელსაწყოები"
+  ],
+  [
+   "build_mat",
+   "build",
+   "მასალები"
+  ],
+  [
+   "beauty_care",
+   "beauty",
+   "მოვლის ტექნიკა"
+  ],
+  [
+   "beauty_cosm",
+   "beauty",
+   "კოსმეტიკა"
+  ],
+  [
+   "auto_parts",
+   "auto",
+   "ნაწილები"
+  ],
+  [
+   "auto_service",
+   "auto",
+   "სერვისი"
+  ]
+ ]
 }
