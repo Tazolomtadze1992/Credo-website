@@ -159,6 +159,9 @@
   .search,.search:focus-within{width:auto;height:44px}
   /* 16px keeps iOS Safari from zooming the page when the field is focused. */
   .search input{font-size:16px}
+  /* Sort lives in the sheet here, so the count row is only as tall as its text: 12px from the controls
+     (the bar's 8px padding + 4px) and 12px to the first card. */
+  .bar{min-height:0;margin:4px 0 12px}
   .toolbar .search{flex:1;min-width:0}
   .sort>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .grid,.body .grid,.body[data-collapsed] .grid{grid-template-columns:minmax(0,1fr)}
