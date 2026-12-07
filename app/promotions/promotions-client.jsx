@@ -8,6 +8,7 @@ import { normaliseSearch } from '../../data/site-search.mjs';
 import J from '../../components/nav-variants/menu-j.json';
 import D from './promo-bank.json';
 import PromoFilterDrawer from './promo-filter-drawer';
+import PromoFilterSheet, { usePhone } from './promo-filter-sheet';
 import PromoSidebar, { PanelIcon } from './promo-sidebar';
 import PromoGrid from './promo-grid';
 import { DayaviGrid, DayaviModal } from './promo-dayavi';
@@ -135,6 +136,8 @@ export default function Promotions({ initial }) {
   const [tab, setTab] = useState(initial.tab === 'dayavi' ? 'dayavi' : 'bank');
   const [offerId, setOfferId] = useState(initial.tab === 'dayavi' ? initial.offer ?? null : null);
   const view = VARIANTS[variant];
+  // Phones open the filters as a Vaul bottom sheet instead of the side drawer.
+  const Filters = usePhone() ? PromoFilterSheet : PromoFilterDrawer;
   const aud = initial.aud;
   const biz = aud === 'business';
   // The URL's filters belong to the tab it was shared from.
@@ -203,6 +206,7 @@ export default function Promotions({ initial }) {
   const qs = useMemo(() => {
     const p = new URLSearchParams();
     p.set('v', variant + 1);
+    if (initial.embed) p.set('embed', '1');
     if (tab === 'dayavi') p.set('tab', 'dayavi');
     if (tab === 'dayavi' && offerId) p.set('offer', offerId);
     if (layout) p.set('layout', 'grid');
@@ -298,7 +302,7 @@ export default function Promotions({ initial }) {
           {dayavi$}
         </div> : <>
           <div className={s.toolbar} data-view={view}>
-            <PromoFilterDrawer key="dayavi" applied={dv.f} groups={dv.drawerGroups} count={dv.applied.length} countFor={dv.countAll} onApply={dv.setF} pick={pickDayavi} renderIcon={name => <Icon name={name} size={18} />} extraReset={dv.extraReset} applyLabel="აქციების ჩვენება" />
+            <Filters key="dayavi" applied={dv.f} groups={dv.drawerGroups} count={dv.applied.length} countFor={dv.countAll} onApply={dv.setF} pick={pickDayavi} renderIcon={name => <Icon name={name} size={18} />} extraReset={dv.extraReset} applyLabel="აქციების ჩვენება" />
             {search}
           </div>
           {dayavi$}
@@ -309,15 +313,15 @@ export default function Promotions({ initial }) {
         {results$}
       </div> : <>
         <div className={s.toolbar} data-view={view}>
-          <PromoFilterDrawer key="bank" applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
+          <Filters key="bank" applied={f} groups={drawerGroups} count={applied.length} countFor={st => run(st).length} onApply={update} pick={pick} renderIcon={name => <Icon name={name} size={18} />} extraReset={{ product: [] }} />
           {search}
         </div>
         {results$}
       </>}
     </main>
-    <VariantPicker groups={[
+    {!initial.embed && <VariantPicker groups={[
       { id: 'filters', label: 'ფილტრები', items: VARIANTS, selected: variant, onChoose: setVariant },
       { id: 'layout', label: 'განლაგება', items: ['ბარათები', 'ბადე'], selected: layout, onChoose: setLayout },
-    ]} />
+    ]} />}
   </div>;
 }

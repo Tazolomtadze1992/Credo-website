@@ -1,0 +1,69 @@
+'use client';
+
+// Phones: the filters as a Vaul bottom sheet (vaul.emilkowal.ski) — drag it down or tap outside to close.
+// Same props and draft → apply flow as the side drawer (promo-filter-drawer); options are chips, so every
+// group is visible without accordions. A chosen option with kids (ოფლაინი → cities, a category → its
+// sub-categories or products) opens them in a tinted row underneath.
+import { useState, useSyncExternalStore } from 'react';
+import { Drawer } from 'vaul';
+import { CloseIcon, FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
+import d from '../prototypes/dayavi/shop-filter-drawer.module.css';
+import s from './promo-filter-sheet.module.css';
+
+const PHONE = '(max-width: 640px)';
+const subscribe = onChange => { const mq = window.matchMedia(PHONE); mq.addEventListener('change', onChange); return () => mq.removeEventListener('change', onChange); };
+// Server and first paint render the desktop version; phones switch right after hydration.
+export const usePhone = () => useSyncExternalStore(subscribe, () => window.matchMedia(PHONE).matches, () => false);
+
+const isOn = (value, v) => (Array.isArray(value) ? value.includes(v) : value === v);
+const Tick = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6 2.3 2.3 4.7-4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+function Chip({ option, on, radio, onClick, renderIcon }) {
+  return <button type="button" className={s.chip} role={radio ? 'radio' : undefined} aria-checked={radio ? on : undefined} aria-pressed={radio ? undefined : on} onClick={onClick}>
+    {on ? <Tick /> : option.icon ? renderIcon(option.icon) : null}{option.label}
+  </button>;
+}
+
+export default function PromoFilterSheet({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება' }) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(applied);
+  const changeOpen = value => { if (value) setDraft(applied); setOpen(value); };
+  const onPick = (group, v) => setDraft(x => pick(x, group, v));
+  const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k]));
+  const reset = () => setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }));
+
+  return <Drawer.Root open={open} onOpenChange={changeOpen}>
+    <Drawer.Trigger asChild><button type="button" className={d.trigger}>
+      <FilterIcon /><span>ფილტრები</span>{count > 0 && <span className={d.triggerCount} aria-label={`${count} არჩეული`}>{count}</span>}
+    </button></Drawer.Trigger>
+    <Drawer.Portal>
+      <Drawer.Overlay className={s.overlay} />
+      <Drawer.Content className={s.sheet} aria-describedby={undefined}>
+        <div className={s.handle} aria-hidden="true" />
+        <header className={s.header}>
+          <Drawer.Title className={s.title}>ფილტრები</Drawer.Title>
+          {dirty && <button type="button" className={s.reset} onClick={reset}>გასუფთავება</button>}
+          <Drawer.Close className={s.close} aria-label="ფილტრების დახურვა"><CloseIcon size={16} /></Drawer.Close>
+        </header>
+        <div className={s.body}>
+          {groups.map(g => {
+            const kidsKey = g.kidsId ?? 'product';
+            return <section key={g.id} className={s.group} aria-labelledby={`sheet-${g.id}`}>
+              <h3 id={`sheet-${g.id}`}>{g.label}</h3>
+              <div className={s.chips} role={g.kind === 'radio' ? 'radiogroup' : 'group'} aria-labelledby={`sheet-${g.id}`}>
+                {g.options.map(o => <Chip key={o.v} option={o} on={isOn(draft[g.id], o.v)} radio={g.kind === 'radio'} onClick={() => onPick(g, o.v)} renderIcon={renderIcon} />)}
+              </div>
+              {g.options.filter(o => o.kids?.length > 1 && isOn(draft[g.id], o.v)).map(o => <div key={o.v} className={s.kids} role="group" aria-label={o.label}>
+                <span className={s.kidsLabel}>{o.label}</span>
+                <div className={s.chips}>{o.kids.map(k => <Chip key={k.v} option={k} on={draft[kidsKey].includes(k.v)} onClick={() => onPick({ id: kidsKey, kind: 'check' }, k.v)} renderIcon={renderIcon} />)}</div>
+              </div>)}
+            </section>;
+          })}
+        </div>
+        <footer className={s.footer}>
+          <button type="button" className={`action ${d.apply}`} onClick={() => { onApply(draft); setOpen(false); }}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
+        </footer>
+      </Drawer.Content>
+    </Drawer.Portal>
+  </Drawer.Root>;
+}

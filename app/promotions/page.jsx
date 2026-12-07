@@ -14,6 +14,8 @@ export default async function Page({ searchParams }) {
   const v = Number.parseInt(q?.v, 10);
   return <Promotions initial={{
     v: v >= 1 && v <= 3 ? v - 1 : 0, layout: q?.layout, tab: q?.tab, offer: q?.offer,
+    // ?embed=1: shown inside the phone frame of /prototypes/mobile-menu, so the variant switcher stays hidden.
+    embed: q?.embed === '1',
     aud: q?.audience === 'business' ? 'business' : 'personal',
     size: q?.size, seg: q?.filter, pkg: q?.pkg, sort: q?.sort, q: q?.q,
     status: list(q?.status), line: list(q?.category), product: list(q?.product),

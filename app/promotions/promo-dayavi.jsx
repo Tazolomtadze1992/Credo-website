@@ -5,6 +5,8 @@
 // countdown, addresses by city, how to get the limit, offer terms, then the store / limit actions.
 import { useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { Drawer } from 'vaul';
+import { usePhone } from './promo-filter-sheet';
 import D from './promo-dayavi.json';
 import s from './promotions.module.css';
 import m from './promo-dayavi.module.css';
@@ -137,19 +139,22 @@ export function DayaviModal({ id, onClose }) {
   const offer = D.offers.find(o => o.id === id);
   const p = offer ? partnerOf(offer) : null;
   const online = p && p.ch !== 'offline';
-  return <Dialog.Root open={!!offer} onOpenChange={open => { if (!open) onClose(); }}>
-    <Dialog.Portal>
-      <Dialog.Overlay className={m.overlay} />
-      <Dialog.Content className={m.modal} aria-describedby={undefined}>
+  // Phones get a Vaul bottom sheet (drag down to close); larger screens a centred dialog. Same parts, same API.
+  const K = usePhone() ? Drawer : Dialog;
+  return <K.Root open={!!offer} onOpenChange={open => { if (!open) onClose(); }}>
+    <K.Portal>
+      <K.Overlay className={m.overlay} />
+      <K.Content className={m.modal} aria-describedby={undefined}>
+        {K === Drawer && <span className={m.handle} aria-hidden="true" />}
         {offer && <>
           <div className={m.scroll}>
             <div className={m.modalCover} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
               {!COVER[offer.id] && <><PhotoIcon /><span>აქციის ფოტო</span></>}
-              <Dialog.Close className={m.close} aria-label="დახურვა"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></Dialog.Close>
+              <K.Close className={m.close} aria-label="დახურვა"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></K.Close>
             </div>
             <div className={m.content}>
               <span className={m.merchant}><span className={m.logo} aria-hidden="true">{p.name.slice(0, 1)}</span>{p.name}</span>
-              <Dialog.Title className={m.title}>{offer.title}</Dialog.Title>
+              <K.Title className={m.title}>{offer.title}</K.Title>
               <dl className={m.facts}>
                 <div><dt>განვადება</dt><dd>{D.terms[offer.term] ?? 'სტანდარტული'}</dd></div>
                 <div><dt>ვადა</dt><Deadline offer={offer} /></div>
@@ -168,7 +173,7 @@ export function DayaviModal({ id, onClose }) {
               : <>12 000 ₾-მდე, ნებისმიერი შემოსავლით.</>}</p>
           </div>
         </>}
-      </Dialog.Content>
-    </Dialog.Portal>
-  </Dialog.Root>;
+      </K.Content>
+    </K.Portal>
+  </K.Root>;
 }

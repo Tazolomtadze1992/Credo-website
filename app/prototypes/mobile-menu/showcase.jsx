@@ -1,7 +1,7 @@
 'use client';
 
-// The mobile menu proposals in one phone frame, a live copy of the homepage; the switcher below swaps them.
-// The frame embeds `/?menu=…&embed=1`, which opens the drawer and hides its floating switcher.
+// Mobile prototypes in one phone frame: the two menu proposals (a live copy of the homepage, `/?menu=…&embed=1`)
+// and the და-ყა-ვი offers page (`/promotions?tab=dayavi&embed=1`), whose filters and offers open as Vaul sheets.
 import { useEffect, useRef, useState } from 'react';
 import '../dayavi/picker.css';
 import './mobile-menu.css';
@@ -12,7 +12,9 @@ const PHONE = { width: SCREEN.width + BEZEL * 2, height: SCREEN.height + BEZEL *
 const PROPOSALS = [
   { id: 'slide', tag: 'A', name: 'Slide-in', text: 'სექცია ცალკე ეკრანზე იხსნება' },
   { id: 'dropdown', tag: 'B', name: 'Dropdown', text: 'სექციები ადგილზე იშლება' },
+  { id: 'offers', tag: 'C', name: 'შეთავაზებები', text: 'ფილტრები და აქცია ქვემოდან ამოდის (Vaul), ქვემოთ ჩამოწევით იხურება' },
 ];
+const srcOf = mode => (mode === 'offers' ? '/promotions?tab=dayavi&embed=1' : `/?menu=${mode}&embed=1`);
 
 function StatusBar() {
   return <div className="mm-status" aria-hidden="true">
@@ -33,7 +35,7 @@ function Phone({ mode, scale, version }) {
         <StatusBar />
         <span className="mm-island" aria-hidden="true" />
         {/* Loaded once per reset; later mode switches are posted into the frame so the open drawer keeps its state. */}
-        <iframe key={version} title="მობილური მენიუ" src={`/?menu=${mode}&embed=1`} width={SCREEN.width} height={SCREEN.height - 54} />
+        <iframe key={version} title="მობილური პროტოტიპი" src={srcOf(mode)} width={SCREEN.width} height={SCREEN.height - 54} />
         <span className="mm-home" aria-hidden="true" />
       </div>
     </div>
@@ -64,7 +66,9 @@ export default function MobileMenuShowcase() {
   }, []);
   const choose = id => {
     setMode(id);
-    stageRef.current?.querySelector('iframe')?.contentWindow?.postMessage({ type: 'credo:menu-mode', mode: id }, window.location.origin);
+    // The offers page is a different page, so switching to or from it reloads the frame.
+    if (id === 'offers' || loadedMode === 'offers') { setLoadedMode(id); setVersion(v => v + 1); }
+    else stageRef.current?.querySelector('iframe')?.contentWindow?.postMessage({ type: 'credo:menu-mode', mode: id }, window.location.origin);
     const url = new URL(window.location.href);
     url.searchParams.set('menu', id);
     window.history.replaceState(null, '', url);
@@ -73,7 +77,7 @@ export default function MobileMenuShowcase() {
   const current = PROPOSALS.find(p => p.id === mode);
   return <main className="mm-page">
     <header className="mm-header">
-      <h1>მობილური მენიუ</h1>
+      <h1>{mode === 'offers' ? 'შეთავაზებები მობილურზე' : 'მობილური მენიუ'}</h1>
       <p>{current.tag} · {current.name}: {current.text}</p>
     </header>
     <div ref={stageRef} className="mm-stage">

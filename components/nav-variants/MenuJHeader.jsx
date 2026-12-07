@@ -317,12 +317,15 @@ export function MenuJHeader({ layout = 'bar' }) {
   const [mobileMode, setMobileMode] = useState('slide');
   // `?embed=1` comes from the phone-frame showcase (/prototypes/mobile-menu): menu open, no floating switcher, mode set by postMessage.
   const [embedded, setEmbedded] = useState(false);
+  // Only the menu screens ask for a mode; other framed pages (the offers screen) load with the menu closed.
+  const [openOnLoad, setOpenOnLoad] = useState(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get('menu');
     if (MOBILE_MODES.some(m => m.id === requested)) setMobileMode(requested);
     if (!params.has('embed')) return;
     setEmbedded(true);
+    setOpenOnLoad(params.has('menu'));
     document.documentElement.setAttribute('data-embed', '');
     // The showcase's switcher sits outside the frame and posts the chosen mode in.
     const receive = event => {
@@ -366,7 +369,7 @@ export function MenuJHeader({ layout = 'bar' }) {
   const panel = (id, body) => nav.presented && <NavigationMenu.Content forceMount ref={nav.registerPanel} className="site-nav-content" data-panel={id} data-visible={id === nav.visualValue} data-side={PANEL_IDS.indexOf(id) < visualIndex ? 'start' : 'end'} inert={id !== nav.value ? true : undefined} aria-hidden={id !== nav.value} onInteractOutside={keepOpen}>{body}</NavigationMenu.Content>;
   const trigger = (id, label) => <NavigationMenu.Trigger className="site-nav-link" data-nav-trigger={id}>{label}<Chevron /></NavigationMenu.Trigger>;
 
-  const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={embedded} className="nvj-drawer"
+  const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={openOnLoad} className="nvj-drawer"
       toolbar={!embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
         {MOBILE_MODES.map(m => <button key={m.id} type="button" className="proto-picker-item" data-active={m.id === mobileMode ? '' : undefined} aria-pressed={m.id === mobileMode} onClick={() => chooseMode(m.id)}>{m.label}</button>)}
       </nav>}

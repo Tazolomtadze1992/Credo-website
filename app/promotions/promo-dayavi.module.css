@@ -94,6 +94,9 @@
   .facts dd{margin:0;justify-content:flex-end;text-align:right}
   .actions{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
 }
+/* As a Vaul sheet Vaul runs the slide; keep its timing (500ms, iOS sheet curve) over the dialog's. */
+.modal[data-vaul-drawer],.overlay[data-vaul-overlay]{animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+.handle{position:absolute;top:8px;left:50%;z-index:2;width:40px;height:5px;border-radius:3px;background:#ffffffd9;box-shadow:0 1px 3px #0e152b33;transform:translateX(-50%)}
 @keyframes sheetIn{from{transform:translateY(100%)}}
 @keyframes sheetOut{to{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){
