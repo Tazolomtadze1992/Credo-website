@@ -10,9 +10,9 @@ const SCREEN = { width: 393, height: 852 };
 const BEZEL = 12;
 const PHONE = { width: SCREEN.width + BEZEL * 2, height: SCREEN.height + BEZEL * 2 };
 const PROPOSALS = [
-  { id: 'slide', tag: 'A', name: 'Slide-in', text: 'სექცია ცალკე ეკრანზე იხსნება' },
-  { id: 'dropdown', tag: 'B', name: 'Dropdown', text: 'სექციები ადგილზე იშლება' },
-  { id: 'offers', tag: 'C', name: 'შეთავაზებები', text: 'ფილტრები და აქცია ქვემოდან ამოდის (Vaul), ქვემოთ ჩამოწევით იხურება' },
+  { id: 'slide', tag: 'A', name: 'Slide-in' },
+  { id: 'dropdown', tag: 'B', name: 'Dropdown' },
+  { id: 'offers', tag: 'C', name: 'შეთავაზებები' },
 ];
 const srcOf = mode => (mode === 'offers' ? '/promotions?tab=dayavi&embed=1' : `/?menu=${mode}&embed=1`);
 
@@ -74,11 +74,9 @@ export default function MobileMenuShowcase() {
     window.history.replaceState(null, '', url);
   };
   const reset = () => { setLoadedMode(mode); setVersion(v => v + 1); };
-  const current = PROPOSALS.find(p => p.id === mode);
   return <main className="mm-page">
     <header className="mm-header">
       <h1>{mode === 'offers' ? 'შეთავაზებები მობილურზე' : 'მობილური მენიუ'}</h1>
-      <p>{current.tag} · {current.name}: {current.text}</p>
     </header>
     <div ref={stageRef} className="mm-stage">
       {loadedMode && <Phone mode={loadedMode} scale={scale} version={version} />}
