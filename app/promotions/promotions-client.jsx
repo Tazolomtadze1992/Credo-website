@@ -154,6 +154,13 @@ export default function Promotions({ initial }) {
   const [tab, setTab] = useState(initial.tab === 'dayavi' ? 'dayavi' : 'bank');
   const [offerId, setOfferId] = useState(initial.tab === 'dayavi' ? initial.offer ?? null : null);
   const view = VARIANTS[variant];
+  // Inside the prototype's phone frame there is no real safe area, but the frame draws a home indicator:
+  // give sheets the iPhone's 34px bottom inset so their last line clears it.
+  useEffect(() => {
+    if (!initial.embed) return;
+    document.documentElement.style.setProperty('--safe-bottom', '34px');
+    return () => document.documentElement.style.removeProperty('--safe-bottom');
+  }, [initial.embed]);
   // Phones open the filters as a Vaul bottom sheet instead of the side drawer, and sort moves into it
   // (a lone "პოპულარული" on the count row read like another filter). The Sidebar view keeps its own layout.
   const phone = usePhone();

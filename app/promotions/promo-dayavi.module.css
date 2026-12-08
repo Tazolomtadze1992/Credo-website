@@ -64,7 +64,7 @@
 .caret{flex-shrink:0;color:var(--p-muted);transition:transform 250ms var(--p-ease)}
 .rowPanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 250ms var(--p-ease)}
 .rowPanel[data-open]{grid-template-rows:1fr}
-.rowInner{min-height:0;overflow:hidden;opacity:0;transition:opacity 200ms ease}
+.rowInner{min-height:0;overflow:hidden;opacity:0;transition:opacity 180ms var(--p-ease)}
 .rowPanel[data-open] .rowInner{opacity:1}
 .caret[data-open]{transform:rotate(180deg)}
 .rowBody{padding:0 0 16px;font-size:13px;line-height:1.6;color:#4a4d55}
@@ -95,7 +95,7 @@
   .facts{grid-template-columns:1fr;gap:12px;padding:14px 16px}
   .facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .facts dd{margin:0;justify-content:flex-end;text-align:right}
-  .actions{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+  .actions{padding:12px 16px max(14px, env(safe-area-inset-bottom), var(--safe-bottom, 0px))}
 }
 /* As a Vaul sheet Vaul runs the slide; keep its timing (500ms, iOS sheet curve) over the dialog's. */
 .modal[data-vaul-drawer],.overlay[data-vaul-overlay]{animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
