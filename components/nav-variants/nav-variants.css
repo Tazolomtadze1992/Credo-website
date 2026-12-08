@@ -313,6 +313,9 @@
 @media(min-width:761px){.nvj-drawer .site-mobile-heading{padding:0 34px}}
 /* Phone-frame showcase (?embed=1): plain white page, like the drawer */
 html[data-embed],html[data-embed] body{background:#fff}
+/* A phone shows no scrollbars; hide them in the frame (page and inner scrollers like sheets) while scrolling still works. */
+html[data-embed],html[data-embed] *{scrollbar-width:none}
+html[data-embed]::-webkit-scrollbar,html[data-embed] ::-webkit-scrollbar{display:none}
 /* Drawer open/close (variant headers' MobileMenu).
    The heading (logo + button) sits exactly where the page header's does, so it never animates: the white
    backdrop fades in under it and only the content below moves. Closing reverses it, faster.
