@@ -174,9 +174,10 @@ export function DayaviModal({ id, onClose }) {
             {online
               ? <a className="action" href="#go">გადადი მაღაზიაში</a>
               : <a className="action" href={LIMIT_URL}>მოითხოვე განვადების ლიმიტი</a>}
-            <p className={m.limit}>{online
-              ? <>არ გაქვს ლიმიტი? <a href={LIMIT_URL}>მიიღე 12 000 ₾-მდე</a>, ნებისმიერი შემოსავლით.</>
-              : <>12 000 ₾-მდე, ნებისმიერი შემოსავლით.</>}</p>
+            {/* No limit yet? The second way in is a real button (the site's secondary), not a link in a sentence. */}
+            {online
+              ? <a className="action action-secondary" href={LIMIT_URL}>მიიღე ლიმიტი 12 000 ₾-მდე</a>
+              : <p className={m.limit}>12 000 ₾-მდე, ნებისმიერი შემოსავლით.</p>}
           </div>
         </>}
       </K.Content>
