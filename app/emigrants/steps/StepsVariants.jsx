@@ -15,7 +15,7 @@ export const VARIANTS = [
 
 export const resolveVariant = id => VARIANTS.find(v => v.id === id) || VARIANTS[0];
 
-export default function StepsVariants({ initial, initialBook }) {
+export default function StepsVariants({ initial, initialBook, action }) {
   const [id, setId] = useState(resolveVariant(initial).id);
   const [book, setBook] = useState(resolveBook(initialBook).id);
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function StepsVariants({ initial, initialBook }) {
   const { Scene } = resolveBook(book);
   return <>
     {/* keyed on both choices, so a switch restarts the section at step 1 */}
-    <div className={s.variantBody} key={`${id}-${book}`}><Component Book={Scene} /></div>
+    <div className={s.variantBody} key={`${id}-${book}`}><Component Book={Scene} action={action} /></div>
     <div className={s.switcher}>
       <div className={s.switchGroup} role="radiogroup" aria-label="ნაბიჯების სექციის ვარიანტი">
         <span className={s.switcherLabel}>ნაბიჯები</span>

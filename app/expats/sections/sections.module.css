@@ -28,6 +28,11 @@
 
 
 /* calculators */
+/* The calculator carries its own tokens and resets, so /emigrants can use it outside this page's .root */
+.calc{--ink:#223946;--sub:#71808a;--faint:#a3b1b9;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:cubic-bezier(.19,1,.22,1);--exp-blue:#006393;--exp-coral:#d94828;
+  --shadow-border:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);
+  --shadow-border-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06);color:var(--ink)}
+.calc :is(h2,h3,p,dl,dd){margin:0}
 .calc{padding:12px;border-radius:28px;border:1px solid transparent;background:#fff;box-shadow:var(--shadow-border)}
 .tabs{width:min(100%,520px);margin:0 auto}
 .tabThumb{width:calc((100% - 8px) / 3)}

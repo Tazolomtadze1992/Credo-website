@@ -7,7 +7,7 @@ import s from './steps.module.css';
 
 // C · AccessGrid-style: one wide wireframe stage, short points underneath.
 // The active point is outlined by a stroke that draws itself as the timer.
-export default function Stage({ Book }) {
+export default function Stage({ Book, action }) {
   const STAGES = [Book, FaceScanScene, CardAssemblyScene];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -31,5 +31,6 @@ export default function Stage({ Book }) {
         </button>}
       </li>)}
     </ol>
+    {action && <div className={s.stepsAction}>{action}</div>}
   </div>;
 }

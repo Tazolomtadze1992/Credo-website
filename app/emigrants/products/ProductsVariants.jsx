@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { products } from '../emigrants-data.mjs';
 import s from '../steps/steps.module.css';
+import ProductsServices from '../sections/ProductsServices';
 import ProductIcon from './ProductIcon';
 import p from './products.module.css';
 
@@ -135,7 +136,9 @@ function Lines() {
 
 // Design-review switcher, like the steps one: the choice lives in ?products=…
 // and the dock swaps to these options while the section is on screen.
+// F follows the brief (products by category, services as cards) and opens by default.
 export const VARIANTS = [
+  { id: 'groups', letter: 'F', label: 'ჯგუფები', Component: ProductsServices },
   { id: 'cards', letter: 'A', label: 'ბარათები', Component: Cards },
   { id: 'grid', letter: 'B', label: 'ბადე', Component: Grid },
   { id: 'index', letter: 'C', label: 'სია', Component: Index },
