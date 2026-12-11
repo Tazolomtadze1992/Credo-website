@@ -13,7 +13,8 @@ export const VARIANTS = [
   { id: 'stage', letter: 'C', label: 'სცენა', Component: Stage },
 ];
 
-export const resolveVariant = id => VARIANTS.find(v => v.id === id) || VARIANTS[0];
+// სცენა (stage) is the default; ?steps=live still opens the first draft.
+export const resolveVariant = id => VARIANTS.find(v => v.id === id) || VARIANTS.find(v => v.id === 'stage');
 
 export default function StepsVariants({ initial, initialBook, action }) {
   const [id, setId] = useState(resolveVariant(initial).id);
