@@ -198,6 +198,12 @@
   "zoommer": {
    "name": "Paradisi.ge",
    "ch": "both",
+   "term": "m10",
+   "cat": "cloth",
+   "subcat": null,
+   "color": "#111111",
+   "desc": "ბრენდული ტანსაცმელი, ფეხსაცმელი და აქსესუარები — EA7, Nike, Diesel და სხვა. იყიდე ონლაინ ან თბილისისა და ბათუმის მაღაზიებში.",
+   "url": "https://paradisi.ge",
    "branches": [
     {
      "city": "tbilisi",
@@ -216,16 +222,33 @@
   "eege": {
    "name": "ee.ge",
    "ch": "online",
+   "term": "m12",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "color": "#e2231a",
+   "desc": "ელექტრონიკა და საყოფაცხოვრებო ტექნიკა ონლაინ, მიწოდებით მთელ საქართველოში.",
+   "url": "https://ee.ge",
    "branches": []
   },
   "alta": {
    "name": "Alta",
    "ch": "online",
+   "term": "m10",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "color": "#d6001c",
+   "desc": "ტელევიზორები, კომპიუტერები და საყოფაცხოვრებო ტექნიკა ერთ ონლაინ მაღაზიაში.",
+   "url": "https://alta.ge",
    "branches": []
   },
   "iplus": {
    "name": "iPlus",
    "ch": "offline",
+   "term": "m4",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "color": "#1d1d1f",
+   "desc": "Apple-ის მოწყობილობები და აქსესუარები თბილისისა და ბათუმის მაღაზიებში.",
    "branches": [
     {
      "city": "tbilisi",
@@ -240,6 +263,11 @@
   "ispace": {
    "name": "iSpace",
    "ch": "offline",
+   "term": "m8",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "color": "#1d1d1f",
+   "desc": "Apple-ის ავტორიზებული გადამყიდველი: iPhone, Mac, iPad და აქსესუარები.",
    "branches": [
     {
      "city": "tbilisi",
@@ -258,6 +286,11 @@
   "senses": {
    "name": "Senses",
    "ch": "offline",
+   "term": "m6",
+   "cat": "beauty",
+   "subcat": "beauty_care",
+   "color": "#8a5a7a",
+   "desc": "თმისა და სახის მოვლის ტექნიკა, პარფიუმერია და კოსმეტიკა.",
    "branches": [
     {
      "city": "tbilisi",
@@ -268,6 +301,11 @@
   "amboli": {
    "name": "Amboli",
    "ch": "offline",
+   "term": "m10",
+   "cat": "home",
+   "subcat": "home_furn",
+   "color": "#7a4b2a",
+   "desc": "ავეჯი სახლისა და ოფისისთვის, საწოლები და მატრასები.",
    "branches": [
     {
      "city": "tbilisi",
@@ -290,6 +328,11 @@
   "itechnics": {
    "name": "iTechnics",
    "ch": "offline",
+   "term": "m6",
+   "cat": "tech",
+   "subcat": "tech_small",
+   "color": "#0b5cad",
+   "desc": "მცირე საყოფაცხოვრებო ტექნიკა, გაჯეტები და აქსესუარები.",
    "branches": [
     {
      "city": "tbilisi",
@@ -304,6 +347,11 @@
   "gorgia": {
    "name": "Gorgia",
    "ch": "offline",
+   "term": "m12",
+   "cat": "build",
+   "subcat": "build_mat",
+   "color": "#f39200",
+   "desc": "ყველაფერი რემონტისა და სახლისთვის: სამშენებლო მასალები, ხელსაწყოები, სამზარეულო და ბაღი.",
    "branches": [
     {
      "city": "tbilisi",
@@ -346,11 +394,22 @@
   "technoboom": {
    "name": "Technoboom",
    "ch": "online",
+   "term": "m4",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "color": "#e4002b",
+   "desc": "ტექნიკა და ელექტრონიკა ონლაინ, სწრაფი მიწოდებით.",
+   "url": "https://technoboom.ge",
    "branches": []
   },
   "citrus": {
    "name": "Citrus",
    "ch": "offline",
+   "term": "m6",
+   "cat": "tech",
+   "subcat": "tech_phone",
+   "color": "#f28c00",
+   "desc": "სმარტფონები, გაჯეტები და აქსესუარები.",
    "branches": [
     {
      "city": "tbilisi",
@@ -373,16 +432,33 @@
   "veli": {
    "name": "Veli",
    "ch": "online",
+   "term": "m12",
+   "cat": "tech",
+   "subcat": "tech_pc",
+   "color": "#5b2d90",
+   "desc": "ელექტრონიკა, სახლის ნივთები და სათამაშოები ერთ ონლაინ მაღაზიაში.",
+   "url": "https://veli.store",
    "branches": []
   },
   "extra": {
    "name": "Extra",
    "ch": "online",
+   "term": "m8",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "color": "#ff5a00",
+   "desc": "ონლაინ მარკეტპლეისი ათასობით პროდუქტით — ტექნიკიდან სახლის ნივთებამდე.",
+   "url": "https://extra.ge",
    "branches": []
   },
   "teget": {
    "name": "Teget Motors",
    "ch": "offline",
+   "term": "m8",
+   "cat": "auto",
+   "subcat": "auto_parts",
+   "color": "#00334e",
+   "desc": "ავტომობილები, სათადარიგო ნაწილები და სერვისი.",
    "branches": [
     {
      "city": "tbilisi",
@@ -393,6 +469,11 @@
   "megatechnica": {
    "name": "Megatechnica",
    "ch": "offline",
+   "term": "m4",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "color": "#c8102e",
+   "desc": "საყოფაცხოვრებო ტექნიკა და ელექტრონიკა რეგიონების მაღაზიებში.",
    "branches": [
     {
      "city": "partskhanakanevi",
@@ -419,6 +500,12 @@
   "beko": {
    "name": "Beko",
    "ch": "both",
+   "term": "m10",
+   "cat": "tech",
+   "subcat": "tech_big",
+   "color": "#0072ce",
+   "desc": "მაცივრები, სარეცხი და ჭურჭლის სარეცხი მანქანები — ონლაინ და ბრენდის მაღაზიებში.",
+   "url": "https://beko.ge",
    "branches": [
     {
      "city": "tbilisi",

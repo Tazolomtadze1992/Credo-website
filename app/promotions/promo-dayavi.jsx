@@ -10,10 +10,14 @@ import { usePhone } from './promo-filter-sheet';
 import D from './promo-dayavi.json';
 import s from './promotions.module.css';
 import m from './promo-dayavi.module.css';
+import { CardFoot, Channel, Keepz, MONTH, StatusPill, TermPill, U, WHERE, countdown, timing, useNow } from './promo-card';
+import c from './promo-card.module.css';
+
+// Moved to promo-card (shared by all three cards); re-exported for the modules that import them from here.
+export { Keepz, MONTH, U, countdown, endOf } from './promo-card';
 
 // Stand-in photos (Unsplash, hotlinked) until marketing sends each partner's campaign image.
-const U = id => `https://images.unsplash.com/photo-${id}?w=1200&q=70&auto=format&fit=crop`;
-const COVER = {
+export const COVER = {
   o1: '/promotions/dayavi-o1.jpg',
   o2: U('1626806787461-102c1bfaaea1'),  // washing machine
   o3: U('1592890288564-76628a30a657'),  // smartphone
@@ -29,54 +33,29 @@ const COVER = {
   o13: U('1555041469-a586c61ea9bc'),    // sofa
   o14: U('1578844251758-2f71da64c96f'), // tyres
 };
-const MI = { იან: 1, თებ: 2, მარ: 3, აპრ: 4, მაი: 5, ივნ: 6, ივლ: 7, აგვ: 8, სექ: 9, ოქტ: 10, ნოე: 11, დეკ: 12 };
-const MONTH = { იან: 'იანვრამდე', თებ: 'თებერვლამდე', მარ: 'მარტამდე', აპრ: 'აპრილამდე', მაი: 'მაისამდე', ივნ: 'ივნისამდე', ივლ: 'ივლისამდე', აგვ: 'აგვისტომდე', სექ: 'სექტემბრამდე', ოქტ: 'ოქტომბრამდე', ნოე: 'ნოემბრამდე', დეკ: 'დეკემბრამდე' };
-const pad = n => String(n).padStart(2, '0');
-
-// "14 იან" ends at the close of the next 14 January.
-export function endOf(d, now) {
-  const [n, mon] = (d ?? '').split(' ');
-  if (!MI[mon]) return null;
-  let end = new Date(now.getFullYear(), MI[mon] - 1, parseInt(n, 10) || 1, 23, 59, 59);
-  if (end < now && end.getMonth() < now.getMonth()) end = new Date(now.getFullYear() + 1, MI[mon] - 1, parseInt(n, 10) || 1, 23, 59, 59);
-  return end;
-}
-export function countdown(o, now) {
-  const end = endOf(o.end, now);
-  const sec = end ? Math.floor((end - now) / 1000) : 0;
-  return sec > 0 ? { d: Math.floor(sec / 86400), h: Math.floor(sec % 86400 / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 } : null;
-}
-const termLabel = t => (D.terms[t] ? `და-ყა-ვი ${D.terms[t]}` : 'სტანდარტული განვადება');
 export const partnerOf = o => D.partners[o.partner] ?? { name: '', ch: 'offline', branches: [] };
 
-function Keepz() {
-  return <span className={m.keepz}><svg width="15" height="15" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="2.7" r="1.6" fill="#6A5CF5" /><circle cx="2" cy="9.3" r="1.6" fill="#6A5CF5" /><circle cx="6.3" cy="6" r="1.5" fill="#6A5CF5" /><circle cx="10" cy="2.7" r="1.5" fill="#3DBE8B" /><circle cx="10" cy="9.3" r="1.5" fill="#F2C230" /></svg>keepz</span>;
-}
-const PhotoIcon = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="8.5" cy="9.5" r="1.6" /><path d="M21 16l-5-5-6 6" /></svg>;
+export const PhotoIcon = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="8.5" cy="9.5" r="1.6" /><path d="M21 16l-5-5-6 6" /></svg>;
 const Caret = ({ open }) => <svg className={m.caret} data-open={open || undefined} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
+// After the agency's card: photo with the status (top) and Keepz + term (bottom) on it; merchant and channel,
+// the title, then the time left and ვრცლად.
 export function DayaviGrid({ offers, onOpen }) {
-  const [now, setNow] = useState(null);
-  useEffect(() => setNow(new Date()), []);
+  const now = useNow();
   return <ul className={s.grid}>
     {offers.map(o => {
-      const p = partnerOf(o), cd = now && o.status !== 'done' ? countdown(o, now) : null;
-      const soon = cd && cd.d < 14;
+      const p = partnerOf(o), t = timing(o, now);
       return <li key={o.id}>
-        <button type="button" className={m.card} data-done={o.status === 'done' || undefined} onClick={() => onOpen(o.id)} aria-haspopup="dialog">
-          <span className={m.cover} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})` } : undefined}>{!COVER[o.id] && <PhotoIcon />}</span>
-          <span className={m.cardBody}>
-            <span className={m.partner}>{p.name}</span>
-            <span className={s.cardTitle}>{o.title}</span>
-            <span className={m.cardMeta}>
-              <span className={m.term} data-term={o.term}>{termLabel(o.term)}</span>
-              {p.ch !== 'online' && <Keepz />}
-            </span>
-            <span className={m.cardEnd}>
-              {o.status === 'done' ? <span className={s.badge} data-tone="done">დასრულდა</span>
-                : soon ? <span className={s.badge} data-tone="soon">{cd.d === 0 ? 'სრულდება დღეს' : `დარჩა ${cd.d} დღე`}</span>
-                : <span>{o.end.split(' ')[0]} {MONTH[o.end.split(' ')[1]]}</span>}
-            </span>
+        <button type="button" className={m.card} data-done={t.state === 'done' || undefined} onClick={() => onOpen(o.id)} aria-haspopup="dialog">
+          <span className={`${m.cover} ${c.cover}`} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})` } : undefined}>
+            {!COVER[o.id] && <PhotoIcon />}
+            <StatusPill state={t.state} />
+            <TermPill term={o.term} keepz={p.ch !== 'online'} at="bottom" />
+          </span>
+          <span className={`${m.cardBody} ${c.body}`}>
+            <span className={c.meta}><span>{p.name}</span><Channel ch={p.ch} /></span>
+            <span className={`${s.cardTitle} ${c.title}`}>{o.title}</span>
+            <CardFoot offer={o} t={t} />
           </span>
         </button>
       </li>;
@@ -100,10 +79,9 @@ function Deadline({ offer }) {
   return <dd>{day} {MONTH[mon]}<small>დარჩა {cd.d} დღე</small></dd>;
 }
 
-const WHERE = { online: 'ონლაინ', offline: 'მაღაზიებში', both: 'ონლაინ და მაღაზიებში' };
 
-function Row({ label, summary, children }) {
-  const [open, setOpen] = useState(false);
+export function Row({ label, summary, defaultOpen = false, children }) {
+  const [open, setOpen] = useState(defaultOpen);
   return <div className={m.row}>
     <button type="button" className={m.rowHead} aria-expanded={open} onClick={() => setOpen(!open)}>
       <span className={m.rowLabel}>{label}{summary && <small>{summary}</small>}</span><Caret open={open} />
@@ -132,7 +110,7 @@ function Terms() {
   </Row>;
 }
 
-const LIMIT_URL = 'https://lending.credo.ge/loans/loan-limits';
+export const LIMIT_URL = 'https://lending.credo.ge/loans/loan-limits';
 
 // Reads top to bottom as: what (cover, merchant, title), the deal at a glance (term, deadline, where),
 // details on demand (addresses, terms), then the action. The limit pitch is one line under the button.

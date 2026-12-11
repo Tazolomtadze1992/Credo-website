@@ -47,7 +47,7 @@ function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }
       <div role={group.kind === 'radio' ? 'radiogroup' : 'group'} aria-label={group.label} className={styles.optionList}>
         {group.options.map(o => <div key={o.v}>
           <Row type={group.kind === 'radio' ? 'radio' : 'checkbox'} name={contentId} option={o} checked={isOn(value, o.v)} onChange={() => onPick(group, o.v)} renderIcon={renderIcon} />
-          {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} style={{ display: 'flex', flexDirection: 'column', gap: 2, margin: '0 0 6px 9px', paddingLeft: 21, borderLeft: '1px solid #e5edf0' }}>
+          {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} style={{ display: 'flex', flexDirection: 'column', gap: 2, margin: '0 0 6px 9px', paddingLeft: 21, borderLeft: '1px solid #ebebeb' }}>
             {o.kids.map(k => <Row key={k.v} type="checkbox" option={k} checked={draft[group.kidsId ?? 'product'].includes(k.v)} onChange={() => onPick({ id: group.kidsId ?? 'product', kind: 'check' }, k.v)} renderIcon={renderIcon} />)}
           </div>}
         </div>)}

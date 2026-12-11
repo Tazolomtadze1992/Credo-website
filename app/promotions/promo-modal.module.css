@@ -1,0 +1,82 @@
+/* The shared offer / partner modal (promo-modal.jsx). Frame, cover, rows and buttons come from promo-dayavi.module.css;
+   the doubled classes below outweigh those base rules without touching the first modal.
+   Type: 21 title · 15 content · 13 notes (buttons keep the site's 16). One blue-grey family: ink, body, muted.
+   Space: 8–12 inside a group, 24 between groups (the 15/1.6 body line); on phones one 20px edge for
+   the content, the cover pills, the close button and the buttons. */
+/* No bottom padding: the footer's top border closes the last row, 16px under its text like the line between rows */
+.body.body{--p-body:#3e5663;padding-top:24px;padding-bottom:0}
+
+/* Pills on the cover, bottom right as on the cards (the close button holds the top right).
+   Both sit on the content's own edge (28px, 20px on phones), so the close button, the pills and the buttons
+   share one right edge. */
+.coverPills{position:absolute;right:28px;bottom:20px;left:28px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.coverPills>*{position:static}
+.close.close{top:20px;right:28px}
+/* 44px to tap, the 36px circle to see */
+.close.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}
+
+/* Head: who on the left, where on the right, as on the card */
+.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.channel{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;color:var(--p-muted);white-space:nowrap}
+.channel svg{flex-shrink:0}
+/* Who: the store's logo on the soft fill with a hairline (as in the first modal), and its name */
+.who{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;font-weight:600;line-height:1.4}
+.avatar{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--p-line);border-radius:50%;background:var(--p-soft);font-size:13px;font-weight:600;color:var(--p-muted)}
+/* multiply drops the white box some logo files carry */
+.avatar img{max-width:80%;max-height:50%;object-fit:contain;mix-blend-mode:multiply}
+.title,.name{margin:0;font-size:21px;line-height:1.3;font-weight:700}
+.title{margin-top:24px}
+.head .name{flex:1;min-width:0}
+.text{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--p-body)}
+
+/* Until when: one line under the title. Quiet while there is time, coral at 600 when it is close;
+   steady digits so the last day's live count does not shift the line. */
+.until{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--p-ink);font-variant-numeric:tabular-nums}
+.until svg{flex-shrink:0;color:var(--p-muted)}
+.until small{font-size:inherit;color:var(--p-muted)}
+.until[data-tone=soon],.until[data-tone=soon] small,.until[data-tone=soon] svg{color:#b8452f;font-weight:600}
+.until[data-tone=done]{color:var(--p-muted)}
+.until+.text{margin-top:12px}
+
+/* Folding rows (addresses, terms) under a hairline, as in the first modal; notes at 13 in the body grey */
+.rows{margin-top:24px;border-top:1px solid var(--p-line)}
+.rows small{font-size:13px}
+/* The focus ring sits inside the row, so the scroll edge under the last row can't clip it: the row reaches 8px into
+   the side padding (text stays on the content edge) and the ring is drawn 3px inside that. */
+.rows>div>button{margin-inline:-8px;padding-inline:8px;width:calc(100% + 16px)}
+.rows>div>button:focus-visible{outline:3px solid var(--p-blue);outline-offset:-3px;border-radius:12px}
+.rows :is(ul,ol,p){color:var(--p-body)}
+.points{margin:0;padding-left:18px}
+.points li+li{margin-top:8px}
+
+/* Offers in this store: a title, then link rows like the folding ones */
+.section{margin-top:24px}
+.sectionTitle{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700}
+.sectionTitle small{font-size:13px;font-weight:400;color:var(--p-muted)}
+.links{margin:0 0 8px;padding:0;list-style:none}
+.links li{border-top:1px solid var(--p-line)}
+.links button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.links button>span{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:15px;font-weight:600;line-height:1.4;transition:color 150ms ease}
+.links small{font-size:13px;font-weight:400;color:var(--p-muted)}
+.links svg{flex-shrink:0;color:var(--p-muted)}
+@media(hover:hover) and (pointer:fine){.links button:hover>span{color:var(--p-blue)}}
+.links button:focus-visible{outline:3px solid var(--p-blue);outline-offset:2px;border-radius:8px}
+
+/* Footer: the store link stays the site's 56px primary; the limit steps down to 48px / 15px, 8px apart */
+.footer.footer{gap:8px}
+.footer :global(.action-secondary){min-height:48px;padding-block:0;font-size:15px}
+/* From 600px the two buttons share one row, the store first; equal height and width, colour sets the order.
+   The limit label stays 15px so it fits half the row on one line. Phones keep them stacked: the labels
+   would wrap at half of 335px. */
+@media(min-width:600px){
+  .footer[data-pair]{flex-direction:row}
+  .footer[data-pair]>*{flex:1 1 0;min-width:0;padding-inline:16px;white-space:nowrap}
+  .footer[data-pair] :global(.action-secondary){min-height:56px}
+}
+
+@media(max-width:599px){
+  .body.body{padding:20px 20px 0}
+  .footer.footer{padding-inline:20px}
+  .coverPills{right:20px;bottom:20px;left:20px}
+  .close.close{top:20px;right:20px}
+}

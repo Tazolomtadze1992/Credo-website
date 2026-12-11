@@ -1,8 +1,10 @@
 /* და-ყა-ვი offers: cover cards and the offer modal. Colours come from the offers page tokens (promotions.module.css .root). */
 
 /* Card */
-.card{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid var(--p-line);border-radius:16px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color 200ms ease,box-shadow 300ms var(--p-ease),transform 150ms cubic-bezier(.25,.46,.45,.94)}
-.card:hover{border-color:#cfdce2;box-shadow:0 12px 32px -16px #19374633}
+/* Raised by a shadow ring, not a stroke. No border, so the photo runs to the ring with no white sliver;
+   the transparent outline is what forced-colors mode draws instead. */
+.card{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0;border:0;outline:1px solid transparent;outline-offset:-1px;border-radius:16px;background:#fff;box-shadow:var(--p-shadow);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:box-shadow 150ms ease-out,transform 150ms cubic-bezier(.25,.46,.45,.94)}
+@media(hover:hover) and (pointer:fine){.card:hover{box-shadow:var(--p-shadow-hover),0 12px 32px -16px #19374633}}
 .card:active{transform:scale(.99)}
 .card:focus-visible{outline:3px solid var(--p-blue);outline-offset:3px}
 .cover{flex-shrink:0;aspect-ratio:16/10;display:grid;place-items:center;background:var(--p-soft) center/cover no-repeat;color:var(--p-muted)}
@@ -22,7 +24,7 @@
 
 /* Modal */
 /* The modal renders in a portal outside .root, so it carries the page tokens itself. */
-.modal{--p-ink:#193746;--p-muted:#5d717c;--p-line:#e5edf0;--p-soft:#f4f8f9;--p-blue:var(--blue,#1e6e91);--p-ease:cubic-bezier(.32,.72,0,1);--t-small:12.5px}
+.modal{--p-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);--p-shadow-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06);--p-ink:#193746;--p-muted:#5d717c;--p-line:#ebebeb;--p-soft:#f4f8f9;--p-blue:var(--blue,#1e6e91);--p-ease:cubic-bezier(.32,.72,0,1);--t-small:12.5px}
 .overlay{position:fixed;inset:0;z-index:2147483000;background:#0e152b73}
 .modal{position:fixed;z-index:2147483001;left:50%;top:50%;width:min(580px,calc(100vw - 32px));max-height:min(860px,calc(100dvh - 48px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff;color:var(--p-ink);box-shadow:0 24px 60px #0e152b4d;transform:translate(-50%,-50%);outline:none}
 .overlay[data-state=open]{animation:fadeIn 200ms ease-out}

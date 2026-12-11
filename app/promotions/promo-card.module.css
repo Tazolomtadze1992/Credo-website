@@ -1,0 +1,34 @@
+/* Shared by the banking, partner and და-ყა-ვი cards (base card: promo-dayavi.module.css .card / .cover / .cardBody). */
+
+/* The card's tokens, for pages that show these cards outside /promotions (its .root sets the same ones). */
+.tokens{--p-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);--p-shadow-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06);--p-ink:#193746;--p-muted:#5d717c;--p-line:#ebebeb;--p-soft:#f4f8f9;--p-hover:#eaf1f4;--p-blue:var(--blue,#1e6e91);--p-ease:cubic-bezier(.32,.72,0,1);--t-title:clamp(28px,3vw,34px);--t-card:15px;--t-body:14px;--t-small:12.5px}
+
+.cover{position:relative}
+
+/* Pills on the cover: white, one line, top right (status, or a partner's term) or bottom right (an offer's term). */
+.pill{position:absolute;right:12px;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 1px 3px #0e152b1f;font-size:12px;font-weight:600;color:var(--p-ink);white-space:nowrap}
+.pill[data-at=top]{top:12px}
+.pill[data-at=bottom]{bottom:12px}
+.pill>span:first-child{height:auto;padding:0;border:0;background:none}
+.sep{width:1px;height:14px;background:var(--p-line)}
+.pill[data-tone=soon],.pill[data-tone=today]{color:#b8452f}
+.pill[data-tone=done]{color:var(--p-muted)}
+
+/* Body: a small meta row (merchant · channel, or the product), the title, then the footer */
+.body{gap:8px}
+/* Offer titles: two lines at most, and always two lines tall, so every footer in a row lines up.
+   The 16px margin plus the 8px gap keeps at least 24px above the footer's hairline. */
+.title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.8em;margin-bottom:16px;transition:color 200ms ease}
+@media(hover:hover) and (pointer:fine){:is(a,button):hover .title{color:var(--p-blue)}}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;font-size:var(--t-small);color:var(--p-muted)}
+.meta>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.channel{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;font-size:var(--t-small);line-height:1.4;color:var(--p-muted);white-space:nowrap}
+.channel svg,.tag svg{flex-shrink:0}
+.tag{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.tag>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--p-line)}
+.time{display:inline-flex;align-items:center;gap:6px;min-width:0;color:var(--p-ink);white-space:nowrap}
+.time svg{flex-shrink:0;color:var(--p-muted)}
+.time[data-urgent]{color:#b8452f;font-weight:600}
+.time[data-urgent] svg{color:currentColor}

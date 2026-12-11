@@ -1,0 +1,40 @@
+/* პარტნიორი მაღაზიები: what the partner card and panel add to the და-ყა-ვი card and modal (promo-dayavi.module.css). */
+
+/* Cover: the logo centred on a soft field; the Keepz + term pill sits top right. */
+/* Neutral grey, the agency's #EDEDED: the page's blue-tinted soft surface tints the logos */
+.cover{background:#ededed}
+/* multiply drops the white box some logo files carry */
+.logoImg{max-width:58%;max-height:34%;object-fit:contain;mix-blend-mode:multiply}
+.wordmark{font-size:26px;font-weight:800;letter-spacing:-.03em}
+
+/* Name left, channel right */
+.body{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.body>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Panel */
+.modalCover{height:220px;background:#ededed}
+.modalCover .logoImg{max-width:46%;max-height:30%}
+.modalCover .wordmark{font-size:34px}
+.name{margin:0;font-size:21px;line-height:1.3;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.desc{margin:14px 0 0;font-size:14px;line-height:1.6;color:#4a4d55}
+.channelLine{margin:12px 0 0;white-space:normal}
+
+.section{margin-top:22px}
+.sectionTitle{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:15px;font-weight:700}
+.sectionTitle small{font-size:12.5px;font-weight:500;color:var(--p-muted)}
+/* Cities as folding rows on one soft panel */
+.cities{padding:0 16px;border-radius:16px;background:var(--p-soft)}
+
+.offers{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.offers button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 16px;border:1px solid transparent;border-radius:14px;background:#fff;box-shadow:var(--p-shadow);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:box-shadow 150ms ease-out,background-color 150ms ease,transform 150ms ease}
+.offers button>span{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px;font-weight:600;line-height:1.4}
+.offers small{font-size:12.5px;font-weight:400;color:var(--p-muted)}
+.offers svg{flex-shrink:0;color:var(--p-muted)}
+@media(hover:hover) and (pointer:fine){.offers button:hover{box-shadow:var(--p-shadow-hover);background:var(--p-soft)}}
+.offers button:active{transform:scale(.99)}
+.offers button:focus-visible{outline:3px solid var(--p-blue);outline-offset:2px}
+
+@media(max-width:599px){
+  .modalCover{height:180px}
+}

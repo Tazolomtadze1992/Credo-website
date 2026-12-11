@@ -10,10 +10,11 @@ const list = value => (typeof value === 'string' && value ? value.split(',') : u
 // The filters live in the URL (credobank.ge/promotions/bank?…), so a filtered list can be shared.
 export default async function Page({ searchParams }) {
   const q = await searchParams;
-  // ?v=1 Drawer · 2 Sidebar · 3 Chips (the filter presentations to compare); ?layout=grid shows the ბადე layout.
+  // ?v=1 Drawer · 2 Sidebar · 3 Chips (the filter presentations to compare); ?layout=grid shows the ბადე layout;
+  // ?modal=old shows the first offer / partner modals instead of the shared one.
   const v = Number.parseInt(q?.v, 10);
   return <Promotions initial={{
-    v: v >= 1 && v <= 3 ? v - 1 : 0, layout: q?.layout, tab: q?.tab, offer: q?.offer,
+    v: v >= 1 && v <= 3 ? v - 1 : 0, layout: q?.layout, modal: q?.modal, tab: q?.tab, offer: q?.offer, partner: q?.partner,
     // ?embed=1: shown inside the phone frame of /prototypes/mobile-menu, so the variant switcher stays hidden.
     embed: q?.embed === '1',
     aud: q?.audience === 'business' ? 'business' : 'personal',

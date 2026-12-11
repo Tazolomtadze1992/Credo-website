@@ -5,25 +5,25 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import HeaderSwitch from '../../components/nav-variants/HeaderSwitch';
 import { normaliseSearch } from '../../data/site-search.mjs';
-import J from '../../components/nav-variants/menu-j.json';
 import D from './promo-bank.json';
+import { BankOfferCard, Icon, L, LINE_ICON, P } from './bank-offer-card';
 import PromoFilterDrawer from './promo-filter-drawer';
 import PromoFilterSheet, { usePhone } from './promo-filter-sheet';
 import PromoSidebar, { PanelIcon } from './promo-sidebar';
 import PromoGrid from './promo-grid';
 import { DayaviGrid, DayaviModal } from './promo-dayavi';
+import { timing, useNow } from './promo-card';
 import { pickDayavi, useDayaviFilters } from './promo-dayavi-filters';
+import { PartnerGrid, PartnerModal } from './promo-partners';
+import { OfferSheet, PartnerSheet } from './promo-modal';
+import { PARTNER_SORTS, pickPartner, usePartnerFilters } from './promo-partners-filters';
 import s from './promotions.module.css';
 import '../prototypes/dayavi/picker.css';
 
-const L = Object.fromEntries(D.lines.map(([k, v]) => [k, v]));
-const P = Object.fromEntries(D.products.map(([k, , v]) => [k, v]));
 const S = Object.fromEntries(D.status);
-// [id, label]: საბანკო and და-ყა-ვი switch in place; პარტნიორები is not designed yet.
+// [id, label]: all three switch in place.
 const TABS = [['bank', 'საბანკო'], ['partners', 'პარტნიორები'], ['dayavi', 'და-ყა-ვის აქციები']];
 
-// Product-line icon for the card's chip (one ink, one surface; campaign images can take this slot later).
-const LINE_ICON = { l0: 'coins', l1: 'percent', l2: 'card', l3: 'piggy', l4: 'globe', l5: 'shield', l6: 'swap', l7: 'wallet', l8: 'phone' };
 
 // ვისთვის — all · emigrants · expats. პაკეტები is the offer's own tag, not the product's.
 const WHO = [['all', 'ყველა'], ['emigrants', 'ემიგრანტები'], ['expats', 'ექსპატები']];
@@ -98,10 +98,6 @@ function StickyBar({ view, children }) {
   </>;
 }
 
-function Icon({ name, size = 18 }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: J.icons[name] }} />;
-}
-
 // The prototype picker from და-ყა-ვი (floating pill, sliding highlight).
 // Keys: 1–3 pick the filters, ← → step through them.
 function VariantPicker({ groups }) {
@@ -150,9 +146,12 @@ function VariantPicker({ groups }) {
 export default function Promotions({ initial }) {
   const [variant, setVariant] = useState(initial.v ?? 0);
   const [layout, setLayout] = useState(initial.layout === 'grid' ? 1 : 0);
-  // და-ყა-ვი offers open in a modal; banking offers go to their lending page.
-  const [tab, setTab] = useState(initial.tab === 'dayavi' ? 'dayavi' : 'bank');
+  // Before / after for the offer and partner modals: 0 the first two (?modal=old), 1 the shared one.
+  const [modalV, setModalV] = useState(initial.modal === 'old' ? 0 : 1);
+  // და-ყა-ვი offers and partners open in a modal; banking offers go to their lending page.
+  const [tab, setTab] = useState(initial.tab === 'dayavi' || initial.tab === 'partners' ? initial.tab : 'bank');
   const [offerId, setOfferId] = useState(initial.tab === 'dayavi' ? initial.offer ?? null : null);
+  const [partnerId, setPartnerId] = useState(initial.tab === 'partners' ? initial.partner ?? null : null);
   const view = VARIANTS[variant];
   // Inside the prototype's phone frame there is no real safe area, but the frame draws a home indicator:
   // give sheets the iPhone's 34px bottom inset so their last line clears it.
@@ -169,16 +168,20 @@ export default function Promotions({ initial }) {
   const aud = initial.aud;
   const biz = aud === 'business';
   // The URL's filters belong to the tab it was shared from.
-  const bi = initial.tab === 'dayavi' ? {} : initial;
+  const bi = initial.tab === 'dayavi' || initial.tab === 'partners' ? {} : initial;
   const [f, setF] = useState(() => ({
     seg: pickOf(WHO, bi.seg), pkg: pickOf(PKG, bi.pkg), size: biz ? pickOf(SIZE, bi.size) : 'all',
     status: bi.status?.filter(v => S[v]) ?? BASE.status, line: (bi.line ?? []).filter(v => L[v]), product: (bi.product ?? []).filter(v => P[v]),
   }));
-  const [sort, setSort] = useState(SORTS.some(([v]) => v === initial.sort) ? initial.sort : 'popular');
+  const [sort, setSort] = useState([...SORTS, ...PARTNER_SORTS].some(([v]) => v === initial.sort) ? initial.sort : 'popular');
+  // Partners sort by their own keys (no end dates); a key the tab doesn't know reads as პოპულარული.
+  const sorts = tab === 'partners' ? PARTNER_SORTS : SORTS;
+  const tabSort = sorts.some(([v]) => v === sort) ? sort : 'popular';
   const [query, setQuery] = useState(initial.q ?? '');
   // Sidebar only: the rail can be hidden so the offers take the full width.
   const [railOpen, setRailOpen] = useState(true);
   const today = useMemo(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }, []);
+  const now = useNow();
 
   const needle = normaliseSearch(query);
   const run = st => OFFERS.filter(o => matches(o, st, aud, needle));
@@ -188,6 +191,8 @@ export default function Promotions({ initial }) {
   const clearAll = () => { setF(BASE); setQuery(''); if (sortInSheet) setSort('popular'); };
   const dv = useDayaviFilters(initial, needle, normaliseSearch, sort);
   const clearDayavi = () => { dv.clear(); setQuery(''); if (sortInSheet) setSort('popular'); };
+  const pv = usePartnerFilters(initial, needle, normaliseSearch, tabSort);
+  const clearPartners = () => { pv.clear(); setQuery(''); if (sortInSheet) setSort('popular'); };
 
   let results = run(f);
   if (sort === 'ending') results = [...results].sort((a, b) => endKey(a) - endKey(b));
@@ -229,22 +234,26 @@ export default function Promotions({ initial }) {
   ];
   // The chip rows already show the category and product.
   // In the sheet, a non-default order is shown and removed like a filter, so the order is never a hidden state.
-  const sortChip = sortInSheet && sort !== 'popular' ? [{ key: 'sort', label: SORTS.find(([v]) => v === sort)[1], remove: () => setSort('popular') }] : [];
+  const sortChip = sortInSheet && tabSort !== 'popular' ? [{ key: 'sort', label: sorts.find(([v]) => v === tabSort)[1], remove: () => setSort('popular') }] : [];
   const bankChips = [...applied, ...sortChip];
   const dayaviChips = [...dv.applied, ...sortChip];
-  const sortProps = { sort, sorts: SORTS, onSort: setSort };
+  const partnerChips = [...pv.applied, ...sortChip];
+  const sortProps = { sort: tabSort, sorts, onSort: setSort };
 
   // Keep the address bar in step with the filters and the variant, so either can be shared.
-  const dvKey = JSON.stringify(dv.params);
+  const dvKey = JSON.stringify(dv.params), pvKey = JSON.stringify(pv.params);
   const qs = useMemo(() => {
     const p = new URLSearchParams();
     p.set('v', variant + 1);
     if (initial.embed) p.set('embed', '1');
-    if (tab === 'dayavi') p.set('tab', 'dayavi');
+    if (tab !== 'bank') p.set('tab', tab);
     if (tab === 'dayavi' && offerId) p.set('offer', offerId);
+    if (tab === 'partners' && partnerId) p.set('partner', partnerId);
     if (layout) p.set('layout', 'grid');
+    if (!modalV) p.set('modal', 'old');
     if (biz) p.set('audience', 'business');
     if (tab === 'dayavi') dv.params.forEach(([k, v]) => { if (v) p.set(k, v); });
+    else if (tab === 'partners') pv.params.forEach(([k, v]) => { if (v) p.set(k, v); });
     else {
       if (biz && f.size !== 'all') p.set('size', f.size);
       if (f.seg !== 'all') p.set('filter', f.seg);
@@ -253,10 +262,10 @@ export default function Promotions({ initial }) {
       if (f.line.length) p.set('category', f.line.join(','));
       if (f.product.length) p.set('product', f.product.join(','));
     }
-    if (sort !== 'popular') p.set('sort', sort);
+    if (tabSort !== 'popular') p.set('sort', tabSort);
     if (query.trim()) p.set('q', query.trim());
     return p.toString().replaceAll('%2C', ',');
-  }, [variant, layout, tab, offerId, biz, f, dvKey, sort, query]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [variant, layout, modalV, tab, offerId, partnerId, biz, f, dvKey, pvKey, tabSort, query]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const url = new URL(window.location.href);
     url.search = qs;
@@ -288,7 +297,7 @@ export default function Promotions({ initial }) {
       {view !== 'Sidebar' && chips.length > 0 && <button type="button" className={s.clearLink} onClick={onClear}>გასუფთავება</button>}
       {!sortInSheet && <label className={s.sort}>
         <span>დალაგება:</span>
-        <select value={sort} onChange={e => setSort(e.target.value)}>{SORTS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
+        <select value={tabSort} onChange={e => setSort(e.target.value)}>{sorts.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </label>}
     </div>
@@ -297,17 +306,11 @@ export default function Promotions({ initial }) {
 
   const results$ = resultsFor({ id: 'promo-count', label: `${results.length} შეთავაზება`, chips: bankChips, onClear: clearAll, body:
     results.length ? layout ? <PromoGrid items={items} narrow={view === 'Sidebar' && railOpen} /> : <ul className={s.grid}>
-      {items.map(it => <li key={it.id}>
-        <a className={s.card} href={it.href} data-done={it.done || undefined}>
-          <div className={s.cardTop}>
-            <span className={s.chipIcon} title={it.cat}><Icon name={it.icon} size={20} /></span>
-            {it.badge && <span className={s.badge} data-tone={it.badge.tone}>{it.badge.label}</span>}
-          </div>
-          <h3 className={s.cardTitle}>{it.title}</h3>
-          <p className={s.date}>{it.date}</p>
-          <svg className={s.go} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15" /><path d="M13 6l6 6-6 6" /></svg>
-        </a>
-      </li>)}
+      {/* After the agency's banking card: photo with the status on it, the product, the title, then time left. */}
+      {results.map(o => {
+        const t = timing(o, now);
+        return <li key={o.id}><BankOfferCard offer={o} t={t} href={`#offer-${o.id}`} /></li>;
+      })}
     </ul> : <div className={s.empty}>
       <p>შეთავაზება ვერ მოიძებნა</p>
       <button type="button" className={s.emptyAction} onClick={clearAll}>ყველას ჩვენება</button>
@@ -317,6 +320,12 @@ export default function Promotions({ initial }) {
     dv.results.length ? <DayaviGrid offers={dv.results} onOpen={setOfferId} />
       : <div className={s.empty}><p>აქცია ვერ მოიძებნა</p><button type="button" className={s.emptyAction} onClick={clearDayavi}>ყველას ჩვენება</button></div> });
 
+  const partners$ = resultsFor({ id: 'partners-count', label: `${pv.results.length} პარტნიორი`, chips: partnerChips, onClear: clearPartners, body:
+    pv.results.length ? <PartnerGrid partners={pv.results} onOpen={setPartnerId} />
+      : <div className={s.empty}><p>პარტნიორი ვერ მოიძებნა</p><button type="button" className={s.emptyAction} onClick={clearPartners}>ყველას ჩვენება</button></div> });
+  // From a partner's panel to one of its offers: the აქციები tab, with that offer open.
+  const openOffer = id => { setPartnerId(null); setTab('dayavi'); setOfferId(id); };
+
   return <div className={s.root}>
     <a className="skip-link" href="#promotions-main">გადასვლა შინაარსზე</a>
     <HeaderSwitch position="above" />
@@ -324,8 +333,8 @@ export default function Promotions({ initial }) {
       <div className={s.head}>
         <h1 className={s.title}>შეთავაზებები</h1>
         <nav className={view === 'Chips' ? s.tabChips : s.tabs} aria-label="შეთავაზებების ტიპი">
-          {TABS.map(([id, label]) => <a key={id} className={view === 'Chips' ? s.cat : s.tab} aria-current={id === tab ? 'page' : undefined} href={id === 'partners' ? '#partners-later' : id === 'dayavi' ? '?tab=dayavi' : '/promotions'}
-            onClick={id === 'partners' ? undefined : e => { e.preventDefault(); setTab(id); setOfferId(null); }}>{label}</a>)}
+          {TABS.map(([id, label]) => <a key={id} className={view === 'Chips' ? s.cat : s.tab} aria-current={id === tab ? 'page' : undefined} href={id === 'bank' ? '/promotions' : `?tab=${id}`}
+            onClick={e => { e.preventDefault(); setTab(id); setOfferId(null); setPartnerId(null); }}>{label}</a>)}
         </nav>
       </div>
 
@@ -340,7 +349,17 @@ export default function Promotions({ initial }) {
           </StickyBar>
           {dayavi$}
         </>}
-        <DayaviModal id={offerId} onClose={() => setOfferId(null)} />
+      </> : tab === 'partners' ? <>
+        {view === 'Sidebar' ? <div className={s.body} data-collapsed={!railOpen || undefined}>
+          {railOpen && <PromoSidebar groups={pv.sidebarGroups} appliedCount={pv.applied.length} onPick={(g, v) => pv.setF(x => pickPartner(x, g, v))} onClear={clearPartners} onHide={() => setRailOpen(false)} />}
+          {partners$}
+        </div> : <>
+          <StickyBar view={view}>
+            <Filters key="partners" {...sortProps} applied={pv.f} groups={pv.drawerGroups} count={partnerChips.length} countFor={pv.countAll} onApply={pv.setF} pick={pickPartner} renderIcon={name => <Icon name={name} size={18} />} extraReset={pv.extraReset} applyLabel="პარტნიორების ჩვენება" />
+            {search}
+          </StickyBar>
+          {partners$}
+        </>}
       </> : view === 'Sidebar' ? <div className={s.body} data-collapsed={!railOpen || undefined}>
         {railOpen && <PromoSidebar groups={sidebarGroups} appliedCount={applied.length} onPick={(g, v) => setF(x => pick(x, g, v))} onClear={clearAll} onHide={() => setRailOpen(false)} />}
         {results$}
@@ -351,10 +370,18 @@ export default function Promotions({ initial }) {
         </StickyBar>
         {results$}
       </>}
+      {modalV ? <>
+        <OfferSheet id={offerId} onClose={() => setOfferId(null)} />
+        <PartnerSheet id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
+      </> : <>
+        <DayaviModal id={offerId} onClose={() => setOfferId(null)} />
+        <PartnerModal id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
+      </>}
     </main>
     {!initial.embed && <VariantPicker groups={[
       { id: 'filters', label: 'ფილტრები', items: VARIANTS, selected: variant, onChoose: setVariant },
       { id: 'layout', label: 'განლაგება', items: ['ბარათები', 'ბადე'], selected: layout, onChoose: setLayout },
+      { id: 'modal', label: 'მოდალი', items: ['ძველი მოდალი', 'ახალი'], selected: modalV, onChoose: setModalV },
     ]} />}
   </div>;
 }
