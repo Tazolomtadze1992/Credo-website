@@ -151,11 +151,9 @@
 .gridFrame{position:relative;--grid-line:rgb(0 0 0 / .07)}
 .gridSpace{margin-top:24px}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--grid-line);border-left:1px solid var(--grid-line)}
-.grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .grid>li{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line)}
 .grid[data-sub]>li{display:grid;grid-row:span var(--rows);grid-template-rows:subgrid}
-.grid[data-sub] .gCell{grid-row:1/-1}
-.grid[data-sub] .gCell:not(.gFeature){display:grid;grid-template-rows:subgrid;justify-items:start}
+.grid[data-sub] .gCell{grid-row:1/-1;display:grid;grid-template-rows:subgrid;justify-items:start}
 .grid[data-sub] .gTop,.grid[data-sub] .gPair{justify-self:stretch}
 .grid[data-sub] .gBig{margin-top:0}
 .grid[data-sub] .gText+.gPair{margin-top:0}
@@ -166,7 +164,6 @@
 .gKicker{margin-top:48px;font-size:13px;line-height:1.4;color:#5d6c76}
 .gTitle{margin:48px 0 0;font-size:19px;line-height:1.35;font-weight:500;letter-spacing:-.01em;color:#223946}
 .gTitle[data-tight]{margin-top:4px}
-.gTitle[data-end]{margin-top:auto;padding-top:56px}
 .gTitle[data-news]{margin-top:32px;font-size:17px;line-height:1.45}
 .gText{margin:10px 0 0;max-width:32ch;font-size:14px;line-height:1.65;color:#5d6c76}
 .gBig{margin:auto 0 0;padding-top:48px;font-size:40px;line-height:1;font-weight:500;letter-spacing:-.02em;color:#223946;font-variant-numeric:tabular-nums}
@@ -179,10 +176,6 @@
 .gPair dd[data-small]{font-size:14px;font-weight:500}
 .gLinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
 .gLinks .link{font-size:14px}
-.gFeature{background:var(--em-mist);color:#223946}
-.gFeature .gTop svg{color:var(--blue)}
-.gGo{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:var(--blue)}
-.gGo svg{transition:translate 300ms var(--em-ease)}
 .gArrow{margin-top:auto;padding-top:20px;color:var(--blue);opacity:0;translate:-6px 0;transition:opacity 200ms ease,translate 300ms var(--em-ease)}
 .gHot::after{content:'';position:absolute;inset:8px;pointer-events:none;opacity:0;--c:var(--blue);--l:14px;--w:1.5px;
   background:linear-gradient(var(--c),var(--c)) top left/var(--l) var(--w),linear-gradient(var(--c),var(--c)) top left/var(--w) var(--l),
@@ -197,17 +190,13 @@ a.gCell:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
   .gHot:hover{background:#f8fbfc}
   .gHot:hover::after{opacity:1;inset:-1px}
   .gHot:hover .gArrow{opacity:1;translate:0 0}
-  .gFeature:hover{background:#e9f2f6}
-  .gFeature:hover .gGo svg{translate:4px 0}
 }
-@media(prefers-reduced-motion:reduce){.gArrow,.gGo svg,.gHot::after{transition-property:opacity}}
-@media(max-width:1100px){.grid[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.gArrow,.gHot::after{transition-property:opacity}}
 @media(max-width:899px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid[data-narrow]{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
-  .grid,.grid[data-cols="4"]{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
   .gCell{padding:22px}
   .gTitle,.gKicker{margin-top:28px}
-  .gTitle[data-end]{padding-top:32px}
   .gBig{padding-top:28px;font-size:34px}
   .gArrow{display:none}
 }

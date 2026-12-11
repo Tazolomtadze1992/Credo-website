@@ -2,8 +2,7 @@
 
 // Deposits for emigrants (spec #7) in three designs for review (?deposits=…). "გამოთვალე სარგებელი" opens the
 // deposit calculator with this deposit's currency, term and rate. Figures are placeholders (emigrants-data.mjs).
-import ProductIcon from '../products/ProductIcon';
-import { DEPOSITS_URL, deposits } from '../emigrants-data.mjs';
+import { deposits } from '../emigrants-data.mjs';
 import { openCalculator } from './calc-events';
 import Grid, { Index } from './grid';
 import SectionVariants from './variant-dock';
@@ -34,9 +33,9 @@ function Cards() {
   </ul>;
 }
 
-/* B, ბადე — one cell per deposit with the rate large at the foot; the fourth cell leads to every deposit's terms. */
+/* B, ბადე — one cell per deposit with the rate large at the foot. */
 function GridView() {
-  return <Grid cols={4} rows={7}>
+  return <Grid cols={3} rows={7} narrow>
     {deposits.map((d, i) => <li key={d.id}><div className={x.gCell}>
       <span className={x.gTop}><span className={x.index}>{d.currencies.join(' · ')}</span>{d.badge ? <span className={x.badge}>{d.badge}</span> : <Index n={i + 1} />}</span>
       <h3 className={x.gTitle}>{d.title}</h3>
@@ -52,12 +51,6 @@ function GridView() {
         <a className={x.link} href={d.href} {...ext}>გაიგე მეტი</a>
       </span>
     </div></li>)}
-    <li><a className={`${x.gCell} ${x.gFeature}`} href={DEPOSITS_URL} {...ext}>
-      <span className={x.gTop}><Index n={4} /><ProductIcon kind="arrow" size={22} /></span>
-      <h3 className={x.gTitle} data-end>ყველა ანაბარი</h3>
-      <p className={x.gText}>სრული პირობები, ტარიფები და დაბეგვრა — ყველა ვალუტასა და ვადაზე.</p>
-      <span className={x.gGo}>ნახე პირობები <ProductIcon kind="arrow" size={18} /></span>
-    </a></li>
   </Grid>;
 }
 

@@ -40,9 +40,9 @@ function Cards() {
   </ul>;
 }
 
-/* B, ბადე — one cell per loan, the rate at the foot where the eye compares; the fourth cell is the one application. */
+/* B, ბადე — one cell per loan, the rate at the foot where the eye compares. */
 function GridView() {
-  return <Grid cols={4} rows={7}>
+  return <Grid cols={3} rows={7} narrow>
     {loans.map((l, i) => <li key={l.id}><div className={x.gCell}>
       <span className={x.gTop}><span className={x.gIcon}><ProductIcon kind={l.icon} size={24} /></span><Index n={i + 1} /></span>
       <h3 className={x.gTitle}>{l.title}</h3>
@@ -54,16 +54,11 @@ function GridView() {
         <div><dt>ვადა</dt><dd data-small>{term(l)}</dd></div>
       </dl>
       <span className={x.gLinks}>
+        <a className={x.link} href={LOAN_FORM_URL} {...ext}>განაცხადი</a>
         <button type="button" className={x.link} onClick={() => openCalculator('loan', l.id)}>გამოთვალე</button>
         <a className={x.link} href={l.href} {...ext}>გაიგე მეტი</a>
       </span>
     </div></li>)}
-    <li><a className={`${x.gCell} ${x.gFeature}`} href={LOAN_FORM_URL} {...ext}>
-      <span className={x.gTop}><Index n={4} /><ProductIcon kind="arrow" size={22} /></span>
-      <h3 className={x.gTitle} data-end>შეავსე განაცხადი</h3>
-      <p className={x.gText}>ერთი ფორმა ყველა სესხზე. ბანკირი დაგიკავშირდება და შენს შემთხვევაზე ზუსტ პირობებს გეტყვის.</p>
-      <span className={x.gGo}>განაცხადის ფორმა <ProductIcon kind="arrow" size={18} /></span>
-    </a></li>
   </Grid>;
 }
 
