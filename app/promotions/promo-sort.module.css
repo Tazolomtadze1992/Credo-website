@@ -1,0 +1,23 @@
+/* The sort button reads as text on the count row; its pill shows on hover and while open. The negative margin keeps
+   the chevron on the cards' right edge, and the menu lines up with that edge too. */
+.sort{position:relative;margin-left:auto;margin-right:-10px}
+.trigger{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 10px 0 14px;border-radius:999px;background:transparent;color:var(--p-ink);font-size:var(--t-body);font-weight:500;white-space:nowrap;transition:background-color 150ms ease}
+.trigger[aria-expanded=true]{background:var(--p-soft)}
+.trigger:focus-visible{outline:2px solid var(--p-blue);outline-offset:2px}
+.label{color:var(--p-muted);font-weight:400}
+.trigger svg{flex-shrink:0;transition:transform 150ms ease}
+.trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+
+/* Below the button, never over it. 16px corner = 10px row corner + 6px padding. */
+.panel{position:absolute;z-index:15;top:calc(100% + 6px);right:10px;min-width:212px;padding:6px;border-radius:16px;background:#fff;outline:1px solid transparent;box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 12px 32px -12px #19374640,0 2px 6px oklch(0 0 0 / .05);transform-origin:top right;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity 100ms ease,transform 100ms ease,visibility 0s 100ms}
+.panel[data-open]{opacity:1;visibility:visible;transform:none;transition:opacity 150ms ease,transform 150ms cubic-bezier(.19,1,.22,1),visibility 0s}
+.panel[data-keys]{transition:none}
+.option{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:40px;padding:0 12px;border-radius:10px;color:var(--p-ink);font-size:var(--t-body);white-space:nowrap;cursor:pointer;transition:background-color 120ms ease}
+.option input{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none}
+.option svg{flex-shrink:0;color:var(--p-blue);visibility:hidden}
+.option:has(input:checked){font-weight:600}
+.panel[data-open] .option:has(input:checked) svg{visibility:visible}
+.option:has(input:focus-visible){outline:2px solid var(--p-blue);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.trigger:hover,.option:hover{background:var(--p-soft)}}
+@media(max-width:599px){.label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){.panel,.panel[data-open]{transform:none;transition-property:opacity,visibility}.trigger svg{transition:none}}

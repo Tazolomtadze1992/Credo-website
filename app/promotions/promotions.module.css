@@ -32,11 +32,12 @@
 .tabChips::-webkit-scrollbar{display:none}
 .tabChips .cat{display:inline-flex;align-items:center;height:40px;padding:0 18px}
 
-.search{flex:none;width:240px;display:flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 14px;border-radius:999px;background:var(--p-soft);color:var(--p-muted);transition:width 250ms var(--p-ease),background-color 150ms ease,box-shadow 150ms ease}
+.search{flex:none;width:240px;display:flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 14px;border-radius:999px;background:var(--p-soft);color:var(--p-muted);transition:width 250ms var(--p-ease),background-color 150ms ease}
 .search[data-wide]{width:auto;height:44px;padding-left:16px}
-.search:focus-within{width:320px;background:#fff;box-shadow:inset 0 0 0 1px #b9c7cd}
+.search:focus-within{width:320px;background:#fff}
 .search[data-wide]:focus-within{width:auto}
-.search:has(input:focus-visible){outline:3px solid var(--p-blue);outline-offset:3px}
+/* One thin ring on the pill's own edge */
+.search:has(input:focus-visible){outline:2px solid var(--p-blue);outline-offset:-1px}
 .search svg{flex-shrink:0}
 .search input{flex:1;min-width:0;height:100%;border:0;background:none;font-size:var(--t-body);color:var(--p-ink);outline:none}
 .search input::placeholder{color:var(--p-muted)}
@@ -55,10 +56,6 @@
 .chip:active{transform:scale(.97)}
 .clearLink{height:30px;padding:0 6px;border-radius:6px;background:none;color:var(--p-muted);font-size:var(--t-small);font-weight:500;transition:color 150ms ease}
 .clearLink:hover{color:var(--p-blue)}
-.sort{position:relative;display:inline-flex;align-items:center;gap:4px;height:36px;margin-left:auto;padding:0 4px;font-size:var(--t-body);color:var(--p-muted);border-radius:8px;cursor:pointer}
-.sort select{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0 22px 0 2px;margin-right:-22px;height:100%;color:var(--p-ink);font-weight:500;font-size:var(--t-body);cursor:pointer;outline:none}
-.sort svg{pointer-events:none;color:var(--p-ink)}
-.sort:has(select:focus-visible){outline:3px solid var(--p-blue);outline-offset:2px}
 
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 /* Cards are raised by a shadow ring, not a stroke; the transparent border is what forced-colors mode draws. */
@@ -66,9 +63,6 @@
 @media(hover:hover) and (pointer:fine){.card:hover{box-shadow:var(--p-shadow-hover),0 12px 32px -16px #19374633}}
 .cardTop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .chipIcon{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:999px;background:var(--p-soft);color:var(--p-ink)}
-.badge{flex-shrink:0;height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:var(--t-small);font-weight:600}
-.badge[data-tone=soon]{background:#fcefeb;color:#b8452f}
-.badge[data-tone=done]{background:var(--p-soft);color:var(--p-muted)}
 .card[data-done] .chipIcon,.card[data-done] .cardTitle{opacity:.6}
 .cardTitle{font-size:var(--t-card);line-height:1.4;font-weight:700}
 .date{margin-top:auto;padding-right:28px;font-size:var(--t-small);color:var(--p-muted)}
@@ -95,7 +89,8 @@
 @keyframes railIn{from{opacity:0;transform:translateX(-8px)}}
 .textButton{background:none;padding:4px;margin:-4px;color:var(--p-blue);font-size:var(--t-small);font-weight:600;border-radius:6px;transition:color 150ms ease}
 .textButton:hover{color:var(--p-ink)}
-.textButton[data-more]{margin:6px -4px 0}
+/* "Show more" under a long list, its text on the options' text edge */
+.foldMore.foldMore{min-height:34px;padding-left:10px;font-size:var(--t-small)}
 .group{margin-top:16px;padding-top:16px;border-top:1px solid var(--p-line)}
 .groupLabel{font-size:var(--t-body);font-weight:700}
 .groupToggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:28px;padding:0;background:none;font:inherit;color:inherit;text-align:left;border-radius:6px}
@@ -164,7 +159,6 @@
      (the bar's 8px padding + 4px) and 12px to the first card. */
   .bar{min-height:0;margin:4px 0 12px}
   .toolbar .search{flex:1;min-width:0}
-  .sort>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .grid,.body .grid,.body[data-collapsed] .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.tab::after,.go,.search,.dot::after,.groupChevron{transition:none}.filters{animation:none}.card:hover .go{transform:none}}

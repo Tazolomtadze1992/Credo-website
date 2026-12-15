@@ -1,0 +1,16 @@
+/* What the offers page changes in the და-ყა-ვი filter drawer (prototypes/dayavi/shop-filter-drawer.module.css), to match
+   its phone sheet: bold titles, გასუფთავება beside a round close button, one button in the footer.
+   Doubled classes outweigh the prototype's rules, which stay as they are. */
+.header.header{gap:8px;padding-right:28px}
+.title.title{flex:1;font-weight:700;color:#193746}
+.reset{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:#1e6e91;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color 120ms ease}
+.close.close{position:relative;border-radius:50%;background:#f1f6f8;color:#193746}
+/* 44px to tap, the 36px circle to see */
+.close.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}
+.status.status legend,.trigger.trigger{font-weight:700;color:#193746}
+/* Cities under ოფლაინი, sub-categories under their category */
+.kids{display:flex;flex-direction:column;gap:2px;margin:0 0 6px 9px;padding-left:21px;border-left:1px solid #ebebeb}
+.footer.footer{padding-bottom:20px}
+@media(hover:hover) and (pointer:fine){.reset:hover{background:#f2f7f9}.close.close:hover{background:#e1ebf0}.trigger.trigger:hover{color:#1e6e91}}
+@media(max-width:540px){.header.header{padding-right:22px}.footer.footer{padding-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.reset{transition:none}}

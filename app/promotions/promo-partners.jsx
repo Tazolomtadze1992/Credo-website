@@ -9,7 +9,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { Drawer } from 'vaul';
 import { usePhone } from './promo-filter-sheet';
 import { LIMIT_URL, Row } from './promo-dayavi';
-import { Channel, Keepz, MONTH, TermPill, logoSrc, termText } from './promo-card';
+import { Channel, Keepz, KeepzPill, StoreIcon, dateText, logoSrc, termText } from './promo-card';
 import c from './promo-card.module.css';
 import { statusOf } from './promo-dayavi-filters';
 import D from './promo-dayavi.json';
@@ -20,12 +20,12 @@ import p$ from './promo-partners.module.css';
 export const PARTNERS = Object.entries(D.partners).map(([id, p]) => ({ id, ...p }));
 const shops = n => `${n} მაღაზია`;
 
-// The cover is the partner's logo on a soft field (as in the agency's partner cards).
+// The cover is the partner's logo on a soft field (as in the agency's partner cards), or a shop icon without one.
 export function Cover({ p, className, children }) {
   return <span className={className}>
     {logoSrc(p.id)
-      ? <img className={p$.logoImg} src={logoSrc(p.id)} alt="" />
-      : <span className={p$.wordmark} style={{ color: p.color }} aria-hidden="true">{p.name}</span>}
+      ? <img className={p$.logoImg} data-logo={p.id} src={logoSrc(p.id)} alt="" />
+      : <StoreIcon size={44} stroke={1.2} />}
     {children}
   </span>;
 }
@@ -34,10 +34,10 @@ export function PartnerGrid({ partners, onOpen }) {
   return <ul className={s.grid}>
     {partners.map(p => <li key={p.id}>
       <button type="button" className={m.card} onClick={() => onOpen(p.id)} aria-haspopup="dialog">
-        <Cover p={p} className={`${m.cover} ${c.cover} ${p$.cover}`}><TermPill term={p.term} keepz={p.ch !== 'online'} /></Cover>
+        <Cover p={p} className={`${m.cover} ${c.cover} ${p$.cover}`}>{p.ch !== 'online' && <KeepzPill />}</Cover>
         <span className={`${m.cardBody} ${p$.body}`}>
-          <span className={s.cardTitle}>{p.name}</span>
-          <Channel ch={p.ch} />
+          <span className={p$.who}><span className={s.cardTitle}>{p.name}</span><Channel ch={p.ch} /></span>
+          <span className={p$.term}>{termText(p.term)}</span>
         </span>
       </button>
     </li>)}
@@ -69,13 +69,10 @@ function Offers({ p, onOffer }) {
   return <section className={p$.section} aria-labelledby="partner-offers">
     <h3 id="partner-offers" className={p$.sectionTitle}>მიმდინარე აქციები{' '}<small>{offers.length}</small></h3>
     <ul className={p$.offers}>
-      {offers.map(o => {
-        const [day, mon] = o.end.split(' ');
-        return <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
-          <span>{o.title}<small>{day} {MONTH[mon]}</small></span>
+      {offers.map(o => <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
+          <span>{o.title}<small>{dateText(o.end)}</small></span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-        </button></li>;
-      })}
+        </button></li>)}
     </ul>
   </section>;
 }
@@ -111,12 +108,8 @@ export function PartnerModal({ id, onClose, onOffer }) {
           </div>
           <div className={m.actions}>
             {/* The store link comes from the CMS; with none, there is no store button. */}
-            {p.url
-              ? <a className="action" href={p.url} target="_blank" rel="noopener">მაღაზიაში გადასვლა</a>
-              : <a className="action" href={LIMIT_URL}>მოითხოვე განვადების ლიმიტი</a>}
-            {p.url
-              ? <a className="action action-secondary" href={LIMIT_URL}>მიიღე ლიმიტი 12 000 ₾-მდე</a>
-              : <p className={m.limit}>12 000 ₾-მდე, ნებისმიერი შემოსავლით.</p>}
+            {p.url && <a className="action action-secondary" href={p.url} target="_blank" rel="noopener">მაღაზიაში გადასვლა</a>}
+            <a className="action action-secondary" href={LIMIT_URL}>მოითხოვე ლიმიტი</a>
           </div>
         </>}
       </K.Content>

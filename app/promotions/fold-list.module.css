@@ -1,0 +1,12 @@
+/* The rest of a long list eases open, so the groups below slide instead of jumping; folding is immediate. */
+.rest{display:grid;grid-template-rows:0fr}
+.rest[data-open]{grid-template-rows:1fr;transition:grid-template-rows 250ms cubic-bezier(.32,.72,0,1)}
+/* 14px of side room (and 4px above and below) so a row's hover fill and focus ring are not clipped */
+.inner{min-height:0;display:flex;flex-direction:column;gap:2px;margin-inline:-14px;padding-inline:14px;overflow:hidden;visibility:hidden}
+.rest[data-open] .inner{margin-block:-4px;padding-block:4px;visibility:visible}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;color:#1e6e91;font:inherit;font-size:14px;font-weight:600;text-align:left;border-radius:6px;cursor:pointer;transition:color 150ms ease}
+.more svg{flex-shrink:0}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.more:focus-visible{outline:2px solid #1e6e91;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.more:hover{color:#193746}}
+@media(prefers-reduced-motion:reduce){.rest[data-open]{transition:none}}

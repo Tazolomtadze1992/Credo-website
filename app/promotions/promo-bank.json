@@ -126,7 +126,7 @@
    "line": "l2",
    "product": "l2_4",
    "status": "live",
-   "end": "25 დეკ",
+   "end": "25 დეკ 2026",
    "segs": [],
    "pkg": [
     "rcheuli"
@@ -141,7 +141,7 @@
    "line": "l2",
    "product": "l2_3",
    "status": "live",
-   "end": "31 დეკ",
+   "end": "31 დეკ 2026",
    "segs": [],
    "pkg": [
     "partniori",
@@ -157,7 +157,7 @@
    "line": "l2",
    "product": "l2_1",
    "status": "live",
-   "end": "20 იან",
+   "end": "20 იან 2027",
    "segs": [
     "expats"
    ],
@@ -175,7 +175,7 @@
    "line": "l2",
    "product": "l2_1",
    "status": "live",
-   "end": "15 დეკ",
+   "end": "15 დეკ 2026",
    "segs": [],
    "pkg": [
     "partniori",
@@ -191,7 +191,7 @@
    "line": "l2",
    "product": "l2_3",
    "status": "done",
-   "end": "30 ნოე",
+   "end": "30 ნოე 2026",
    "segs": [],
    "pkg": [
     "partniori",
@@ -207,7 +207,7 @@
    "line": "l0",
    "product": "l0_2",
    "status": "live",
-   "end": "31 იან",
+   "end": "31 იან 2027",
    "segs": [],
    "pkg": [
     "partniori",
@@ -225,7 +225,7 @@
    "line": "l0",
    "product": "l0_3",
    "status": "live",
-   "end": "28 თებ",
+   "end": "28 თებ 2027",
    "segs": [],
    "pkg": [
     "rcheuli"
@@ -240,7 +240,7 @@
    "line": "l0",
    "product": "l0_4",
    "status": "live",
-   "end": "31 დეკ",
+   "end": "31 დეკ 2026",
    "segs": [
     "emigrants"
    ],
@@ -258,8 +258,9 @@
    "line": "l3",
    "product": "l3_1",
    "status": "live",
-   "end": "31 დეკ",
+   "end": "31 დეკ 2026",
    "segs": [
+    "emigrants",
     "expats"
    ],
    "pkg": [
@@ -277,7 +278,7 @@
    "line": "l6",
    "product": "l6_3",
    "status": "live",
-   "end": "20 დეკ",
+   "end": "20 დეკ 2026",
    "segs": [
     "emigrants",
     "expats"
@@ -298,7 +299,7 @@
    "line": "l4",
    "product": "l4_1",
    "status": "live",
-   "end": "15 იან",
+   "end": "15 იან 2027",
    "segs": [
     "emigrants"
    ],
@@ -316,7 +317,7 @@
    "line": "l5",
    "product": "l5_2",
    "status": "live",
-   "end": "31 დეკ",
+   "end": "31 დეკ 2026",
    "segs": [
     "expats"
    ],
@@ -336,7 +337,7 @@
    "line": "l7",
    "product": "l7_2",
    "status": "done",
-   "end": "10 ნოე",
+   "end": "10 ნოე 2026",
    "segs": [],
    "pkg": [
     "partniori",
@@ -352,7 +353,7 @@
    "line": "l1",
    "product": "l1_0",
    "status": "live",
-   "end": "31 დეკ",
+   "end": "31 დეკ 2026",
    "segs": [],
    "pkg": [
     "partniori",

@@ -7,7 +7,8 @@
 // on phones the order lives here instead of on the count row, and applies with the filters.
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { Drawer } from 'vaul';
-import { CloseIcon, FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
+import { FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
+import { CloseIcon } from './close-icon';
 import d from '../prototypes/dayavi/shop-filter-drawer.module.css';
 import s from './promo-filter-sheet.module.css';
 
@@ -60,7 +61,7 @@ export default function PromoFilterSheet({ applied, groups, count, countFor, onA
         <header className={s.header}>
           <Drawer.Title className={s.title}>ფილტრები</Drawer.Title>
           {dirty && <button type="button" className={s.reset} onClick={reset}>გასუფთავება</button>}
-          <Drawer.Close className={s.close} aria-label="ფილტრების დახურვა"><CloseIcon size={16} /></Drawer.Close>
+          <Drawer.Close className={s.close} aria-label="ფილტრების დახურვა"><CloseIcon /></Drawer.Close>
         </header>
         <div className={s.body}>
           {sorts && <section className={s.group} aria-labelledby="sheet-sort">

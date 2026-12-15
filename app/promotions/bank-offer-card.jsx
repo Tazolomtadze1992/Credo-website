@@ -1,8 +1,8 @@
 // The banking offer card, shared by /promotions and the audience pages (e.g. /emigrants, which lists its own
-// offers with it): photo with the status on it, the product, the title, then time left.
+// offers with it): photo, the product, the title, then the deadline.
 import D from './promo-bank.json';
 import J from '../../components/nav-variants/menu-j.json';
-import { CardFoot, StatusPill, U } from './promo-card';
+import { CardFoot, U } from './promo-card';
 import m from './promo-dayavi.module.css';
 import c from './promo-card.module.css';
 import s from './promotions.module.css';
@@ -38,7 +38,7 @@ export function Icon({ name, size = 18 }) {
 // t: timing(offer, now). Outside /promotions, wrap the list in c.tokens so the card has its colours and shadows.
 export function BankOfferCard({ offer: o, t, href }) {
   return <a className={m.card} href={href} data-done={t.state === 'done' || undefined}>
-    <span className={`${m.cover} ${c.cover}`} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})` } : undefined}><StatusPill state={t.state} /></span>
+    <span className={`${m.cover} ${c.cover}`} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})` } : undefined} />
     <span className={`${m.cardBody} ${c.body}`}>
       <span className={c.meta}><span className={c.tag}><Icon name={LINE_ICON[o.line] ?? 'wallet'} size={15} /><span>{P[o.product] ?? L[o.line]}</span></span></span>
       <h3 className={`${s.cardTitle} ${c.title}`}>{o.title}</h3>

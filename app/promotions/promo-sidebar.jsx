@@ -4,6 +4,7 @@
 // Each group folds behind its heading, and the whole rail can be hidden (the page then shows a ფილტრები button).
 // Below 900px it folds into one bordered card above the results.
 import { useState } from 'react';
+import FoldList from './fold-list';
 import s from './promotions.module.css';
 
 function Check({ on, small }) {
@@ -17,7 +18,6 @@ export function PanelIcon() {
 }
 
 export default function PromoSidebar({ groups, appliedCount, onPick, onClear, onHide }) {
-  const [moreOpen, setMoreOpen] = useState({});
   const [closed, setClosed] = useState({});
   const [open, setOpen] = useState(false);
   return <aside className={s.filters} aria-label="ფილტრი" data-open={open}>
@@ -32,8 +32,6 @@ export default function PromoSidebar({ groups, appliedCount, onPick, onClear, on
     </div>
     <div id="promo-filter-groups" className={s.groups}>
       {groups.map(g => {
-        const many = g.options.length > 6, more = !!moreOpen[g.id];
-        const shown = many && !more ? g.options.slice(0, 6) : g.options;
         const isOpen = !closed[g.id];
         const chosen = g.options.filter(o => o.on && o.v !== 'all').map(o => o.label);
         return <div key={g.id} className={s.group} role="group" aria-labelledby={`promo-${g.id}`}>
@@ -43,18 +41,17 @@ export default function PromoSidebar({ groups, appliedCount, onPick, onClear, on
           {!isOpen && chosen.length > 0 && <p className={s.groupSummary}>{chosen.join(' · ')}</p>}
           <div id={`promo-${g.id}-options`} hidden={!isOpen}>
             <div className={s.options} role={g.kind === 'radio' ? 'radiogroup' : undefined} aria-label={g.kind === 'radio' ? g.label : undefined}>
-              {shown.map(o => g.kind === 'check'
+              <FoldList items={g.options} picked={o => o.on} className={s.foldMore}>{o => (g.kind === 'check'
                 ? <div key={o.v}>
                     <button type="button" className={s.option} aria-pressed={o.on} onClick={() => onPick(g, o.v)}><Check on={o.on} /><span className={s.optionLabel}>{o.label}</span><span className={s.count}>{o.count}</span></button>
                     {o.kids?.length > 0 && <div className={s.kids}>
-                      {o.kids.map(k => <button key={k.v} type="button" className={s.option} data-kid aria-pressed={k.on} onClick={() => onPick({ id: g.kidsId ?? 'product', kind: 'check' }, k.v)}><Check on={k.on} small /><span className={s.optionLabel}>{k.label}</span><span className={s.count}>{k.count}</span></button>)}
+                      <FoldList items={o.kids} picked={k => k.on} className={s.foldMore}>{k => <button key={k.v} type="button" className={s.option} data-kid aria-pressed={k.on} onClick={() => onPick({ id: g.kidsId ?? 'product', kind: 'check' }, k.v)}><Check on={k.on} small /><span className={s.optionLabel}>{k.label}</span><span className={s.count}>{k.count}</span></button>}</FoldList>
                     </div>}
                   </div>
                 : <button key={o.v} type="button" role="radio" className={s.radio} aria-checked={o.on} disabled={o.off} style={o.color ? { '--tone': o.color } : undefined} onClick={() => onPick(g, o.v)}>
                     <span className={s.dot} aria-hidden="true" /><span className={s.optionLabel}>{o.label}</span><span className={s.count}>{o.count}</span>
-                  </button>)}
+                  </button>)}</FoldList>
             </div>
-            {many && <button type="button" className={s.textButton} data-more onClick={() => setMoreOpen(m => ({ ...m, [g.id]: !more }))}>{more ? 'ნაკლების ჩვენება' : `ყველა (+${g.options.length - 6})`}</button>}
           </div>
         </div>;
       })}

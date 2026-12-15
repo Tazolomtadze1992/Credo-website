@@ -1,13 +1,17 @@
 'use client';
 
-// The და-ყა-ვი filter drawer (app/prototypes/dayavi/shop-filter-drawer) for offers: same look, motion and draft → apply flow.
+// The და-ყა-ვი filter drawer (app/prototypes/dayavi/shop-filter-drawer) for offers: same motion and draft → apply flow,
+// with the header, titles and short lists of this page's phone sheet (promo-filter-sheet).
 // Groups arrive as data: { id, label, kind: 'check' | 'radio', options: [{ v, label, icon?, kids? }] }.
 // A checked option with kids (a category's products) opens them underneath, like the rail; group.kidsId names their key (default product).
 import { useId, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CloseIcon, FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
+import { FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
 import styles from '../prototypes/dayavi/shop-filter-drawer.module.css';
+import { CloseIcon } from './close-icon';
+import FoldList from './fold-list';
+import d from './promo-filter-drawer.module.css';
 
 const EASE = [.32, .72, 0, 1];
 const panelMotion = {
@@ -33,24 +37,31 @@ function Row({ type, name, option, checked, onChange, renderIcon }) {
 const isOn = (value, v) => (Array.isArray(value) ? value.includes(v) : value === v);
 const chosenCount = (group, value) => (Array.isArray(value) ? value.length : value === 'all' ? 0 : 1);
 
+// A group's options; a checked one with kids opens them underneath.
+function Options({ group, value, draft, name, onPick, renderIcon }) {
+  const kidsId = group.kidsId ?? 'product';
+  const kidOn = k => draft[kidsId].includes(k.v);
+  return <FoldList items={group.options} picked={o => isOn(value, o.v)}>{o => <div key={o.v}>
+    <Row type={group.kind === 'radio' ? 'radio' : 'checkbox'} name={name} option={o} checked={isOn(value, o.v)} onChange={() => onPick(group, o.v)} renderIcon={renderIcon} />
+    {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} className={d.kids}>
+      <FoldList items={o.kids} picked={kidOn}>{k => <Row key={k.v} type="checkbox" option={k} checked={kidOn(k)} onChange={() => onPick({ id: kidsId, kind: 'check' }, k.v)} renderIcon={renderIcon} />}</FoldList>
+    </div>}
+  </div>}</FoldList>;
+}
+
 function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }) {
   const contentId = useId();
   const chosen = group.options.filter(o => o.v !== 'all' && isOn(value, o.v));
   const n = chosenCount(group, value);
   return <section className={styles.group}>
-    <h3><button type="button" className={styles.groupTrigger} aria-expanded={expanded} aria-controls={contentId} onClick={onExpand}>
+    <h3><button type="button" className={`${styles.groupTrigger} ${d.trigger}`} aria-expanded={expanded} aria-controls={contentId} onClick={onExpand}>
       <span>{group.label}{n > 0 && <span className={styles.groupCount}>{n}</span>}</span>
       <svg className={styles.chevron} data-expanded={expanded} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </button></h3>
     {!expanded && chosen.length > 0 && <p className={styles.selectionSummary}>{chosen.map(o => o.label).join(' · ')}</p>}
     <div id={contentId} hidden={!expanded} className={styles.groupContent}>
       <div role={group.kind === 'radio' ? 'radiogroup' : 'group'} aria-label={group.label} className={styles.optionList}>
-        {group.options.map(o => <div key={o.v}>
-          <Row type={group.kind === 'radio' ? 'radio' : 'checkbox'} name={contentId} option={o} checked={isOn(value, o.v)} onChange={() => onPick(group, o.v)} renderIcon={renderIcon} />
-          {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} style={{ display: 'flex', flexDirection: 'column', gap: 2, margin: '0 0 6px 9px', paddingLeft: 21, borderLeft: '1px solid #ebebeb' }}>
-            {o.kids.map(k => <Row key={k.v} type="checkbox" option={k} checked={draft[group.kidsId ?? 'product'].includes(k.v)} onChange={() => onPick({ id: group.kidsId ?? 'product', kind: 'check' }, k.v)} renderIcon={renderIcon} />)}
-          </div>}
-        </div>)}
+        <Options group={group} value={value} draft={draft} name={contentId} onPick={onPick} renderIcon={renderIcon} />
       </div>
     </div>
   </section>;
@@ -66,6 +77,7 @@ export default function PromoFilterDrawer({ applied, groups, count, countFor, on
   const reduced = useReducedMotion();
   const motionSettings = { reduced, instant };
   const [first, ...rest] = groups;
+  const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k]));
 
   function changeOpen(value) {
     openRef.current = value;
@@ -92,20 +104,20 @@ export default function PromoFilterDrawer({ applied, groups, count, countFor, on
           onPointerDownOutside={() => setInstant(false)}
           onCloseAutoFocus={event => { if (openRef.current) event.preventDefault(); }}>
           <motion.div className={styles.drawer} custom={motionSettings} variants={panelMotion} initial="hidden" animate="visible" exit="exit">
-            <header className={styles.header}>
-              <Dialog.Title className={styles.title}>ფილტრები</Dialog.Title>
-              <Dialog.Close asChild><button type="button" className={styles.close} aria-label="ფილტრების დახურვა" onClick={event => setInstant(event.detail === 0)}><CloseIcon size={20} /></button></Dialog.Close>
+            <header className={`${styles.header} ${d.header}`}>
+              <Dialog.Title className={`${styles.title} ${d.title}`}>ფილტრები</Dialog.Title>
+              {dirty && <button type="button" className={d.reset} onClick={() => setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }))}>გასუფთავება</button>}
+              <Dialog.Close asChild><button type="button" className={`${styles.close} ${d.close}`} aria-label="ფილტრების დახურვა" onClick={event => setInstant(event.detail === 0)}><CloseIcon /></button></Dialog.Close>
             </header>
             <div className={styles.scrollArea}>
-              {first && <fieldset className={styles.statusGroup}>
+              {first && <fieldset className={`${styles.statusGroup} ${d.status}`}>
                 <legend>{first.label}</legend>
-                <div className={styles.optionList}>{first.options.map(o => <Row key={o.v} type={first.kind === 'radio' ? 'radio' : 'checkbox'} name={first.id} option={o} checked={isOn(draft[first.id], o.v)} onChange={() => onPick(first, o.v)} renderIcon={renderIcon} />)}</div>
+                <div className={styles.optionList}><Options group={first} value={draft[first.id]} draft={draft} name={first.id} onPick={onPick} renderIcon={renderIcon} /></div>
               </fieldset>}
               {rest.map(g => <Section key={g.id} group={g} value={draft[g.id]} draft={draft} expanded={expanded === g.id} onExpand={() => setExpanded(e => (e === g.id ? '' : g.id))} onPick={onPick} renderIcon={renderIcon} />)}
             </div>
-            <footer className={styles.footer}>
+            <footer className={`${styles.footer} ${d.footer}`}>
               <button type="button" className={`action ${styles.apply}`} onClick={apply}>{applyLabel} <span aria-live="polite" aria-atomic="true">({countFor(draft)})</span></button>
-              <button type="button" className={styles.clear} disabled={!groups.some(g => chosenCount(g, draft[g.id]) > 0 && String(draft[g.id]) !== String(g.reset))} onClick={() => setDraft(d => ({ ...d, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }))}>გასუფთავება</button>
             </footer>
           </motion.div>
         </Dialog.Content>

@@ -2,7 +2,6 @@
 import ProductIcon from '../emigrants/products/ProductIcon';
 import p from '../emigrants/products/products.module.css';
 import g from './promo-grid.module.css';
-import s from './promotions.module.css';
 
 // Offer category → the emigrants line icon (each has its own hover motion).
 const KIND = { l0: 'loan', l1: 'split', l2: 'card', l3: 'deposit', l4: 'remittance', l5: 'shield', l6: 'transfer', l7: 'qr', l8: 'services' };
@@ -19,7 +18,7 @@ export default function PromoGrid({ items, narrow }) {
           </span>
           <span className={g.cat}>{it.cat}</span>
           <h3>{it.title}</h3>
-          <span className={g.meta}><span>{it.date}</span>{it.badge && <span className={s.badge} data-tone={it.badge.tone}>{it.badge.label}</span>}</span>
+          <span className={g.meta} data-tone={it.tone}>{it.date}</span>
           <ProductIcon kind="arrow" size={18} className={p.cellArrow} />
         </a></li>)}
       </ul>

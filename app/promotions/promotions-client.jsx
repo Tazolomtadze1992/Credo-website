@@ -10,9 +10,10 @@ import { BankOfferCard, Icon, L, LINE_ICON, P } from './bank-offer-card';
 import PromoFilterDrawer from './promo-filter-drawer';
 import PromoFilterSheet, { usePhone } from './promo-filter-sheet';
 import PromoSidebar, { PanelIcon } from './promo-sidebar';
+import PromoSort from './promo-sort';
 import PromoGrid from './promo-grid';
 import { DayaviGrid, DayaviModal } from './promo-dayavi';
-import { timing, useNow } from './promo-card';
+import { deadlineText, endOf, timing, useNow } from './promo-card';
 import { pickDayavi, useDayaviFilters } from './promo-dayavi-filters';
 import { PartnerGrid, PartnerModal } from './promo-partners';
 import { OfferSheet, PartnerSheet } from './promo-modal';
@@ -37,22 +38,6 @@ const OFFERS = D.offers.map(o => {
   const aud = o.aud ?? [];
   return { ...o, size: o.size ?? SIZE_DEMO[o.id] ?? [], aud: (aud.includes('small') || aud.includes('medium')) && !aud.includes('business') ? [...aud, 'business'] : aud };
 });
-
-const MONTH = { იან: 'იანვრამდე', თებ: 'თებერვლამდე', მარ: 'მარტამდე', აპრ: 'აპრილამდე', მაი: 'მაისამდე', ივნ: 'ივნისამდე', ივლ: 'ივლისამდე', აგვ: 'აგვისტომდე', სექ: 'სექტემბრამდე', ოქტ: 'ოქტომბრამდე', ნოე: 'ნოემბრამდე', დეკ: 'დეკემბრამდე' };
-const MI = { იან: 1, თებ: 2, მარ: 3, აპრ: 4, მაი: 5, ივნ: 6, ივლ: 7, აგვ: 8, სექ: 9, ოქტ: 10, ნოე: 11, დეკ: 12 };
-const until = d => { const [n, m] = (d ?? '').split(' '); return m ? `${n} ${MONTH[m] ?? `${m}-მდე`}` : d; };
-// "25 დეკ" sorts by real date; months before July belong to the next year.
-const endKey = o => { const [n, m] = (o.end ?? '').split(' '); const mi = MI[m] ?? 12; return (mi <= 6 ? 10000 : 0) + mi * 100 + (parseInt(n, 10) || 1); };
-// Days until a live offer ends ("15 დეკ" is the next 15 December from today).
-const DAY = 864e5;
-function daysLeft(o, today) {
-  const [n, m] = (o.end ?? '').split(' ');
-  if (!MI[m]) return Infinity;
-  let end = new Date(today.getFullYear(), MI[m] - 1, parseInt(n, 10) || 1);
-  if (end < today) end = new Date(today.getFullYear() + 1, MI[m] - 1, parseInt(n, 10) || 1);
-  return Math.round((end - today) / DAY);
-}
-const SOON_DAYS = 14;
 
 const pickOf = (defs, v) => (defs.some(d => d[0] === v) ? v : 'all');
 const PRODUCT_LINE = Object.fromEntries(D.products.map(([k, line]) => [k, line]));
@@ -180,7 +165,6 @@ export default function Promotions({ initial }) {
   const [query, setQuery] = useState(initial.q ?? '');
   // Sidebar only: the rail can be hidden so the offers take the full width.
   const [railOpen, setRailOpen] = useState(true);
-  const today = useMemo(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }, []);
   const now = useNow();
 
   const needle = normaliseSearch(query);
@@ -195,7 +179,7 @@ export default function Promotions({ initial }) {
   const clearPartners = () => { pv.clear(); setQuery(''); if (sortInSheet) setSort('popular'); };
 
   let results = run(f);
-  if (sort === 'ending') results = [...results].sort((a, b) => endKey(a) - endKey(b));
+  if (sort === 'ending') results = [...results].sort((a, b) => endOf(a.end) - endOf(b.end));
   // No publish date in the CMS yet — newest-added stands in for it.
   else if (sort === 'new') results = [...results].reverse();
   // Finished offers always sit after the live ones.
@@ -273,9 +257,8 @@ export default function Promotions({ initial }) {
   }, [qs]);
 
   const items = results.map(o => {
-    const left = o.status === 'live' ? daysLeft(o, today) : Infinity;
-    const badge = o.status === 'done' ? { tone: 'done', label: S.done } : left <= SOON_DAYS ? { tone: 'soon', label: left === 0 ? 'მთავრდება დღეს' : `დარჩა ${left} დღე` } : null;
-    return { id: o.id, title: o.title, href: `#offer-${o.id}`, line: o.line, cat: L[o.line], icon: LINE_ICON[o.line] ?? 'wallet', done: o.status === 'done', badge, date: o.status === 'done' ? 'დასრულდა' : until(o.end) };
+    const t = timing(o, now);
+    return { id: o.id, title: o.title, href: `#offer-${o.id}`, line: o.line, cat: L[o.line], icon: LINE_ICON[o.line] ?? 'wallet', done: t.state === 'done', tone: t.state, date: deadlineText(o, t) };
   });
 
   const search = <form className={s.search} data-wide={view === 'Sidebar' || undefined} role="search" onSubmit={e => e.preventDefault()}>
@@ -295,18 +278,14 @@ export default function Promotions({ initial }) {
       <h2 id={id} className={s.countLabel} aria-live="polite">{label}</h2>
       {chips.map(c => <button key={`${c.key}:${c.label}`} type="button" className={s.chip} onClick={c.remove} aria-label={`${c.label} — მოხსნა`}>{c.label}<span aria-hidden="true">×</span></button>)}
       {view !== 'Sidebar' && chips.length > 0 && <button type="button" className={s.clearLink} onClick={onClear}>გასუფთავება</button>}
-      {!sortInSheet && <label className={s.sort}>
-        <span>დალაგება:</span>
-        <select value={tabSort} onChange={e => setSort(e.target.value)}>{sorts.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </label>}
+      {!sortInSheet && <PromoSort value={tabSort} options={sorts} onChange={setSort} />}
     </div>
     {body}
   </section>;
 
   const results$ = resultsFor({ id: 'promo-count', label: `${results.length} შეთავაზება`, chips: bankChips, onClear: clearAll, body:
     results.length ? layout ? <PromoGrid items={items} narrow={view === 'Sidebar' && railOpen} /> : <ul className={s.grid}>
-      {/* After the agency's banking card: photo with the status on it, the product, the title, then time left. */}
+      {/* After the agency's banking card: photo, the product, the title, then the deadline. */}
       {results.map(o => {
         const t = timing(o, now);
         return <li key={o.id}><BankOfferCard offer={o} t={t} href={`#offer-${o.id}`} /></li>;

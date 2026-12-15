@@ -5,14 +5,12 @@
 
 .cover{position:relative}
 
-/* Pills on the cover: white, one line, top right (status, or a partner's term) or bottom right (an offer's term). */
+/* Pills on the cover: white, one line, top right (a partner's Keepz) or bottom right (an offer's term). */
 .pill{position:absolute;right:12px;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 1px 3px #0e152b1f;font-size:12px;font-weight:600;color:var(--p-ink);white-space:nowrap}
 .pill[data-at=top]{top:12px}
 .pill[data-at=bottom]{bottom:12px}
 .pill>span:first-child{height:auto;padding:0;border:0;background:none}
 .sep{width:1px;height:14px;background:var(--p-line)}
-.pill[data-tone=soon],.pill[data-tone=today]{color:#b8452f}
-.pill[data-tone=done]{color:var(--p-muted)}
 
 /* Body: a small meta row (merchant · channel, or the product), the title, then the footer */
 .body{gap:8px}
@@ -22,13 +20,23 @@
 @media(hover:hover) and (pointer:fine){:is(a,button):hover .title{color:var(--p-blue)}}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;font-size:var(--t-small);color:var(--p-muted)}
 .meta>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* With the partner's logo: logo, name, then the channel at the right edge (the agency's Figma card). In the narrow
+   columns "ონლაინ და მაღაზიებში" takes two lines beside the logo, so the partner's name is never cut. */
+.body:has(.merchant){container-type:inline-size}
+.merchant{justify-content:flex-start;gap:10px}
+.merchant>:nth-child(2){flex:1;font-size:13.5px}
+.logo{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--p-line);border-radius:50%;background:var(--p-soft);font-size:13px;font-weight:600;color:var(--p-muted)}
+/* multiply drops the white box some logo files carry */
+.logo img{max-width:90%;max-height:54%;object-fit:contain;mix-blend-mode:multiply}
 .channel{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;font-size:var(--t-small);line-height:1.4;color:var(--p-muted);white-space:nowrap}
 .channel svg,.tag svg{flex-shrink:0}
+@container (max-width:310px){.merchant .channel{width:min-content;line-height:1.3;white-space:normal}}
 .tag{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .tag>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--p-line)}
 .time{display:inline-flex;align-items:center;gap:6px;min-width:0;color:var(--p-ink);white-space:nowrap}
 .time svg{flex-shrink:0;color:var(--p-muted)}
-.time[data-urgent]{color:#b8452f;font-weight:600}
-.time[data-urgent] svg{color:currentColor}
+.time[data-tone=last]{font-weight:600}
+.time[data-tone=last],.time[data-tone=last] svg{color:#b8452f}
+.time[data-tone=done]{color:var(--p-muted)}

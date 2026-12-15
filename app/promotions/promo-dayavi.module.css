@@ -45,7 +45,6 @@
 
 .content{display:flex;flex-direction:column;padding:22px 28px 8px}
 .merchant{display:flex;align-items:center;gap:11px;min-width:0;font-size:15px;font-weight:600}
-.logo{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--p-line);border-radius:50%;background:var(--p-soft);font-size:14px;font-weight:700;color:var(--p-muted)}
 .title{margin:14px 0 18px;font-size:21px;line-height:1.3;font-weight:700}
 
 /* The offer at a glance: term, deadline, where. The one tinted surface. */
@@ -83,9 +82,6 @@
 .secondary:hover{background:var(--p-soft)}
 .secondary:active{transform:scale(.98)}
 .actions .action:focus-visible,.secondary:focus-visible{outline:3px solid var(--p-blue);outline-offset:3px}
-/* No limit yet: one line instead of the limit pitch */
-.limit{margin:2px 0 0;text-align:center;font-size:13px;color:var(--p-muted)}
-.limit a{color:var(--p-blue);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 /* Phones: a bottom sheet */
 @media(max-width:599px){

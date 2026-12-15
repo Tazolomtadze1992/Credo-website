@@ -1,10 +1,10 @@
 /* The shared offer / partner modal (promo-modal.jsx). Frame, cover, rows and buttons come from promo-dayavi.module.css;
    the doubled classes below outweigh those base rules without touching the first modal.
    Type: 21 title · 15 content · 13 notes (buttons keep the site's 16). One blue-grey family: ink, body, muted.
-   Space: 8–12 inside a group, 24 between groups (the 15/1.6 body line); on phones one 20px edge for
+   Space: 8–12 inside a group, 40 between groups (36 on phones); on phones one 20px edge for
    the content, the cover pills, the close button and the buttons. */
-/* No bottom padding: the footer's top border closes the last row, 16px under its text like the line between rows */
-.body.body{--p-body:#3e5663;padding-top:24px;padding-bottom:0}
+/* No lines between groups: --gap sets them apart (40px, 36px on phones), 12px ties a title to its rows. */
+.body.body{--p-body:#3e5663;--gap:40px;padding-top:24px;padding-bottom:8px}
 
 /* Pills on the cover, bottom right as on the cards (the close button holds the top right).
    Both sit on the content's own edge (28px, 20px on phones), so the close button, the pills and the buttons
@@ -21,9 +21,6 @@
 .channel svg{flex-shrink:0}
 /* Who: the store's logo on the soft fill with a hairline (as in the first modal), and its name */
 .who{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;font-weight:600;line-height:1.4}
-.avatar{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--p-line);border-radius:50%;background:var(--p-soft);font-size:13px;font-weight:600;color:var(--p-muted)}
-/* multiply drops the white box some logo files carry */
-.avatar img{max-width:80%;max-height:50%;object-fit:contain;mix-blend-mode:multiply}
 .title,.name{margin:0;font-size:21px;line-height:1.3;font-weight:700}
 .title{margin-top:24px}
 .head .name{flex:1;min-width:0}
@@ -33,37 +30,38 @@
    steady digits so the last day's live count does not shift the line. */
 .until{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--p-ink);font-variant-numeric:tabular-nums}
 .until svg{flex-shrink:0;color:var(--p-muted)}
+.until b{font-weight:inherit}
+.until :is(b,small){white-space:nowrap}
 .until small{font-size:inherit;color:var(--p-muted)}
-.until[data-tone=soon],.until[data-tone=soon] small,.until[data-tone=soon] svg{color:#b8452f;font-weight:600}
 .until[data-tone=done]{color:var(--p-muted)}
+.until[data-tone=last] small{font-weight:600;color:#b8452f}
 .until+.text{margin-top:12px}
 
-/* Folding rows (addresses, terms) under a hairline, as in the first modal; notes at 13 in the body grey */
-.rows{margin-top:24px;border-top:1px solid var(--p-line)}
+/* The folding row (addresses); notes at 13 in the body grey. Its 10px padding is part of the gap. */
+.rows{margin-top:calc(var(--gap) - 10px)}
 .rows small{font-size:13px}
-/* The focus ring sits inside the row, so the scroll edge under the last row can't clip it: the row reaches 8px into
-   the side padding (text stays on the content edge) and the ring is drawn 3px inside that. */
-.rows>div>button{margin-inline:-8px;padding-inline:8px;width:calc(100% + 16px)}
-.rows>div>button:focus-visible{outline:3px solid var(--p-blue);outline-offset:-3px;border-radius:12px}
+/* Every row reaches 12px into the side padding (its text stays on the content edge): that is the hover fill, and the
+   focus ring is drawn inside it, so the scroll edge can't clip it. */
+.rows>div>button,.links button{margin-inline:-12px;padding:10px 12px;width:calc(100% + 24px);border-radius:18px;transition:background-color 150ms ease}
+:is(.rows>div,.links li)>button:focus-visible{outline:2px solid var(--p-blue);outline-offset:-2px;border-radius:18px}
+@media(hover:hover) and (pointer:fine){:is(.rows>div,.links li)>button:hover{background:var(--p-soft)}}
 .rows :is(ul,ol,p){color:var(--p-body)}
-.points{margin:0;padding-left:18px}
-.points li+li{margin-top:8px}
-
-/* Offers in this store: a title, then link rows like the folding ones */
-.section{margin-top:24px}
-.sectionTitle{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700}
-.sectionTitle small{font-size:13px;font-weight:400;color:var(--p-muted)}
-.links{margin:0 0 8px;padding:0;list-style:none}
-.links li{border-top:1px solid var(--p-line)}
-.links button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.links button>span{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:15px;font-weight:600;line-height:1.4;transition:color 150ms ease}
+/* Offers in this store: a title, then link rows; the photos mark where each one starts */
+.section{margin-top:var(--gap)}
+.sectionTitle{margin:0 0 4px;font-size:15px;font-weight:600;line-height:1.4}
+.links{margin:0;padding:0;list-style:none}
+.section+.rows{margin-top:calc(var(--gap) - 18px)}
+.links button{display:flex;align-items:center;gap:14px;padding-block:8px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.thumb{flex:none;width:56px;height:56px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:var(--p-soft) center/cover no-repeat;outline:1px solid oklch(0 0 0 / .08);outline-offset:-1px;color:var(--p-muted)}
+.links button>span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;font-size:15px;font-weight:600;line-height:1.4}
 .links small{font-size:13px;font-weight:400;color:var(--p-muted)}
+.links small[data-tone=last]{font-weight:600;color:#b8452f}
 .links svg{flex-shrink:0;color:var(--p-muted)}
-@media(hover:hover) and (pointer:fine){.links button:hover>span{color:var(--p-blue)}}
-.links button:focus-visible{outline:3px solid var(--p-blue);outline-offset:2px;border-radius:8px}
 
 /* Footer: the store link stays the site's 56px primary; the limit steps down to 48px / 15px, 8px apart */
-.footer.footer{gap:8px}
+.footer.footer{gap:8px;border-top-color:transparent;transition:border-color 150ms ease}
+.footer.footer[data-over]{border-top-color:var(--p-line)}
+.end{height:1px;margin-top:-1px}
 .footer :global(.action-secondary){min-height:48px;padding-block:0;font-size:15px}
 /* From 600px the two buttons share one row, the store first; equal height and width, colour sets the order.
    The limit label stays 15px so it fits half the row on one line. Phones keep them stacked: the labels
@@ -75,7 +73,9 @@
 }
 
 @media(max-width:599px){
-  .body.body{padding:20px 20px 0}
+  .body.body{--gap:36px;padding:20px 20px 8px}
+  /* a step down, so the dated deadline and the days left share one line */
+  .until{font-size:13px}
   .footer.footer{padding-inline:20px}
   .coverPills{right:20px;bottom:20px;left:20px}
   .close.close{top:20px;right:20px}

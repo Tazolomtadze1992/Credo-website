@@ -4,24 +4,22 @@
 // modal plus the offer's own layers. Marketing's brief decides the contents:
 //   partner: logo, name, და-ყა-ვი term, Keepz (in-store), 1–2 sentence description, addresses by city (folding),
 //            "გადადი მაღაზიაში" only with an online store. No timer.
-//   offer:   title, body text, the deadline, addresses from the partner, the limit, the terms' main points.
+//   offer:   title, body text, the deadline, addresses from the partner, the limit. No terms (the bank's review).
 //            No "How it works" (it repeats the body text).
 // Top to bottom, each one shows only its own parts:
-//   cover (photo / logo; status, Keepz and the term in the card's own pill) → who and where (as on the card)
+//   cover (photo / logo; Keepz and the term in one pill) → who and where (as on the card)
 //   → title → (offer) until when, one line → text
-//   → addresses and (offer) terms as folding rows → (partner) offers in this store → the same two buttons.
+//   → (partner) offers in this store → addresses as a folding row → the same two buttons.
 // Each fact is said once: the term on the cover, where beside the store, what in the body, until when under it.
-// Type: 21 title · 15 content · 13 notes (buttons keep the site's 16). Space: 8–12 inside a group, 24 between
+// Type: 21 title · 15 content · 13 notes (buttons keep the site's 16). Space: 8–12 inside a group, 40 between
 // groups (one body line); a 20px edge on phones.
-import { useEffect, useState } from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
-import { Drawer } from 'vaul';
-import { usePhone } from './promo-filter-sheet';
+import { useEffect, useRef, useState } from 'react';
 import D from './promo-dayavi.json';
 import { COVER, LIMIT_URL, PhotoIcon, Row, partnerOf } from './promo-dayavi';
 import { Cover, PARTNERS } from './promo-partners';
 import { statusOf } from './promo-dayavi-filters';
-import { Channel, MONTH, StatusPill, TermPill, Timer, countdown, logoSrc, timing } from './promo-card';
+import { CloseIcon, Sheet } from './promo-sheet';
+import { Channel, PartnerLogo, TermPill, Timer, dateText, deadlineText, leftText, timing } from './promo-card';
 import m from './promo-dayavi.module.css';
 import p$ from './promo-partners.module.css';
 import x from './promo-modal.module.css';
@@ -44,6 +42,8 @@ const OFFER_TEXT = {
   o13: 'დივნები, საწოლები და ლეიბები Amboli-ს მაღაზიებში.',
   o14: 'ზამთრისა და ზაფხულის საბურავები Teget Motors-ში, სეზონურ ფასად.',
 };
+// A campaign banner with its subject off centre needs its own crop in the small square.
+const THUMB_CROP = { o1: { backgroundSize: 'auto 150%', backgroundPosition: '75% 32%' } };
 const shops = n => `${n} მაღაზია`;
 
 // Keep showing the last item while the sheet / dialog animates out, so it leaves with its content.
@@ -53,37 +53,34 @@ function useLast(current) {
   return current ?? last;
 }
 
-const CloseIcon = () => <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
 const Chevron = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
 
-// The frame both share: a centred dialog on larger screens, a Vaul bottom sheet on phones; body scrolls, buttons stay.
-function Sheet({ open, onClose, describedBy, children }) {
-  const K = usePhone() ? Drawer : Dialog;
-  return <K.Root open={open} onOpenChange={o => { if (!o) onClose(); }}>
-    <K.Portal>
-      <K.Overlay className={m.overlay} />
-      <K.Content className={m.modal} aria-describedby={describedBy}>
-        {K === Drawer && <span className={m.handle} aria-hidden="true" />}
-        {children(K)}
-      </K.Content>
-    </K.Portal>
-  </K.Root>;
-}
-
-// The same two buttons on both: the store when there is an online one, then the limit.
-function Actions({ url }) {
-  return <div className={`${m.actions} ${x.footer}`} data-pair={url ? '' : undefined}>
-    {url
-      ? <a className="action" href={url} target="_blank" rel="noopener">გადადი მაღაზიაში</a>
-      : <a className="action" href={LIMIT_URL}>მოითხოვე განვადების ლიმიტი</a>}
-    {url
-      ? <a className="action action-secondary" href={LIMIT_URL}>მიიღე ლიმიტი 12 000 ₾-მდე</a>
-      : <p className={m.limit}>12 000 ₾-მდე, ნებისმიერი შემოსავლით.</p>}
+// The same two buttons on both, side by side in the site's secondary style (the bank's review): the store when there
+// is an online one, then the limit.
+function Actions({ url, over }) {
+  return <div className={`${m.actions} ${x.footer}`} data-pair={url ? '' : undefined} data-over={over || undefined}>
+    {url && <a className="action action-secondary" href={url} target="_blank" rel="noopener">გადადი მაღაზიაში</a>}
+    <a className="action action-secondary" href={LIMIT_URL}>მოითხოვე ლიმიტი</a>
   </div>;
 }
 
-// Addresses and terms are folding rows (as in the first modal): closed, they are one line each.
-// Addresses: the count and cities on the row, the streets by city inside.
+// The window's scrolling part and its fixed buttons. Groups are set apart by space, not lines; the one line left sits
+// over the buttons, and only while there is more content under them.
+function Frame({ url, children }) {
+  const [over, setOver] = useState(false);
+  const scroller = useRef(null), end = useRef(null);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setOver(!e.isIntersecting), { root: scroller.current, rootMargin: '0px 0px 6px' });
+    seen.observe(end.current);
+    return () => seen.disconnect();
+  }, []);
+  return <>
+    <div ref={scroller} className={m.scroll}>{children}<div ref={end} className={x.end} /></div>
+    <Actions url={url} over={over} />
+  </>;
+}
+
+// Addresses are a folding row (as in the first modal): the count and cities on the row, the streets by city inside.
 function Addresses({ branches }) {
   const cities = [...new Set(branches.map(b => b.city))];
   return <Row label="მისამართები" summary={`${shops(branches.length)} · ${cities.map(c => D.cities[c]).join(', ')}`}>
@@ -94,45 +91,12 @@ function Addresses({ branches }) {
   </Row>;
 }
 
-// Terms: the main points inside, no download. Only o1 has its real text so far;
-// the rest get stand-in points built from their own term and end date.
-const O1_TERMS = [
-  'შეთავაზების პერიოდში „EA7 Emporio Armani"-ის ფიზიკურ მაღაზიებში, Keepz-ის QR ტერმინალით გადახდისას კრედო ბანკის „და-ყა-ვი" სერვისის არჩევის შემთხვევაში, მომხმარებელი ისარგებლებს ღირებულების უპროცენტოდ 6 ან 8 თვეზე დაყოფის შესაძლებლობით (ეფექტური 0%-დან), ხოლო ონლაინ, www.paradisi.ge-ზე შოპინგისას — 3-დან 10 თვემდე.',
-  'შეთავაზება ვრცელდება პარტნიორის ფიზიკურ მაღაზიებში, ონლაინ პლატფორმაზე www.paradisi.ge და ითვალისწინებს მერჩანტის მიმდინარე ფასდაკლებას სრულ ასორტიმენტზე.',
-  'შეთავაზების მოქმედების ვადა: 2027 წლის 14 იანვრამდე.',
-];
-function Terms({ offer }) {
-  const [day, mon] = offer.end.split(' ');
-  const points = offer.id === 'o1' ? O1_TERMS : [
-    `შეთავაზება მოქმედებს ${day} ${MONTH[mon] ?? mon}.`,
-    D.terms[offer.term] ? `და-ყა-ვით გადახდისას ღირებულება ${D.terms[offer.term]} ნაწილდება.` : 'გადახდა სტანდარტული განვადების პირობებით.',
-    'ბანკი იტოვებს უფლებას გააგრძელოს შეთავაზების ვადა.',
-  ];
-  return <Row label="აქციის პირობები">
-    <ol className={x.points}>{points.map(t => <li key={t}>{t}</li>)}</ol>
-  </Row>;
-}
-
-// Until when, one line under the title, as the cards do it: the date first while there is time
-// ("14 იანვრამდე · დარჩა 34 დღე"), the count first and coral in the last two weeks, the live hours on the last day.
-function Until({ offer }) {
-  const [now, setNow] = useState(null);
-  useEffect(() => setNow(new Date()), []);
-  const cd = now && offer.status !== 'done' ? countdown(offer, now) : null;
-  const lastDay = cd && cd.d === 0;
-  useEffect(() => {
-    if (!lastDay) return;
-    const t = setInterval(() => setNow(new Date()), 60000);
-    return () => clearInterval(t);
-  }, [lastDay]);
-  const [day, mon] = offer.end.split(' ');
-  const date = `${day} ${MONTH[mon] ?? mon}`;
-  const t = timing(offer, now);
-  let lead = date, rest = cd ? `დარჩა ${cd.d} დღე` : null, tone;
-  if (t.state === 'done') { lead = 'აქცია დასრულებულია'; rest = null; tone = 'done'; }
-  else if (lastDay) { lead = `დარჩა ${cd.h} სთ ${cd.m} წთ`; rest = 'ბოლო დღე'; tone = 'soon'; }
-  else if (t.state === 'soon') { lead = rest; rest = date; tone = 'soon'; }
-  return <p className={x.until} data-tone={tone}><Timer /><span>{lead}{rest && <small> · {rest}</small>}</span></p>;
+// Until when, one line under the title: the end date, then the time left; coral in the last days, as on the card.
+function Until({ offer, t }) {
+  const left = t.state !== 'done' && t.days != null ? leftText(t) : null;
+  return <p className={x.until} data-tone={t.state}><Timer />
+    <span><b>{t.state === 'done' ? deadlineText(offer, t) : dateText(offer.end)}</b>{left && <>{' '}<small>· {left}</small></>}</span>
+  </p>;
 }
 
 export function OfferSheet({ id, onClose }) {
@@ -141,57 +105,46 @@ export function OfferSheet({ id, onClose }) {
   const p = offer ? { id: offer.partner, ...partnerOf(offer) } : null;
   const [now, setNow] = useState(null);
   useEffect(() => setNow(new Date()), []);
-  const state = offer ? timing(offer, now).state : 'live';
-  const logo = p && logoSrc(p.id);
+  const t = offer ? timing(offer, now) : null;
   return <Sheet open={!!current} onClose={onClose} describedBy={offer ? 'sheet-text' : undefined}>
-    {K => offer && <>
-      <div className={m.scroll}>
+    {K => offer && <Frame url={p.url}>
         <div className={m.modalCover} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
           {!COVER[offer.id] && <><PhotoIcon /><span>აქციის ფოტო</span></>}
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
-          {/* The card's own pills: status, and Keepz with the term in one */}
-          <span className={x.coverPills}>
-            <StatusPill state={state} />
-            <TermPill term={offer.term} keepz={p.ch !== 'online'} />
-          </span>
+          {/* The card's own pill: Keepz with the term in one */}
+          <span className={x.coverPills}><TermPill term={offer.term} keepz={p.ch !== 'online'} /></span>
         </div>
         <div className={`${m.content} ${x.body}`}>
           <div className={x.head}>
             <span className={x.who}>
-              <span className={x.avatar} aria-hidden="true">{logo ? <img src={logo} alt="" /> : p.name.slice(0, 1)}</span>
+              <PartnerLogo id={p.id} />
               {p.name}
             </span>
             <Channel ch={p.ch} className={x.channel} />
           </div>
           <K.Title className={x.title}>{offer.title}</K.Title>
-          <Until offer={offer} />
+          <Until offer={offer} t={t} />
           <p id="sheet-text" className={x.text}>{OFFER_TEXT[offer.id]}</p>
-          <div className={x.rows}>
-            {p.branches.length > 0 && <Addresses branches={p.branches} />}
-            <Terms offer={offer} />
-          </div>
+          {p.branches.length > 0 && <div className={x.rows}><Addresses branches={p.branches} /></div>}
         </div>
-      </div>
-      <Actions url={p.url} />
-    </>}
+    </Frame>}
   </Sheet>;
 }
 
 // The partner's live და-ყა-ვი offers ("what can I buy here now?"), each opening its own offer.
 function StoreOffers({ p, onOffer }) {
-  const [now, setNow] = useState(null);
-  useEffect(() => setNow(new Date()), []);
-  const offers = now ? D.offers.filter(o => o.partner === p.id && statusOf(o, now) !== 'done') : [];
+  // Only ever drawn in an open window, never on the server, so the clock is known from the first frame.
+  const [now] = useState(() => new Date());
+  const offers = D.offers.filter(o => o.partner === p.id && statusOf(o, now) !== 'done');
   if (!offers.length) return null;
   return <section className={x.section} aria-labelledby="sheet-offers">
-    <h3 id="sheet-offers" className={x.sectionTitle}>აქციები ამ მაღაზიაში{' '}<small>{offers.length}</small></h3>
+    <h3 id="sheet-offers" className={x.sectionTitle}>აქციები ამ მაღაზიაში</h3>
     <ul className={x.links}>
-      {offers.map(o => {
-        const [day, mon] = o.end.split(' ');
-        return <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
-          <span>{o.title}<small>{day} {MONTH[mon]}</small></span><Chevron />
-        </button></li>;
-      })}
+      {offers.map(o => <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
+          {/* The offer's own photo: the shop's logo is already the cover above */}
+          <i className={x.thumb} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})`, ...THUMB_CROP[o.id] } : undefined} aria-hidden="true">{!COVER[o.id] && <PhotoIcon />}</i>
+          <span>{o.title}<small data-tone={timing(o, now).state}>{deadlineText(o, timing(o, now))}</small></span><Chevron />
+        </button></li>)}
     </ul>
   </section>;
 }
@@ -199,8 +152,7 @@ function StoreOffers({ p, onOffer }) {
 export function PartnerSheet({ id, onClose, onOffer }) {
   const p = useLast(PARTNERS.find(q => q.id === id));
   return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined}>
-    {K => p && <>
-      <div className={m.scroll}>
+    {K => p && <Frame url={p.url}>
         <Cover p={p} className={`${m.modalCover} ${p$.modalCover}`}>
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
           <span className={x.coverPills}><TermPill term={p.term} keepz={p.ch !== 'online'} /></span>
@@ -211,11 +163,9 @@ export function PartnerSheet({ id, onClose, onOffer }) {
             <Channel ch={p.ch} className={x.channel} />
           </div>
           <p id="sheet-text" className={x.text}>{p.desc}</p>
-          {p.branches.length > 0 && <div className={x.rows}><Addresses branches={p.branches} /></div>}
           <StoreOffers p={p} onOffer={onOffer} />
+          {p.branches.length > 0 && <div className={x.rows}><Addresses branches={p.branches} /></div>}
         </div>
-      </div>
-      <Actions url={p.url} />
-    </>}
+    </Frame>}
   </Sheet>;
 }

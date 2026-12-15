@@ -1,13 +1,13 @@
 'use client';
 
-// და-ყა-ვის აქციების ფილტრი, marketing's set from W-Promo-Shopping: აქციის ვადა, არხი (ოფლაინი → ქალაქი),
+// და-ყა-ვის აქციების ფილტრი, marketing's set from W-Promo-Shopping: აქციის სტატუსი, არხი (ოფლაინი → ქალაქი),
 // კატეგორია (→ ქვეკატეგორია), და-ყა-ვის ვადა, პაკეტები. Same group shape as the banking filters, so the
 // drawer and the sidebar render both. Within a group choices are OR, across groups AND; an empty group means all.
 import { useMemo, useState } from 'react';
 import D from './promo-dayavi.json';
 import { countdown, endOf, partnerOf } from './promo-dayavi';
+import { SOON_DAYS } from './promo-card';
 
-const SOON_DAYS = 14;
 export const DAYAVI_BASE = { status: ['live', 'soon'], ch: [], city: [], cat: [], subcat: [], term: [], pkg: 'all' };
 const PKG = [['all', 'ყველა პაკეტი'], ['digital', 'დიჯითალი', '#2F6F86'], ['kredoeli', 'კრედოელი', '#D85842'], ['partniori', 'პარტნიორი', '#C9A33A'], ['rcheuli', 'რჩეული', '#023042']];
 const TERMS = Object.entries(D.terms);
@@ -22,7 +22,7 @@ const kidDefs = (groupId, v) => (groupId === 'ch' ? (v === 'offline' ? CITIES : 
 export function statusOf(o, now) {
   if (o.status === 'done') return 'done';
   const cd = countdown(o, now);
-  return !cd ? 'done' : cd.d < SOON_DAYS ? 'soon' : 'live';
+  return !cd ? 'done' : cd.d <= SOON_DAYS ? 'soon' : 'live';
 }
 
 function matches(o, f, needle, now, normalise) {
@@ -64,14 +64,14 @@ export function useDayaviFilters(initial, needle, normalise, sort) {
   const countFor = (key, v) => run({ ...f, [key]: Array.isArray(f[key]) ? [v] : v, ...(key === 'ch' ? { city: [] } : key === 'cat' ? { subcat: [] } : {}) }).length;
 
   let results = run(f);
-  if (sort === 'ending') results = [...results].sort((a, b) => (endOf(a.end, now) ?? 0) - (endOf(b.end, now) ?? 0));
+  if (sort === 'ending') results = [...results].sort((a, b) => (endOf(a.end) ?? 0) - (endOf(b.end) ?? 0));
   else if (sort === 'new') results = [...results].reverse();
   // Finished offers always sit after the live ones.
   results = [...results.filter(o => statusOf(o, now) !== 'done'), ...results.filter(o => statusOf(o, now) === 'done')];
 
   const opts = (key, defs) => defs.map(([v, label, color]) => ({ v, label, color, count: countFor(key, v), on: Array.isArray(f[key]) ? f[key].includes(v) : f[key] === v }));
   const G = {
-    status: { id: 'status', label: 'აქციის ვადა', kind: 'check', reset: DAYAVI_BASE.status, options: opts('status', D.status) },
+    status: { id: 'status', label: 'აქციის სტატუსი', kind: 'check', reset: DAYAVI_BASE.status, options: opts('status', D.status) },
     ch: { id: 'ch', label: 'არხი', kind: 'check', reset: [], kidsId: 'city', options: opts('ch', D.channels) },
     cat: { id: 'cat', label: 'კატეგორია', kind: 'check', reset: [], kidsId: 'subcat', options: opts('cat', D.cats) },
     term: { id: 'term', label: 'და-ყა-ვის ვადა', kind: 'check', reset: [], options: opts('term', TERMS) },
