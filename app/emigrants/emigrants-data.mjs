@@ -103,9 +103,8 @@ export const transferCountries = [
 
 // ── Step 3 ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-// Hero (spec #1): one campaign slot the CMS can replace; the buttons stay.
+// Hero (spec #1): one campaign slot the CMS can replace; the button stays.
 export const heroCampaign = {
-  eyebrow: 'ემიგრანტებისთვის',
   title: 'შენი ბანკი საქართველოში — ჩამოსვლის გარეშე',
   text: 'გახსენი ანგარიში, შეუკვეთე ბარათი, მიიღე გზავნილები და დააგროვე ანაბარზე — საზღვარგარეთიდან, ერთი ვიდეოზარით.',
 };

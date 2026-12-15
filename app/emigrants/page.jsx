@@ -19,13 +19,6 @@ export const metadata = {
   description: 'გახდი კრედო ბანკის მომხმარებელი საქართველოში ჩამოსვლის გარეშე — ვიდეობანკინგით.',
 };
 
-function Icon({ kind, size = 24 }) {
-  const paths = {
-    arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
-  };
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[kind]}</svg>;
-}
-
 export default async function EmigrantsPage({ searchParams }) {
   const query = await searchParams;
   return <div className={styles.root}>
@@ -34,13 +27,11 @@ export default async function EmigrantsPage({ searchParams }) {
     <main id="emigrants-main" className={styles.main}>
       <section className={styles.hero} aria-labelledby="emigrants-title">
         <div className={styles.heroCopy}>
-          {/* The campaign copy comes from one CMS slot (heroCampaign); the two buttons stay. */}
-          <p className={styles.eyebrow}>{heroCampaign.eyebrow}</p>
+          {/* The campaign copy comes from one CMS slot (heroCampaign); the button stays. */}
           <h1 id="emigrants-title">{heroCampaign.title}</h1>
           <p className={styles.lede}>{heroCampaign.text}</p>
           <div className={styles.heroActions}>
             <BookCall />
-            <a className={styles.textLink} href="#offers">ნახე შეთავაზებები <Icon kind="arrow" size={18} /></a>
           </div>
         </div>
         <div className={styles.globeStage}>
@@ -58,7 +49,6 @@ export default async function EmigrantsPage({ searchParams }) {
           <div className={styles.headingRow}>
             <div className={styles.sectionHeading}>
               <h2 id="offers-heading">სპეციალური შეთავაზებები</h2>
-              <p>მიმდინარე შეთავაზებები ემიგრანტებისთვის.</p>
             </div>
             <MoreLink href={ALL_OFFERS}>ყველა შეთავაზება</MoreLink>
           </div>
