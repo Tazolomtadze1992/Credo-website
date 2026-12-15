@@ -1,7 +1,7 @@
 // Illustrative rates for the prototype, in lari per one unit. Swap for the live
 // feed later: `official` is the National Bank rate, `mobile` is Mycredo, `branch` is the counter.
-export const RATES_URL = 'https://credobank.ge/';
 export const UPDATED = '18.11.2026, 13:00';
+export const RATES_URL = 'https://credobank.ge/';
 
 export const currencies = [
   {

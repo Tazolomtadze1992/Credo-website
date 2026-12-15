@@ -22,7 +22,7 @@
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* A — dark panel */
-.dark{position:relative;overflow:hidden;padding:56px;border-radius:28px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .06);
+.dark{position:relative;overflow:hidden;padding:56px;border-radius:var(--panel);box-shadow:inset 0 1px 0 rgb(255 255 255 / .06);
   background:radial-gradient(110% 90% at 100% 0%,rgb(2 48 66 / .95),transparent 62%),radial-gradient(55% 70% at 0% 100%,rgb(255 91 70 / .1),transparent 70%),var(--night)}
 .darkTop{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .dark .actions{flex:none}
@@ -33,7 +33,7 @@
 .darkGrid p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--on-dark-sub)}
 
 /* B — lounge photo */
-.photo{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:500px;border-radius:28px;background:var(--night)}
+.photo{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:500px;border-radius:var(--panel);background:var(--night)}
 .photoImg{position:absolute;top:0;right:0;z-index:-2;width:66%;height:100%;object-fit:cover;transition:scale 1400ms var(--ease)}
 .photo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--night) 34%,rgb(20 22 29 / .82) 48%,rgb(20 22 29 / .25) 74%,rgb(20 22 29 / .05))}
 .photoCopy{max-width:600px;padding:56px}
@@ -42,7 +42,7 @@
 .checks svg{flex:none;margin-top:1px;color:var(--coral)}
 
 /* C — light surface + tilting premium card */
-.light{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;padding:56px;border-radius:28px;border:1px solid transparent;background:linear-gradient(180deg,#fff,#f5f8fa);box-shadow:var(--shadow-border)}
+.light{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;padding:56px;border-radius:var(--panel);border:1px solid transparent;background:linear-gradient(180deg,#fff,#f5f8fa);box-shadow:var(--shadow-border)}
 .lightList{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0 36px !important}
 .lightList li{display:flex;gap:12px}
 .lightList svg{flex:none;color:var(--coral)}
@@ -77,7 +77,7 @@
 .indexList p{margin-top:4px;font-size:14px;line-height:1.6;color:var(--sub)}
 
 /* E — strip with a running ticker */
-.strip{display:flex;align-items:center;gap:32px;padding:20px 20px 20px 32px;border-radius:28px;overflow:hidden;background:linear-gradient(90deg,var(--night) 30%,#0a2a38)}
+.strip{display:flex;align-items:center;gap:32px;padding:20px 20px 20px 32px;border-radius:var(--panel);overflow:hidden;background:linear-gradient(90deg,var(--night) 30%,#0a2a38)}
 .stripHead{flex:none}
 .stripTitle{margin-top:4px !important;font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .ticker{position:relative;flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -121,8 +121,7 @@
   .strip .ticker{margin:0 -28px}
 }
 @media(max-width:640px){
-  .dark,.light{padding:30px 22px;border-radius:24px}
-  .photo,.strip{border-radius:24px}
+  .dark,.light{padding:30px 22px}
   .darkGrid{grid-template-columns:minmax(0,1fr);margin-top:36px !important}
   .darkGrid li,.darkGrid li+li{padding:22px 0;border-left:0;border-top:1px solid var(--on-dark-line)}
   .darkGrid li:first-child{border-top:0}

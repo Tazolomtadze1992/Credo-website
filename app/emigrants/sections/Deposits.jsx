@@ -1,11 +1,10 @@
 'use client';
 
-// Deposits for emigrants (spec #7) in three designs for review (?deposits=…). "გამოთვალე სარგებელი" opens the
+// Deposits for emigrants (spec #7) in four designs for review (?loans=…). "გამოთვალე სარგებელი" opens the
 // deposit calculator with this deposit's currency, term and rate. Figures are placeholders (emigrants-data.mjs).
 import { deposits } from '../emigrants-data.mjs';
 import { openCalculator } from './calc-events';
 import Grid, { Index } from './grid';
-import SectionVariants from './variant-dock';
 import x from './sections.module.css';
 
 const ext = { target: '_blank', rel: 'noreferrer' };
@@ -97,12 +96,5 @@ function Featured() {
 }
 
 const wrap = C => function Variant() { return <><C /><Note /></>; };
-const VARIANTS = [
-  { id: 'cards', letter: 'A', label: 'ბარათები', Component: wrap(Cards) },
-  { id: 'grid', letter: 'B', label: 'ბადე', Component: wrap(GridView) },
-  { id: 'table', letter: 'C', label: 'ცხრილი', Component: wrap(Table) },
-  { id: 'featured', letter: 'D', label: 'აქცენტი', Component: wrap(Featured) },
-];
-export default function Deposits({ initial }) {
-  return <SectionVariants name="deposits" label="ანაბრები" variants={VARIANTS} initial={initial} />;
-}
+// Shown with the other half by LoansDeposits.jsx, next to the default bento.
+export const depositDesigns = { cards: wrap(Cards), grid: wrap(GridView), table: wrap(Table), accent: wrap(Featured) };

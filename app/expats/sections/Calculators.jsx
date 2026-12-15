@@ -67,11 +67,12 @@ function Loan({ preset, t, data }) {
   const [amount, setAmount] = useState(String(loanOffers[0].amount));
   const [months, setMonths] = useState(loanOffers[0].months);
   const [rate, setRate] = useState(String(loanOffers[0].rate));
+  const [symbol, setSymbol] = useState(loanOffers[0].symbol ?? '₾'); // the currency of the last loan picked
   function pick(id) {
     setKind(id);
     const offer = loanOffers.find(o => o.id === id);
     if (!offer) return;
-    setAmount(String(offer.amount)); setMonths(offer.months); setRate(String(offer.rate));
+    setAmount(String(offer.amount)); setMonths(offer.months); setRate(String(offer.rate)); setSymbol(offer.symbol ?? '₾');
   }
   useEffect(() => { if (preset) pick(preset.id); }, [preset]);
   const P = num(amount), r = num(rate) / 100 / 12;
@@ -81,18 +82,18 @@ function Loan({ preset, t, data }) {
   return <div className={x.calcGrid}>
     <div className={x.calcInputs}>
       <Chips label={t.loanType} value={kind} onChange={pick} options={[...loanOffers.map(o => ({ id: o.id, label: o.label })), { id: 'custom', label: t.custom }]} />
-      <Field label={t.loanAmount} suffix="₾" value={amount} onChange={v => { setAmount(v); setKind('custom'); }} />
+      <Field label={t.loanAmount} suffix={symbol} value={amount} onChange={v => { setAmount(v); setKind('custom'); }} />
       <Range label={t.term} value={months} min={6} max={300} step={6} onChange={v => { setMonths(v); setKind('custom'); }} format={m => m >= 24 ? t.years((m / 12).toFixed(m % 12 ? 1 : 0)) : t.months(m)} />
       <Field label={t.rate} suffix="%" value={rate} onChange={v => { setRate(v); setKind('custom'); }} hint={t.loanRateHint} />
     </div>
     <div className={x.calcResult}>
       <p className={x.resultLabel}>{t.monthly}</p>
-      <p className={x.resultBig}>{f(payment)} <span>₾</span></p>
+      <p className={x.resultBig}>{f(payment)} <span>{symbol}</span></p>
       <div className={x.split} aria-hidden="true"><i style={{ width: `${100 - share}%` }} /><i style={{ width: `${share}%` }} /></div>
       <dl className={x.resultList}>
-        <div><dt><i data-dot="principal" />{t.principal}</dt><dd>{f(P, 0)} ₾</dd></div>
-        <div><dt><i data-dot="interest" />{t.interest}</dt><dd>{f(interest)} ₾</dd></div>
-        <div><dt>{t.repay}</dt><dd>{f(total)} ₾</dd></div>
+        <div><dt><i data-dot="principal" />{t.principal}</dt><dd>{f(P, 0)} {symbol}</dd></div>
+        <div><dt><i data-dot="interest" />{t.interest}</dt><dd>{f(interest)} {symbol}</dd></div>
+        <div><dt>{t.repay}</dt><dd>{f(total)} {symbol}</dd></div>
       </dl>
       <a className={`action ${x.resultCta}`} href={data.loanUrl} {...external}>{t.applyLoan}</a>
       <p className={x.note}>{t.loanNote}</p>
@@ -101,6 +102,8 @@ function Loan({ preset, t, data }) {
 }
 
 const TERMS = [3, 6, 12, 24];
+// A card can ask for a length in between (17 months); it joins the list while it is chosen.
+const withTerm = m => TERMS.includes(m) ? TERMS : [...TERMS, m].sort((a, b) => a - b);
 function Deposit({ preset, t, data }) {
   const depositRates = data.depositRates, f = (v, d) => fmt(v, d, t.locale);
   const [currency, setCurrency] = useState('GEL');
@@ -122,7 +125,7 @@ function Deposit({ preset, t, data }) {
       <Field label={t.depositAmount} suffix={symbol} value={amount} onChange={setAmount} />
       <div className={x.field}>
         <span className={x.fieldLabel}>{t.term}</span>
-        <Chips label={t.term} value={months} onChange={setMonths} options={TERMS.map(n => ({ id: n, label: t.months(n) }))} />
+        <Chips label={t.term} value={months} onChange={setMonths} options={withTerm(months).map(n => ({ id: n, label: t.months(n) }))} />
       </div>
       <Field label={t.rate} suffix="%" value={rate} onChange={setRate} hint={t.depositRateHint} />
     </div>
@@ -145,7 +148,8 @@ function Deposit({ preset, t, data }) {
 
 // Other blocks open it on a tab with window events: `${events}:loan` (detail: loan id), `${events}:deposit`
 // (detail: { currency, months, rate }) and `${events}:tab` (detail: tab id).
-export default function Calculators({ copy = EN, data = EXPATS }) {
+// `tabs` limits the tabs; `bare` drops the card frame, for use inside a dialog.
+export default function Calculators({ copy = EN, data = EXPATS, tabs = TAB_IDS, bare }) {
   const t = copy, events = data.events;
   const [tab, setTab] = useState('loan');
   const [preset, setPreset] = useState(null);
@@ -163,11 +167,11 @@ export default function Calculators({ copy = EN, data = EXPATS }) {
       window.removeEventListener(`${events}:tab`, onTab);
     };
   }, [events]);
-  const at = TAB_IDS.indexOf(tab);
-  return <div className={x.calc}>
+  const at = tabs.indexOf(tab);
+  return <div className={x.calc} data-bare={bare || undefined} style={{ '--tabs': tabs.length }}>
     <div className={x.tabs} role="tablist" aria-label={t.tablist}>
       <i className={x.tabThumb} style={{ translate: `${at * 100}% 0` }} aria-hidden="true" />
-      {TAB_IDS.map(id => <button key={id} type="button" role="tab" id={`calc-tab-${id}`} aria-selected={id === tab} aria-controls="calc-panel" onClick={() => setTab(id)}>{t.tabs[id]}</button>)}
+      {tabs.map(id => <button key={id} type="button" role="tab" id={`calc-tab-${id}`} aria-selected={id === tab} aria-controls="calc-panel" onClick={() => setTab(id)}>{t.tabs[id]}</button>)}
     </div>
     <div className={x.calcPanel} id="calc-panel" role="tabpanel" aria-labelledby={`calc-tab-${tab}`} key={tab}>
       {tab === 'loan' && <Loan preset={preset} t={t} data={data} />}

@@ -4,21 +4,16 @@ import { useEffect, useRef, useState } from 'react';
 import s from '../steps/steps.module.css';
 import p from '../products/products.module.css';
 import { CalculatorDialog, Converter, RateIcon } from './RateCalculator';
-import { RATES_URL, UPDATED, currencies, rate, signed } from './rates-data.mjs';
+import { UPDATED, currencies, rate, signed } from './rates-data.mjs';
+import Grid, { ActionCell } from '../sections/grid';
+import x from '../sections/sections.module.css';
 import r from './rates.module.css';
-
-const external = { target: '_blank', rel: 'noreferrer' };
 
 const Flag = ({ c, size = 40 }) => <img className={r.flag} src={c.flag} width={size} height={size} alt="" />;
 const Delta = ({ c }) => <span className={r.delta} data-dir={c.change >= 0 ? 'up' : 'down'}>
   <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d={c.change >= 0 ? 'M5 8.5V1.5M2 4.5l3-3 3 3' : 'M5 1.5v7M2 5.5l3 3 3-3'} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
   {signed(c.change)}
 </span>;
-
-const Foot = () => <div className={r.foot}>
-  <span>საილუსტრაციო კურსები · განახლდა {UPDATED}</span>
-  <a href={RATES_URL} {...external}>ყველა ვალუტა <RateIcon kind="external" size={16} /></a>
-</div>;
 
 // points for a sparkline / area chart inside a w×h box
 function series(values, w, h, pad = 4) {
@@ -49,33 +44,22 @@ function Cards() {
   </ul>;
 }
 
-/* B — Swiss grid like the products one; the fourth cell is the calculator. */
-function Grid({ onCalc }) {
-  return <div className={p.gridFrame}>
-    <ul className={r.grid}>
-      {currencies.map(c => <li key={c.code} className={r.gridCell}>
-        <span className={r.gridTop}><span className={p.index}>{c.code} / GEL</span><Flag c={c} size={24} /></span>
-        <span className={r.gridOfficial}>{rate(c.official)}</span>
-        <span className={r.gridMeta}><Delta c={c} /><span>ოფიციალური · {c.name}</span></span>
-        <dl className={r.gridPair}>
-          <div><dt>ყიდვა</dt><dd>{rate(c.mobile.buy)}</dd></div>
-          <div><dt>გაყიდვა</dt><dd>{rate(c.mobile.sell)}</dd></div>
-        </dl>
-      </li>)}
-      <li className={r.gridCell}>
-        <button type="button" className={r.gridCalc} onClick={onCalc}>
-          <span className={r.gridTop}><span className={p.index}>04</span><RateIcon kind="calc" size={24} /></span>
-          <span className={r.gridCalcTitle}>ვალუტის კალკულატორი</span>
-          <span className={r.gridCalcText}>დაითვალე, რამდენს მიიღებ Mycredo-ში და რამდენით მეტს, ვიდრე ფილიალში.</span>
-          <span className={r.gridCalcGo}>გამოთვლა <RateIcon kind="arrow" size={18} /></span>
-        </button>
-      </li>
-    </ul>
-    <i className={p.plus} style={{ left: 0, top: 0 }} aria-hidden="true" />
-    <i className={p.plus} style={{ left: '100%', top: 0 }} aria-hidden="true" />
-    <i className={p.plus} style={{ left: 0, top: '100%' }} aria-hidden="true" />
-    <i className={p.plus} style={{ left: '100%', top: '100%' }} aria-hidden="true" />
-  </div>;
+/* B — the same grid and cells as the transfers tabs; the fourth cell is the calculator. The rates people get are
+   the big numbers; the National Bank's is small, named, at the foot. */
+function RatesGrid({ onCalc }) {
+  return <Grid cols={4} rows={4}>
+    {currencies.map(c => <li key={c.code}><div className={x.gCell} data-compact>
+      <span className={x.gTop}><img className={x.flag} src={c.flag} alt="" width="22" height="15" /><span className={x.gPairCode}>{c.code} / GEL</span></span>
+      <dl className={`${x.gPair} ${x.gRates}`}>
+        <div><dt>ყიდვა</dt><dd>{rate(c.mobile.buy)}</dd></div>
+        <div><dt>გაყიდვა</dt><dd>{rate(c.mobile.sell)}</dd></div>
+      </dl>
+      <dl className={`${x.gPair} ${x.gOfficial}`}>
+        <div><dt>ეროვნული ბანკი</dt><dd>{rate(c.official)}<Delta c={c} /></dd></div>
+      </dl>
+    </div></li>)}
+    <ActionCell icon={<RateIcon kind="calc" size={24} />} title="კალკულატორი" text="დაითვალე, რამდენს მიიღებ Mycredo-ში." action="გამოთვლა" onClick={onCalc} />
+  </Grid>;
 }
 
 /* C — a rates table with a Mycredo / branch toggle and a 14-day trend line. */
@@ -179,12 +163,13 @@ function Charts() {
 // these options while the section is on screen.
 export const VARIANTS = [
   { id: 'cards', letter: 'A', label: 'ბარათები', Component: Cards },
-  { id: 'grid', letter: 'B', label: 'ბადე', Component: Grid, ownCalc: true },
+  { id: 'grid', letter: 'B', label: 'ბადე', Component: RatesGrid, ownCalc: true },
   { id: 'table', letter: 'C', label: 'ცხრილი', Component: Table },
   { id: 'inline', letter: 'D', label: 'კალკულატორი', Component: Inline, ownCalc: true },
   { id: 'charts', letter: 'E', label: 'გრაფიკი', Component: Charts },
 ];
-const resolve = id => VARIANTS.find(v => v.id === id) || VARIANTS[0];
+// ბადე is the default, like the transfers beside it.
+const resolve = id => VARIANTS.find(v => v.id === id) || VARIANTS.find(v => v.id === 'grid');
 
 export default function RatesVariants({ initial, heading }) {
   const [id, setId] = useState(resolve(initial).id);
@@ -214,12 +199,12 @@ export default function RatesVariants({ initial, heading }) {
   }
   const { Component, ownCalc } = resolve(id);
   return <>
-    <div className={r.head}>
+    {(heading || !ownCalc) && <div className={r.head}>
       {heading}
       {!ownCalc && <button type="button" className={`action action-secondary ${r.calcButton}`} onClick={openCalc}>კალკულატორი</button>}
-    </div>
+    </div>}
     <div ref={area}>
-      <div className={`${p.variantBody} ${r.body}`} key={id}><Component onCalc={openCalc} /><Foot /></div>
+      <div className={`${p.variantBody} ${r.body}`} key={id}><Component onCalc={openCalc} /><p className={r.foot}>განახლდა {UPDATED}</p></div>
     </div>
     <CalculatorDialog dialogRef={dialog} />
     <div className={`${s.switcher} ${s.ratesDock}`} data-visible={onScreen} inert={!onScreen || undefined}>

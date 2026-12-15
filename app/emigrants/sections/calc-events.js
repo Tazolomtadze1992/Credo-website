@@ -1,6 +1,4 @@
-// Loan and deposit cards open the calculator (sections/Calculators.jsx) on their tab, preset, and scroll to it.
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Loan and deposit cards open the calculator dialog (sections/Calculators.jsx) on their tab, filled in.
 export function openCalculator(kind, detail) {
   window.dispatchEvent(new CustomEvent(`emigrants:${kind}`, { detail }));
-  document.getElementById('calculators')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
 }

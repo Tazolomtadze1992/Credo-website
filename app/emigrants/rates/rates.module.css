@@ -1,5 +1,5 @@
 /* Currency rates section — five layouts for review plus one shared calculator. */
-.body,.dialog,.head{--ink:#223946;--title:#2a4553;--sub:#7a8790;--faint:#a3b1b9;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:cubic-bezier(.19,1,.22,1);--up:#1f8a5b;--down:#c4513f;
+.body,.dialog,.head{--ink:#223946;--title:#2a4553;--sub:#5d6c76;--faint:#5d6c76;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:cubic-bezier(.19,1,.22,1);--up:#1b8054;--down:#c4513f;
   /* better-ui shadow-as-border */
   --shadow-border:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);
   --shadow-border-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06)}
@@ -9,17 +9,16 @@
 /* heading row: title on the left, calculator on the right */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
 .head>:first-child{margin-bottom:0}
-.calcButton{flex:none}
+.calcButton{flex:none;margin-left:auto}
+.head:has(>.calcButton:only-child){margin-bottom:24px}
 
 .flag{flex:none;border-radius:50%;object-fit:cover;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
 .delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;color:var(--down);white-space:nowrap}
 .delta[data-dir=up]{color:var(--up)}
-.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:20px;font-size:13px;color:var(--faint)}
-.foot a{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:500}
 
 /* A — cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{padding:28px;border-radius:20px;background:#fff;border:1px solid transparent;box-shadow:var(--shadow-border)}
+.card{padding:28px;border-radius:var(--card);background:#fff;border:1px solid transparent;box-shadow:var(--shadow-border)}
 .cardTop{display:flex;gap:16px;align-items:flex-start}
 .code{display:flex;align-items:baseline;gap:10px;font-size:20px;line-height:1.2;font-weight:600;color:var(--ink)}
 .code span{font-size:13px;font-weight:400;color:var(--sub)}
@@ -33,22 +32,9 @@
 .mini tr[data-best] th{color:var(--blue);font-weight:500}
 
 /* B — Swiss grid */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.gridCell{display:flex;flex-direction:column;min-height:300px;padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.gridCell:has(.gridCalc){padding:0}
-.gridTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.gridOfficial{margin-top:auto;padding-top:56px;font-size:40px;line-height:1;font-weight:500;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.gridMeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font-size:13px;color:var(--sub)}
-.gridPair,.chartPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px !important;padding-top:16px;border-top:1px solid var(--line)}
-.gridPair dt,.chartPair dt{font-size:12px;color:var(--sub)}
-.gridPair dd,.chartPair dd{margin-top:4px !important;font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.gridCalc{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;padding:28px;text-align:left;background:var(--mist);color:var(--ink);transition:background-color 200ms ease}
-.gridCalc .gridTop{align-self:stretch}
-.gridCalc .gridTop svg{color:var(--blue)}
-.gridCalcTitle{margin-top:auto;padding-top:56px;font-size:20px;line-height:1.35;font-weight:500}
-.gridCalcText{margin-top:10px;font-size:14px;line-height:1.6;color:var(--sub)}
-.gridCalcGo{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:var(--blue)}
-.gridCalcGo svg{transition:translate 300ms var(--ease)}
+.chartPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px !important;padding-top:16px;border-top:1px solid var(--line)}
+.chartPair dt{font-size:12px;color:var(--sub)}
+.chartPair dd{margin-top:4px !important;font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* C — table */
 .tableTools{display:flex;align-items:center;gap:16px;margin-bottom:12px}
@@ -74,12 +60,13 @@
 
 /* D — calculator first */
 .inline{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
-.inlineCalc{padding:32px;border-radius:24px;background:#fff;border:1px solid transparent;box-shadow:var(--shadow-border)}
+.inlineCalc{padding:32px;border-radius:var(--card);background:#fff;border:1px solid transparent;box-shadow:var(--shadow-border)}
 .inlineTitle{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-size:18px;font-weight:500;color:var(--ink)}
 .inlineTitle svg{color:var(--blue)}
-.inlineRates{display:flex;flex-direction:column;padding:28px 32px;border-radius:24px;background:var(--mist)}
-.inlineNote{margin-top:auto;padding-top:24px;font-size:14px;line-height:1.6;color:var(--sub);max-width:36ch}
+.inlineRates{display:flex;flex-direction:column;padding:28px 32px;border-radius:var(--card);background:var(--mist)}
+.inlineNote{padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--sub);text-wrap:pretty}
 .inlineLabel{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.inlineRates ul{flex:1;display:grid;grid-auto-rows:1fr}
 .inlineRow{display:flex;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
 .inlineRow:last-child{border-bottom:0}
 .inlineWho{flex:1;min-width:0}
@@ -140,6 +127,7 @@
 
 /* modal */
 .dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:28px;overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0 / .06),0 24px 80px -20px rgb(16 36 48 / .35)}
+.dialog[data-wide]{width:min(960px,calc(100% - 32px))}
 .dialog::backdrop{background:rgb(16 27 44 / .4);backdrop-filter:blur(4px)}
 .dialogInner{padding:28px 32px 32px}
 .dialogHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
@@ -150,8 +138,6 @@
 @media(hover:hover) and (pointer:fine){
   .swap:hover{box-shadow:var(--shadow-border-hover)}
   .chips button[aria-checked=false]:hover{background:#f7fafb;box-shadow:var(--shadow-border-hover)}
-  .gridCalc:hover{background:#e9f2f6}
-  .gridCalc:hover .gridCalcGo svg{translate:4px 0}
   .dialogClose:hover{background:#e6eef2}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -170,7 +156,6 @@
 @keyframes fade-in{from{opacity:0}}
 
 @media(max-width:1100px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chartBig{font-size:44px}
 }
 @media(max-width:860px){
@@ -181,11 +166,6 @@
 }
 @media(max-width:640px){
   .head{flex-direction:column;align-items:flex-start;gap:20px}
-  .grid{grid-template-columns:minmax(0,1fr)}
-  .gridCell{min-height:0;padding:22px}
-  .gridCalc{padding:22px}
-  .gridOfficial,.gridCalcTitle{padding-top:32px}
-  .gridOfficial{font-size:34px}
   .card{padding:22px}
   .official{font-size:24px}
   .mini tbody td{font-size:18px}
@@ -194,11 +174,23 @@
   .who small{display:none}
   .tableTools{flex-direction:column;align-items:stretch;gap:10px}
   .segment{width:100%}
-  .inlineCalc{padding:22px;border-radius:20px}
-  .inlineRates{padding:22px;border-radius:20px}
+  .inlineCalc{padding:22px}
+  .inlineRates{padding:22px}
   .inlinePair{font-size:17px}
   .chartBig{font-size:44px}
   .field input,.field output{font-size:24px}
-  .dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .dialog,.dialog[data-wide]{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}
   .dialogInner{padding:22px 20px 28px}
 }
+/* The rates are a tab: they appear at once, like the transfers beside them, without the designs' entrance */
+.body.body{animation:none}
+/* Sits in the space under the section without taking any, so showing it moves nothing below */
+.body.body{position:relative}
+.foot{position:absolute;left:0;margin:16px 0 0;font-size:13px;line-height:1.6;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* On a phone it shares the row of the link below, and shows once the height has settled */
+@media(max-width:640px){
+  .foot{left:auto;right:0;margin-top:8px;font-size:12px;line-height:44px;transition:opacity 150ms ease-out 300ms}
+  @starting-style{.foot{opacity:0}}
+}
+/* too narrow for both on one row */
+@media(max-width:359px){.foot{position:static;margin-top:12px;line-height:1.6}}

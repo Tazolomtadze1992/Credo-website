@@ -1,0 +1,184 @@
+/* Loans and deposits (LoansBento.jsx): two cards over three, as on the homepage. One card anatomy, one accent. */
+.bento{--ink:#223946;--quiet:#5d6c76;--on:#1e6e91;--soft:0 0 0 1px rgb(20 50 66 / .05),0 10px 24px -10px rgb(20 50 66 / .16);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+
+.card{position:relative;min-width:0;grid-column:span 2;height:416px;display:flex;flex-direction:column;border:1px solid transparent;border-radius:var(--card);background:#fff;box-shadow:var(--card-shadow);scroll-margin-top:40px}
+.card:is([data-area=mortgage],[data-area=term]){grid-column:span 3;height:456px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 16px 23px}
+.head h3{margin:0;font-size:18px;line-height:1.4;font-weight:500;color:var(--ink)}
+/* The whole card is the product's link; the calculator and the pressable parts sit above it */
+.head h3 a::after{content:'';position:absolute;inset:-1px;z-index:1;border-radius:var(--card)}
+.head h3 a:focus-visible{outline:none}
+.head h3 a:focus-visible::after{outline:3px solid var(--blue);outline-offset:2px}
+.calc{position:relative;z-index:2;flex:none;height:44px;padding:0 14px;border-radius:12px;background:oklch(.958 .014 232.094);color:var(--on);font-size:15px;line-height:1.4;font-weight:500;white-space:nowrap;transition:background-color 150ms ease-out,scale 150ms ease-out}
+.calc:active{scale:.96}
+/* The longest name keeps one line beside the button, so the pictures of a row start level */
+.card{container-type:inline-size}
+@container(max-width:385px){.head h3{font-size:17px;letter-spacing:-.01em}.calc{padding:0 12px;font-size:14px}}
+@container(max-width:372px){.head{gap:8px}.calc{padding:0 10px}}
+@container(max-width:340px){.head h3{font-size:16px;letter-spacing:-.02em}.calc{padding:0 8px;font-size:13px}}
+
+/* The picture: same inset and corners in every card. Behind the objects, the homepage's blue and coral, very faint. */
+.stage{position:relative;flex:1;min-height:0;margin:0 7px 7px;border-radius:calc(var(--card) - 8px);overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 0 100%,oklch(.955 .019 232) 0,oklch(.955 .019 232 / 0) 72%),radial-gradient(110% 110% at 100% 100%,oklch(.968 .013 29) 0,oklch(.968 .013 29 / 0) 70%),#f8fafb}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo[data-photo=mortgage]{object-position:40% 60%}
+.photo[data-photo=consumer]{object-position:45% 60%}
+
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dots{position:absolute;inset:0;width:100%;height:100%}
+
+/* A message from the app */
+.note{position:relative;display:flex;align-items:center;gap:14px;padding:16px 20px 16px 16px;border-radius:22px;background:#fff;box-shadow:var(--soft);color:var(--quiet)}
+.note p{margin:0;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.note p span{white-space:nowrap}
+.note b{display:block;font-size:16px;line-height:1.4;font-weight:500;color:var(--ink)}
+.emblem{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:oklch(.958 .014 232.094)}
+.emblem img{width:30px;height:30px}
+/* A taller tile from the app: what happened, and the amount */
+.tile{position:relative;width:min(100% - 56px,272px);padding:24px;border-radius:24px;background:#fff;box-shadow:var(--soft);color:var(--ink)}
+.tile p{margin:0;font-size:15px;line-height:1.5;color:var(--quiet)}
+.tile output{display:block;margin-top:4px;font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plus{position:relative;z-index:2;width:100%;height:52px;margin-top:24px;border-radius:14px;background:var(--on);color:#fff;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;transition:background-color 150ms ease-out,scale 150ms ease-out}
+.plus:is(:active,[data-press]){scale:.96}
+.plus:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.digits{display:inline-flex}
+.digits i{font-style:normal}
+.tile>output:first-child{margin-top:0}
+
+.scene{position:absolute;inset:0;display:grid;grid-template-rows:100%;justify-items:center}
+.scene>*{grid-area:1/1}
+.phone{width:236px;margin-top:36px;height:511px;padding:6px;border-radius:40px;background:#10171c;box-shadow:0 0 0 1px #4b5860,0 24px 48px -20px rgb(20 50 66 / .45)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:34px}
+.scene .note{align-self:end;margin-bottom:48px;width:min(100% - 32px,380px);box-shadow:0 0 0 1px rgb(20 50 66 / .05),0 18px 40px -12px rgb(20 50 66 / .38)}
+
+/* Credit history, month by month */
+.months{width:min(100% - 56px,288px);padding:16px 20px 8px;border-radius:20px;background:#fff;box-shadow:var(--soft)}
+.months p{margin:0 0 4px;font-size:14px;line-height:1.5;color:var(--quiet)}
+.months ul{list-style:none;margin:0;padding:0}
+.months li{height:48px;display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--ink)}
+.months li+li{border-top:1px solid #e9eff2}
+.months span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:#fff}
+
+/* The money-first message: what went in, and what it became */
+.push{position:relative;align-self:end;margin-bottom:44px;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:16px;padding:16px 26px 16px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgb(20 50 66 / .05),0 18px 40px -12px rgb(20 50 66 / .38);color:var(--quiet)}
+.push .emblem{width:60px;height:60px;border-radius:15px}
+.push .emblem img{width:38px;height:38px}
+.push p{margin:0;font-size:15px;line-height:1.4}
+.push b{display:flex;align-items:center;gap:9px;margin-top:1px;font-size:28px;line-height:1.25;font-weight:500;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.push i{font-style:normal;color:#8a979f}
+.push svg{flex:none;color:#8a979f}
+.lock{width:100%;height:100%;border-radius:34px;padding-top:18px;display:flex;flex-direction:column;align-items:center;gap:30px;background:radial-gradient(90% 60% at 78% 12%,#2f6fb4 0,#1d4a86 42%,transparent 78%),radial-gradient(70% 50% at 10% 62%,#e0644e66 0,transparent 70%),#0f1c3a;color:#fff}
+.lock span{width:70px;height:21px;border-radius:11px;background:#05080c}
+.lock time{font-size:60px;line-height:1;font-weight:500;letter-spacing:-.04em}
+
+/* The sum up close, on the app's blue */
+.hero{position:absolute;inset:0;padding:0 40px;display:flex;flex-direction:column;justify-content:center;color:#fff;background:radial-gradient(90% 120% at 92% 0,#3d86c6 0,#2566a3 34%,transparent 74%),radial-gradient(70% 90% at 0 100%,#123a63 0,transparent 70%),#174a78;font-variant-numeric:tabular-nums}
+.hero b{font-size:84px;line-height:1;font-weight:500;letter-spacing:-.055em;white-space:nowrap}
+.hero ol{list-style:none;margin:40px 0 0;padding:0;display:flex;gap:5px}
+.hero li{position:relative;flex:1;height:8px;border-radius:4px;overflow:hidden;background:rgb(255 255 255 / .2)}
+.hero li::after{content:'';position:absolute;inset:0;border-radius:4px;background:#fff;transform-origin:0 50%}
+.hero p{margin:14px 0 0;display:flex;justify-content:space-between;font-size:17px;line-height:1.5;color:rgb(255 255 255 / .84)}
+
+/* The sum in dots, and above it where it came from */
+.dotterm{position:absolute;inset:0}
+.dotterm p{position:absolute;inset:56px 0 auto;margin:0;text-align:center;font-size:17px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dotterm .dots{inset:56px 0 0;height:calc(100% - 56px)}
+
+/* Months: the ticked ones, and the next one to press. Only that button takes the pointer; the rest is the card's link. */
+.paid{position:relative;z-index:2;list-style:none;margin:0;padding:0;pointer-events:none;color:var(--ink);font-size:16px}
+.paid li{position:relative;height:50px}
+.paid li:not([data-due]),.paid button{display:flex;align-items:center;justify-content:space-between}
+.paid button{width:100%;height:100%;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;pointer-events:auto}
+.paid span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1.5px #b4c4cd}
+.paid svg{stroke-dasharray:14;stroke-dashoffset:14}
+.paid [data-paid] span{background:var(--on);box-shadow:inset 0 0 0 1.5px var(--on)}
+.paid [data-paid] svg{stroke-dashoffset:0}
+.paid button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:10px}
+.paid button:active span{scale:.9}
+.sheet{width:min(100% - 56px,288px);padding:8px 22px;border-radius:22px;background:#fff;box-shadow:var(--soft);overflow:hidden}
+.wheel{position:absolute;inset:0;display:grid;align-content:center;padding:0 32px;overflow:hidden;mask-image:linear-gradient(transparent 4%,#000 34%,#000 66%,transparent 96%)}
+.wheel li{height:64px;font-size:25px;letter-spacing:-.02em}
+.wheel span{width:34px;height:34px}
+.wheel svg{width:21px;height:21px}
+.wheel [data-later]{color:#8a979f}
+.wheel [data-later] span{visibility:hidden}
+
+/* The balance straight on the card */
+.big{display:grid;justify-items:center;gap:30px;color:var(--ink)}
+.big output{font-size:64px;line-height:1;font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big .plus,.jar .plus{width:auto;min-width:148px;margin:0;border-radius:26px}
+.jar{position:absolute;inset:0}
+.jar .plus{position:absolute;left:50%;bottom:26px;translate:-50% 0}
+
+/* The loan landing on the Credo card */
+.bankcard{width:min(100% - 48px,316px);filter:drop-shadow(0 18px 22px rgb(20 50 66 / .22))}
+.wallet{position:absolute;inset:0;display:grid;place-items:center}
+.wallet>b{position:absolute;bottom:34px;padding:12px 20px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgb(20 50 66 / .05),0 14px 30px -10px rgb(20 50 66 / .4);font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+@media(prefers-reduced-motion:no-preference){
+  .note,.months span,.bankcard{transition:translate 600ms cubic-bezier(.19,1,.22,1),scale 600ms cubic-bezier(.19,1,.22,1),opacity 250ms ease-out}
+  .note{transition-delay:150ms}
+  .card:not([data-seen]) .note{translate:0 -18px;scale:.97;opacity:0}
+  .months span{transition-duration:300ms,300ms,200ms;transition-delay:calc(150ms + var(--i) * 110ms)}
+  .card:not([data-seen]) .months span{scale:.6;opacity:0}
+  .digits i{transition:translate 300ms cubic-bezier(.19,1,.22,1),opacity 200ms ease-out}
+  @starting-style{.digits i{translate:0 .35em;opacity:0}}
+  /* The push drops in from above, as on a phone */
+  .push{transition:translate 700ms cubic-bezier(.19,1,.22,1) var(--wait),scale 700ms cubic-bezier(.19,1,.22,1) var(--wait),opacity 250ms ease-out var(--wait)}
+  .push:not([data-on]){translate:0 -72px;scale:.94;opacity:0}
+  .hero li::after{transition:scale 260ms cubic-bezier(.19,1,.22,1) calc(350ms + var(--i) * 130ms)}
+  .hero:not([data-on]) li::after{scale:0 1}
+  .wallet .bankcard{transition:translate 800ms cubic-bezier(.19,1,.22,1),opacity 250ms ease-out}
+  .wallet:not([data-on]) .bankcard{translate:0 48px;opacity:0}
+  .wallet>b{transition:translate 500ms cubic-bezier(.19,1,.22,1) 650ms,scale 500ms cubic-bezier(.19,1,.22,1) 650ms,opacity 200ms ease-out 650ms}
+  .wallet:not([data-on])>b{translate:0 14px;scale:.9;opacity:0}
+  .paid span{transition:background-color 180ms ease-out,box-shadow 180ms ease-out}
+  .paid svg{transition:stroke-dashoffset 260ms cubic-bezier(.65,0,.35,1)}
+}
+
+@media(hover:hover) and (pointer:fine){
+  .plus:hover{background:oklch(.46 .09 232)}
+  .paid button:hover:not(:active) span{box-shadow:inset 0 0 0 1.5px var(--on)}
+  .calc:hover{background:oklch(.93 .024 232.094)}
+  .head h3 a{transition:color 150ms ease-out}
+  .card:not(:has(button:hover)):hover h3 a{color:var(--on)}
+  @media(prefers-reduced-motion:no-preference){
+    .photo{transition:scale 900ms cubic-bezier(.19,1,.22,1)}
+    .card:hover .photo{scale:1.025}
+  }
+}
+
+/* Narrower: two, two, and the person across the full width */
+@media(max-width:1180px){
+  .card{grid-column:span 3;height:376px}
+  .card:is([data-area=mortgage],[data-area=term]){height:416px}
+  .card[data-area=consumer]{grid-column:1/-1;height:416px}
+  .hero{padding:0 28px}
+  .hero b{font-size:clamp(54px,8.2vw,84px)}
+  .paid li{height:46px}
+  .wheel li{height:60px}
+  .push{padding:14px 20px 14px 14px;gap:12px}
+  .push b{font-size:23px}
+  .push .emblem{width:52px;height:52px}
+  .push .emblem img{width:32px;height:32px}
+  .photo[data-photo=consumer]{object-position:40% 30%}
+}
+@media(max-width:700px){
+  .bento{gap:12px}
+  .card:nth-child(n){grid-column:1/-1;height:344px}
+  .head{padding:14px 14px 14px 19px}
+  .phone{margin-top:24px}
+  .scene .note{margin-bottom:24px}
+  .push{margin-bottom:24px}
+  .hero b{font-size:clamp(50px,16vw,76px)}
+  .paid li{height:42px}
+  .wheel li{height:54px;font-size:22px}
+  .dotterm p{top:32px;font-size:16px}
+  .dotterm .dots{inset:36px 0 0;height:calc(100% - 36px)}
+  .big{gap:24px}
+  .big output{font-size:56px}
+  .jar .plus{bottom:16px}
+  .months{padding:12px 20px 6px}
+  .months li{height:41px}
+  .photo[data-photo=consumer]{object-position:40% 40%}
+}

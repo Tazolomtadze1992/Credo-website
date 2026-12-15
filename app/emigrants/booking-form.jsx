@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TBILISI_UTC, countries, topics } from './emigrants-data.mjs';
 import styles from './emigrants.module.css';
 
@@ -23,6 +23,13 @@ export default function BookingForm() {
   const [channel, setChannel] = useState('phone');
   const [from, setFrom] = useState('10:00');
   const [to, setTo] = useState('13:00');
+  // The WhatsApp contact beside the form picks that channel here (sections/Contact.jsx).
+  const first = useRef(null);
+  useEffect(() => {
+    const pick = e => { setSent(null); setChannel(e.detail); requestAnimationFrame(() => first.current?.focus()); };
+    window.addEventListener('emigrants:channel', pick);
+    return () => window.removeEventListener('emigrants:channel', pick);
+  }, []);
   const country = countries.find(c => c.id === countryId);
   const utc = country?.utc ?? offset;
   const zone = country?.city ? `${country.city}, ${utcLabel(utc)}` : utcLabel(utc);
@@ -48,7 +55,7 @@ export default function BookingForm() {
 
   return <form className={styles.formCard} onSubmit={submit}>
     <div className={styles.formGrid}>
-      <label className={styles.field}><span>სახელი</span><input name="name" autoComplete="given-name" required /></label>
+      <label className={styles.field}><span>სახელი</span><input ref={first} name="name" autoComplete="given-name" required /></label>
       <label className={styles.field}><span>გვარი</span><input name="surname" autoComplete="family-name" required /></label>
       <label className={styles.field}><span>ქვეყანა, სადაც ცხოვრობ</span>
         <select name="country" required value={countryId} onChange={e => setCountryId(e.target.value)}>

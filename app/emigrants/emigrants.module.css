@@ -1,4 +1,6 @@
-.root{min-height:100svh;background:#fff;color:#243b47;--em-muted:#71808a;--em-line:rgb(0 0 0 / .065);--em-mist:#f3f8fa;--em-ease:cubic-bezier(.19,1,.22,1)}
+.root{min-height:100svh;background:#fff;color:#243b47;--em-muted:#5d6c76;--em-line:rgb(0 0 0 / .065);--em-mist:#f3f8fa;--em-ease:cubic-bezier(.19,1,.22,1);
+  /* One card and one panel: every white or tinted card uses --card, the two full-width banners use --panel */
+  --card:16px;--panel:24px;--card-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04)}
 .main{padding-bottom:0;overflow:clip}
 
 /* Every block shares the header's content edge: 1298px frame, 34px inset to the logo. */
@@ -7,7 +9,7 @@
 .heroCopy{position:relative;z-index:1;padding-block:48px}
 .eyebrow{font-size:14px;line-height:1.5;font-weight:500;color:var(--coral)}
 .hero h1{margin-top:16px;font-size:clamp(36px,3.6vw,52px);line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#223946;text-wrap:balance}
-.lede{margin-top:24px;max-width:480px;font-size:18px;line-height:1.65;color:#697881;text-wrap:pretty}
+.lede{margin-top:24px;max-width:480px;font-size:18px;line-height:1.65;color:var(--em-muted);text-wrap:pretty}
 .heroActions{display:flex;align-items:center;gap:28px;margin-top:40px}
 /* The homepage globe, unboxed; the stage fades out instead of ending on a hard edge. */
 .globeStage{position:relative;align-self:stretch;margin-right:calc((100vw - var(--em-frame))/-2);min-height:680px;mask-image:linear-gradient(to bottom,#000 70%,transparent),linear-gradient(to right,transparent,#000 12%);mask-composite:intersect;-webkit-mask-composite:source-in;pointer-events:none}
@@ -27,18 +29,21 @@
 /* A heading with its "see all" link on the right, on the heading's last line */
 .headingRow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:36px}
 .headingRow .sectionHeading{margin-bottom:0}
-.headingRow .textLink{flex-shrink:0}
 
 
 
 /* Products */
 
 /* Booking */
-.booking{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
-.bookingCopy{position:sticky;top:120px}
-.bookingCopy p{margin-top:16px;font-size:16px;line-height:1.7;color:var(--em-muted);max-width:380px}
-.bookingCopy .bookingNote{font-size:14px;color:#8a979f}
-.formCard{padding:36px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--em-line),0 1px 2px #00000006,0 12px 32px -20px #2745502a}
+.booking:focus{outline:none}
+.subTitle{font-size:22px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:#223946}
+/* The banker's text and the contacts share the left column; the form takes the right one */
+.booking{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:40px 64px;align-items:start}
+.booking>.formCard{grid-area:1/2/span 2/3}
+/* The list ends level with the form */
+.bookingContact{align-self:end;scroll-margin-top:40px}
+.bookingContact .subTitle{margin-bottom:8px;font-size:18px}
+.formCard{padding:36px;border:1px solid transparent;border-radius:var(--card);background:#fff;box-shadow:var(--card-shadow)}
 .formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field>span{font-size:13px;line-height:1.4;font-weight:500;color:#455b67}
@@ -47,7 +52,7 @@
 .field select{appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237b8a92' stroke-width='1.5' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 16px center}
 .field input:focus,.field select:focus{border-color:#1e6e9177;box-shadow:0 0 0 3px #1e6e9112}
 .field input:focus-visible,.field select:focus-visible{outline:none}
-.timeRange{display:flex;align-items:center;gap:8px;color:#8a969e}
+.timeRange{display:flex;align-items:center;gap:8px;color:var(--em-muted)}
 .timeRange select{flex:1}
 /* Phone with the country code in front; the code follows the chosen country */
 .field>.phone{font-weight:400;display:flex;align-items:stretch;height:50px;border:1px solid #dbe5ea;border-radius:10px;background:#fff;transition:border-color 150ms ease,box-shadow 150ms ease}
@@ -68,7 +73,7 @@
 .timeRow>select{flex:0 0 110px}
 .timeRow .timeRange{flex:1}
 .hint{font-size:13px;line-height:1.5;color:var(--em-muted)}
-.consent{display:flex;gap:12px;align-items:flex-start;margin-top:24px;font-size:12px;line-height:1.65;color:#7a8790;cursor:pointer}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:24px;font-size:12px;line-height:1.65;color:var(--em-muted);cursor:pointer}
 .consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue)}
 .submit{margin-top:28px;width:100%}
 .sent{min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -80,12 +85,12 @@
 /* App + Rcheuli */
 
 /* the homepage MyCredo banner, spaced like the other sections */
-.content>.appBanner{margin-top:104px}
-.rcheuliBlock{margin-top:24px}
-.footer{margin-top:90px;border-top:1px solid var(--em-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:26px 0 30px;color:#8a959d;font-size:12px}
+.content>.appBanner{margin-top:104px;border-radius:var(--panel)}
+.rcheuliBlock{margin-top:104px}
+.footer{margin-top:90px;border-top:1px solid var(--em-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:26px 0 30px;color:var(--em-muted);font-size:12px}
 .footer>a{color:#576f7c;font-weight:500}
 .footerLinks{display:flex;gap:24px;flex-wrap:wrap;justify-content:flex-end}
-.credit{flex-basis:100%;margin:0;color:#a3adb3;font-size:11px}
+.credit{flex-basis:100%;margin:0;color:var(--em-muted);font-size:11px}
 .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 @media(hover:hover) and (pointer:fine){
@@ -93,20 +98,20 @@
     }
 @media(max-width:1100px){
   .hero{grid-template-columns:minmax(0,480px) minmax(0,1fr)}
-  .booking{gap:40px}
+  .booking{column-gap:40px}
 }
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;min-height:0}
   .heroCopy{padding-block:32px 0}
   .globeStage{min-height:0;aspect-ratio:1.15;margin-inline:calc((100vw - var(--em-frame))/-2);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
-  .booking{grid-template-columns:1fr}.bookingCopy{position:static}
+  .booking{grid-template-columns:1fr;grid-template-rows:none}.booking>.formCard{grid-area:auto}
 }
 @media(max-width:640px){
   .lede{font-size:16px}
   .heroActions{flex-direction:column;align-items:stretch;gap:8px}
   .heroActions .textLink{justify-content:center}
   .headingRow{flex-direction:column;align-items:flex-start;gap:8px}
-  .section,.content>.appBanner{margin-top:72px}
+  .section,.content>.appBanner,.rcheuliBlock{margin-top:72px}
   .sectionHeading h2,.bookingCopy h2{font-size:26px}
   .formCard{padding:24px 20px}
   .formGrid{grid-template-columns:1fr}

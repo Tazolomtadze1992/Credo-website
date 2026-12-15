@@ -35,8 +35,11 @@
 .calc :is(h2,h3,p,dl,dd){margin:0}
 .calc{padding:12px;border-radius:28px;border:1px solid transparent;background:#fff;box-shadow:var(--shadow-border)}
 .tabs{width:min(100%,520px);margin:0 auto}
-.tabThumb{width:calc((100% - 8px) / 3)}
+.tabThumb{width:calc((100% - 8px) / var(--tabs,3))}
 .calcPanel{padding:28px 28px 16px}
+.calc[data-bare]{padding:0;border:0;border-radius:0;box-shadow:none}
+.calc[data-bare] .tabs{width:min(100%,360px);margin:0}
+.calc[data-bare] .calcPanel{padding:24px 0 0}
 .calcGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start}
 .calcInputs{display:flex;flex-direction:column;gap:24px}
 .field{display:flex;flex-direction:column;gap:10px;min-width:0}

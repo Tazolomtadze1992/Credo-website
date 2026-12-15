@@ -5,7 +5,8 @@ import dynamic from 'next/dynamic';
 
 const GlobeDialKit = dynamic(() => import('./GlobeDialKit'), { ssr: false });
 
-export default function TransferGlobe() {
+/* network: 'georgia' keeps every route to or from Georgia (the emigrants page); the homepage shows the whole world. */
+export default function TransferGlobe({ network }) {
   const rootRef = useRef(null), canvasRef = useRef(null), labelRefs = useRef([]), engineRef = useRef(null);
   const [controlsEnabled, setControlsEnabled] = useState(false);
   const framingRef = useRef(null);
@@ -24,13 +25,13 @@ export default function TransferGlobe() {
       engineRef.current?.setReduced(reduce);
     };
     readPreference(); preference.addEventListener('change', readPreference);
-    import('../lib/create-transfer-globe.mjs').then(({ createTransferGlobe }) => {
+    Promise.all([import('../lib/create-transfer-globe.mjs'), import('../lib/globe-motion.mjs')]).then(([{ createTransferGlobe }, { GEORGIA_NETWORK }]) => {
       if (disposed) return;
-      engineRef.current = createTransferGlobe({ root: rootRef.current, canvas: canvasRef.current, labels: labelRefs.current, reduced: preference.matches || forceReduced });
+      engineRef.current = createTransferGlobe({ root: rootRef.current, canvas: canvasRef.current, labels: labelRefs.current, reduced: preference.matches || forceReduced, network: network === 'georgia' ? GEORGIA_NETWORK : null });
       if (framingRef.current) engineRef.current.setFraming(framingRef.current);
     });
     return () => { disposed = true; preference.removeEventListener('change', readPreference); engineRef.current?.dispose(); engineRef.current = null; };
-  }, []);
+  }, [network]);
   return <><div className="transfer-globe" id="transfer-globe" ref={rootRef} data-globe-state="loading">
     <canvas className="transfer-globe-canvas" ref={canvasRef} aria-hidden="true" />
     <div className="transfer-globe-labels" aria-hidden="true">

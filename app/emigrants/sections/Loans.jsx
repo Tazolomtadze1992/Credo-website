@@ -1,12 +1,11 @@
 'use client';
 
 // Loans for emigrants (spec #6) in three designs for review (?loans=…). "გამოთვალე" opens the same loan in the
-// calculator below. Figures are placeholders (emigrants-data.mjs).
+// calculator dialog. Figures are placeholders (emigrants-data.mjs).
 import ProductIcon from '../products/ProductIcon';
 import { LOAN_FORM_URL, loans } from '../emigrants-data.mjs';
 import { openCalculator } from './calc-events';
 import Grid, { Index } from './grid';
-import SectionVariants from './variant-dock';
 import x from './sections.module.css';
 
 const ext = { target: '_blank', rel: 'noreferrer' };
@@ -98,12 +97,5 @@ function Rate() {
 }
 
 const wrap = C => function Variant() { return <><C /><Note /></>; };
-const VARIANTS = [
-  { id: 'cards', letter: 'A', label: 'ბარათები', Component: wrap(Cards) },
-  { id: 'grid', letter: 'B', label: 'ბადე', Component: wrap(GridView) },
-  { id: 'table', letter: 'C', label: 'ცხრილი', Component: wrap(Table) },
-  { id: 'rate', letter: 'D', label: 'განაკვეთი', Component: wrap(Rate) },
-];
-export default function Loans({ initial }) {
-  return <SectionVariants name="loans" label="სესხები" variants={VARIANTS} initial={initial} />;
-}
+// Shown with the other half by LoansDeposits.jsx, next to the default bento.
+export const loanDesigns = { cards: wrap(Cards), grid: wrap(GridView), table: wrap(Table), accent: wrap(Rate) };

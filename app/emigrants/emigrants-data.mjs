@@ -3,6 +3,7 @@
 export const SOURCE_URL = 'https://credobank.ge/emigrants';
 export const VIDEO_BANKING_URL = 'https://videobanking.credo.ge/';
 export const FACEBOOK_URL = 'https://www.facebook.com/CredoforEmigrants';
+export const ALL_OFFERS = '/promotions?filter=emigrants';
 export const RCHEULI_URL = 'https://credobank.ge/rcheuli/form';
 
 const filtered = path => `https://credobank.ge/${path}?filter=emigrants`;
@@ -44,46 +45,22 @@ export const CARD_URL = 'https://credobank.ge/products/mastercard-debit-card-for
 export const LOAN_FORM_URL = filtered('products/loans');
 export const DEPOSITS_URL = filtered('products/deposits');
 
-// Calculator (spec #8): the /expats calculator with Georgian copy and these loans. Rates, amounts and terms are
-// illustrative stand-ins until the emigrant product pages send theirs; the UI says the rates are editable.
+// Calculator (spec #8): the /expats calculator with Georgian copy and these loans. Each opens on the bank's "from" rate
+// (credobank.ge, checked 2026-12-15); the fields stay editable. The mortgage's best rate is in dollars.
 export const calcLoans = [
-  { id: 'mortgage', label: 'იპოთეკური', rate: 9, months: 240, amount: 200000 },
-  { id: 'consumer', label: 'სამომხმარებლო', rate: 18, months: 48, amount: 20000 },
-  { id: 'secured', label: 'უძრავი ქონების უზრუნველყოფით', rate: 14, months: 120, amount: 80000 },
+  { id: 'mortgage', label: 'იპოთეკური', rate: 7.5, months: 120, amount: 60000, symbol: '$' },
+  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, months: 48, amount: 10000 },
+  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, months: 24, amount: 5000 },
 ];
-export const calcDepositRates = { GEL: 11, USD: 3, EUR: 1.5 };
-
-// Mastercard for emigrants (spec #10). Fees and delivery terms come from the product page, so the block links there
-// instead of quoting numbers.
-export const cardFacts = [
-  { label: 'შეკვეთა', value: 'დისტანციურად, Mycredo-ში' },
-  { label: 'მიღება', value: 'საქართველოში ან საზღვარგარეთ' },
-  { label: 'ვალუტა', value: 'ლარი, დოლარი, ევრო' },
-  { label: 'ციფრული ბარათი', value: 'მაშინვე, Mycredo-ში' },
-];
+export const calcDepositRates = { GEL: 10.05, USD: 2.9, EUR: 1.65 };
 
 // Contact channels (spec #14). WhatsApp leads to the consultation form, where WhatsApp can be picked as the
 // channel. Hours are stand-ins (the video-banking hours from /expats) until the emigrant team confirms them.
 export const contacts = [
-  { id: 'whatsapp', title: 'WhatsApp', value: 'მოგვწერე ან დაჯავშნე ზარი', hours: 'ორშ–პარ 10:00–17:30 · შაბ 10:15–12:15', href: '#booking', cta: 'დაჯავშნე' },
+  { id: 'whatsapp', title: 'WhatsApp', hours: 'ორშ–პარ 10:00–17:30 · შაბ 10:15–12:15', href: '#booking', cta: 'დაჯავშნე' },
   { id: 'phone', title: 'საერთაშორისო ნომერი', value: PHONE, hours: '24/7', href: `tel:${PHONE.replace(/\s/g, '')}`, cta: 'დარეკე' },
-  { id: 'video', title: 'ვიდეობანკინგი', value: 'ბანკირთან ვიდეოზარით', hours: 'ორშ–პარ 10:00–17:30 · შაბ 10:15–12:15', href: VIDEO_BANKING_URL, cta: 'გახსენი', external: true },
-  { id: 'facebook', title: 'Facebook', value: 'Credo for Emigrants', hours: 'პასუხი სამუშაო საათებში', href: FACEBOOK_URL, cta: 'მოგვწერე', external: true },
-];
-
-// FAQ (spec #16): the questions from the brief; answers follow the steps section and the booking form.
-export const faq = [
-  { q: 'როგორ გავხსნა ანგარიში საზღვარგარეთიდან?', a: ['დაჯავშნე ვიდეოზარი შენთვის მოსახერხებელ დროს. ზარში ბანკირი დაადასტურებს შენს ვინაობას და იქვე გაგიხსნის ანგარიშს — საქართველოში ჩამოსვლა არ გჭირდება.'] },
-  { q: 'რა დოკუმენტები მჭირდება?', a: ['საქართველოს მოქალაქის პირადობის მოწმობა ან პასპორტი. ზარის დროს დოკუმენტი ხელთ უნდა გქონდეს.'] },
-  { q: 'როგორ მივიღო ბარათი?', a: ['ციფრული ბარათი Mycredo-ში ანგარიშის გახსნისთანავე გამოჩნდება. ფიზიკური ბარათი მიიღე საქართველოში ან საზღვარგარეთ, მიწოდების პირობებით.'] },
-  { q: 'როგორ მივიღო ან გავგზავნო გზავნილი?', a: ['გზავნილი მიიღე ან გააგზავნე Mycredo-ში ან ფილიალში, საერთაშორისო გზავნილების სისტემებით. ქვეყნის მიხედვით ხელმისაწვდომი სისტემები და საკომისიოები იხილე გზავნილების გვერდზე.'] },
-  { q: 'როგორ დავადასტურო შემოსავალი სესხისთვის?', a: ['საზღვარგარეთ მიღებული შემოსავალი დაადასტურე ხელფასის ცნობით, საბანკო ამონაწერით ან გზავნილების ისტორიით. საჭირო დოკუმენტებს ბანკირი ზარში დაგიზუსტებს.'] },
-  { q: 'რა ხდება განაცხადის გაგზავნის შემდეგ?', a: ['ბანკირი დაგიკავშირდება არჩეულ არხზე და მითითებულ დროს, გადაგიმოწმებს მონაცემებს და გეტყვის შემდეგ ნაბიჯებს.'] },
-];
-// Stand-in links until the CMS sends the documents.
-export const FAQ_LINKS = [
-  { label: 'ტარიფები და საკომისიოები', href: '#tariffs' },
-  { label: 'მომსახურების პირობები', href: '#service-terms' },
+  { id: 'video', title: 'ვიდეობანკინგი', hours: 'ორშ–პარ 10:00–17:30 · შაბ 10:15–12:15', href: VIDEO_BANKING_URL, cta: 'გახსენი', external: true },
+  { id: 'facebook', title: 'Facebook', hours: 'პასუხი სამუშაო საათებში', href: FACEBOOK_URL, cta: 'მოგვწერე', external: true },
 ];
 
 // ── Step 2 placeholders ─────────────────────────────────────────────────────────────────────────────────────────
@@ -105,22 +82,23 @@ export const deposits = [
 ];
 
 // Money transfers (spec #4). Two directions, one country list. Systems and fees per country are stand-ins.
+// `top` marks the three shown first; the rest open with "ყველა ქვეყანა" (a guess until the bank sends its numbers).
 export const TRANSFERS_URL = filtered('products/remittances');
 export const transferTabs = [
-  { id: 'send', label: 'გააგზავნე საქართველოში', receiveLabel: 'როგორ მიიღებენ საქართველოში', receive: ['Mycredo-ში, ანგარიშზე ან ბარათზე — წამებში', 'ნაღდად, ნებისმიერ ფილიალში'] },
-  { id: 'receive', label: 'მიიღე გზავნილი', receiveLabel: 'როგორ მიიღებ', receive: ['სისტემის აგენტთან, ნაღდად', 'ბანკის ანგარიშზე, თუ სისტემა ამას იძლევა'] },
+  { id: 'send', label: 'გააგზავნე საქართველოში', short: 'გააგზავნე', receiveLabel: 'როგორ მიიღებენ', receive: ['Mycredo-ში, ანგარიშზე ან ბარათზე — წამებში', 'ნაღდად, ნებისმიერ ფილიალში'] },
+  { id: 'receive', label: 'მიიღე საქართველოდან', short: 'მიიღე', receiveLabel: 'როგორ მიიღებ', receive: ['სისტემის აგენტთან, ნაღდად', 'ბანკის ანგარიშზე, თუ სისტემა ამას იძლევა'] },
 ];
 const SYSTEMS_EU = ['Ria', 'MoneyGram', 'Western Union', 'Intel Express'];
 export const transferCountries = [
-  { id: 'gr', name: 'საბერძნეთი', currencies: ['EUR'], systems: SYSTEMS_EU, fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
-  { id: 'it', name: 'იტალია', currencies: ['EUR'], systems: SYSTEMS_EU, fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
-  { id: 'es', name: 'ესპანეთი', currencies: ['EUR'], systems: ['Ria', 'MoneyGram', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
-  { id: 'de', name: 'გერმანია', currencies: ['EUR'], systems: ['Ria', 'MoneyGram', 'Western Union', 'SWIFT'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
-  { id: 'fr', name: 'საფრანგეთი', currencies: ['EUR'], systems: ['Ria', 'MoneyGram', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
-  { id: 'gb', name: 'დიდი ბრიტანეთი', currencies: ['GBP', 'EUR'], systems: ['Ria', 'MoneyGram', 'SWIFT'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1,5%, მინ. 7 ₾' } },
-  { id: 'tr', name: 'თურქეთი', currencies: ['USD', 'EUR'], systems: ['Ria', 'Intel Express', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
-  { id: 'us', name: 'აშშ', currencies: ['USD'], systems: ['Ria', 'MoneyGram', 'Western Union', 'SWIFT'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1,5%, მინ. 7 ₾' } },
-  { id: 'il', name: 'ისრაელი', currencies: ['USD'], systems: ['Ria', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1,5%, მინ. 7 ₾' } },
+  { id: 'gr', top: true, name: 'საბერძნეთი', currencies: ['EUR'], systems: SYSTEMS_EU, fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
+  { id: 'it', top: true, name: 'იტალია', currencies: ['EUR'], systems: SYSTEMS_EU, fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
+  { id: 'es', name: 'ესპანეთი', currencies: ['EUR'], systems: ['Ria', 'MoneyGram', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
+  { id: 'de', name: 'გერმანია', currencies: ['EUR'], systems: ['Ria', 'MoneyGram', 'Western Union', 'SWIFT'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
+  { id: 'fr', name: 'საფრანგეთი', currencies: ['EUR'], systems: ['Ria', 'MoneyGram', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
+  { id: 'gb', name: 'დიდი ბრიტანეთი', currencies: ['GBP', 'EUR'], systems: ['Ria', 'MoneyGram', 'SWIFT'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1,5%, მინ. 7 ₾' } },
+  { id: 'tr', name: 'თურქეთი', currencies: ['USD', 'EUR'], systems: ['Ria', 'Intel Express', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1%, მინ. 5 ₾' } },
+  { id: 'us', top: true, name: 'აშშ', currencies: ['USD'], systems: ['Ria', 'MoneyGram', 'Western Union', 'SWIFT'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1,5%, მინ. 7 ₾' } },
+  { id: 'il', name: 'ისრაელი', currencies: ['USD'], systems: ['Ria', 'Western Union'], fee: { send: 'გამგზავნის ტარიფით; კრედოში მიღება უფასოა', receive: 'Mycredo-დან 1,5%, მინ. 7 ₾' } },
 ];
 
 // ── Step 3 ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -132,17 +110,8 @@ export const heroCampaign = {
   text: 'გახსენი ანგარიში, შეუკვეთე ბარათი, მიიღე გზავნილები და დააგროვე ანაბარზე — საზღვარგარეთიდან, ერთი ვიდეოზარით.',
 };
 
-// Service at a distance (spec #2). New customers see the three animated steps; existing ones see what they can do
-// without a branch. Video links are stand-ins (the Facebook page's videos) until the guides are recorded.
-export const remotePaths = [
-  { id: 'new', label: 'ჯერ არ ვარ მომხმარებელი' },
-  { id: 'existing', label: 'უკვე ვარ მომხმარებელი' },
-];
-export const existingSteps = [
-  { icon: 'qr', title: 'შედი Mycredo-ში', text: 'გზავნილები, გადარიცხვები, ანაბრები და ბარათები — ყველაფერი აპლიკაციაში, ნებისმიერი ქვეყნიდან.', href: '#mycredo', cta: 'Mycredo' },
-  { icon: 'services', title: 'დაჯავშნე ვიდეოზარი', text: 'ახალი პროდუქტი, სესხის განაცხადი ან ხელმოწერა საჭიროებს? ბანკირი ზარში მოაგვარებს.', href: '#booking', cta: 'დაჯავშნე' },
-  { icon: 'shield', title: 'განაახლე მონაცემები', text: 'ვადაგასული პირადობა ან ახალი მისამართი — განაახლე ვიდეოზარით, ფილიალში მისვლის გარეშე.', href: '#booking', cta: 'დაჯავშნე' },
-];
+// Video guides in the "book a call" pop-up (sections/BookCall.jsx). Links are stand-ins (the Facebook page's videos)
+// until the guides are recorded.
 const VIDEOS_URL = `${FACEBOOK_URL}/videos`;
 export const videoGuides = {
   new: [
@@ -161,25 +130,14 @@ export const documents = {
   existing: ['Mycredo-ს მომხმარებელი და პაროლი', 'მოქმედი პირადობის მოწმობა ან პასპორტი — მონაცემების განახლებისთვის', 'სესხისთვის: შემოსავლის დამადასტურებელი დოკუმენტი'],
 };
 
-// Products and services (spec #9): products by category, services as cards.
-export const productGroups = [
-  { id: 'accounts', icon: 'card', title: 'ანგარიშები და ბარათები', items: [
-    { label: 'მიმდინარე ანგარიში', href: filtered('products/accounts') },
-    { label: 'Mastercard ბარათი ემიგრანტებისთვის', href: '#card' },
-    { label: 'გზავნილები', href: filtered('products/remittances') },
-    { label: 'გადარიცხვები', href: filtered('products/transfers') },
-  ], all: filtered('products/cards') },
-  { id: 'loans', icon: 'loan', title: 'სესხები', items: [
-    { label: 'იპოთეკური სესხი', href: '#loans' },
-    { label: 'სამომხმარებლო სესხი', href: '#loans' },
-    { label: 'უძრავი ქონების უზრუნველყოფით', href: '#loans' },
-  ], all: filtered('products/loans') },
-  { id: 'deposits', icon: 'deposit', title: 'ანაბრები', items: [
-    { label: 'ვადიანი ანაბარი', href: '#deposits' },
-    { label: 'ემიგრანტის ანაბარი', href: '#deposits' },
-    { label: 'შემნახველი ანაბარი', href: '#deposits' },
-  ], all: filtered('products/deposits') },
-];
+// Products and services (spec #9): accounts and cards as links, services as cards. Loans and deposits have their own section.
+export const accounts = { icon: 'card', title: 'ანგარიშები და ბარათები', items: [
+  { label: 'მიმდინარე ანგარიში', href: filtered('products/accounts') },
+  { label: 'Mastercard ბარათი ემიგრანტებისთვის', href: CARD_URL },
+  { label: 'ყველა ბარათი', href: filtered('products/cards') },
+  { label: 'გზავნილები', href: filtered('products/remittances') },
+  { label: 'გადარიცხვები', href: filtered('products/transfers') },
+] };
 export const services = [
   { icon: 'services', title: 'ვიდეობანკინგი', text: 'ბანკირი ვიდეოზარით, საქართველოში ჩამოსვლის გარეშე.', href: VIDEO_BANKING_URL, external: true },
   { icon: 'home', title: 'ბინოთეკა', text: 'შეიძინე უძრავი ქონება ემიგრანტებზე მორგებული პირობებით.', href: filtered('services/binoteka'), external: true },
@@ -187,15 +145,3 @@ export const services = [
   { icon: 'bell', title: 'პირადი ბანკირი', text: 'ერთი ბანკირი, რომელიც შენს საკითხებს იცნობს.', href: '#booking' },
 ];
 export const ALL_SERVICES_URL = filtered('services');
-
-// Community (spec #15). Facebook is the official page; the rest are stand-ins until the team confirms channels.
-export const communityLinks = [
-  { id: 'facebook', title: 'Credo for Emigrants', text: 'ოფიციალური გვერდი: სიახლეები, აქციები და კითხვა-პასუხი.', meta: 'Facebook', href: FACEBOOK_URL },
-  { id: 'group', title: 'ემიგრანტების საზოგადოება', text: 'ჯგუფი, სადაც ემიგრანტები ერთმანეთს რჩევებს უზიარებენ.', meta: 'Facebook ჯგუფი', href: FACEBOOK_URL },
-  { id: 'telegram', title: 'კრედო ემიგრანტებისთვის', text: 'მოკლე შეტყობინებები ახალ შეთავაზებებზე და კურსებზე.', meta: 'Telegram არხი', href: 'https://t.me/' },
-];
-export const news = [
-  { date: '2026-12-08', label: '8 დეკემბერი', title: 'ემიგრანტის ანაბარი — ახალი განაკვეთი დოლარში', href: FACEBOOK_URL },
-  { date: '2026-11-24', label: '24 ნოემბერი', title: 'SWIFT-ით შემოსული გადარიცხვები წლის ბოლომდე უფასოა', href: FACEBOOK_URL },
-  { date: '2026-11-10', label: '10 ნოემბერი', title: 'ვიდეოზარი ახლა შაბათობითაც არის ხელმისაწვდომი', href: FACEBOOK_URL },
-];
