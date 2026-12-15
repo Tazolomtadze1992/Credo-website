@@ -1,7 +1,8 @@
 // Loans and deposits for emigrants, in the order of the rows. Names and rates are from the product pages on credobank.ge,
 // checked 2026-12-15 (deposits opened in Mycredo, interest paid at the end of the term). The bank confirms them before
 // launch. Only deposits show a rate: a loan's rate never goes on the page without its effective rate, so it stays on the
-// product page. `calc` fills in the calculator dialog.
+// product page. `calc` fills in the calculator window: a loan's id in calcLoans, or a deposit's
+// currency, length and rate.
 //
 // `photo`: stand-ins from Unsplash until the bank sends its own. Each is what the money is for, back home, not a picture of
 // banking. All outdoors or in daylight, green and calm, one subject, no printed text. `at` keeps the subject in the crop.
@@ -11,7 +12,7 @@ export const products = [
   // Old houses with carved balconies over the cliff, Tbilisi
   { id: 'mortgage', kind: 'loan', name: 'იპოთეკური სესხი', calc: 'mortgage', href: page('mortgage-loan-emigrants'), photo: '1679663946918-29dbe810caf8', at: '60% 50%' },
   // Grapes in Kakheti: leave it for a year, then harvest
-  { id: 'term', kind: 'deposit', name: 'ვადიანი ანაბარი', rate: '10,6%-მდე', calc: { currency: 'GEL', months: 12, rate: 10.05 }, href: page('term-deposit-pro'), photo: '1598897893004-df11da13128a', at: '50% 44%' },
+  { id: 'term', kind: 'deposit', name: 'ვადიანი ანაბარი', rate: '10,6%-მდე', calc: { currency: 'GEL', months: 12, rateFor: m => termRate(m) }, href: page('term-deposit-pro'), photo: '1598897893004-df11da13128a', at: '50% 44%' },
   // A child who grows with the deposit
   { id: 'growing', kind: 'deposit', name: 'ზრდადი ანაბარი', rate: '10,55%-მდე', calc: { currency: 'GEL', months: 12, rate: 10 }, href: page('growing-deposit'), photo: '1508767279710-1445ad3b14d6', at: '58% 60%' },
   // A baker with his own oven

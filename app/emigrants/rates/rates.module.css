@@ -101,6 +101,8 @@
 .field{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 72px 14px 18px;border-radius:16px;background:#fff;border:1px solid rgb(0 0 0 / .12);cursor:text;transition:border-color 150ms ease,box-shadow 150ms ease}
 .field:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgb(30 110 145 / .14)}
 .field[data-readonly]{background:var(--mist);border-color:transparent;cursor:default}
+/* The answer in the loan and deposit calculator: no swap button between it and the question, only space */
+.answer{margin-top:24px}
 .fieldLabel{font-size:13px;color:var(--sub)}
 .field input,.field output{display:block;width:100%;min-width:0;padding:0;border:0;background:transparent;font-size:28px;line-height:1.2;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .field input:focus-visible{outline:none}
@@ -127,7 +129,6 @@
 
 /* modal */
 .dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:28px;overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(0 0 0 / .06),0 24px 80px -20px rgb(16 36 48 / .35)}
-.dialog[data-wide]{width:min(960px,calc(100% - 32px))}
 .dialog::backdrop{background:rgb(16 27 44 / .4);backdrop-filter:blur(4px)}
 .dialogInner{padding:28px 32px 32px}
 .dialogHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
@@ -179,7 +180,9 @@
   .inlinePair{font-size:17px}
   .chartBig{font-size:44px}
   .field input,.field output{font-size:24px}
-  .dialog,.dialog[data-wide]{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .chips{gap:6px}
+  .chips button{padding:0 10px}
+  .dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}
   .dialogInner{padding:22px 20px 28px}
 }
 /* The rates are a tab: they appear at once, like the transfers beside them, without the designs' entrance */

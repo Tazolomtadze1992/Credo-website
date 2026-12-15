@@ -18,7 +18,7 @@ function Card({ id, Art }) {
   return <li ref={ref} className={b.card} data-area={id} data-seen={seen || undefined} id={id === 'term' ? 'deposits' : undefined}>
     <div className={b.head}>
       <h3><a href={o.href} target="_blank" rel="noreferrer">{o.name}</a></h3>
-      <button type="button" className={b.calc} onClick={() => openCalculator(o.kind, o.calc)} aria-label={`გამოთვალე: ${o.name}`}>გამოთვალე</button>
+      <button type="button" className={b.calc} onClick={() => openCalculator(o.kind, o)} aria-label={`გამოთვალე: ${o.name}`}>გამოთვალე</button>
     </div>
     <div className={b.stage}><Art id={id} /></div>
   </li>;

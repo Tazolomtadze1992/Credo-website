@@ -92,7 +92,7 @@ export default function LoansPhoto() {
         </div>
         <div className={p.actions}>
           <span className={p.more} aria-hidden="true">გაიგე მეტი</span>
-          <button type="button" onClick={() => openCalculator(o.kind, o.calc)} aria-label={`გამოთვალე: ${o.name}`}>გამოთვალე</button>
+          <button type="button" onClick={() => openCalculator(o.kind, o)} aria-label={`გამოთვალე: ${o.name}`}>გამოთვალე</button>
         </div>
       </li>)}
     </ul>

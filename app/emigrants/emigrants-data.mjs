@@ -45,12 +45,12 @@ export const CARD_URL = 'https://credobank.ge/products/mastercard-debit-card-for
 export const LOAN_FORM_URL = filtered('products/loans');
 export const DEPOSITS_URL = filtered('products/deposits');
 
-// Calculator (spec #8): the /expats calculator with Georgian copy and these loans. Each opens on the bank's "from" rate
-// (credobank.ge, checked 2026-12-15); the fields stay editable. The mortgage's best rate is in dollars.
+// Calculator (spec #8). Each loan counts with the bank's "from" rate (credobank.ge, checked 2026-12-15); the mortgage's
+// best rate is in dollars. `terms`, in months, are the lengths offered as chips: stand-ins until the bank confirms them.
 export const calcLoans = [
-  { id: 'mortgage', label: 'იპოთეკური', rate: 7.5, months: 120, amount: 60000, symbol: '$' },
-  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, months: 48, amount: 10000 },
-  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, months: 24, amount: 5000 },
+  { id: 'mortgage', label: 'იპოთეკური', rate: 7.5, months: 120, terms: [60, 120, 180, 240], amount: 60000, symbol: '$' },
+  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, months: 48, terms: [12, 24, 36, 48], amount: 10000 },
+  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, months: 24, terms: [6, 12, 18, 24], amount: 5000 },
 ];
 export const calcDepositRates = { GEL: 10.05, USD: 2.9, EUR: 1.65 };
 

@@ -136,16 +136,16 @@ function Lines() {
 
 // Design-review switcher, like the steps one: the choice lives in ?products=…
 // and the dock swaps to these options while the section is on screen.
-// F follows the brief (products by category, services as cards) and opens by default.
+// E opens by default. F follows the brief: products by category, services as cards.
 export const VARIANTS = [
-  { id: 'groups', letter: 'F', label: 'ჯგუფები', Component: ProductsServices },
   { id: 'cards', letter: 'A', label: 'ბარათები', Component: Cards },
   { id: 'grid', letter: 'B', label: 'ბადე', Component: Grid },
   { id: 'index', letter: 'C', label: 'სია', Component: Index },
   { id: 'bento', letter: 'D', label: 'ბენტო', Component: Bento },
   { id: 'lines', letter: 'E', label: 'ხაზები', Component: Lines },
+  { id: 'groups', letter: 'F', label: 'ჯგუფები', Component: ProductsServices },
 ];
-const resolve = id => VARIANTS.find(v => v.id === id) || VARIANTS[0];
+const resolve = id => VARIANTS.find(v => v.id === id) || VARIANTS.find(v => v.id === 'lines');
 
 export default function ProductsVariants({ initial }) {
   const [id, setId] = useState(resolve(initial).id);
