@@ -1,0 +1,22 @@
+/* The calculators (calculator.jsx). Doubled names win over /expats, which takes the margins off its own lists and texts. Space separates the question, the answer and the lines; no boxes around them. */
+.ask{display:grid;gap:var(--space-12)}
+.answer.answer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--space-12);margin:var(--space-32) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.answer>span{flex-basis:100%;color:var(--color-text-secondary)}
+.answer output{font:var(--type-number);letter-spacing:var(--type-number-track);white-space:nowrap}
+.answer small{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.answer b{font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-up);white-space:nowrap}
+.lines.lines{display:grid;gap:var(--space-8);margin:var(--space-24) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
+.lines dt{color:var(--color-text-secondary)}
+.lines dd{margin:0;text-align:right;color:var(--color-text)}
+.lines s{color:var(--color-text-secondary)}
+.lines [data-total]{margin-top:var(--space-8)}
+.lines [data-total] :is(dt,dd){font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+
+/* The two currencies change places */
+.swap{justify-self:center;display:grid;place-items:center;width:44px;height:44px;margin:var(--space-20) auto calc(-1*var(--space-12));border-radius:50%;background:var(--blue-50);color:var(--blue-500);cursor:pointer;transition:rotate 450ms var(--ease-out),background-color 150ms ease}
+.swap:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.pair{margin-top:var(--space-16)}
+.cta{width:100%;margin-top:var(--space-32)}
+@media(hover:hover) and (pointer:fine){.swap:hover{background:var(--blue-100)}}
+@media(prefers-reduced-motion:reduce){.swap{transition:none}}

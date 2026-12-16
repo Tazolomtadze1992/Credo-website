@@ -3,6 +3,7 @@
 // The booking form's questions (Booking.jsx)
 import { useId, useState } from 'react';
 import Button from '../../../components/Button';
+import Field, { FieldBox } from '../../../components/Field';
 import { RadioSwitch } from '../../../components/Switch';
 import { TBILISI_UTC, countries, topics } from '../emigrants-data.mjs';
 import Select from './Select';
@@ -35,11 +36,10 @@ export function useBooking() {
   };
 }
 
-const Field = ({ label, children }) => <label className={f.field}><span>{label}</span>{children}</label>;
-// The same for a set of radios
+// A field for a set of radios
 function Choice({ label, children }) {
   const id = useId();
-  return <div className={f.field} role="radiogroup" aria-labelledby={id}><span id={id}>{label}</span>{children}</div>;
+  return <Field as="div" role="radiogroup" labelId={id} aria-labelledby={id} label={label}>{children}</Field>;
 }
 export const Name = () => <Field label="სახელი"><input name="name" autoComplete="given-name" required placeholder=" " /></Field>;
 export const Surname = () => <Field label="გვარი"><input name="surname" autoComplete="family-name" required placeholder=" " /></Field>;
@@ -48,8 +48,8 @@ export const Country = ({ b }) => <Field label="ქვეყანა, სად
 </Field>;
 // The code appears with the country; a lone + looked like something was missing
 export const Phone = ({ b }) => <Field label="ტელეფონი">
-  <span className={f.phone}>{b.country && <span aria-hidden="true">{b.country.dial}</span>}
-    <input name="phone" type="tel" autoComplete="tel-national" inputMode="tel" required placeholder=" " aria-label={b.country ? `ტელეფონი, ქვეყნის კოდი ${b.country.dial}` : undefined} /></span>
+  <FieldBox before={b.country?.dial}>
+    <input name="phone" type="tel" autoComplete="tel-national" inputMode="tel" required placeholder=" " aria-label={b.country ? `ტელეფონი, ქვეყნის კოდი ${b.country.dial}` : undefined} /></FieldBox>
 </Field>;
 export const Topic = ({ b }) => <Field label="კონსულტაციის საკითხი">
   <Select name="topic" required value={b.topic} onChange={b.setTopic} placeholder="აირჩიე საკითხი" options={same(topics)} />

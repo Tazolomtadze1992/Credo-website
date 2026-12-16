@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
+import { useState } from 'react';
 import Flag from '../../../components/Flag';
 import { Change } from '../../../components/icons';
 import p from '../products/products.module.css';
-import { CalculatorDialog } from './RateCalculator';
+import { CalculatorWindow } from './RateCalculator';
 import { UPDATED, currencies, rate, signed } from './rates-data.mjs';
 import Grid, { ActionCell, Cell } from '../sections/grid';
 import x from '../sections/sections.module.css';
@@ -39,13 +39,9 @@ function RatesGrid({ onCalc }) {
 }
 
 export default function Rates() {
-  const dialog = useRef(null);
-  function openCalc() {
-    document.documentElement.style.overflow = 'hidden';
-    dialog.current?.showModal();
-  }
+  const [open, setOpen] = useState(false);
   return <>
-    <div className={`${p.variantBody} ${r.body}`}><RatesGrid onCalc={openCalc} /><p className={r.foot}>განახლდა {UPDATED}</p></div>
-    <CalculatorDialog dialogRef={dialog} />
+    <div className={`${p.variantBody} ${r.body}`}><RatesGrid onCalc={() => setOpen(true)} /><p className={r.foot}>განახლდა {UPDATED}</p></div>
+    <CalculatorWindow open={open} onClose={() => setOpen(false)} />
   </>;
 }

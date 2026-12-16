@@ -39,9 +39,10 @@ export default function Switch({ tabs, value, onChange, id, label }) {
 }
 
 // The name of the question comes from the role="radiogroup" around it
-export function RadioSwitch({ options, name, value, onChange }) {
-  return <div className={`${s.switch} ${s.radios}`} style={place(options, value)}>
+// `wide`: as wide as the place it stands in. An option with `off` can't be picked now.
+export function RadioSwitch({ options, name, value, onChange, wide }) {
+  return <div className={`${s.switch} ${s.radios}`} data-wide={wide || undefined} style={place(options, value)}>
     <i className={s.thumb} aria-hidden="true" />
-    {options.map(o => <label key={o.id} className={s.tab}><input type="radio" name={name} value={o.id} checked={value === o.id} onChange={() => onChange(o.id)} /><span>{o.label}</span></label>)}
+    {options.map(o => <label key={o.id} className={s.tab}><input type="radio" name={name} value={o.id} disabled={o.off} checked={value === o.id} onChange={() => onChange(o.id)} /><span>{o.label}</span></label>)}
   </div>;
 }

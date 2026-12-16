@@ -5,9 +5,9 @@
 // The field is a real text input nobody types in, so "required", the red edge and the hover and typing looks are the same as in
 // the other fields. Pick an hour and it closes; the first free day is already picked when it opens.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import Field from '../../../components/Field';
 import { Caret } from '../../../components/icons';
 import Menu from '../../../components/Menu';
-import f from './booking.module.css';
 import c from './when.module.css';
 
 const GAP = 6, MONTHS_AHEAD = 3;
@@ -117,9 +117,8 @@ export default function When({ label, day, time, onChange }) {
   const rows = range && Math.max(...Array.from({ length: MONTHS_AHEAD }, (_, i) => weeks(nth(range.first) + i))); // the same height in every month
   const days = range && Array.from({ length: length(shown) }, (_, i) => plus(first, i));
 
-  return <div ref={box} className={f.field} onKeyDown={e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } }}
+  return <Field as="div" ref={box} label={label} labelId={id} onKeyDown={e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } }}
     onBlur={e => { if (open && e.relatedTarget && !box.current.contains(e.relatedTarget)) setOpen(false); }}>
-    <span id={id}>{label}</span>
     <input ref={field} className={c.field} name="when" required placeholder="აირჩიე დღე და საათი" value={value} onChange={() => {}} autoComplete="off" inputMode="none"
       role="combobox" aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}panel`} aria-labelledby={id}
       onMouseDown={e => { if (e.button !== 0) return; e.preventDefault(); field.current.focus({ preventScroll: true }); if (open) close(false); else show(false); }}
@@ -142,5 +141,5 @@ export default function When({ label, day, time, onChange }) {
         {HOURS.map((t, i) => <button key={t} type="button" data-hour="" aria-pressed={t === time} tabIndex={t === time || (!time && !i) ? 0 : -1} onClick={e => pickTime(t, e.detail === 0)}>{t}</button>)}
       </div>
     </Menu>}
-  </div>;
+  </Field>;
 }

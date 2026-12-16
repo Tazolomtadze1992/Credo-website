@@ -1,0 +1,34 @@
+.overlay{position:fixed;inset:0;z-index:2147483000;background:oklch(.2 .002 232 / .45)}
+.window{--pad:var(--space-32);--radius-field:16px;position:fixed;z-index:2147483001;left:50%;top:50%;display:flex;flex-direction:column;width:min(480px,100vw - 32px);max-height:min(860px,100dvh - 48px);overflow:hidden;border-radius:var(--radius-block);background:var(--color-raised);color:var(--color-text);box-shadow:0 24px 60px oklch(.2 .002 232 / .24);translate:-50% -50%;outline:1px solid transparent}
+.window[data-wide]{width:min(580px,100vw - 32px)}
+.scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-24) var(--pad)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin-bottom:var(--space-24)}
+.title{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text);text-wrap:balance}
+/* its round edge stands a little past the text, where the cross itself would line up */
+.close{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-right:-4px;padding:0;border-radius:50%;background:var(--color-surface);color:var(--color-text);cursor:pointer;transition:background-color 150ms ease}
+.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}
+.close:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+/* What scrolls fades out above the button instead of ending on a line; at the end only the empty space under it is there */
+.foot{position:relative;flex:none;display:grid;padding:var(--space-4) var(--pad) var(--pad)}
+.foot::before{content:'';position:absolute;inset:auto 0 100%;height:var(--space-24);background:linear-gradient(to top,var(--color-raised),transparent);pointer-events:none}
+
+@media(hover:hover) and (pointer:fine){.close:hover{background:var(--color-surface-hover)}}
+@media(min-width:641px){
+  .overlay[data-state=open]{animation:fade 200ms ease-out}
+  .overlay[data-state=closed]{animation:fade-out 150ms ease-out}
+  .window[data-state=open]{animation:pop 250ms cubic-bezier(.32,.72,0,1)}
+  .window[data-state=closed]{animation:fade-out 150ms ease-out}
+}
+@media(max-width:640px){
+  /* Vaul moves it */
+  .window,.window[data-wide]{--pad:var(--space-20);left:0;top:auto;bottom:0;width:100%;max-height:calc(100dvh - 24px);border-radius:var(--radius-block) var(--radius-block) 0 0;translate:none}
+  .foot{padding-top:0;padding-bottom:max(var(--space-20),env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .window[data-state][data-state=open],.overlay[data-state][data-state=open]{animation:fade 150ms ease-out!important}
+  .window[data-state][data-state=closed],.overlay[data-state][data-state=closed]{animation:fade-out 150ms ease-out!important}
+  .close{transition:none}
+}
+@keyframes fade{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}

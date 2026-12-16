@@ -4,6 +4,7 @@
 // in pairs, so every box stands on the same two columns. How to reach you comes first.
 // Prototype only: checks the fields in the browser and confirms; nothing is sent.
 import { useEffect, useRef, useState } from 'react';
+import Field from '../../../components/Field';
 import SectionHeading from '../../../components/SectionHeading';
 import styles from '../emigrants.module.css';
 import f from './booking.module.css';
@@ -30,7 +31,7 @@ function Form() {
   return <form ref={form} className={f.form} onSubmit={submit}>
     <Channel b={b} />
     <div className={f.group}><Name /><Surname /><Country b={b} /><Phone b={b} /><Topic b={b} /><Time b={b} />
-      {(b.countryId === 'other' || b.afterHours) && <div className={`${f.field} ${f.wide}`}><Zone b={b} /><Late b={b} /></div>}
+      {(b.countryId === 'other' || b.afterHours) && <Field as="div" className={f.wide}><Zone b={b} /><Late b={b} /></Field>}
     </div>
     <div className={f.end}><Consent /><Send /></div>
   </form>;

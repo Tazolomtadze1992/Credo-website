@@ -13,6 +13,10 @@
 
 /* As radios: the input lies over its word, and the words share the width evenly even when one is longer */
 .radios{grid-auto-columns:minmax(0,1fr)}
+.radios[data-wide]{width:100%}
+.radios[data-wide] .tab{padding:0 var(--space-8)}
+.radios .tab:has(:disabled){color:var(--color-disabled)}
+.tab input:disabled{cursor:default}
 .tab input{position:absolute;z-index:1;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
 
 @media(hover:hover) and (pointer:fine){.tab:hover{color:var(--color-text)}}

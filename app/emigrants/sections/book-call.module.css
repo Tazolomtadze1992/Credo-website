@@ -1,42 +1,27 @@
-/* The booking modal's contents (BookCall.jsx). It renders in a portal outside the page's .root, so it uses the modal's
-   own tokens (promotions/promo-dayavi.module.css .modal), not the page's --em-*. */
-.body{padding:24px 28px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.title{margin:0;font-size:21px;line-height:1.3;font-weight:700}
-.close{position:relative;flex-shrink:0;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--p-soft);color:var(--p-ink);transition:background-color 150ms ease}
-.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}
-.close:focus-visible{outline:3px solid var(--p-blue);outline-offset:2px}
-.label{margin:24px 0 12px;font-size:15px;line-height:1.4;font-weight:600}
-
-.videos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-/* Positioned, so the hidden screen-reader text stays inside the modal's scroll box */
+/* What stands in the booking window (BookCall.jsx; the window is components/Window.jsx) */
+.label{margin:0 0 var(--space-12);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+.videos{list-style:none;margin:0 0 var(--space-32);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12)}
+/* Positioned, so the hidden screen-reader text stays inside the window's scroll box */
 .videos>li{position:relative}
-.videos a{display:flex;flex-direction:column;gap:8px;color:inherit}
-.poster{position:relative;aspect-ratio:16/10;display:grid;place-items:center;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#dcebf2,transparent 60%),radial-gradient(90% 80% at 90% 100%,#f8e0d8,transparent 55%),var(--p-soft);outline:1px solid oklch(0 0 0 / .06);outline-offset:-1px}
-.play{width:40px;height:40px;display:grid;place-items:center;padding-left:3px;border-radius:50%;background:#fff;color:var(--p-blue);box-shadow:0 2px 8px -2px oklch(0 0 0 / .15);transition:scale 150ms ease-out}
-.length{position:absolute;right:8px;bottom:8px;padding:1px 7px;border-radius:999px;background:oklch(0 0 0 / .55);color:#fff;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
-.videoTitle{font-size:14px;line-height:1.45;font-weight:500}
-.videos a:focus-visible{outline:3px solid var(--p-blue);outline-offset:3px;border-radius:12px}
+.videos a{display:flex;flex-direction:column;gap:var(--space-8);color:inherit}
+.poster{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:var(--radius-field);background:var(--color-surface);transition:background-color 150ms ease}
+.play{display:grid;place-items:center;width:40px;height:40px;padding-left:3px;border-radius:50%;background:var(--color-raised);color:var(--color-link);box-shadow:var(--shadow-border)}
+.length{position:absolute;right:10px;bottom:6px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.videoTitle{font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.videos a:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:var(--radius-field)}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.docs li{display:flex;gap:10px;font-size:14px;line-height:1.5;color:#3e5663}
-.docs svg{flex-shrink:0;margin-top:2px;color:#2f8a63}
+.docs{list-style:none;display:grid;gap:var(--space-8);margin:0;padding:0}
+.docs li{display:flex;gap:var(--space-12);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.docs svg{flex:none;margin-top:2px;color:var(--color-icon)}
 
-@media(hover:hover) and (pointer:fine){
-  .close:hover{background:#eaf1f4}
-  .videos a:hover .play{scale:1.06}
-  .videos a:hover .videoTitle{text-decoration:underline;text-underline-offset:4px}
-}
-/* Phones: a row per video, so all three are in view without swiping sideways */
-@media(max-width:599px){
-  .body{padding:28px 20px 20px}
+@media(hover:hover) and (pointer:fine){.videos a:hover .poster{background:var(--color-surface-hover)}.videos a:hover .videoTitle{text-decoration:underline;text-underline-offset:4px}}
+/* Phones: a row per video, so all three are in view */
+@media(max-width:640px){
   .videos{grid-template-columns:minmax(0,1fr)}
-  .videos a{flex-direction:row;align-items:center;gap:14px}
+  .videos a{flex-direction:row;align-items:center;gap:var(--space-16)}
   .poster{flex:0 0 112px}
   .play{width:32px;height:32px;padding-left:2px}
   .play svg{width:14px;height:14px}
-  .length{right:6px;bottom:6px}
-  .videoTitle{font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){.play,.close{transition:none}}
+@media(prefers-reduced-motion:reduce){.poster{transition:none}}

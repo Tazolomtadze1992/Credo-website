@@ -8,7 +8,7 @@ import Dials from './grid/Dials';
 import Products from './products/Products';
 import Rcheuli from './rcheuli/Rcheuli';
 import BookCall from './sections/BookCall';
-import CalculatorDialog from './sections/Calculators';
+import CalculatorWindow from './sections/Calculators';
 import LoansDeposits from './sections/LoansDeposits';
 import Transfers from './sections/Transfers';
 import Offers from './sections/Offers';
@@ -63,7 +63,7 @@ export default function EmigrantsPage() {
         <section className={styles.section} id="loans" aria-labelledby="loans-heading">
           <SectionHeading id="loans-heading" title="სესხები და ანაბრები" />
           <LoansDeposits />
-          <CalculatorDialog />
+          <CalculatorWindow />
         </section>
 
         <AppShowcase id="mycredo" title="მართე ფინანსები Mycredo-თი" className={styles.appBanner} switchable={false} />
