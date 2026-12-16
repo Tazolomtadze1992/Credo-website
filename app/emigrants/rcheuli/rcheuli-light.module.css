@@ -1,0 +1,64 @@
+/* Review only: lighter versions of the რჩეული block. Dark (#14161d, the brand's own) stays only as an accent. */
+.title{margin:0;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
+.names,.details{list-style:none;margin:0;padding:0}
+.names{font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.large{display:grid;gap:14px;margin-top:32px;font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:40px}
+/* the brand's mark: Credo's emblem and the name */
+.logo{display:inline-flex;align-items:center;gap:10px;font:600 20px/1 var(--font-ui);letter-spacing:-.01em;color:#fff}
+.logo i{width:24px;height:24px;background:currentColor;-webkit-mask:url('/assets/savings/credo-emblem-v5.svg') center/contain no-repeat;mask:url('/assets/savings/credo-emblem-v5.svg') center/contain no-repeat}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff5b46}
+
+/* One card on white */
+.oneCard{display:grid;gap:40px}
+.card{position:relative;display:flex;align-items:flex-end;width:100%;max-width:460px;aspect-ratio:1.586;padding:28px;border-radius:20px;background:#14161d}
+.card .dot{position:absolute;top:28px;right:28px}
+
+/* The lounge */
+.lounge{display:grid;gap:32px}
+.lounge>img{display:block;width:100%;aspect-ratio:1.26;object-fit:cover;border-radius:24px;order:-1}
+.details{display:grid;gap:20px;margin-top:32px}
+.details h3{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+.details p{margin:2px 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+
+/* The slim bar */
+.slim{display:grid;gap:28px;padding:40px 48px;border-radius:24px;background:#14161d}
+.slim .title{color:#fff}
+.slim .names{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:6px 48px;margin-top:16px;color:oklch(1 0 0 / .66)}
+.slim .actions{margin:0}
+.slim .actions a:last-child{color:#fff}
+
+/* The pass: the bites sit where the stub tears off */
+.pass{--bite:14px;--hole:#0000 calc(var(--bite) - .5px),#000 var(--bite);display:grid;filter:drop-shadow(0 0 .5px oklch(0 0 0 / .3)) drop-shadow(0 2px 4px oklch(0 0 0 / .05))}
+.passMain{padding:28px 24px 32px;background:#fff;border-radius:0 0 24px 24px;
+  -webkit-mask:radial-gradient(circle at 0 0,var(--hole)) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,var(--hole)) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 0,var(--hole)) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,var(--hole)) right/51% 100% no-repeat}
+.passStub{order:-1;display:flex;align-items:center;justify-content:space-between;padding:28px 24px;background:#14161d;border-radius:24px 24px 0 0;
+  -webkit-mask:radial-gradient(circle at 0 100%,var(--hole)) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,var(--hole)) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 100%,var(--hole)) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,var(--hole)) right/51% 100% no-repeat}
+.pairs{display:grid;gap:12px;margin-top:24px}
+
+@media(min-width:641px){
+  .pass{grid-template-columns:minmax(0,1fr) clamp(200px,24vw,320px)}
+  .passMain{padding:48px;border-radius:24px 0 0 24px;
+    -webkit-mask:radial-gradient(circle at 100% 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,var(--hole)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at 100% 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,var(--hole)) bottom/100% 51% no-repeat}
+  .passStub{order:0;flex-direction:column-reverse;align-items:flex-start;padding:36px;border-radius:0 24px 24px 0;
+    -webkit-mask:radial-gradient(circle at 0 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,var(--hole)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at 0 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,var(--hole)) bottom/100% 51% no-repeat}
+  .passStub .dot{align-self:flex-end}
+  .pairs{grid-template-columns:repeat(2,auto);justify-content:start;gap:12px 48px}
+}
+@media(min-width:641px){
+  .oneCard{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,104px);align-items:center}
+  .lounge{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,104px);align-items:center}
+  .lounge>img{order:0;height:100%;min-height:400px;aspect-ratio:auto}
+}
+@media(min-width:900px){.slim{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+@media(max-width:640px){
+  .card{padding:24px}.card .dot{top:24px;right:24px}
+  .lounge>img,.slim{border-radius:20px}
+  .slim{padding:28px 24px}
+  .slim .names{grid-template-columns:minmax(0,1fr);gap:8px}
+  .actions{margin-top:32px}
+}

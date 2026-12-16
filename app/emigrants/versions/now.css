@@ -1,0 +1,64 @@
+/* The page now: the picks of 16 Dec 2026, one from each version.
+   Steps: Shift Nudge. Offers: Claude. Transfers and loans: Interface Craft, on plain white instead of sheets.
+   Products keep the grid with plus marks, so nothing here touches them.
+   It also works with no data-version, so the first paint is already right. */
+
+/* Steps: one round frame with a plain line */
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] [data-ui=stage]{border-radius:24px;border:1px solid var(--color-line);overflow:hidden}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] [data-ui=lines]{display:none}
+
+/* Off in offers and transfers: plus marks, lines running past the edges, corner marks on hover */
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers [data-ui=grid]>[data-side],:root:is(:not([data-version]),[data-version=now]) [data-ui=content] :is(#transfers,#offers) [data-corner]{display:none}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li::before,:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li::after,
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]::before,:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]::after,:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li::before,:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li::after{content:none}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols],:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li,:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design],:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li{border:0}
+
+/* Offers: round photos, no boxes */
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]{gap:24px}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li>a{padding:0}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers [data-ui=photo]{border-radius:20px}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li>a [data-ui=text]{margin:0}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li>a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:20px}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li>a:focus-visible::after{content:none}
+
+/* Transfers and rates: space first, a line only between columns, one round gray action */
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers div:has(>[data-ui=grid]),:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers [role=tabpanel]{margin-top:0}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers [role=tabpanel]{padding:0}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers li>[data-action]{border-radius:20px}
+
+/* Loans and deposits: the same, so no line above or below */
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-ui=loans]{border:0}
+:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-ui=loan]{padding-block:32px}
+
+@media(min-width:641px){
+  /* the date stands under the first cell's text */
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers [data-ui=grid]+p{left:0}
+}
+@media(min-width:1080px){
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]{row-gap:0}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li:not(:nth-child(4n+1),:has(>[data-action])){border-left:1px solid var(--color-line)}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li:nth-child(n+5):not(:has(>[data-action])){border-top:1px solid var(--color-line)}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li:nth-child(4n+1)>[data-compact]:not([data-action]){padding-left:0}
+  /* the opened list: the columns' lines end above the wide plate, not on it */
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers li[data-wide]>[data-action]{margin-top:8px;padding-top:16px}
+}
+@media(min-width:1200px){
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-ui=loan]{padding-block:8px}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-six] [data-ui=loan]{padding-block:8px 40px}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-six] [role=tabpanel]+[role=tabpanel]{border-top:1px solid var(--color-line)}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-six] [role=tabpanel]+[role=tabpanel] [data-ui=loan]{padding-block:40px 0}
+}
+@media(hover:hover) and (pointer:fine){
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li>a:hover{background:none}
+}
+@media(min-width:641px) and (max-width:1199px){:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-ui=loans]>li:first-child [data-ui=loan]{padding-top:8px}}
+@media(min-width:641px) and (max-width:1079px){
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers ul[data-cols]>li:nth-child(2n+1)>[data-compact]:not([data-action]){padding-left:0}
+}
+@media(max-width:640px){
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] [data-ui=stage]{margin-inline:0;border-radius:20px}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers [data-ui=photo],:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #offers ul[data-design]>li>a:focus-visible,:root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers li>[data-action]{border-radius:16px}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #transfers div:has(>[data-ui=grid]){margin-top:20px}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-ui=loan]{padding-block:24px}
+  :root:is(:not([data-version]),[data-version=now]) [data-ui=content] #loans [data-ui=loans]>li:first-child [data-ui=loan]{padding-top:4px}
+}

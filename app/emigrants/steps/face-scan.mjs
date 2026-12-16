@@ -12,7 +12,7 @@ const T = { gather: 1500, frame: 500, scanFrom: 1450, scan: 2000, check: 3500 };
 const TOP = 1.07, BOTTOM = -1.12;
 
 let points = null, loading = null;
-function loadHead() {
+export function loadHead() {
   if (loading) return loading;
   loading = fetch('/assets/emigrants/head-scan.bin')
     .then(response => response.ok ? response.arrayBuffer() : Promise.reject(response.status))
@@ -46,92 +46,101 @@ function corner(ctx, x, y, sx, sy, len, r) {
   ctx.lineTo(x + sx * len, y);
 }
 
-export function createFaceScan(canvas) {
-  const blue = [], coral = [];
-  for (let i = 0; i < BUCKETS; i++) { blue.push([]); coral.push([]); }
-  const light = (() => { const l = Math.hypot(.7, .45, .75); return [.7 / l, .45 / l, .75 / l]; })();
+const blue = [], coral = [];
+for (let i = 0; i < BUCKETS; i++) { blue.push([]); coral.push([]); }
+const light = (() => { const l = Math.hypot(.7, .45, .75); return [.7 / l, .45 / l, .75 / l]; })();
 
+/* The head around (cx, cy). `amount(point)` 0…1 says how far each dot has gathered, `scan` 0…1 where the coral band is.
+   `from`/`to` are the colours of the faint and the strong dots. */
+export function drawHead(ctx, { cx, cy, scale, now = 0, live = false, amount = () => 1, scan = 0, yaw = .62, from = MIST, to = BLUE }) {
+  const turn = yaw + (live ? Math.sin(now / 1000 * .55) * .14 : 0), pitch = .06;
+  const cyaw = Math.cos(turn), syaw = Math.sin(turn), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const scanning = scan > 0 && scan < 1;
+  const scanY = TOP + .05 - scan * (TOP - BOTTOM + .1), band = .16;
+  const base = scale * .0088;
+
+  for (let i = 0; i < BUCKETS; i++) { blue[i].length = 0; coral[i].length = 0; }
+  for (let i = 0; i < (points?.length || 0); i++) {
+    const p = points[i], g = amount(p);
+    if (g <= 0) continue;
+    // scan band: points lift slightly along their normal and turn coral
+    const inBand = scanning ? clamp01(1 - Math.abs(p.y - scanY) / band) : 0;
+    const lift = inBand * .035, loose = 1 - g;
+    const mx = p.x + p.ox * loose + p.nx * lift, my = p.y + p.oy * loose + p.ny * lift, mz = p.z + p.oz * loose + p.nz * lift;
+    // yaw, then a slight pitch
+    const rx = mx * cyaw + mz * syaw, rz0 = -mx * syaw + mz * cyaw;
+    const ry = my * cp - rz0 * sp, rz = my * sp + rz0 * cp;
+    const nx = p.nx * cyaw + p.nz * syaw, nz0 = -p.nx * syaw + p.nz * cyaw;
+    const ny = p.ny * cp - nz0 * sp, nz = p.ny * sp + nz0 * cp;
+    const facing = nz;
+    if (facing < -.1 && inBand === 0) continue;
+    const lit = Math.max(0, nx * light[0] + ny * light[1] + nz * light[2]);
+    const visible = clamp01((facing + .1) / .45);
+    const scanned = scan >= 1 || (scanning && p.y > scanY) ? 1 : scanning ? .7 : .85;
+    let alpha = visible * (.18 + .82 * lit) * p.fade * g * scanned;
+    if (inBand) alpha = Math.max(alpha, (.35 + .65 * inBand) * p.fade * clamp01(visible + .3));
+    if (alpha < .03) continue;
+    const f = 1 / (1 - rz * .1);
+    const sx = cx + (rx - .1) * scale * f, sy = cy - (ry - .1) * scale * f;
+    const radius = base * (.55 + .75 * lit + inBand * .8) * f;
+    const bucket = Math.min(BUCKETS - 1, Math.round(alpha * (BUCKETS - 1)));
+    (inBand > .25 ? coral : blue)[bucket].push(sx, sy, radius);
+  }
+  for (const [list, color] of [[blue, null], [coral, CORAL]]) {
+    for (let b = 1; b < BUCKETS; b++) {
+      const items = list[b];
+      if (!items.length) continue;
+      const a = b / (BUCKETS - 1);
+      ctx.fillStyle = color ? rgba(color, a) : rgba(mix(from, to, Math.min(1, a * 1.25)), Math.min(1, a * 1.1));
+      ctx.beginPath();
+      for (let i = 0; i < items.length; i += 3) { ctx.moveTo(items[i] + items[i + 2], items[i + 1]); ctx.arc(items[i], items[i + 1], items[i + 2], 0, Math.PI * 2); }
+      ctx.fill();
+    }
+  }
+}
+
+/* Corner brackets around a head of this size; `done` 0…1 turns them coral. */
+export function drawBrackets(ctx, { cx, cy, scale, alpha = 1, done = 0, color = [34, 57, 70] }) {
+  if (alpha <= 0) return;
+  const w = scale * 1.75 * (1.08 - .08 * alpha), h = scale * 2.1 * (1.08 - .08 * alpha);
+  const fx = cx + scale * .06 - w / 2, fy = cy - scale * .02 - h / 2, len = Math.min(28, w * .12), r = 8;
+  ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.strokeStyle = rgba(mix(color, CORAL, done), .85 * alpha);
+  ctx.beginPath();
+  corner(ctx, fx, fy, 1, 1, len, r); corner(ctx, fx + w, fy, -1, 1, len, r);
+  corner(ctx, fx, fy + h, 1, -1, len, r); corner(ctx, fx + w, fy + h, -1, -1, len, r);
+  ctx.stroke();
+}
+
+/* The check draws itself over the face; `t` is the time since it started. */
+export function drawFaceCheck(ctx, { cx, cy, scale, t }) {
+  const cp2 = progress(t, 0, 450);
+  if (cp2 > 0) {
+    const size = scale * .34, x0 = cx - size * .35, y0 = cy - scale * .02;
+    const pts = [[x0, y0], [x0 + size * .32, y0 + size * .3], [x0 + size, y0 - size * .38]];
+    const l1 = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), l2 = Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]);
+    const drawn = easeOut(cp2) * (l1 + l2), pop = easeBack(progress(t, 0, 500));
+    ctx.save();
+    ctx.translate(cx, cy); ctx.scale(.85 + .15 * pop, .85 + .15 * pop); ctx.translate(-cx, -cy);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    if (drawn <= l1) ctx.lineTo(pts[0][0] + (pts[1][0] - pts[0][0]) * drawn / l1, pts[0][1] + (pts[1][1] - pts[0][1]) * drawn / l1);
+    else { ctx.lineTo(pts[1][0], pts[1][1]); const f = (drawn - l1) / l2; ctx.lineTo(pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f); }
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 9; ctx.stroke();
+    ctx.strokeStyle = rgba(CORAL, 1); ctx.lineWidth = 4.5; ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/* The scan: gathers, scans, checks. Also on /expats. */
+export function createFaceScan(canvas) {
   const stage = createCanvasStage(canvas, (ctx, { t, now, live, width, height }) => {
     const scale = Math.min(height * .29, width * .42);
     const cx = width / 2, cy = height * .45;
-    const sway = live ? Math.sin(now / 1000 * .55) * .14 : 0;
-    const yaw = .62 + sway, pitch = .06;
-    const cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const scanP = progress(t, T.scanFrom, T.scan), scanning = scanP > 0 && scanP < 1;
-    const scanY = TOP + .05 - scanP * (TOP - BOTTOM + .1), band = .16;
-    const base = scale * .0088;
-
-    for (let i = 0; i < BUCKETS; i++) { blue[i].length = 0; coral[i].length = 0; }
-    for (const p of points || []) {
-      const g = easeOut(progress(t, p.delay, T.gather));
-      if (g <= 0) continue;
-      // scan band: points lift slightly along their normal and turn coral
-      const inBand = scanning ? clamp01(1 - Math.abs(p.y - scanY) / band) : 0;
-      const lift = inBand * .035, loose = 1 - g;
-      const mx = p.x + p.ox * loose + p.nx * lift, my = p.y + p.oy * loose + p.ny * lift, mz = p.z + p.oz * loose + p.nz * lift;
-      // yaw, then a slight pitch
-      const rx = mx * cyaw + mz * syaw, rz0 = -mx * syaw + mz * cyaw;
-      const ry = my * cp - rz0 * sp, rz = my * sp + rz0 * cp;
-      const nx = p.nx * cyaw + p.nz * syaw, nz0 = -p.nx * syaw + p.nz * cyaw;
-      const ny = p.ny * cp - nz0 * sp, nz = p.ny * sp + nz0 * cp;
-      const facing = nz;
-      if (facing < -.1 && inBand === 0) continue;
-      const lit = Math.max(0, nx * light[0] + ny * light[1] + nz * light[2]);
-      const visible = clamp01((facing + .1) / .45);
-      const scanned = scanP >= 1 || (scanning && p.y > scanY) ? 1 : scanning ? .7 : .85;
-      let alpha = visible * (.18 + .82 * lit) * p.fade * g * scanned;
-      if (inBand) alpha = Math.max(alpha, (.35 + .65 * inBand) * p.fade * clamp01(visible + .3));
-      if (alpha < .03) continue;
-      const f = 1 / (1 - rz * .1);
-      const sx = cx + (rx - .1) * scale * f, sy = cy - (ry - .1) * scale * f;
-      const radius = base * (.55 + .75 * lit + inBand * .8) * f;
-      const bucket = Math.min(BUCKETS - 1, Math.round(alpha * (BUCKETS - 1)));
-      (inBand > .25 ? coral : blue)[bucket].push(sx, sy, radius);
-    }
-    for (const [list, color] of [[blue, null], [coral, CORAL]]) {
-      for (let b = 1; b < BUCKETS; b++) {
-        const items = list[b];
-        if (!items.length) continue;
-        const a = b / (BUCKETS - 1);
-        ctx.fillStyle = color ? rgba(color, a) : rgba(mix(MIST, BLUE, Math.min(1, a * 1.25)), Math.min(1, a * 1.1));
-        ctx.beginPath();
-        for (let i = 0; i < items.length; i += 3) { ctx.moveTo(items[i] + items[i + 2], items[i + 1]); ctx.arc(items[i], items[i + 1], items[i + 2], 0, Math.PI * 2); }
-        ctx.fill();
-      }
-    }
-
-    // corner brackets around the face
-    const fp = easeOut(progress(t, T.frame, 600));
-    if (fp > 0) {
-      const done = progress(t, T.check, 300);
-      const w = scale * 1.75 * (1.08 - .08 * fp), h = scale * 2.1 * (1.08 - .08 * fp);
-      const fx = cx + scale * .06 - w / 2, fy = cy - scale * .02 - h / 2, len = Math.min(28, w * .12), r = 8;
-      ctx.lineWidth = 2; ctx.lineCap = 'round';
-      ctx.strokeStyle = rgba(mix([34, 57, 70], CORAL, done), .85 * fp);
-      ctx.beginPath();
-      corner(ctx, fx, fy, 1, 1, len, r); corner(ctx, fx + w, fy, -1, 1, len, r);
-      corner(ctx, fx, fy + h, 1, -1, len, r); corner(ctx, fx + w, fy + h, -1, -1, len, r);
-      ctx.stroke();
-    }
-
-    // check mark draws itself over the face
-    const cp2 = progress(t, T.check, 450);
-    if (cp2 > 0) {
-      const size = scale * .34, x0 = cx - size * .35, y0 = cy - scale * .02;
-      const pts = [[x0, y0], [x0 + size * .32, y0 + size * .3], [x0 + size, y0 - size * .38]];
-      const l1 = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), l2 = Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]);
-      const drawn = easeOut(cp2) * (l1 + l2), pop = easeBack(progress(t, T.check, 500));
-      ctx.save();
-      ctx.translate(cx, cy); ctx.scale(.85 + .15 * pop, .85 + .15 * pop); ctx.translate(-cx, -cy);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      if (drawn <= l1) ctx.lineTo(pts[0][0] + (pts[1][0] - pts[0][0]) * drawn / l1, pts[0][1] + (pts[1][1] - pts[0][1]) * drawn / l1);
-      else { ctx.lineTo(pts[1][0], pts[1][1]); const f = (drawn - l1) / l2; ctx.lineTo(pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f); }
-      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 9; ctx.stroke();
-      ctx.strokeStyle = rgba(CORAL, 1); ctx.lineWidth = 4.5; ctx.stroke();
-      ctx.restore();
-    }
+    drawHead(ctx, { cx, cy, scale, now, live, amount: p => easeOut(progress(t, p.delay, T.gather)), scan: progress(t, T.scanFrom, T.scan) });
+    drawBrackets(ctx, { cx, cy, scale, alpha: easeOut(progress(t, T.frame, 600)), done: progress(t, T.check, 300) });
+    drawFaceCheck(ctx, { cx, cy, scale, t: t - T.check });
   });
   loadHead().then(() => stage.refresh());
   return stage;

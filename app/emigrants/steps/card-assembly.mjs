@@ -6,7 +6,7 @@ import { clamp01, createCanvasStage, easeBack, easeInOut, easeOut, lerp, progres
 
 const ALPHABET = 'აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ';
 // The card's 8 × 6 letter grid; * marks the white letters.
-const GRID = [
+export const GRID = [
   'ჯ ლ* ო* ჟ კ* ფ ყ ვ',
   'ლ ძ ხ რ* ბ ჩ გ ლ',
   'უ წ შ ც ჭ ე* ჰ წ',
@@ -17,7 +17,9 @@ const GRID = [
 const COLS = 8, ROWS = 6, TILE_COLS = 4, TILE_ROWS = 2;
 const TILE_ORDER = [0, 5, 2, 7, 1, 6, 3, 4];
 const T = { outline: 0, tilesFrom: 650, tileGap: 165, flight: 620, trace: 260, fill: 320, cardMarks: 3150, sheen: 3350, chip: 3900 };
-const INK = 'rgba(34,57,70,', PEACH = [255, 222, 211], FONT = '"Georgian", system-ui, sans-serif';
+const PACE = 1.45; // built quickly, so the finished card has time to be looked at
+export const PEACH = [255, 222, 211];
+const INK = 'rgba(34,57,70,', FONT = '"Georgian", system-ui, sans-serif';
 
 const rand = seeded(26);
 const tiles = TILE_ORDER.map((slot, order) => {
@@ -70,13 +72,16 @@ function perimeter(ctx, x, y, w, h, amount) {
 }
 
 export function createCardAssembly(canvas) {
-  return createCanvasStage(canvas, (ctx, { t, now, live, width, height }) => {
-    const cw = Math.min(width * .6, 410, height * .56 * 1.586), ch = cw / 1.586;
+  return createCanvasStage(canvas, (ctx, { t: time, live, width, height }) => {
+    const t = time * PACE;
+    const cw = Math.min(width * .6, height * .56 * 1.586), ch = cw / 1.586;
     const cx = width / 2, cy = height * .46 + (live ? Math.sin(Math.max(0, t - 4000) / 1000 * 1.3) * 3 * clamp01((t - 4000) / 600) : 0);
     const x0 = cx - cw / 2, y0 = cy - ch / 2, radius = cw * .045, tw = cw / TILE_COLS, th = ch / TILE_ROWS;
     const orbitTime = (live ? t : 4200) / 1000;
     const rx = Math.min(cw * .92, width * .47), ry = ch * 1.05, tilt = -.2, ct = Math.cos(tilt), st = Math.sin(tilt);
     const finished = progress(t, tiles[tiles.length - 1].land + T.trace + T.fill, 400);
+
+    const leftover = easeInOut(progress(t, T.sheen, 1300)); // letters and dots the card did not need
 
     const orbitAt = (o, time) => {
       const a = o.angle + time * o.speed, r = o.radius + Math.sin(time * .8 + o.wobble) * .05;
@@ -89,7 +94,8 @@ export function createCardAssembly(canvas) {
       if (o.letter !== undefined && t >= letters[o.letter].leave) return;
       const p = orbitAt(o, orbitTime);
       if ((p.depth >= 0) !== front) return;
-      const near = (p.depth + 1) / 2, alpha = (.26 + .6 * near) * (1 - finished * .3);
+      const near = (p.depth + 1) / 2, alpha = (.26 + .6 * near) * (1 - leftover);
+      if (alpha <= 0) return;
       const intro = easeOut(progress(t, 0, 700));
       ctx.globalAlpha = alpha * intro;
       if (o.dot) {

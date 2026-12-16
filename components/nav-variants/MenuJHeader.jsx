@@ -16,6 +16,7 @@ import { normaliseSearch } from '../../data/site-search.mjs';
 import J from './menu-j.json';
 import { Frame, MobileMenu } from './VariantHeader';
 import { href } from './data.mjs';
+import './nav-variants.css';
 
 const PANEL_IDS = ['products', 'packages'];
 const bankHref = 'https://onelink.to/mycredo';
@@ -28,7 +29,13 @@ function Icon({ name, className }) {
 }
 
 /* ---------- The prototype's data rules ---------- */
+// Segments with a page of their own on this site: the menu item opens that page instead of refilling the products panel.
+const SEGMENT_PAGES = { emigrants: '/emigrants', expats: '/expats' };
 const SEGMENTS = J.segments.map(s => ({ key: s.k, label: s.label }));
+/** The segment whose page is open (undefined on the homepage and shared pages such as the offers). */
+const segmentAt = pathname => Object.keys(SEGMENT_PAGES).find(key => SEGMENT_PAGES[key] === pathname);
+/** Where a segment leads. The open page's own segment stays a button, and ფიზიკური პირები leads back to the homepage. */
+const segmentPage = (item, home) => (item.key === home ? undefined : home && item.key === 'personal' ? '/' : SEGMENT_PAGES[item.key]);
 const VERTICALS = J.verticals.map(v => ({ key: `v:${v.k}`, label: v.short, vert: v.k }));
 
 /** Left column: groups with their categories. A vertical replaces both groups with its own cards. */
@@ -261,9 +268,17 @@ function SegmentLabel({ label }) {
   return <span className="nvj-seg-label" data-label={label} data-latin={/^[A-Za-z]/.test(label) || undefined}>{label}</span>;
 }
 
+/** A segment: a link when it has its own page, otherwise a button that switches the menu to it. */
+function SegmentItem({ item, home, on, onPick, className, children }) {
+  const page = segmentPage(item, home);
+  return page
+    ? <Destination className={className} href={page}>{children}</Destination>
+    : <button type="button" className={className} aria-pressed={on} onClick={() => onPick(item)}>{children}</button>;
+}
+
 // The six segments sit beside the logo; the four business verticals open from "მეტი" (BOG's "···"), which takes the
 // chosen vertical's name while one is active.
-function Segments({ seg, vert, onPick }) {
+function Segments({ seg, vert, home, onPick }) {
   const [more, setMore] = useState(false);
   const moreRef = useRef(null);
   useEffect(() => {
@@ -276,7 +291,7 @@ function Segments({ seg, vert, onPick }) {
   }, [more]);
   const active = VERTICALS.find(v => seg === 'business' && vert === v.vert);
   return <nav className="nvx-segments nvj-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
-    {SEGMENTS.map(item => <button key={item.key} type="button" className="nvx-segment" aria-pressed={item.key === seg && !vert} onClick={() => onPick(item)}><SegmentLabel label={item.label} /></button>)}
+    {SEGMENTS.map(item => <SegmentItem key={item.key} item={item} home={home} on={item.key === seg && !vert} onPick={onPick} className="nvx-segment"><SegmentLabel label={item.label} /></SegmentItem>)}
     <div className="nvj-more" ref={moreRef}>
       <button type="button" className="nvx-segment nvj-more-trigger" aria-pressed={Boolean(active)} aria-expanded={more} aria-haspopup="true" onClick={() => setMore(m => !m)}>
         <SegmentLabel label={active?.label ?? 'მეტი'} /><Chevron />
@@ -289,10 +304,10 @@ function Segments({ seg, vert, onPick }) {
 }
 
 // Yesterday's row: all ten segments in a line, the business verticals after a divider.
-function ClassicSegments({ seg, vert, onPick }) {
+function ClassicSegments({ seg, vert, home, onPick }) {
   const tab = item => {
     const on = item.vert ? seg === 'business' && vert === item.vert : item.key === seg && !vert;
-    return <button key={item.key} type="button" className="nvx-segment" aria-pressed={on} onClick={() => onPick(item)}>{item.label}</button>;
+    return <SegmentItem key={item.key} item={item} home={home} on={on} onPick={onPick} className="nvx-segment">{item.label}</SegmentItem>;
   };
   return <nav className="nvx-segments nvj-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
     {SEGMENTS.map(tab)}
@@ -308,12 +323,19 @@ function mobileSections(seg, vert) {
   return [products, packages, ...rest];
 }
 
+/** The drawer opens with the current segment's chip in view (the row scrolls sideways). */
+const showCurrentChip = row => {
+  const chip = row?.querySelector('[aria-pressed=true]');
+  if (chip) row.scrollLeft += chip.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+};
+
 // Two mobile drawer proposals, switchable from a floating picker inside the drawer; `?menu=slide|dropdown` picks one.
 const MOBILE_MODES = [{ id: 'slide', label: 'Slide-in' }, { id: 'dropdown', label: 'Dropdown' }];
 
 // layout="bar" (default): white row with logo + segments, sections on a Credo-blue bar (BOG-style).
 // layout="classic": yesterday's version, logo + actions, a segment row, then the sections, all on white.
-export function MenuJHeader({ layout = 'bar' }) {
+// switchable={false}: a page with its design settled, without the drawer's review switcher.
+export function MenuJHeader({ layout = 'bar', switchable = true }) {
   const [mobileMode, setMobileMode] = useState('slide');
   // `?embed=1` comes from the phone-frame showcase (/prototypes/mobile-menu): menu open, no floating switcher, mode set by postMessage.
   const [embedded, setEmbedded] = useState(false);
@@ -340,8 +362,9 @@ export function MenuJHeader({ layout = 'bar' }) {
     url.searchParams.set('menu', id);
     window.history.replaceState(null, '', url);
   };
-  const [seg, setSeg] = useState('personal');
   const pathname = usePathname();
+  const home = segmentAt(pathname);
+  const [seg, setSeg] = useState(home ?? 'personal');
   const [vert, setVert] = useState('');
   const [query, setQuery] = useState('');
   const nav = useDesktopNavigationMotion({ openMs: 320, switchMs: 600, closeMs: 260 });
@@ -370,13 +393,13 @@ export function MenuJHeader({ layout = 'bar' }) {
   const trigger = (id, label) => <NavigationMenu.Trigger className="site-nav-link" data-nav-trigger={id}>{label}<Chevron /></NavigationMenu.Trigger>;
 
   const mobileMenu = <span className="nvx-mobile-only"><MobileMenu sections={mobileSections(seg, vert)} onOpen={nav.close} mode={mobileMode} startOpen={openOnLoad} className="nvj-drawer"
-      toolbar={!embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
+      toolbar={switchable && !embedded && <nav className="proto-picker nvj-mode-picker" aria-label="მობილური მენიუს ვარიანტი">
         {MOBILE_MODES.map(m => <button key={m.id} type="button" className="proto-picker-item" data-active={m.id === mobileMode ? '' : undefined} aria-pressed={m.id === mobileMode} onClick={() => chooseMode(m.id)}>{m.label}</button>)}
       </nav>}
       intro={<div className="nvj-mobile-intro">
         <SearchField query={query} onQuery={setQuery} label={current?.label ?? SEGMENTS[0].label} />
-        <div className="nvx-toggle nvj-toggle" role="group" aria-label="სეგმენტი">
-          {[...SEGMENTS, ...VERTICALS].map(item => <button key={item.key} type="button" aria-pressed={item === current} onClick={() => pick(item)}>{item.label}</button>)}
+        <div ref={showCurrentChip} className="nvx-toggle nvj-toggle" role="group" aria-label="სეგმენტი">
+          {[...SEGMENTS, ...VERTICALS].map(item => <SegmentItem key={item.key} item={item} home={home} on={item === current} onPick={pick} className="nvj-chip">{item.label}</SegmentItem>)}
         </div>
       </div>}
       results={close => (query.trim() ? <MobileResults seg={seg} vert={vert} query={query} onQuery={setQuery} onPick={pick} onChoose={close} /> : null)} /></span>;
@@ -407,7 +430,7 @@ export function MenuJHeader({ layout = 'bar' }) {
           {mobileMenu}
         </div>
       </div>
-      <div className="nvj-segrow nvx-desktop-only" {...segmentProps}><ClassicSegments seg={seg} vert={vert} onPick={pick} /></div>
+      <div className="nvj-segrow nvx-desktop-only" {...segmentProps}><ClassicSegments seg={seg} vert={vert} home={home} onPick={pick} /></div>
       {sectionFrame}
     </div>
   </header>;
@@ -418,7 +441,7 @@ export function MenuJHeader({ layout = 'bar' }) {
     <div className="site-header-layout">
       <div className="nvj-top">
         <Brand onClick={nav.close} />
-        <div className="nvj-segwrap nvx-desktop-only" {...segmentProps}><Segments seg={seg} vert={vert} onPick={pick} /></div>
+        <div className="nvj-segwrap nvx-desktop-only" {...segmentProps}><Segments seg={seg} vert={vert} home={home} onPick={pick} /></div>
         <div className="nvx-row-actions">
           <Search onOpen={nav.close} />
           <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>

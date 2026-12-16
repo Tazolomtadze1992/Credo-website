@@ -45,22 +45,12 @@ export const CARD_URL = 'https://credobank.ge/products/mastercard-debit-card-for
 export const LOAN_FORM_URL = filtered('products/loans');
 export const DEPOSITS_URL = filtered('products/deposits');
 
-// Calculator (spec #8). Each loan counts with the bank's "from" rate (credobank.ge, checked 2026-12-15); the mortgage's
-// best rate is in dollars. `terms`, in months, are the lengths offered as chips: stand-ins until the bank confirms them.
+// Calculator (spec #8). Each loan counts with the bank's "from" rate and its effective rate (credobank.ge, checked 2026-12-16);
+// the mortgage is in dollars. `terms`, in months, are the lengths offered as chips, within the bank's limits; the credit history loan's are stand-ins.
 export const calcLoans = [
-  { id: 'mortgage', label: 'იპოთეკური', rate: 7.5, months: 120, terms: [60, 120, 180, 240], amount: 60000, symbol: '$' },
-  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, months: 48, terms: [12, 24, 36, 48], amount: 10000 },
-  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, months: 24, terms: [6, 12, 18, 24], amount: 5000 },
-];
-export const calcDepositRates = { GEL: 10.05, USD: 2.9, EUR: 1.65 };
-
-// Contact channels (spec #14). WhatsApp leads to the consultation form, where WhatsApp can be picked as the
-// channel. Hours are stand-ins (the video-banking hours from /expats) until the emigrant team confirms them.
-export const contacts = [
-  { id: 'whatsapp', title: 'WhatsApp', hours: 'ორშ–პარ 10:00–17:30 · შაბ 10:15–12:15', href: '#booking', cta: 'დაჯავშნე' },
-  { id: 'phone', title: 'საერთაშორისო ნომერი', value: PHONE, hours: '24/7', href: `tel:${PHONE.replace(/\s/g, '')}`, cta: 'დარეკე' },
-  { id: 'video', title: 'ვიდეობანკინგი', hours: 'ორშ–პარ 10:00–17:30 · შაბ 10:15–12:15', href: VIDEO_BANKING_URL, cta: 'გახსენი', external: true },
-  { id: 'facebook', title: 'Facebook', hours: 'პასუხი სამუშაო საათებში', href: FACEBOOK_URL, cta: 'მოგვწერე', external: true },
+  { id: 'mortgage', label: 'იპოთეკური', rate: 8.5, effective: 10.76, months: 120, terms: [36, 60, 84, 120], amount: 60000, symbol: '$' },
+  { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, effective: 18.9, months: 48, terms: [12, 24, 36, 48], amount: 10000 },
+  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, effective: 30.52, months: 24, terms: [6, 12, 18, 24], amount: 5000 },
 ];
 
 // ── Step 2 placeholders ─────────────────────────────────────────────────────────────────────────────────────────

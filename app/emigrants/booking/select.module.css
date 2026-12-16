@@ -1,0 +1,7 @@
+/* What the form's menus add to the sort menu (../../promotions/promo-sort.module.css): this page's colours, a place under
+   their field (set in Select.jsx), and a height (short until it opens, so it can't make the page longer). Words start where the field's own words do: 6 + 10 = 16. */
+.menu[aria-hidden]{--p-ink:var(--color-text);--p-soft:var(--color-surface);--p-blue:var(--color-link);--t-body:14px;right:auto;max-height:132px;overflow-y:auto;overscroll-behavior:contain;transform-origin:top left;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.menu[data-up]{transform-origin:bottom left}
+.menu>*{padding:0 10px}
+.menu>[data-on]{font-weight:600}
+.menu[data-open]>[data-on] svg{visibility:visible}

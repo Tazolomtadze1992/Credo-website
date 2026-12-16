@@ -1,4 +1,4 @@
-import SiteHeader from '../../components/SiteHeader';
+import HeaderSwitch from '../../components/nav-variants/HeaderSwitch';
 import { CONDITIONS_URL } from './expats-data.mjs';
 import HeroVariants from './hero/HeroVariants';
 import CentersVariants from './centers/CentersVariants.jsx';
@@ -20,7 +20,7 @@ export default async function ExpatsPage({ searchParams }) {
   const query = await searchParams;
   return <div className={x.root} lang="en">
     <a className="skip-link" href="#expats-main">Skip to content</a>
-    <SiteHeader />
+    <HeaderSwitch position="above" />
     <main id="expats-main" className={x.main}>
       <HeroVariants initial={query?.hero} />
 

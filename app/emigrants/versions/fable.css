@@ -1,0 +1,103 @@
+/* fable: the lines stay, the shapes become Credo's.
+   Every module is one rounded hairline panel (24px, the radius of the app banner and the dark block below). Inside it, dashes
+   divide. The plus marks, the lines running past the edges and the springing corner marks are gone: with them the grid was a
+   drawing board; without them it is a bank's form with the app's corners. Hover is a gray fill, nothing moves. */
+:root[data-version=fable]{--fable-dash:oklch(.87 var(--gray-tint) 232);--fable-frame:oklch(.91 var(--gray-tint) 232);--fable-panel:24px;--fable-inner:16px;
+  --fable-dash-x:repeating-linear-gradient(90deg,var(--fable-dash) 0 4px,transparent 4px 8px);
+  --fable-dash-y:repeating-linear-gradient(var(--fable-dash) 0 4px,transparent 4px 8px)}
+
+/* ---------- Steps: the same dashed frame, with round corners and no plus marks ---------- */
+:root[data-version=fable] #steps [data-ui=stage]{border-radius:var(--fable-panel)}
+:root[data-version=fable] #steps [data-ui=lines]{inset:0;background:var(--fable-dash);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='.5' y='.5' width='100%25' height='100%25' rx='23.5' style='width:calc(100%25 - 1px);height:calc(100%25 - 1px)' fill='none' stroke='%23000' stroke-dasharray='4 4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='.5' y='.5' width='100%25' height='100%25' rx='23.5' style='width:calc(100%25 - 1px);height:calc(100%25 - 1px)' fill='none' stroke='%23000' stroke-dasharray='4 4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+:root[data-version=fable] #steps [data-ui=lines]::before,
+:root[data-version=fable] #steps [data-ui=lines]::after{content:none}
+:root[data-version=fable] #steps [data-ui=pause]{right:8px;border-radius:999px}
+
+@media(max-width:640px){
+  /* the picture still runs to the screen's edges; its frame stands on the page's column */
+  :root[data-version=fable] #steps [data-ui=lines]{inset:0 16px}
+  :root[data-version=fable] #steps [data-ui=pause]{right:16px}
+}
+
+/* ---------- Offers: no line, rounded photos from the heading's left edge, a gray plate on hover ---------- */
+:root[data-version=fable] #offers [data-corner]{display:none}
+:root[data-version=fable] #offers [data-ui=photo]{border-radius:12px}
+:root[data-version=fable] #offers ul[data-design]>li>a [data-ui=photo] img{scale:none;transition:none}
+@media(min-width:641px){
+  :root[data-version=fable] #offers ul[data-design]{border:0;gap:32px 8px;margin-inline:-8px}
+  :root[data-version=fable] #offers ul[data-design]::before,
+  :root[data-version=fable] #offers ul[data-design]::after,
+  :root[data-version=fable] #offers ul[data-design]>li::before,
+  :root[data-version=fable] #offers ul[data-design]>li::after,
+  :root[data-version=fable] #offers ul[data-design]>li>a::before,
+  :root[data-version=fable] #offers ul[data-design]>li>a::after{content:none}
+  :root[data-version=fable] #offers ul[data-design]>li{border:0}
+  :root[data-version=fable] #offers ul[data-design]>li>a{padding:8px 8px 16px;border-radius:var(--fable-panel);background:none;transition:background-color 150ms ease}
+  :root[data-version=fable] #offers ul[data-design]>li>a [data-ui=photo]{border-radius:var(--fable-inner)}
+  :root[data-version=fable] #offers ul[data-design]>li>a [data-ui=text]{padding:20px 0 0;margin-right:0}
+  :root[data-version=fable] #offers ul[data-design]>li>a:focus-visible{outline:3px solid var(--blue);outline-offset:0}
+}
+@media(hover:hover) and (pointer:fine) and (min-width:641px){
+  :root[data-version=fable] #offers ul[data-design]>li>a:hover{background:var(--color-surface)}
+}
+
+/* ---------- The grid of transfers, rates and products: one rounded panel, dashes inside ---------- */
+:root[data-version=fable] :is(#transfers,#products) [data-ui=grid] [data-corner]{display:none}
+:root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li::before,
+:root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li::after{content:none}
+@media(min-width:641px){
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>[data-side]{display:none}
+  /* the room the old run-out lines needed above the grid */
+  :root[data-version=fable] #transfers [data-ui=grid]{margin-top:-24px}
+  :root[data-version=fable] #products [data-ui=grid]{margin-top:-28px}
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]{border:1px solid var(--fable-frame);border-radius:var(--fable-panel);overflow:hidden}
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li{border:0}
+  /* a dashed line on each cell's left and top, except in the first column and the first row */
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li::before{content:'';inset:0 auto 0 0;width:1px;height:auto;background:var(--fable-dash-y)}
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li::after{content:'';inset:0 0 auto 0;width:auto;height:1px;background:var(--fable-dash-x)}
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li:nth-child(2n+1)::before,:root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li:nth-child(-n+2)::after{content:none}
+  @media(min-width:1080px){
+    :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li:nth-child(2n+1)::before{content:''}
+    :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li:nth-child(4n+1)::before,:root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li:nth-child(-n+4)::after{content:none}
+  }
+  /* the cell that is a button: a gray tile inside the panel, its corners following the panel's */
+  :root[data-version=fable] #transfers [data-ui=grid]>ul[data-cols]>li>button[data-action]{width:auto;margin:8px;padding:16px 20px;border-radius:var(--fable-inner)}
+  :root[data-version=fable] #transfers [data-ui=grid]>ul[data-cols]>li:has(>button[data-action])::before{content:none}
+  :root[data-version=fable] #transfers [data-ui=grid]>ul[data-cols]>li>button[data-action]:focus-visible{outline-offset:2px}
+  /* a cell that is a link answers with the same gray tile */
+  :root[data-version=fable] #products [data-ui=grid]>ul[data-cols]>li>a[data-cell]{isolation:isolate;background:none}
+  :root[data-version=fable] #products [data-ui=grid]>ul[data-cols]>li>a[data-cell]::before{content:'';position:absolute;z-index:-1;inset:8px;border-radius:var(--fable-inner);background:var(--color-surface);opacity:0;transition:opacity 150ms ease}
+  :root[data-version=fable] #products [data-ui=grid]>ul[data-cols]>li>a[data-cell]:focus-visible{outline-offset:-11px;border-radius:calc(var(--fable-inner) + 11px)}
+}
+@media(hover:hover) and (pointer:fine) and (min-width:641px){
+  :root[data-version=fable] #products [data-ui=grid]>ul[data-cols]>li>a[data-cell]:hover::before{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-version=fable] #products [data-ui=grid]>ul[data-cols]>li>a[data-cell]::before,
+  :root[data-version=fable] #offers ul[data-design]>li>a{transition:none}
+}
+/* Phone: rows, with the same dashes between them and nothing past the edges */
+@media(max-width:640px){
+  :root[data-version=fable] :is(#transfers,#products) [data-ui=grid]>ul[data-cols]>li{border-image:var(--fable-dash-x) 1}
+  :root[data-version=fable] #transfers [data-ui=grid]>ul[data-cols]>li>button[data-action]{border-radius:var(--fable-inner)}
+}
+
+/* ---------- Loans and deposits: two panels of three, one for the loans and one for the deposits ---------- */
+@media(min-width:641px){
+  :root[data-version=fable] #loans ul[data-ui=loans]{border:1px solid var(--fable-frame);border-radius:var(--fable-panel)}
+  :root[data-version=fable] #loans ul[data-ui=loans]>li{padding-inline:28px}
+  :root[data-version=fable] #loans ul[data-ui=loans]>li>[data-ui=loan]{padding-block:28px}
+  :root[data-version=fable] #loans ul[data-ui=loans]>li+li{border-top:1px solid;border-image:var(--fable-dash-x) 1}
+}
+@media(min-width:1200px){
+  :root[data-version=fable] #loans ul[data-ui=loans]>li+li{border-top:0;border-left:1px solid;border-image:var(--fable-dash-y) 1}
+  :root[data-version=fable] #loans [data-six] [role=tabpanel]+[role=tabpanel]{margin-top:24px}
+}
+@media(max-width:640px){
+  :root[data-version=fable] #loans ul[data-ui=loans]{border:0}
+  :root[data-version=fable] #loans ul[data-ui=loans]>li+li{border-image:var(--fable-dash-x) 1}
+  :root[data-version=fable] #loans ul[data-ui=loans]>li:first-child>[data-ui=loan]{padding-top:0}
+  :root[data-version=fable] #loans ul[data-ui=loans]>li:last-child>[data-ui=loan]{padding-bottom:0}
+}

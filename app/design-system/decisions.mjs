@@ -1,0 +1,70 @@
+// Every design decision, newest rules first in their group. The page shows `rule`; its log also shows `why`, the date and
+// what each rule replaced. Nothing is deleted: a rule that no longer holds gets `replacedBy`.
+// Open ones are in OPEN, with their options drawn in OpenDecisions.jsx; once picked, move the answer to DECIDED.
+export const DECIDED = [
+  { group: 'Type', items: [
+    { rule: 'Four styles: Title, Heading, Strong, Text. Colour does the rest.', why: 'The section had 12 sizes and weights, and nothing led.', date: '15 Dec 2026' },
+    { rule: 'Strong is 600.', why: 'At 500 a title looked like the text under it, and Georgian letters paler than the Latin ones beside them.', date: '15 Dec 2026' },
+    { rule: 'A title right above its text is Strong: offers and steps.', why: 'Heading was too big for offers. A fifth style, 16 at 500, was tried; a heavier Strong does the job.', date: '15 Dec 2026' },
+    { rule: 'One number in a cell may be 44, when the cell is about that number: a loan or deposit rate.', why: 'On the expats page one big number made each product quick to read.', date: '16 Dec 2026' },
+    { rule: 'Small text is 14.', why: 'At 16 the cells were tight.', date: '15 Dec 2026' },
+    { rule: 'What you press is Strong: links, actions and tabs, picked or not.', why: 'In the Text style they read as plain text.', date: '15 Dec 2026' },
+    { rule: 'Strong is 500.', date: '15 Dec 2026', replacedBy: 'Strong is 600.' },
+    { rule: 'The action word in a cell is 600, heavier than Strong.', date: '15 Dec 2026', replacedBy: 'All of Strong is 600.' },
+    { rule: 'Only the picked tab is Strong.', date: '15 Dec 2026', replacedBy: 'All tabs are.' },
+    { rule: 'Small text is 16.', date: '15 Dec 2026', replacedBy: 'Small text is 14.' },
+  ] },
+  { group: 'Colour', items: [
+    { rule: 'Coral is the primary colour, blue the secondary. Each is a scale from 50 to 950, and 500 is the brand’s own.', why: 'Light and dark versions were picked by hand each time.', date: '15 Dec 2026' },
+    { rule: 'The picked step in a list is a Blue 50 pill with Blue 500 words. Blue 50 is gray with a trace of blue.', why: 'A plain gray pill was crossed out, and so was a light blue one.', date: '15 Dec 2026' },
+    { rule: 'Gray first: text, lines, pills and cells.', why: 'Blue tints were on everything, so nothing stood out.', date: '15 Dec 2026' },
+    { rule: 'Blue is for links to another page.', why: 'Then blue always means the same thing.', date: '15 Dec 2026' },
+    { rule: 'A product cell has one blue link, to the product’s page. Its number is dark, and the calculator is the light blue secondary button.', why: 'On the expats page numbers and links were all blue.', date: '16 Dec 2026' },
+    { rule: 'Inside a cell you press, the action and its arrow are dark, on hover too.', why: 'The gray cell already shows it can be pressed.', date: '15 Dec 2026' },
+    { rule: 'Icons are dark, like the titles under them.', why: 'Blue icons looked like links of their own.', date: '15 Dec 2026' },
+    { rule: 'Icons in a row are centred by their main shape. Nothing sticks out of it.', why: 'The calendar’s pins counted as its height, so its sheet hung lower than the icons beside it.', date: '16 Dec 2026' },
+    { rule: 'A step without a cell answers with colour only: its title and icon turn dark, on hover and when picked.', why: 'A gray plate, dark text and a moving icon at once were too much, and a picked step that rose made the row jump.', date: '15 Dec 2026' },
+    { rule: 'In the step pictures, show only what the old ones showed.', why: 'An ID card beside the dotted head was crossed out at once.', date: '15 Dec 2026' },
+    { rule: 'Animations and photos keep their own colours; the page around them is gray.', why: 'Drawn in gray, the registration steps lost their life.', date: '15 Dec 2026' },
+    { rule: 'Colours are written in OKLCH, not hex.', why: 'Equal steps look equal, and all grays share the blue’s hue.', date: '15 Dec 2026' },
+    { rule: 'The action in a cell is blue.', date: '15 Dec 2026', replacedBy: 'It is dark.' },
+    { rule: 'Blue tints on the picked tab, the lines and the last cell.', date: '15 Dec 2026', replacedBy: 'Gray first.' },
+  ] },
+  { group: 'Grid', items: [
+    { rule: 'Sections stand on plain white, without a container.', why: 'White sheets on a gray ground, like the app’s cards, were tried; what is inside them was kept, the sheets were not.', date: '16 Dec 2026' },
+    { rule: 'Between countries, rates, loans and deposits there is only a thin line. No box around them.', why: 'Square boxes clashed with the round buttons and with the Mycredo app.', date: '16 Dec 2026' },
+    { rule: 'What you press or look at is round: photos 20, the gray action 20, the frame of the steps 24. On the phone 16, 16 and 20.', why: 'The same corners as in the app.', date: '16 Dec 2026' },
+    { rule: 'Products keep the hairline grid with a small plus where lines cross, for now.', why: 'People liked it on the call.', date: '16 Dec 2026' },
+    { rule: 'A cell shows only what differs from the next one.', why: 'The same value in every cell is noise. Leave the space empty.', date: '15 Dec 2026' },
+    { rule: 'A loan or deposit has two actions: calculate, and read more. The application is the button of the calculator window.', why: 'Three actions and bulleted small text made one cell too busy. No fact was removed.', date: '16 Dec 2026' },
+    { rule: 'Loans and deposits are in two tabs, three products each.', why: 'Picked together with the new look.', date: '16 Dec 2026' },
+    { rule: 'Inside a cell, space separates. No second line.', why: 'Stacked lines were clutter.', date: '15 Dec 2026' },
+    { rule: 'Tabs are a switch: a gray track with a white pill on the picked one. All tabs are equally wide, and on the phone they fill the row.', why: 'The switch from the portfolio. The track shows that the tabs belong together.', date: '16 Dec 2026' },
+    { rule: 'The gray track is flat, in the same light gray as the cards (--color-surface). Only the white pill has a shadow: a fine ring and a little lift.', why: 'Shadows on both made the switch look heavy on this flat page.', date: '16 Dec 2026' },
+    { rule: 'Every section heading has 48 under it, and a row of tabs has 48 under it too (--head-gap). On the phone it is 36.', why: 'With 36 and 24, the heading, the tabs and the cards were squeezed into one block.', date: '16 Dec 2026' },
+    { rule: 'The white pill slides in 280ms. Arrow keys jump.', why: 'Only its place changes, so nothing runs on its own clock.', date: '16 Dec 2026' },
+    { rule: 'A moving picture stands on white in a round frame with one thin line, and faint squares behind it.', why: 'Under the airy globe a gray box felt heavy, and the square dashed frame looked sharp beside the round buttons.', date: '16 Dec 2026' },
+    { rule: 'Tabs are simple and stand apart from the grid.', why: 'Five designs that joined them to the grid looked odd.', date: '15 Dec 2026' },
+    { rule: 'The picked tab is a gray pill.', date: '15 Dec 2026', replacedBy: 'A white pill on a gray track.' },
+    { rule: 'Text sections in a row get one colourful pause: Mycredo stands between loans and products.', why: 'Three white grids in a row read like a price list.', date: '16 Dec 2026' },
+    { rule: 'Every section sits on a hairline grid with a small plus where lines cross.', date: '15 Dec 2026', replacedBy: 'Only products do.' },
+    { rule: 'Loans and deposits have a line above, below and between.', date: '16 Dec 2026', replacedBy: 'Only between.' },
+    { rule: 'Loans and deposits are all in view, three over three.', date: '16 Dec 2026', replacedBy: 'Two tabs.' },
+    { rule: 'A moving picture stands in a dashed frame with a plus on each corner.', date: '16 Dec 2026', replacedBy: 'A round frame with one thin line.' },
+    { rule: 'A moving picture sits in one plain gray container.', date: '15 Dec 2026', replacedBy: 'A frame on white.' },
+  ] },
+  { group: 'Behaviour', items: [
+    { rule: 'Only links and buttons answer the pointer.', why: 'Hover on a cell that does nothing is a false promise.', date: '15 Dec 2026' },
+    { rule: 'Hover is easy to see, and actions are written in words.', why: 'A colour shift or a lone icon was missed.', date: '15 Dec 2026' },
+    { rule: 'Nothing jumps when a tab changes.', why: 'The grid holds still; the page below glides.', date: '15 Dec 2026' },
+  ] },
+  { group: 'Words', items: [
+    { rule: 'A loan’s rate is never shown without its effective rate, and only lasting rates go in a product cell.', why: 'A promo rate ends; it belongs in the offers.', date: '16 Dec 2026' },
+    { rule: 'A heading stands alone. No intro, no notes.', why: 'Small print under sections was crossed out every time.', date: '15 Dec 2026' },
+    { rule: 'A second line only for a fact people need, like hours or the time of the rates.', date: '15 Dec 2026' },
+  ] },
+];
+
+export const OPEN = [
+  { id: 'caps', title: 'Georgian capitals in titles' },
+];

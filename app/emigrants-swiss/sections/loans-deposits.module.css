@@ -1,0 +1,71 @@
+/* Loans and deposits (LoansDeposits.jsx): three products across, with the expats loans' lines: one above, one below, one
+   between neighbours. The first starts and the last ends at the page's own edges. The rows are shared across the cells, so
+   numbers, facts and actions line up whatever the names' length. */
+.panel{padding-top:24px}
+.list{list-style:none;margin:0;padding:0;border-block:1px solid var(--color-line)}
+.list>li+li{border-top:1px solid var(--color-line)}
+.cell{padding:32px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
+.cell p{margin:0}
+.title{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);text-wrap:balance}
+.about{position:relative;justify-self:end;align-self:start;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);white-space:nowrap;transition:color 150ms ease}
+/* 44px to press */
+.about::before{content:'';position:absolute;inset:-12px -12px}
+.about:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+/* The one big number in a cell: dark, as it is not a link */
+.cell .main{grid-column:1/-1;margin-top:32px;color:var(--color-text);white-space:nowrap}
+.main span{display:block;margin-bottom:6px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.main b{font:500 44px/1.1 var(--font-ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.main small{margin-left:2px;font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.second{grid-column:1/-1;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.cell .second{margin-top:8px}
+
+.facts{grid-column:1/-1;list-style:none;display:grid;align-content:start;gap:8px;margin:24px 0 0;padding:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.facts li{position:relative;padding-left:16px}
+.facts li::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--color-text-secondary)}
+
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:32px}
+@media(hover:hover) and (pointer:fine){.about:hover{color:var(--color-text)}}
+
+/* No bullets, and the name takes the whole row */
+.cell:not([data-cell=before]) .title{grid-column:1/-1}
+.cell:not([data-cell=before]) .facts li{padding-left:0}
+.cell:not([data-cell=before]) .facts li::before{content:none}
+/* every name fits on one line here */
+@media(min-width:1360px){.frame:not([data-six]) .cell[data-cell=shift-nudge] .title{min-height:0}}
+/* the name as the link to the product's page; its arrow stays with the last word */
+.name{position:relative;color:inherit}
+.name::before{content:'';position:absolute;inset:-14px 0}
+.name svg{display:inline-block;margin:-3px 0 -3px 8px;vertical-align:middle;color:var(--color-text-secondary);transition:translate 300ms cubic-bezier(.19,1,.22,1),color 150ms ease}
+.name:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+@media(hover:hover) and (pointer:fine){.name:hover svg{translate:4px 0;color:var(--color-text)}}
+@media(prefers-reduced-motion:reduce){.name svg{transition:none}}
+
+@media(min-width:1200px){
+  .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .list>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;padding-inline:32px}
+  .list>li:first-child{padding-left:0}
+  .list>li:last-child{padding-right:0}
+  .list>li+li{border-top:0;border-left:1px solid var(--color-line)}
+  .cell{grid-row:1/-1;grid-template-rows:subgrid}
+  /* in tabs: room for a name on two lines in both, so nothing moves */
+  .frame:not([data-six]) .title{min-height:2lh}
+  /* all six: no tabs, and one line between the loans and the deposits */
+  .frame[data-six]>:not(:has(>.panel)){display:none}
+  .frame[data-six] .panel{display:block;padding-top:0}
+  .frame[data-six] .panel+.panel .list{border-top:0}
+}
+/* Tablet and small laptop: one product per row, the facts and the actions beside its number */
+@media(min-width:641px) and (max-width:1199px){
+  .cell{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;grid-template-rows:auto auto 1fr}
+  .cell .main{grid-column:1;margin-top:24px}
+  .second{grid-column:1}
+  .facts{grid-column:2;grid-row:2;margin-top:24px}
+  .actions{grid-column:2;grid-row:3;align-self:end;margin-top:20px}
+}
+@media(max-width:640px){
+  .cell{padding:24px 0}
+  .cell .main{margin-top:20px}
+  .facts{margin-top:20px}
+  .actions{margin-top:24px}
+}

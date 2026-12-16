@@ -1,0 +1,22 @@
+/* The steps as they were before the grid, kept for comparison (?steps=before). Remove with StepsBefore.jsx once the new one is settled. */
+.variantBody{--ink:#223946;--sub:#71808a;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:cubic-bezier(.19,1,.22,1);--green:#2f8a63;animation:variant-in 420ms var(--ease)}
+@keyframes variant-in{from{opacity:0;transform:translateY(8px)}}
+.stageBox{position:relative;height:440px;border-radius:24px;overflow:hidden;background:#f7fafb;box-shadow:inset 0 0 0 1px #00000008}
+.stageGrid{position:absolute;inset:0;background-image:linear-gradient(#1e6e9112 1px,transparent 1px),linear-gradient(90deg,#1e6e9112 1px,transparent 1px);background-size:56px 56px;background-position:center;mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 80%)}
+.stageScene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;opacity:0;transform:scale(.97);transition:opacity 350ms ease,transform 600ms var(--ease);pointer-events:none}
+.stageScene[data-active=true]{opacity:1;transform:none;transition-delay:100ms}
+.stageItems{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stageItems li{position:relative;border-radius:14px;opacity:.45;transition:opacity 250ms ease}
+.stageItems li[data-active=true]{opacity:1}
+.stageItemBtn{display:block;width:100%;padding:20px 44px 22px 20px;background:none;text-align:left;font-size:14px;line-height:1.7;color:var(--sub)}
+.stageItemBtn strong{font-weight:500;color:var(--ink)}
+.stageNum{display:block;margin-bottom:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--coral)}
+.outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.outline rect{width:calc(100% - 2px);height:calc(100% - 2px);fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:100;stroke-dashoffset:0;animation:draw linear both}
+@keyframes draw{from{stroke-dashoffset:100}}
+.pause{position:absolute;right:14px;top:16px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--blue)}
+@media(max-width:860px){
+  .stageBox{height:380px}
+  .stageItems{grid-template-columns:1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.variantBody,.variantBody *{animation:none!important;transition-duration:1ms!important}}

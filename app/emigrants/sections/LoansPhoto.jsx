@@ -7,10 +7,12 @@
 // Beside the picture the rows are equal and still: only the blue card slides, with the calculator button riding in it, so
 // names never move under the pointer. In one column (phones) the picked row opens to show both actions.
 import { useRef, useState } from 'react';
-import { products } from './bento-data.mjs';
+import { products as all } from './loans-data.mjs';
 import ProductIcon from '../products/ProductIcon';
 import { openCalculator } from './calc-events';
 import p from './loans.module.css';
+
+const products = all.filter(o => o.photo);
 
 // Milliseconds: how long the mouse rests before the picture changes, and the longest it waits for a mouse that keeps moving
 const REST = 100, PATIENCE = 400;

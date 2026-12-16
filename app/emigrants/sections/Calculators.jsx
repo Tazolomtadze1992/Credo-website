@@ -6,8 +6,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { RateIcon } from '../rates/RateCalculator';
 import r from '../rates/rates.module.css';
-import { DEPOSITS_URL, LOAN_FORM_URL, calcDepositRates, calcLoans } from '../emigrants-data.mjs';
-import { ka, products } from './bento-data.mjs';
+import { calcLoans } from '../emigrants-data.mjs';
+import { ka, products } from './loans-data.mjs';
 
 const SYMBOL = { GEL: '₾', USD: '$', EUR: '€' };
 const DEPOSIT_TERMS = [3, 6, 12, 24];
@@ -41,7 +41,7 @@ function Amount({ label, symbol, value, onChange }) {
 
 function Chips({ label, options, value, onChange }) {
   return <div className={r.chips} role="radiogroup" aria-label={label}>
-    {options.map(o => <button key={o.id} type="button" role="radio" aria-checked={o.id === value} onClick={() => onChange(o.id)}>
+    {options.map(o => <button key={o.id} type="button" role="radio" aria-checked={o.id === value} disabled={o.off} onClick={() => onChange(o.id)}>
       {o.symbol && <span aria-hidden="true">{o.symbol}</span>}<span className={o.symbol ? r.chipCode : undefined}>{o.label}</span>
     </button>)}
   </div>;
@@ -75,31 +75,35 @@ function Loan({ product }) {
       <Chips label="ვადა" options={termOptions(loan.terms)} value={months} onChange={setMonths} />
     </div>
     <Answer label="ყოველთვიური შენატანი" value={ka(payment, 2)} symbol={symbol}
-      rows={[['საორიენტაციო განაკვეთი', percent(loan.rate)], ['სულ პროცენტი', `${ka(total - amount, 2)} ${symbol}`]]}
+      rows={[['საორიენტაციო განაკვეთი', percent(loan.rate)], ['ეფექტური განაკვეთი', percent(loan.effective)], ['სულ პროცენტი', `${ka(total - amount, 2)} ${symbol}`]]}
       total={['სულ დასაფარი', `${ka(total, 2)} ${symbol}`]} />
-    <Cta href={LOAN_FORM_URL}>შეავსე განაცხადი</Cta>
+    <Cta href={product.apply}>შეავსე განაცხადი</Cta>
   </div>;
 }
 
 function Deposit({ product }) {
-  const { calc } = product;
+  const { calc, flexible } = product;
   const [amount, setAmount] = useState(10000);
-  const [currency, setCurrency] = useState(calc.currency);
-  const [months, setMonths] = useState(calc.months);
+  const [currency, setCurrency] = useState('GEL');
+  const [months, setMonths] = useState(12);
   const symbol = SYMBOL[currency];
-  // The product's own rate in its own currency, by length where the bank gives one; otherwise the currency's rate.
-  const rate = currency === calc.currency ? (calc.rateFor?.(months) ?? calc.rate) : calcDepositRates[currency];
+  const rate = calc[currency][months];
+  // Not every currency has every length (euros start at 6 months): the length moves to the nearest one there is.
+  function pickCurrency(next) {
+    setCurrency(next);
+    if (!calc[next][months]) setMonths(DEPOSIT_TERMS.find(m => calc[next][m]));
+  }
   const interest = amount * rate / 100 * months / 12;
   return <div className={r.converter}>
     <div className={r.side}>
       <Amount label="ანაბრის თანხა" symbol={symbol} value={amount} onChange={setAmount} />
-      <Chips label="ვალუტა" options={Object.keys(calcDepositRates).map(c => ({ id: c, label: c, symbol: SYMBOL[c] }))} value={currency} onChange={setCurrency} />
-      <Chips label="ვადა" options={termOptions(DEPOSIT_TERMS)} value={months} onChange={setMonths} />
+      <Chips label="ვალუტა" options={Object.keys(calc).map(c => ({ id: c, label: c, symbol: SYMBOL[c] }))} value={currency} onChange={pickCurrency} />
+      <Chips label="ვადა" options={termOptions(DEPOSIT_TERMS).map(o => ({ ...o, off: !calc[currency][o.id] }))} value={months} onChange={setMonths} />
     </div>
     <Answer label="სარგებელი" value={ka(interest, 2)} symbol={symbol}
       rows={[['საორიენტაციო განაკვეთი', percent(rate)], ['საშუალოდ თვეში', `${ka(interest / months, 2)} ${symbol}`]]}
-      total={['ვადის ბოლოს მიიღებ', `${ka(amount + interest, 2)} ${symbol}`]} />
-    <Cta href={DEPOSITS_URL}>გახსენი ანაბარი</Cta>
+      total={[flexible ? `${months} თვეში გექნება` : 'ვადის ბოლოს მიიღებ', `${ka(amount + interest, 2)} ${symbol}`]} />
+    <Cta href={product.apply}>გახსენი ანაბარი</Cta>
   </div>;
 }
 

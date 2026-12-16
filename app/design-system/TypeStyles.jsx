@@ -1,0 +1,40 @@
+'use client';
+
+import { useMeasured } from './tokens';
+import d from './design-system.module.css';
+
+const STYLES = [
+  { id: 'title', name: 'Title', use: 'A section’s title', sample: 'გზავნილები და ვალუტის კურსები' },
+  { id: 'heading', name: 'Heading', use: 'A cell’s title, a main number', sample: 'საბერძნეთი 3.0450' },
+  { id: 'strong', name: 'Strong', use: 'A title right above its text, a value, a tab, a link', sample: 'ტარიფები და პირობები' },
+  { id: 'text', name: 'Text', use: 'Everything else', sample: 'MoneyGram, Western Union, Ria' },
+];
+const WEIGHT = { 400: 'Regular', 500: 'Medium', 600: 'Semibold' };
+
+function measure() {
+  const root = getComputedStyle(document.documentElement);
+  return Object.fromEntries(STYLES.map(({ id }) => {
+    const read = part => parseFloat(root.getPropertyValue(`--type-${id}-${part}`));
+    return [id, { weight: read('weight'), size: read('size'), phone: read('phone'), line: read('line'), track: read('track') }];
+  }));
+}
+
+export default function TypeStyles() {
+  const now = useMeasured(measure);
+  return <>
+    <ul className={d.types}>
+      {STYLES.map(({ id, name, use, sample }) => <li key={id}>
+        <p className={d.sample} lang="ka" style={{ font: `var(--type-${id})`, letterSpacing: `var(--type-${id}-track)` }}>{sample}</p>
+        <div><h3>{name}</h3><p>{use}</p></div>
+        <dl>
+          <div><dt>Weight</dt><dd>{now ? WEIGHT[now[id].weight] ?? now[id].weight : ' '}</dd></div>
+          <div><dt>Size</dt><dd>{now ? `${now[id].size}${now[id].phone ? `, phone ${now[id].phone}` : ''}` : ' '}</dd></div>
+          <div><dt>Line</dt><dd>{now?.[id].line}</dd></div>
+          <div><dt>Tracking</dt><dd>{now ? `${now[id].track}`.replace('-', '−') : ' '}</dd></div>
+        </dl>
+        <code>--type-{id}</code>
+      </li>)}
+    </ul>
+    <a className={d.link} href="/emigrants#transfers">Tune them on the page</a>
+  </>;
+}

@@ -1,28 +1,38 @@
 /* A canvas that redraws a scene from a timeline clock.
    play() restarts the timeline at 0 and keeps drawing every frame;
+   hold(true) freezes the picture where it is, hold(false) goes on from there;
    rest() stops the loop and draws the finished frame (t = Infinity). */
 export function createCanvasStage(canvas, draw) {
   const ctx = canvas.getContext('2d');
   let width = 0, height = 0, dpr = 1, frame = 0, start = 0, live = false;
+  // held: when the clock stopped; skipped: how long it has stood still in all
+  let held = null, skipped = 0;
+  const clock = () => (held ?? performance.now()) - skipped;
 
   const render = now => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
     if (width && height) draw(ctx, { t: live ? now - start : Infinity, now: live ? now : 0, live, width, height });
   };
-  const tick = now => { render(now); frame = requestAnimationFrame(tick); };
+  const tick = () => { render(clock()); frame = requestAnimationFrame(tick); };
+  const run = () => { cancelAnimationFrame(frame); frame = 0; if (live && held === null) frame = requestAnimationFrame(tick); else render(clock()); };
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     width = rect.width; height = rect.height;
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    render(performance.now());
+    render(clock());
   };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
 
   return {
-    play() { live = true; start = performance.now(); cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); },
+    play() { live = true; start = clock(); run(); },
+    hold(on) {
+      if (on === (held !== null)) return;
+      if (on) held = performance.now(); else { skipped += performance.now() - held; held = null; }
+      run();
+    },
     rest() { live = false; cancelAnimationFrame(frame); frame = 0; render(0); },
     /* redraw the resting frame, e.g. once async data has arrived */
     refresh() { if (!live) render(0); },

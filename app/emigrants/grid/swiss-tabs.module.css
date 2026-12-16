@@ -1,0 +1,137 @@
+/* The tabs above the grid: Strong words, gray until picked, and one mark that slides to the picked one. */
+.rail{--ms:var(--tabs-ms,300ms);--glide:cubic-bezier(.25,1,.5,1);position:relative;display:flex;width:max-content;max-width:100%}
+.tab{position:relative;display:flex;align-items:center;min-height:44px;border:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);white-space:nowrap;cursor:pointer;transition:color 150ms ease}
+.tab[aria-selected=true]{color:var(--color-text)}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tab>[data-short]{display:none}
+.mark{position:absolute;left:0;pointer-events:none;transition:translate var(--ms) var(--glide),width var(--ms) var(--glide)}
+/* what an unpicked tab shows on hover: a paler pill, or a grey line */
+.tab::before{content:'';position:absolute;z-index:-1;transition:opacity 150ms ease,transform 200ms var(--glide)}
+.rail{isolation:isolate}
+
+/* Pills: the same shape as the page's buttons. 28px inside, so the first label stands over the text in the grid. */
+/* A soft start, so the eye can follow the pill out of one word and into the next. */
+.rail[data-design=gray]{--ms:var(--tabs-ms,250ms);--glide:cubic-bezier(.25,.1,.25,1);gap:4px}
+.rail[data-design=gray] .tab{padding:0 28px;border-radius:999px}
+.lit{position:absolute;inset:0;display:flex;gap:inherit;visibility:hidden;pointer-events:none;background:var(--color-selected);transition:clip-path var(--ms) var(--glide)}
+.lit>.tab{color:var(--color-text)}
+.rail[data-ready] .lit{visibility:visible}
+/* the words under the pill stay gray, so the one it leaves is gray at once instead of fading behind it */
+.rail[data-design=gray][data-ready]>.tab[aria-selected=true]{color:var(--color-text-secondary)}
+/* until it is measured, and in high contrast mode, the picked tab shows itself */
+.rail[data-design=gray]:not([data-ready]) .tab[aria-selected=true]{background:var(--color-selected)}
+@media(forced-colors:active){.lit{display:none}.tab[aria-selected=true]{text-decoration:underline}}
+/* the arrow keys jump: nothing to wait for */
+.rail[data-keys] :is(.lit,.mark,.thumb){transition:none}
+.rail[data-design=gray] .tab::before{inset:0;border-radius:999px;background:var(--color-surface);opacity:0}
+
+/* Switch: the segmented control from Tazo's portfolio. A flat gray track, and a white pill that slides by
+   index. Tabs are equally wide, so only its place moves. The curve is the portfolio's spring without its overshoot: these
+   tabs are three times wider, and it would leave the track. */
+.rail:is([data-design=pills],[data-design=flat]){--ms:var(--tabs-ms,280ms);--glide:linear(0,.025,.075,.143,.221,.304,.387,.468,.544,.615,.679,.736,.786,.829,.867,.898,.924,.945,.963,.976,.987,.996,1);
+  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:999px;background:var(--color-surface)}
+.rail:is([data-design=pills],[data-design=flat]) .tab{justify-content:center;min-height:36px;padding:0 24px;border-radius:999px}
+/* the whole height of the track answers, 44 */
+.rail:is([data-design=pills],[data-design=flat]) .tab::before{inset:-4px 0;z-index:0}
+.thumb{position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc((100% - 8px) / var(--n));border-radius:999px;background:oklch(1 0 0);box-shadow:var(--shadow-border);translate:calc(var(--i) * 100%) 0;transition:translate var(--ms) var(--glide);pointer-events:none}
+@media(forced-colors:active){.thumb{display:none}}
+
+/* Flat (Shift Nudge): the same switch with no light on it, like the rest of the page */
+.rail[data-design=flat]{background:var(--color-selected)}
+.rail[data-design=flat] .thumb{box-shadow:none}
+
+/* Title (Interface Craft): the tabs say what the heading says, so they take its place and its size. The h2 stays for
+   screen readers. Unpicked words are lighter than other gray text: at this size 3:1 is enough, and the picked one must stand out. */
+.rail[data-design=title]{gap:clamp(16px,6vw,40px)}
+.rail[data-design=title] .tab{min-height:48px;padding:0;font:var(--type-title);font-size:clamp(20px,5.9vw,var(--type-title-size,32px));letter-spacing:var(--type-title-track,0);color:oklch(.66 var(--gray-tint) 232)}
+.rail[data-design=title] .tab>span{display:none}
+.rail[data-design=title] .tab>[data-short]{display:inline}
+.rail[data-design=title] .tab[aria-selected=true]{color:var(--color-text)}
+.rail[data-design=title] .tab::before{content:none}
+:global(section[data-grid-section]):has(.rail[data-design=title]):not(:has([data-six]))>:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Dash (Claude): the picked tab stands in a dashed slot, like a free hour in the calendar of step 1 */
+.rail[data-design=dash]{--ms:280ms;gap:4px}
+.rail[data-design=dash] .tab{padding:0 24px;border-radius:999px}
+.rail[data-design=dash] .mark{top:0;bottom:0;border-radius:999px;border:1.5px dashed var(--color-mark)}
+.rail[data-design=dash] .tab::before{inset:0;border-radius:999px;background:var(--color-surface);opacity:0}
+.rail[data-design=dash] .tab[aria-selected=true]::before{content:none}
+
+/* Dark (Claude): one solid pill. The words turn white exactly where it covers them */
+.rail[data-design=dark]{--ms:var(--tabs-ms,280ms);--glide:cubic-bezier(.25,.1,.25,1);gap:4px}
+.rail[data-design=dark] .tab{padding:0 24px;border-radius:999px}
+.rail[data-design=dark] .lit{background:var(--color-text)}
+.rail[data-design=dark] .lit>.tab{color:oklch(1 0 0)}
+.rail[data-design=dark][data-ready]>.tab[aria-selected=true]{color:var(--color-text-secondary)}
+.rail[data-design=dark]:not([data-ready]) .tab[aria-selected=true]{background:var(--color-text);color:oklch(1 0 0)}
+.rail[data-design=dark] .tab::before{inset:0;border-radius:999px;background:var(--color-surface);opacity:0}
+
+/* Underline: the same blue line that marks the current page in the top menu */
+.rail[data-design=underline]{gap:40px}
+.rail[data-design=underline] .tab{padding:0}
+.rail[data-design=underline] .mark{bottom:0;height:3px;background:var(--blue)}
+.rail[data-design=underline] .tab::before{left:0;right:0;bottom:0;height:3px;background:color-mix(in oklab,var(--color-text-secondary) 40%,oklch(1 0 0));transform:scaleX(0);transform-origin:left}
+
+/* Four newer designs. A mark beside a word can't slide without crossing the words between, so it changes in place; the ones
+   around or under a word slide. Where it helps, rates stand a little apart: the first two are two directions of one thing. */
+
+/* Square: the size and sharpness of the grid's plus marks. The empty slot is always there, so nothing shifts. */
+.rail[data-design=square]{--ms:240ms;gap:28px}
+.rail[data-design=square] .mark,.rail[data-design=rings] .mark{display:none}
+.rail[data-design=square] .tab{padding:0 0 0 18px}
+.rail[data-design=square] .tab:nth-of-type(3){margin-left:24px}
+.rail[data-design=square] .tab:focus-visible,.rail[data-design=rings] .tab:focus-visible,.rail[data-design=pair] .tab:focus-visible{outline-offset:4px}
+.rail[data-design=square] .tab::before,.rail[data-design=square] .tab::after{content:'';position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px}
+.rail[data-design=square] .tab::before{box-shadow:inset 0 0 0 1px var(--color-mark);opacity:0;transform:scale(.5)}
+.rail[data-design=square] .tab::after{background:var(--color-text);transform:scale(0);transition:transform 150ms ease-out}
+.rail[data-design=square] .tab[aria-selected=true]::after{transform:none;transition:transform var(--ms) var(--glide)}
+
+/* Outline: every tab is a hairline button, and a dark ring slides to the picked one */
+.rail[data-design=outline]{--ms:280ms;gap:8px}
+.rail[data-design=outline] .tab{padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--color-line)}
+.rail[data-design=outline] .mark{top:0;bottom:0;z-index:1;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--color-text)}
+.rail[data-design=outline] .tab::before{content:none}
+
+/* Rings: a choice, the way paper forms show it */
+.rail[data-design=rings]{--ring:14px;gap:28px}
+.rail[data-design=rings] .tab{padding:0 0 0 calc(var(--ring) + 10px)}
+.rail[data-design=rings] .tab::after{content:'';position:absolute;left:0;top:50%;width:var(--ring);height:var(--ring);margin-top:calc(var(--ring) / -2);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--color-mark);transition:box-shadow 150ms ease}
+.rail[data-design=rings] .tab[aria-selected=true]::after{box-shadow:inset 0 0 0 1.5px var(--color-text)}
+.rail[data-design=rings] .tab::before{left:calc(var(--ring) / 2 - 3px);top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--color-text);opacity:0;transform:scale(.3)}
+.rail[data-design=rings] .tab[aria-selected=true]::before{opacity:1;transform:none}
+
+/* Pair: the two directions with a slash between them, rates apart, and a dot that slides under the picked word */
+.rail[data-design=pair]{--ms:280ms;gap:28px}
+.rail[data-design=pair] .tab{padding:0}
+.rail[data-design=pair] .tab:nth-of-type(3){margin-left:28px}
+.rail[data-design=pair] .tab:nth-of-type(2)::after{content:'/';content:'/' / '';position:absolute;left:-18px;top:50%;width:8px;translate:0 -50%;text-align:center;font:var(--type-text);color:var(--color-text-secondary);pointer-events:none}
+.rail[data-design=pair] .mark{bottom:1px;height:5px}
+.rail[data-design=pair] .mark::before{content:'';position:absolute;left:50%;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--color-text)}
+.rail[data-design=pair] .tab::before{left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--color-mark);opacity:0;transform:scale(0)}
+
+@media(hover:hover) and (pointer:fine){
+  .tab[aria-selected=false]:hover{color:var(--color-text)}
+  .rail[data-design=gray][data-ready]>.tab[aria-selected=true]:hover{color:var(--color-text)}
+  .rail[data-design] .tab[aria-selected=false]:hover::before{opacity:1;transform:none}
+  .rail[data-design=rings] .tab[aria-selected=false]:hover::before{opacity:.35}
+  .rail[data-design=outline] .tab[aria-selected=false]:hover{box-shadow:inset 0 0 0 1px var(--color-mark)}
+}
+@media(max-width:1079px){.tab>span:has(+[data-short]){display:none}.tab>[data-short]{display:inline}}
+@media(max-width:640px){
+  .rail{margin-bottom:8px}
+  .rail[data-design=gray] .tab{padding:0 clamp(8px,5vw,20px)}
+  .rail:is([data-design=pills],[data-design=flat]){width:100%}
+  .rail:is([data-design=pills],[data-design=flat]) .tab{padding:0 8px}
+  .rail:is([data-design=dash],[data-design=dark]) .tab{padding:0 clamp(8px,5vw,20px)}
+  .rail[data-design=underline]{gap:clamp(16px,8vw,32px)}
+  .rail[data-design=square]{gap:clamp(10px,4vw,24px)}
+  .rail[data-design=square] .tab:nth-of-type(3){margin-left:clamp(0px,2vw,16px)}
+  .rail[data-design=outline]{gap:6px}
+  .rail[data-design=outline] .tab{padding:0 clamp(10px,3.6vw,20px)}
+  .rail[data-design=rings]{--ring:12px;gap:clamp(12px,4vw,28px)}
+  .rail[data-design=rings] .tab{padding-left:20px}
+  .rail[data-design=pair]{gap:24px}
+  .rail[data-design=pair] .tab:nth-of-type(2)::after{left:-16px}
+  .rail[data-design=pair] .tab:nth-of-type(3){margin-left:16px}
+}
+@media(prefers-reduced-motion:reduce){.mark,.lit,.thumb,.tab,.tab::before,.rail[data-design] .tab::after{transition:none}}

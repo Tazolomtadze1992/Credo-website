@@ -9,7 +9,7 @@
 
 /* Toggle (B mobile segment picker) — the header's own control tint and 4px radius. */
 .nvx-toggle{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:4px;background:#eff6f8;font-family:var(--nav-font,Georgian,Arial,sans-serif)}
-.nvx-toggle button{height:36px;padding:0 12px;border-radius:3px;background:transparent;color:var(--nav-muted,#617580);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,box-shadow 150ms ease}
+.nvx-toggle :is(button,a){height:36px;padding:0 12px;border-radius:3px;background:transparent;color:var(--nav-muted,#617580);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,box-shadow 150ms ease}
 .nvx-toggle button[aria-pressed=true]{background:#fff;color:var(--nav-blue,#1e6e91);box-shadow:0 1px 2px #1937461a}
 .nvx-toggle button:disabled{opacity:.4;cursor:not-allowed}
 .nvx-toggle[data-small] button{height:32px;font-size:13px}
@@ -266,9 +266,9 @@
 /* J mobile segment pills: one row that scrolls sideways, bleeding to the drawer edges */
 .nvj-toggle{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:2px 16px;border-radius:0;background:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nvj-toggle::-webkit-scrollbar{display:none}
-.nvj-toggle button{flex:none;height:36px;padding:0 16px;border:1px solid var(--nav-line,#e5edf0);border-radius:999px;background:#fff;color:var(--nav-ink,#193746);scroll-snap-align:start}
+.nvj-toggle :is(button,a){display:inline-flex;align-items:center;justify-content:center;flex:none;height:36px;padding:0 16px;border:1px solid var(--nav-line,#e5edf0);border-radius:999px;background:#fff;color:var(--nav-ink,#193746);scroll-snap-align:start}
 .nvj-toggle button[aria-pressed=true],.nvj-toggle button[aria-pressed=true]:not(:disabled):hover{border-color:var(--nav-blue,#1e6e91);background:var(--nav-blue,#1e6e91);color:#fff;box-shadow:none}
-@media(hover:hover) and (pointer:fine){.nvj-toggle button[aria-pressed=false]:hover{border-color:#c9d9e0;color:var(--nav-blue,#1e6e91)}}
+@media(hover:hover) and (pointer:fine){.nvj-toggle :is(button[aria-pressed=false],a):hover{border-color:#c9d9e0;color:var(--nav-blue,#1e6e91)}}
 /* Mobile drawer, dropdown mode: sections expand in place */
 .site-mobile-root-list[data-mode=dropdown] .site-chevron{rotate:none}
 .nvx-collapse{overflow:hidden}
@@ -366,8 +366,8 @@ html[data-embed]::-webkit-scrollbar,html[data-embed] ::-webkit-scrollbar{display
 .nvx-mobile-dialog .site-mobile-root-list>li>a,.nvx-mobile-dialog .site-mobile-root-list>li>button,.nvx-mobile-dialog .nvx-acc-groups>li>button,.nvx-mobile-dialog .nvx-acc-links a,.nvx-mobile-dialog .site-mobile-products .site-product-link{position:relative;isolation:isolate}
 .nvx-mobile-dialog .site-mobile-root-list>li>a::before,.nvx-mobile-dialog .site-mobile-root-list>li>button::before,.nvx-mobile-dialog .nvx-acc-groups>li>button::before,.nvx-mobile-dialog .nvx-acc-links a::before,.nvx-mobile-dialog .site-mobile-products .site-product-link::before{content:'';position:absolute;inset:2px -12px;z-index:-1;border-radius:999px;background:var(--nav-mist,#f5f9fa);opacity:0;transition:opacity 150ms ease}
 .nvx-mobile-dialog .site-mobile-root-list>li>a:active::before,.nvx-mobile-dialog .site-mobile-root-list>li>button:active::before,.nvx-mobile-dialog .nvx-acc-groups>li>button:active::before,.nvx-mobile-dialog .nvx-acc-links a:active::before,.nvx-mobile-dialog .site-mobile-products .site-product-link:active::before{opacity:1;transition-duration:0s}
-.nvx-mobile-dialog .site-action,.nvx-mobile-dialog .site-mobile-close,.nvx-mobile-dialog .site-back-button,.nvx-mobile-dialog .nvx-toggle button{transition-property:background-color,color,border-color,transform;transition-duration:150ms;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.nvx-mobile-dialog .site-action:active,.nvx-mobile-dialog .site-mobile-close:active,.nvx-mobile-dialog .site-back-button:active,.nvx-mobile-dialog .nvx-toggle button:active{transform:scale(.97)}
+.nvx-mobile-dialog .site-action,.nvx-mobile-dialog .site-mobile-close,.nvx-mobile-dialog .site-back-button,.nvx-mobile-dialog .nvx-toggle :is(button,a){transition-property:background-color,color,border-color,transform;transition-duration:150ms;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
+.nvx-mobile-dialog .site-action:active,.nvx-mobile-dialog .site-mobile-close:active,.nvx-mobile-dialog .site-back-button:active,.nvx-mobile-dialog .nvx-toggle :is(button,a):active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.nvx-mobile-dialog .site-hamburger[data-open=true] .line-1,.nvx-mobile-dialog .site-hamburger[data-open=true] .line-4{transform:none}}
 /* Bottom safe area. In the phone-frame showcase the site runs in an iframe, where env() reports 0, so the
    footer buttons sat on the home indicator; embed mode stands in iOS's 34px inset. */

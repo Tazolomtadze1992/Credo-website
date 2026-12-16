@@ -1,0 +1,63 @@
+/* Version: Claude. One rule: lines hold what you read, and what you touch or look at is round. So every information group has
+   the loans' open lines (above, below, between neighbours, no sides, so no corners), and photos, the action, the hover and
+   the picture of the steps have the app's round corners. Dashes stay in one place, the steps. */
+
+/* Off: plus marks, lines running past the edges, corner marks on hover */
+:root[data-version=claude] [data-ui=grid]>[data-side],:root[data-version=claude] [data-corner]{display:none}
+:root[data-version=claude] :is(#transfers,#products) ul[data-cols]>li::before,:root[data-version=claude] :is(#transfers,#products) ul[data-cols]>li::after,
+:root[data-version=claude] #offers ul[data-design]::before,:root[data-version=claude] #offers ul[data-design]::after,:root[data-version=claude] #offers ul[data-design]>li::before,:root[data-version=claude] #offers ul[data-design]>li::after{content:none}
+:root[data-version=claude] :is(#transfers,#products) ul[data-cols],:root[data-version=claude] :is(#transfers,#products) ul[data-cols]>li,:root[data-version=claude] #offers ul[data-design],:root[data-version=claude] #offers ul[data-design]>li{border:0}
+/* the grid's run-outs needed room above it; without them the space under a heading or the tabs is the page's own */
+:root[data-version=claude] #products div:has(>[data-ui=grid]){padding-top:0}
+:root[data-version=claude] #transfers div:has(>[data-ui=grid]),:root[data-version=claude] #transfers [role=tabpanel]{margin-top:0}
+
+:root[data-version=claude]{--r:20px}
+/* the dashed frame, now round: half of the 2px stroke is outside the picture, so 1px shows */
+:root[data-version=claude] [data-ui=lines]{inset:0;border-radius:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='24' fill='none' stroke='%23c9cfd2' stroke-width='2' stroke-dasharray='4 4'/%3E%3C/svg%3E")}
+:root[data-version=claude] [data-ui=lines]::before,:root[data-version=claude] [data-ui=lines]::after{content:none}
+:root[data-version=claude] [data-ui=stage]{border-radius:24px}
+
+:root[data-version=claude] #offers ul[data-design]{gap:24px}
+:root[data-version=claude] #offers ul[data-design]>li>a{padding:0}
+:root[data-version=claude] #offers [data-ui=photo]{border-radius:var(--r)}
+:root[data-version=claude] #offers ul[data-design]>li>a [data-ui=text]{margin:0}
+:root[data-version=claude] #offers ul[data-design]>li>a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:var(--r)}
+:root[data-version=claude] #offers ul[data-design]>li>a:focus-visible::after{content:none}
+
+@media(min-width:641px){
+  :root[data-version=claude] :is(#transfers,#products) ul[data-cols]>li{border-top:1px solid var(--color-line)}
+  :root[data-version=claude] #transfers ul[data-cols]>li:has(>[data-action]){border-top:0}
+  :root[data-version=claude] #transfers li>[data-action]{border-radius:var(--r)}
+  :root[data-version=claude] #products a[data-cell]{isolation:isolate}
+  /* the hover is a round plate inside the lines */
+  :root[data-version=claude] #products a[data-cell]::before{content:'';position:absolute;z-index:-1;inset:8px;border-radius:var(--r);background:var(--color-surface);opacity:0;transition:opacity 150ms ease}
+  :root[data-version=claude] #products a[data-cell]:focus-visible{outline:0}
+  :root[data-version=claude] #products a[data-cell]:focus-visible::before{opacity:1;background:none;outline:3px solid var(--blue)}
+}
+@media(min-width:1080px){
+  :root[data-version=claude] :is(#transfers,#products) ul[data-cols]>li:not(:nth-child(4n+1),:has(>[data-action])){border-left:1px solid var(--color-line)}
+  :root[data-version=claude] #transfers ul[data-cols]>li:nth-child(4n+1)>[data-compact]:not([data-action]),:root[data-version=claude] #products ul[data-cols]>li:nth-child(4n+1)>a{padding-left:0}
+  :root[data-version=claude] #products ul[data-cols]>li:nth-child(4n+1)>a::before{left:-20px}
+  :root[data-version=claude] #products ul[data-cols]>li:nth-last-child(-n+4){border-bottom:1px solid var(--color-line)}
+  :root[data-version=claude] #transfers ul[data-cols]>li:is(:has(+li:not([data-wide])>[data-action]),:has(+li+li:not([data-wide])>[data-action]),:has(+li+li+li:not([data-wide])>[data-action]),:has(+li[data-wide])){border-bottom:1px solid var(--color-line)}
+  /* the lines stop short of the round plate beside them */
+  :root[data-version=claude] #transfers ul[data-cols]>li:has(+li>[data-action]){border-block-color:transparent!important;background:linear-gradient(var(--color-line),var(--color-line)) top left/calc(100% - 24px) 1px no-repeat border-box,linear-gradient(var(--color-line),var(--color-line)) bottom left/calc(100% - 24px) 1px no-repeat border-box}
+}
+@media(hover:hover) and (pointer:fine){
+  :root[data-version=claude] :is(#offers ul[data-design]>li>a,#products a[data-cell]):hover{background:none}
+  :root[data-version=claude] #products a[data-cell]:hover::before{opacity:1}
+}
+/* the date stands under the first cell's text */
+@media(min-width:641px){:root[data-version=claude] #transfers [data-ui=grid]+p{left:0}}
+/* the opened list: the columns' lines end above the wide plate, not on it */
+@media(min-width:1080px){:root[data-version=claude] #transfers li[data-wide]>[data-action]{margin-top:8px;padding-top:16px}}
+@media(max-width:640px){
+  :root[data-version=claude]{--r:16px}
+  :root[data-version=claude] [data-ui=stage]{margin-inline:0}
+  :root[data-version=claude] #transfers ul[data-cols]>li:not(:first-child,:has(>[data-action])),:root[data-version=claude] #products ul[data-cols]>li+li{border-top:1px solid var(--color-line)}
+  :root[data-version=claude] #transfers div:has(>[data-ui=grid]){margin-top:20px}
+}
+@media(min-width:641px) and (max-width:1079px){
+  :root[data-version=claude] #transfers ul[data-cols]>li:nth-child(2n+1)>[data-compact]:not([data-action]),:root[data-version=claude] #products ul[data-cols]>li:nth-child(2n+1)>a{padding-left:0}
+  :root[data-version=claude] #products ul[data-cols]>li:nth-child(2n+1)>a::before{left:-12px}
+}
