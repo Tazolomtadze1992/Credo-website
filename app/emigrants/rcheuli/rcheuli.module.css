@@ -1,11 +1,10 @@
 /* რჩეული (Rcheuli.jsx): words on the left, the lounge on the right; on a phone the photo comes first */
 .lounge{display:grid;gap:var(--space-32)}
 .lounge>img{display:block;width:100%;aspect-ratio:1.26;object-fit:cover;border-radius:var(--radius-block);order:-1}
-.title{margin:0;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
 .details{list-style:none;display:grid;gap:var(--space-20);margin:var(--space-32) 0 0;padding:0}
 .details h3{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
 .details p{margin:2px 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-20);margin-top:var(--space-40)}
+.actions{margin-top:var(--space-40)}
 
 @media(min-width:641px){
   .lounge{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--split-gap);align-items:center}

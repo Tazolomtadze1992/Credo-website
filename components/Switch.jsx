@@ -1,0 +1,47 @@
+'use client';
+
+// A gray track with a white pill on the picked word. Two kinds, one look:
+//   <Switch tabs={[{ id, label, short }]} value onChange id label />   tabs: swaps the panels under it
+//   <RadioSwitch options={[{ id, label }]} name value onChange />       an answer in a form
+// `short` is the word for narrow screens. The pill slides by index, so nothing is measured.
+import { useRef } from 'react';
+import s from './Switch.module.css';
+
+const place = (list, value) => ({ '--n': list.length, '--i': list.findIndex(x => x.id === value) });
+
+// Arrow keys, Home and End on a row of tabs. With the keys everything jumps: nothing to wait for.
+export function useTabKeys(tabs, value, onChange) {
+  const rail = useRef(null);
+  function onKeyDown(e) {
+    const at = tabs.findIndex(tab => tab.id === value), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : step ? (at + step + tabs.length) % tabs.length : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    rail.current.dataset.keys = '';
+    onChange(tabs[next].id, { keys: true });
+    rail.current.querySelectorAll('[role=tab]')[next].focus();
+  }
+  return { ref: rail, onKeyDown, onPointerDown: () => { delete rail.current.dataset.keys; } };
+}
+
+// `look`: the class of one tab. The panel's id is `${id}-${tab.panel ?? tab.id}-panel`; two tabs may share a panel.
+export const Tabs = ({ tabs, value, onChange, id, look }) => tabs.map(tab => <button key={tab.id} type="button" role="tab" id={`${id}-${tab.id}`} aria-selected={tab.id === value} tabIndex={tab.id === value ? 0 : -1} className={look}
+  aria-controls={`${id}-${tab.panel ?? tab.id}-panel`} onClick={() => onChange(tab.id)}>
+  <span>{tab.label}</span><span data-short>{tab.short}</span>
+</button>);
+
+export default function Switch({ tabs, value, onChange, id, label }) {
+  const keys = useTabKeys(tabs, value, onChange);
+  return <div className={s.switch} style={place(tabs, value)} role="tablist" aria-label={label} {...keys}>
+    <i className={s.thumb} aria-hidden="true" />
+    <Tabs tabs={tabs} value={value} onChange={onChange} id={id} look={s.tab} />
+  </div>;
+}
+
+// The name of the question comes from the role="radiogroup" around it
+export function RadioSwitch({ options, name, value, onChange }) {
+  return <div className={`${s.switch} ${s.radios}`} style={place(options, value)}>
+    <i className={s.thumb} aria-hidden="true" />
+    {options.map(o => <label key={o.id} className={s.tab}><input type="radio" name={name} value={o.id} checked={value === o.id} onChange={() => onChange(o.id)} /><span>{o.label}</span></label>)}
+  </div>;
+}

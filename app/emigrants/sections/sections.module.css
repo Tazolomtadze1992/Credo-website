@@ -1,16 +1,4 @@
-/* Parts several sections share: the link with an arrow, the tabs' frame, and the cells of transfers and rates */
-
-.more{display:inline-flex;align-items:center;flex-shrink:0;gap:var(--space-8);min-height:44px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);white-space:nowrap}
-.more svg{transition:translate 300ms var(--ease-out)}
-@media(hover:hover) and (pointer:fine){.more:hover svg{translate:4px 0}}
-@media(prefers-reduced-motion:reduce){.more svg{transition:none}}
-.more:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:4px}
-
-/* Tabs on the left, the picked tab's link on the right, the panel below */
-.transferFrame{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-24)}
-.transferFrame>.more{grid-area:1/2;align-self:center;justify-self:end}
-.panels{grid-column:1/-1;min-width:0}
-.panels[data-gliding]{overflow-y:clip}
+/* Transfers and rates: the panels, and the cells of both (grid.jsx) */
 /* room for the rates' date under the cells, inside the box that clips while it glides */
 .transferPanels{padding-block:var(--head-gap) var(--space-24);margin-bottom:calc(-1 * var(--space-24))}
 
@@ -34,7 +22,6 @@
 .grid .gOfficial{grid-template-columns:minmax(0,1fr)}
 .gOfficial dd{display:flex;align-items:center;gap:10px}
 .gPairCode{margin-right:auto;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
-.flag{flex-shrink:0;width:22px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px oklch(0 0 0 / .08)}
 @media(prefers-reduced-motion:no-preference){.grid>li[data-more]{animation:moreIn 250ms ease-out}}
 @keyframes moreIn{from{opacity:0}}
 
@@ -83,9 +70,6 @@
   .gAction .gText{text-wrap:balance}
   /* the action under the text, as the title and the action do not fit on one line */
   .gGo{grid-area:3/2;margin:10px 0 0}
-  /* The link follows the cards instead of squeezing in beside the tabs */
-  .transferFrame{grid-template-columns:minmax(0,1fr)}
-  .transferFrame>.more{grid-area:auto;justify-self:start;margin-top:var(--space-8)}
 }
 /* the narrowest phones: no room for "Mycredo-ს" before the fee */
 @media(max-width:359px){.feeFrom{display:none}}

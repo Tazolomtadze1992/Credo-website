@@ -3,12 +3,12 @@
 // The sections' parts, each one the component the page itself uses.
 import { useState } from 'react';
 import Grid, { ActionCell } from '../emigrants/sections/grid';
-import SwissTabs from '../emigrants/grid/SwissTabs';
+import MoreLink from '../../components/MoreLink';
+import Switch from '../../components/Switch';
 import { CountryCell, TABS } from '../emigrants/sections/Transfers';
 import { RateCell } from '../emigrants/rates/Rates';
 import { currencies } from '../emigrants/rates/rates-data.mjs';
 import { products, transferCountries } from '../emigrants/emigrants-data.mjs';
-import MoreLink from '../emigrants/sections/more-link';
 import { LoanList } from '../emigrants/sections/LoansDeposits';
 import { products as loans } from '../emigrants/sections/loans-data.mjs';
 import { ProductCell } from '../emigrants/products/Products';
@@ -21,7 +21,7 @@ const country = transferCountries[0];
 
 function LiveTabs() {
   const [tab, setTab] = useState('send');
-  return <SwissTabs design="pills" tabs={TABS} value={tab} onChange={setTab} id="ds-tabs" label="Tabs" />;
+  return <Switch tabs={TABS} value={tab} onChange={setTab} id="ds-tabs" label="Tabs" />;
 }
 
 const About = ({ name, rules, tokens }) => <div className={d.part}>

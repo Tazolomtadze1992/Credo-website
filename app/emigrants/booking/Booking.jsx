@@ -4,6 +4,7 @@
 // in pairs, so every box stands on the same two columns. How to reach you comes first.
 // Prototype only: checks the fields in the browser and confirms; nothing is sent.
 import { useEffect, useRef, useState } from 'react';
+import SectionHeading from '../../../components/SectionHeading';
 import styles from '../emigrants.module.css';
 import f from './booking.module.css';
 import Emblem from './Emblem';
@@ -37,7 +38,7 @@ function Form() {
 
 export default function Booking() {
   return <section className={`${styles.section} ${f.booking}`} id="booking" tabIndex={-1} aria-labelledby="booking-heading">
-    <div className={f.heading}><h2 id="booking-heading">პირადი ბანკირი და კონსულტაცია</h2></div>
+    <div className={f.heading}><SectionHeading id="booking-heading" title="პირადი ბანკირი და კონსულტაცია" /></div>
     <Form />
     <Emblem />
   </section>;

@@ -1,0 +1,5 @@
+.link{display:inline-flex;align-items:center;flex-shrink:0;gap:var(--space-8);min-height:44px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);white-space:nowrap}
+.link svg{transition:translate 300ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.link:hover svg{translate:4px 0}}
+@media(prefers-reduced-motion:reduce){.link svg{transition:none}}
+.link:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:4px}

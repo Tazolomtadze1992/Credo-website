@@ -3,8 +3,8 @@
 // The booking form's questions (Booking.jsx)
 import { useId, useState } from 'react';
 import Button from '../../../components/Button';
+import { RadioSwitch } from '../../../components/Switch';
 import { TBILISI_UTC, countries, topics } from '../emigrants-data.mjs';
-import t from '../grid/swiss-tabs.module.css';
 import Select from './Select';
 import When from './When';
 import f from './booking.module.css';
@@ -54,12 +54,10 @@ export const Phone = ({ b }) => <Field label="ტელეფონი">
 export const Topic = ({ b }) => <Field label="კონსულტაციის საკითხი">
   <Select name="topic" required value={b.topic} onChange={b.setTopic} placeholder="აირჩიე საკითხი" options={same(topics)} />
 </Field>;
-// The switch above the page's grids (../grid/SwissTabs.jsx, same styles), as radios
 export const Channel = ({ b }) => <Choice label="როგორ დაგიკავშირდეთ?">
-  <div className={`${t.rail} ${f.track}`} data-design="pills" style={{ '--n': CHANNELS.length, '--i': CHANNELS.findIndex(c => c.id === b.channel) }}><i className={t.thumb} aria-hidden="true" /><Channels b={b} look={t.tab} /></div>
+  <RadioSwitch options={CHANNELS} name="channel" value={b.channel} onChange={b.setChannel} />
   <Extra b={b} />
 </Choice>;
-const Channels = ({ b, look }) => CHANNELS.map(c => <label key={c.id} className={look}><input type="radio" name="channel" value={c.id} checked={b.channel === c.id} onChange={() => b.setChannel(c.id)} /><span>{c.label}</span></label>);
 // Only what the picked channel needs. It opens right under it, so what you pressed stays where it is.
 const EXTRA = {
   whatsapp: { type: 'tel', inputMode: 'tel', autoComplete: 'off', placeholder: 'WhatsApp-ის ნომერი, თუ სხვაა' },

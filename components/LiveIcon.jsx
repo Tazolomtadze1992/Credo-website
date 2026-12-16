@@ -1,8 +1,8 @@
 'use client';
 
-// The grid's icons, each with one small move of its own, all on one beat (after the Swiss Grid concept, itself after
+// Product and step icons, each with one small move of its own, all on one beat (after the Swiss Grid concept, itself after
 // lucide-animated.com): out, a small overshoot back, rest. Plays once when the pointer settles on the cell or on a tap;
-// leaving early eases back. Corners are square, to go with the hairlines.
+// leaving early eases back. The cell is the nearest data-cell around it. Corners are square, to go with the hairlines.
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useEffect, useRef } from 'react';
 
@@ -70,7 +70,7 @@ const ICONS = {
 // takes it out, so the icon starts exactly where the letters do (they begin .75px into their own box).
 const EDGE = { remittance: 3.5, transfer: 4, deposit: 2.6, card: 2.3, calendar: 3.3, face: 3.3, home: 2.55, loan: 3.05, qr: 3.3, services: 3, globe: 2.3, calc: 4.3 };
 
-export default function GridIcon({ kind, size = 28 }) {
+export default function LiveIcon({ kind, size = 28 }) {
   const ref = useRef(null);
   const controls = useCellBeat(ref);
   return <motion.svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeMiterlimit="10" aria-hidden="true" initial="normal" animate={controls} style={{ overflow: 'visible', '--flush': `${(.75 - EDGE[kind] * size / 24).toFixed(2)}px` }}>

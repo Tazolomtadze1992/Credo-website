@@ -1,7 +1,6 @@
 /* The booking form (Booking.jsx) */
-.booking{--high:52px;display:grid;gap:var(--head-gap) var(--split-gap)}
+.booking{--high:52px;display:grid;gap:0 var(--split-gap)}
 .booking:focus{outline:none}
-.heading h2{margin:0;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text);text-wrap:balance}
 .form{display:grid;gap:var(--space-24);align-content:start;min-width:0}
 .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24) var(--space-16)}
 .group>.wide{grid-column:1/-1}
@@ -30,13 +29,6 @@
    same while the time's window is open. */
 .field :is(input:not([type=radio],.phone>input),select,.phone):is(:focus,:focus-within,[aria-expanded=true]){background-color:var(--color-raised);--filled:var(--color-raised);--edge:1.5px;--edge-color:var(--color-edge-focus)}
 .field :is(input:not([type=radio],.phone>input),select,.phone):is(:user-invalid,:has(:user-invalid)){--edge:1.5px;--edge-color:var(--color-error)}
-
-/* The page's switch, its size too (../grid/swiss-tabs.module.css): 44 high, as wide as its words, all of the width on phones */
-.field .track[data-design]{grid-auto-columns:minmax(0,1fr);margin:0}
-.track label{position:relative;cursor:pointer}
-.track input{position:absolute;z-index:1;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
-.track label:has(:checked){color:var(--color-text)}
-.track label:has(:focus-visible){outline:var(--focus-ring);outline-offset:2px}
 
 .late{margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
 .late:empty{position:absolute}
@@ -70,7 +62,6 @@
 .dots[hidden]{display:none}
 
 @media(hover:hover) and (pointer:fine){
-  .track label:hover{color:var(--color-text)}
   .back:hover{text-decoration:underline;text-underline-offset:4px}
   /* a fine edge under the mouse */
   .field :is(input:not([type=radio],.phone>input),select,.phone):hover:not(:focus,:focus-within,[aria-expanded=true],:user-invalid,:has(:user-invalid)){--edge:1px;--edge-color:var(--color-edge-hover)}

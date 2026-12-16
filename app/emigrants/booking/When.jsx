@@ -5,7 +5,8 @@
 // The field is a real text input nobody types in, so "required", the red edge and the hover and typing looks are the same as in
 // the other fields. Pick an hour and it closes; the first free day is already picked when it opens.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import m from '../../promotions/promo-sort.module.css';
+import { Caret } from '../../../components/icons';
+import Menu from '../../../components/Menu';
 import f from './booking.module.css';
 import c from './when.module.css';
 
@@ -25,8 +26,6 @@ const weeks = n => Math.ceil((col(firstOf(n)) + length(n)) / 7);
 const inCase = word => word.replace(/ი$/, '') + 'ს'; // ხუთშაბათი → ხუთშაბათს, მარტი → მარტს
 const name = d => WEEK[col(d)][1], month = d => MONTHS[d.getMonth()];
 export const onDay = d => `${inCase(name(d))}, ${d.getDate()} ${inCase(month(d))}`;
-
-const Arrow = ({ back }) => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d={back ? 'm9.75 4-4 4 4 4' : 'm6.25 4 4 4-4 4'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 export default function When({ label, day, time, onChange }) {
   const id = useId();
@@ -125,13 +124,13 @@ export default function When({ label, day, time, onChange }) {
       role="combobox" aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}panel`} aria-labelledby={id}
       onMouseDown={e => { if (e.button !== 0) return; e.preventDefault(); field.current.focus({ preventScroll: true }); if (open) close(false); else show(false); }}
       onKeyDown={e => { if ([' ', 'Enter', 'ArrowDown', 'ArrowUp'].includes(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (open) { move.current = true; setDraft(new Date(draft)); } else show(true); } }} />
-    {range && <div ref={panel} id={`${id}panel`} role="dialog" aria-labelledby={id} className={`${m.panel} ${c.panel}`} style={place.style} data-open={open || undefined} data-up={place.up || undefined} data-keys={keys || undefined}
+    {range && <Menu ref={panel} id={`${id}panel`} role="dialog" aria-labelledby={id} className={c.panel} style={place.style} open={open} up={place.up} keys={keys}
       onMouseDown={e => e.preventDefault()}>
       <div className={c.calendar}>
         <div className={c.head}>
           <p id={`${id}month`} aria-live="polite">{month(first)} {first.getFullYear()}</p>
-          <button type="button" aria-label="წინა თვე" disabled={shown <= nth(range.first)} onClick={() => turn(-1)}><Arrow back /></button>
-          <button type="button" aria-label="შემდეგი თვე" disabled={shown >= nth(range.last)} onClick={() => turn(1)}><Arrow /></button>
+          <button type="button" aria-label="წინა თვე" disabled={shown <= nth(range.first)} onClick={() => turn(-1)}><Caret back /></button>
+          <button type="button" aria-label="შემდეგი თვე" disabled={shown >= nth(range.last)} onClick={() => turn(1)}><Caret /></button>
         </div>
         <div className={c.week} aria-hidden="true">{WEEK.map(([short]) => <span key={short}>{short}</span>)}</div>
         <div key={shown} className={c.days} role="group" aria-labelledby={`${id}month`} data-turned={turned || undefined} style={{ '--rows': rows, '--turned': turned }} onKeyDown={onDays}>
@@ -142,6 +141,6 @@ export default function When({ label, day, time, onChange }) {
       <div className={c.hours} role="group" aria-label="საათი" onKeyDown={onHours}>
         {HOURS.map((t, i) => <button key={t} type="button" data-hour="" aria-pressed={t === time} tabIndex={t === time || (!time && !i) ? 0 : -1} onClick={e => pickTime(t, e.detail === 0)}>{t}</button>)}
       </div>
-    </div>}
+    </Menu>}
   </div>;
 }

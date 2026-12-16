@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
+import Flag from '../../../components/Flag';
+import { Change } from '../../../components/icons';
 import p from '../products/products.module.css';
 import { CalculatorDialog } from './RateCalculator';
 import { UPDATED, currencies, rate, signed } from './rates-data.mjs';
@@ -9,14 +11,14 @@ import x from '../sections/sections.module.css';
 import r from './rates.module.css';
 
 const Delta = ({ c }) => <span className={r.delta} data-dir={c.change >= 0 ? 'up' : 'down'}>
-  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d={c.change >= 0 ? 'M5 8.5V1.5M2 4.5l3-3 3 3' : 'M5 1.5v7M2 5.5l3 3 3-3'} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <Change up={c.change >= 0} />
   {signed(c.change)}
 </span>;
 
 // One currency: the rates people get, then the National Bank's.
 export function RateCell({ currency: c }) {
   return <Cell>
-    <span className={x.gTop}><img className={x.flag} src={c.flag} alt="" width="22" height="15" /><span className={x.gPairCode}>{c.code} / GEL</span></span>
+    <span className={x.gTop}><Flag src={c.flag} /><span className={x.gPairCode}>{c.code} / GEL</span></span>
     <dl className={`${x.gPair} ${x.gRates}`}>
       <div><dt>ყიდვა</dt><dd>{rate(c.mobile.buy)}</dd></div>
       <div><dt>გაყიდვა</dt><dd>{rate(c.mobile.sell)}</dd></div>

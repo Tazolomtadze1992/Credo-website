@@ -1,22 +1,13 @@
 'use client';
 
 import { useId, useState } from 'react';
+import Button from '../../../components/Button';
+import { Cross, Swap } from '../../../components/icons';
 import { calcCurrencies, convert, currencies, money, rate } from './rates-data.mjs';
 import r from './rates.module.css';
 
 const bySymbol = Object.fromEntries(calcCurrencies.map(c => [c.code, c.symbol]));
 const byCode = Object.fromEntries(currencies.map(c => [c.code, c]));
-
-export function RateIcon({ kind, size = 20 }) {
-  const shapes = {
-    calc: <><rect x="5" y="3" width="14" height="18" rx="3" /><path d="M8.5 7h7" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01" strokeWidth="2.2" /></>,
-    swap: <path d="M8 4v16M8 4 4.5 7.5M8 4l3.5 3.5M16 20V4m0 16-3.5-3.5M16 20l3.5-3.5" />,
-    close: <path d="M6 6l12 12M18 6 6 18" />,
-    arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
-    external: <path d="M8 16 16 8M9 8h7v7" />,
-  };
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shapes[kind]}</svg>;
-}
 
 function Chips({ label, value, onChange }) {
   return <div className={r.chips} role="radiogroup" aria-label={label}>
@@ -65,7 +56,7 @@ export function Converter({ onDone, compact = false, labels }) {
     </div>
 
     <div className={r.swapRow}>
-      <button type="button" className={r.swap} onClick={swap} aria-label={t.swap} style={{ rotate: `${turns * 180}deg` }}><RateIcon kind="swap" /></button>
+      <button type="button" className={r.swap} onClick={swap} aria-label={t.swap} style={{ rotate: `${turns * 180}deg` }}><Swap /></button>
     </div>
 
     <div className={r.side}>
@@ -86,7 +77,7 @@ export function Converter({ onDone, compact = false, labels }) {
       </dd></div>
     </dl>
 
-    <a className={`action ${r.convertCta}`} href={t.href} onClick={onDone}>{t.cta}</a>
+    <Button className={r.convertCta} href={t.href} onClick={onDone}>{t.cta}</Button>
   </div>;
 }
 
@@ -99,7 +90,7 @@ export function CalculatorDialog({ dialogRef }) {
     <div className={r.dialogInner}>
       <div className={r.dialogHead}>
         <h2 id="rate-calc-title">ვალუტის კალკულატორი</h2>
-        <button type="button" className={r.dialogClose} onClick={close} aria-label="დახურვა"><RateIcon kind="close" /></button>
+        <button type="button" className={r.dialogClose} onClick={close} aria-label="დახურვა"><Cross /></button>
       </div>
       <Converter onDone={close} />
     </div>

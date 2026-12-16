@@ -1,0 +1,5 @@
+/* The link stands on the title's last line; on a phone it goes under the title */
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-16) var(--space-32);margin-bottom:var(--head-gap)}
+.heading[data-alone]{margin-bottom:0}
+.heading h2{max-width:640px;margin:0;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text);text-wrap:balance}
+@media(max-width:640px){.heading{flex-direction:column;align-items:flex-start;gap:var(--space-8)}}

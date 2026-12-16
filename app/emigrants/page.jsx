@@ -1,5 +1,7 @@
 import AppShowcase from '../../components/AppShowcase';
+import MoreLink from '../../components/MoreLink';
 import { MenuJHeader } from '../../components/nav-variants/MenuJHeader';
+import SectionHeading from '../../components/SectionHeading';
 import TransferGlobe from '../../components/TransferGlobe';
 import Booking from './booking/Booking';
 import Dials from './grid/Dials';
@@ -8,7 +10,6 @@ import Rcheuli from './rcheuli/Rcheuli';
 import BookCall from './sections/BookCall';
 import CalculatorDialog from './sections/Calculators';
 import LoansDeposits from './sections/LoansDeposits';
-import MoreLink from './sections/more-link';
 import Transfers from './sections/Transfers';
 import Offers from './sections/Offers';
 import Steps from './steps/Steps';
@@ -45,36 +46,22 @@ export default function EmigrantsPage() {
             Taken off: the Mastercard block, community, FAQ and the contact list. */}
 
         <section className={styles.section} id="steps" aria-labelledby="steps-heading">
-          <div className={styles.headingRow}>
-            <div className={styles.sectionHeading}>
-              <h2 id="steps-heading">როგორ ხდები მომხმარებელი</h2>
-            </div>
-            <BookCall link />
-          </div>
+          <SectionHeading id="steps-heading" title="როგორ ხდები მომხმარებელი"><BookCall link /></SectionHeading>
           <Steps />
         </section>
 
         <section className={styles.section} id="offers" aria-labelledby="offers-heading">
-          <div className={styles.headingRow}>
-            <div className={styles.sectionHeading}>
-              <h2 id="offers-heading">სპეციალური შეთავაზებები</h2>
-            </div>
-            <MoreLink href={ALL_OFFERS}>ყველა შეთავაზება</MoreLink>
-          </div>
+          <SectionHeading id="offers-heading" title="სპეციალური შეთავაზებები"><MoreLink href={ALL_OFFERS}>ყველა შეთავაზება</MoreLink></SectionHeading>
           <Offers />
         </section>
 
         <section className={styles.section} id="transfers" aria-labelledby="transfers-heading">
-          <div className={styles.sectionHeading}>
-            <h2 id="transfers-heading">გზავნილები და ვალუტის კურსები</h2>
-          </div>
+          <SectionHeading id="transfers-heading" title="გზავნილები და ვალუტის კურსები" />
           <Transfers />
         </section>
 
         <section className={styles.section} id="loans" aria-labelledby="loans-heading">
-          <div className={styles.sectionHeading}>
-            <h2 id="loans-heading">სესხები და ანაბრები</h2>
-          </div>
+          <SectionHeading id="loans-heading" title="სესხები და ანაბრები" />
           <LoansDeposits />
           <CalculatorDialog />
         </section>
@@ -82,12 +69,7 @@ export default function EmigrantsPage() {
         <AppShowcase id="mycredo" title="მართე ფინანსები Mycredo-თი" className={styles.appBanner} switchable={false} />
 
         <section className={styles.section} id="products" aria-labelledby="products-heading">
-          <div className={styles.headingRow}>
-            <div className={styles.sectionHeading}>
-              <h2 id="products-heading">პროდუქტები და სერვისები</h2>
-            </div>
-            <MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink>
-          </div>
+          <SectionHeading id="products-heading" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink></SectionHeading>
           <Products />
         </section>
 

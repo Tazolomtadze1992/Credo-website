@@ -2,17 +2,16 @@
 
 // Money transfers and currency rates (spec #4, #5) in tabs: send, receive, rates. Each country is a cell
 // with its systems, currencies and fee for the picked direction. Systems and fees are placeholders.
-import { useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
+import Flag from '../../../components/Flag';
+import MoreLink from '../../../components/MoreLink';
 import { TRANSFERS_URL, transferCountries, transferTabs } from '../emigrants-data.mjs';
 import Rates from '../rates/Rates';
 import { RATES_URL } from '../rates/rates-data.mjs';
-import SwissTabs from '../grid/SwissTabs';
 import Grid, { ActionCell, Cell } from './grid';
-import MoreLink from './more-link';
-import { useGlide } from './use-glide';
+import TabFrame from './TabFrame';
 import x from './sections.module.css';
 
-const Flag = ({ id }) => <img className={x.flag} src={`/assets/globe/flags/${id}.svg`} alt="" width="22" height="15" />;
 // The three most used countries first; "ყველა ქვეყანა" opens the rest in place.
 const SORTED = [...transferCountries.filter(c => c.top), ...transferCountries.filter(c => !c.top)];
 const TOP = SORTED.filter(c => c.top).length;
@@ -54,22 +53,13 @@ export default function Transfers() {
   // The direction stays put behind the rates tab; both panels stay mounted, so an opened country list survives a switch.
   const [direction, setDirection] = useState('send');
   const rates = tab === 'rates';
-  const panels = useRef(null);
-  const beforeSwitch = useGlide(panels, tab);
-  // With the arrow keys everything jumps: nothing to wait for.
-  function choose(next, how) {
-    if (next === tab) return;
-    if (!how?.keys) beforeSwitch();
+  function choose(next) {
     setTab(next);
     if (next !== 'rates') setDirection(next);
   }
-  return <div className={x.transferFrame}>
-    <SwissTabs tabs={TABS} value={tab} onChange={choose} id={id} label="გზავნილები და ვალუტის კურსები" />
-    <div ref={panels} className={`${x.panels} ${x.transferPanels}`}>
-      <div id={`${id}-transfers-panel`} role="tabpanel" aria-labelledby={`${id}-${direction}`} hidden={rates}><Countries tab={direction} /></div>
-      <div id={`${id}-rates-panel`} role="tabpanel" aria-labelledby={`${id}-rates`} hidden={!rates}><Rates /></div>
-    </div>
-    {/* The tab's link sits beside the tabs; on a phone, under the cards */}
-    {rates ? <MoreLink href={RATES_URL}>ყველა ვალუტა</MoreLink> : <MoreLink href={TRANSFERS_URL}>ტარიფები და პირობები</MoreLink>}
-  </div>;
+  return <TabFrame tabs={TABS} value={tab} onChange={choose} id={id} label="გზავნილები და ვალუტის კურსები" className={x.transferPanels}
+    link={rates ? <MoreLink href={RATES_URL}>ყველა ვალუტა</MoreLink> : <MoreLink href={TRANSFERS_URL}>ტარიფები და პირობები</MoreLink>}>
+    <div id={`${id}-transfers-panel`} role="tabpanel" aria-labelledby={`${id}-${direction}`} hidden={rates}><Countries tab={direction} /></div>
+    <div id={`${id}-rates-panel`} role="tabpanel" aria-labelledby={`${id}-rates`} hidden={!rates}><Rates /></div>
+  </TabFrame>;
 }

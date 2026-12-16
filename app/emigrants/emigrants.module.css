@@ -15,12 +15,6 @@
 
 /* Sections */
 .section{margin-top:var(--section-gap);scroll-margin-top:40px}
-.sectionHeading{margin-bottom:var(--head-gap);max-width:640px}
-.sectionHeading h2{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text);text-wrap:balance}
-/* A heading with its "see all" link on the right, on the heading's last line */
-.headingRow{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-16) var(--space-32);margin-bottom:var(--head-gap)}
-.headingRow .sectionHeading{margin-bottom:0}
-
 /* the homepage MyCredo banner, spaced like the other sections */
 .content>.appBanner{margin-top:var(--section-gap);border-radius:24px}
 .rcheuliBlock{margin-top:var(--section-gap)}
@@ -44,7 +38,6 @@
 @media(max-width:640px){
   .lede{font-size:16px}
   .heroActions{flex-direction:column}
-  .headingRow{flex-direction:column;align-items:flex-start;gap:var(--space-8)}
   .root{--section-gap:72px}
   .footer{flex-direction:column;align-items:flex-start}
   .footerLinks{justify-content:flex-start}

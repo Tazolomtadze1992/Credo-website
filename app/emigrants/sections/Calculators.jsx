@@ -4,7 +4,8 @@
 // chips, the answer, three lines and one button. "გამოთვალე" on a product opens it for that product (calc-events.js),
 // so there is nothing to choose about the product itself here.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { RateIcon } from '../rates/RateCalculator';
+import Button from '../../../components/Button';
+import { Cross } from '../../../components/icons';
 import r from '../rates/rates.module.css';
 import { calcLoans } from '../emigrants-data.mjs';
 import { ka, products } from './loans-data.mjs';
@@ -61,7 +62,7 @@ function Answer({ label, value, symbol, rows, total }) {
   </>;
 }
 
-const Cta = ({ href, children }) => <a className={`action ${r.convertCta}`} href={href} target="_blank" rel="noreferrer">{children}</a>;
+const Cta = ({ href, children }) => <Button className={r.convertCta} href={href} target="_blank" rel="noreferrer">{children}</Button>;
 
 function Loan({ product }) {
   const loan = calcLoans.find(l => l.id === product.calc) ?? calcLoans[0], symbol = loan.symbol ?? '₾';
@@ -131,7 +132,7 @@ export default function CalculatorDialog() {
     <div className={r.dialogInner}>
       <div className={r.dialogHead}>
         <h2 id="calc-title">{shown.product.name}</h2>
-        <button type="button" className={r.dialogClose} onClick={close} aria-label="დახურვა"><RateIcon kind="close" /></button>
+        <button type="button" className={r.dialogClose} onClick={close} aria-label="დახურვა"><Cross /></button>
       </div>
       <Form key={shown.at} product={shown.product} />
     </div>

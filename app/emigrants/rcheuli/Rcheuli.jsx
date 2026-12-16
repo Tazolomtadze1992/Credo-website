@@ -1,7 +1,9 @@
 // რჩეული, Credo's premium tier: the real lounge beside its four benefits, details included.
+import Actions from '../../../components/Actions';
 import Button from '../../../components/Button';
+import MoreLink from '../../../components/MoreLink';
+import SectionHeading from '../../../components/SectionHeading';
 import { RCHEULI_URL } from '../emigrants-data.mjs';
-import MoreLink from '../sections/more-link';
 import r from './rcheuli.module.css';
 
 const ABOUT_URL = 'https://credobank.ge/rcheuli';
@@ -19,12 +21,12 @@ const BENEFITS = [
 export default function Rcheuli({ className }) {
   return <section className={`${className} ${r.lounge}`} aria-labelledby="rcheuli-heading">
     <div>
-      <h2 id="rcheuli-heading" className={r.title}>გახდი რჩეული</h2>
+      <SectionHeading id="rcheuli-heading" title="გახდი რჩეული" alone />
       <ul className={r.details}>{BENEFITS.map(b => <li key={b.title}><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
-      <div className={r.actions}>
+      <Actions className={r.actions}>
         <Button variant="secondary" size="small" href={RCHEULI_URL} {...external}>შეავსე განაცხადი</Button>
         <MoreLink href={ABOUT_URL}>გაიგე მეტი</MoreLink>
-      </div>
+      </Actions>
     </div>
     <img src={LOUNGE} alt="რჩეულის ლაუნჯი" loading="lazy" />
   </section>;

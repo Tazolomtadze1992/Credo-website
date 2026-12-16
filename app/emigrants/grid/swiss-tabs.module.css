@@ -1,4 +1,4 @@
-/* The tabs above a section: Strong words, gray until picked, and one mark that slides to the picked one. */
+/* Two other looks of the tabs, under review on /promotions (SwissTabs.jsx): Strong words, gray until picked, and one mark that slides to the picked one. */
 .rail{--ms:280ms;--glide:cubic-bezier(.25,1,.5,1);position:relative;display:flex;width:max-content;max-width:100%}
 .tab{position:relative;display:flex;align-items:center;min-height:44px;border:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);white-space:nowrap;cursor:pointer;transition:color 150ms ease}
 .tab[aria-selected=true]{color:var(--color-text)}
@@ -10,18 +10,7 @@
 .rail{isolation:isolate}
 
 /* the arrow keys jump: nothing to wait for */
-.rail[data-keys] :is(.mark,.thumb){transition:none}
-/* Switch: the segmented control from Tazo's portfolio. A flat gray track, and a white pill that slides by
-   index. Tabs are equally wide, so only its place moves. The curve is the portfolio's spring without its overshoot: these
-   tabs are three times wider, and it would leave the track. */
-.rail[data-design=pills]{--glide:linear(0,.025,.075,.143,.221,.304,.387,.468,.544,.615,.679,.736,.786,.829,.867,.898,.924,.945,.963,.976,.987,.996,1);
-  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:var(--radius-pill);background:var(--color-surface)}
-.rail[data-design=pills] .tab{justify-content:center;min-height:36px;padding:0 var(--space-24);border-radius:var(--radius-pill)}
-/* the whole height of the track answers, 44 */
-.rail[data-design=pills] .tab::before{inset:-4px 0;z-index:0}
-.thumb{position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc((100% - 8px) / var(--n));border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:var(--shadow-border);translate:calc(var(--i) * 100%) 0;transition:translate var(--ms) var(--glide);pointer-events:none}
-@media(forced-colors:active){.thumb{display:none}.tab[aria-selected=true]{text-decoration:underline}}
-
+.rail[data-keys] .mark{transition:none}
 /* Title: the tabs take the place and the size of a heading. Unpicked words are lighter than other gray text: at this size 3:1 is enough, and the picked one must stand out. */
 .rail[data-design=title]{gap:clamp(16px,6vw,40px)}
 .rail[data-design=title] .tab{min-height:48px;padding:0;font:var(--type-title);font-size:clamp(20px,5.9vw,var(--type-title-size,32px));letter-spacing:var(--type-title-track,0);color:oklch(.66 var(--gray-tint) 232)}
@@ -44,8 +33,6 @@
 @media(max-width:1079px){.tab>span:has(+[data-short]){display:none}.tab>[data-short]{display:inline}}
 @media(max-width:640px){
   .rail{margin-bottom:var(--space-8)}
-  .rail[data-design=pills]{width:100%}
-  .rail[data-design=pills] .tab{padding:0 var(--space-8)}
   .rail[data-design=dash] .tab{padding:0 clamp(8px,5vw,20px)}
 }
-@media(prefers-reduced-motion:reduce){.mark,.thumb,.tab,.tab::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.mark,.tab,.tab::before{transition:none}}
