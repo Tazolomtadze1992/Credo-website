@@ -1,11 +1,9 @@
 'use client';
 
-// The sections' parts, each one the component the page itself uses.
+// Everything the pages are built of: the shared parts (parts.jsx), then the cells of the sections. Each one is the component the page itself uses.
 import { useState } from 'react';
 import Grid, { ActionCell } from '../emigrants/sections/grid';
-import MoreLink from '../../components/MoreLink';
-import Switch from '../../components/Switch';
-import { CountryCell, TABS } from '../emigrants/sections/Transfers';
+import { CountryCell } from '../emigrants/sections/Transfers';
 import { RateCell } from '../emigrants/rates/Rates';
 import { currencies } from '../emigrants/rates/rates-data.mjs';
 import { products, transferCountries } from '../emigrants/emigrants-data.mjs';
@@ -15,19 +13,16 @@ import { ProductCell } from '../emigrants/products/Products';
 import SwissGrid from '../emigrants/grid/SwissGrid';
 import g from '../emigrants/grid/swiss-grid.module.css';
 import Measured from './Measured';
+import { PARTS } from './parts';
 import d from './design-system.module.css';
 
 const country = transferCountries[0];
 
-function LiveTabs() {
-  const [tab, setTab] = useState('send');
-  return <Switch tabs={TABS} value={tab} onChange={setTab} id="ds-tabs" label="Tabs" />;
-}
-
-const About = ({ name, rules, tokens }) => <div className={d.part}>
+// `code`: the component's name in the code, when it is not the same as the part's
+const About = ({ name, code, rules, tokens = [] }) => <div className={d.part}>
   <h3>{name}</h3>
   <ul>{rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
-  <p className={d.tokens}>{tokens.map(token => <code key={token}>{token}</code>)}</p>
+  {code ? <p className={d.tokens}><code>{code}</code></p> : tokens.length > 0 && <p className={d.tokens}>{tokens.map(token => <code key={token}>{token}</code>)}</p>}
 </div>;
 
 const CELLS = [
@@ -47,9 +42,7 @@ export default function Components() {
   const [spacing, setSpacing] = useState(false);
   return <>
     <ul className={d.parts}>
-      <li><About name="Tabs" rules={['Strong, picked or not', 'A white pill slides to the picked one', 'Arrow keys move between them']} tokens={['--type-strong', '--color-text', '--color-text-secondary', '--color-surface', '--shadow-border']} /><LiveTabs /></li>
-      <li><About name="Link" rules={['Strong, blue, ends in an arrow', 'Goes to another page']} tokens={['--type-strong', '--color-link']} />
-        <div><MoreLink href="/emigrants#transfers">ტარიფები და პირობები</MoreLink></div></li>
+      {PARTS.map(({ live, ...about }) => <li key={about.name}><About {...about} /><div className={d.live} lang="ka">{live}</div></li>)}
     </ul>
     <button type="button" className={d.toggle} aria-pressed={spacing} onClick={() => setSpacing(!spacing)}>{spacing ? 'Hide spacing' : 'Show spacing'}</button>
     <ul className={d.cells}>

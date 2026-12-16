@@ -1,12 +1,13 @@
 'use client';
 
-// A select whose list is the page's own menu (components/Menu.jsx), not the system's.
+//   <Field label="…"><Select name value onChange options={[[id, text]]} placeholder="…" /></Field>
+// A select whose list is the page's own menu (Menu.jsx), not the system's.
 // The field is still a real <select>: its name, "required", typing a letter and screen readers work as the browser does it,
 // and the focus never leaves it. The menu only shows the same answers, for mouse and keyboard.
 // On a touch screen the phone opens its own picker, which is made for a thumb.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Menu, { MenuRow } from '../../../components/Menu';
-import s from './select.module.css';
+import Menu, { MenuRow } from './Menu';
+import s from './Select.module.css';
 
 const GAP = 6, TALL = 350; // eight rows and a half: the topics fit whole, and a longer list shows there is more
 

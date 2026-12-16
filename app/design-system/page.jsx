@@ -1,10 +1,10 @@
-// The website's design system. It starts with the first sections on the new design (transfers and rates, then
-// products, on /emigrants) and grows with each one after them. Everything here is the live code and the live tokens, so it can't go out of date.
+// The website's design system: what the first page on the new design, /emigrants, is made of. It grows with each page after it. Everything here is the live code and the live tokens, so it can't go out of date.
 // Not linked from the site, and kept out of search.
 import Decided from './Decided';
 import OpenDecisions from './OpenDecisions';
 import TypeStyles from './TypeStyles';
 import Colours from './Colours';
+import Space from './Space';
 import Components from './Components';
 import d from './design-system.module.css';
 
@@ -15,6 +15,7 @@ const SECTIONS = [
   ['decisions', 'Decisions', Decided],
   ['type', 'Type', TypeStyles],
   ['colour', 'Colour', Colours],
+  ['space', 'Space', Space],
   ['components', 'Components', Components],
 ];
 

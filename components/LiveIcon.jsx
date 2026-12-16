@@ -65,6 +65,7 @@ const ICONS = {
   // a number goes in on the display
   calc: [m('body', 'M5 3h14v18H5zM8 11.500h1M11.500 11.500h1M15 11.500h1M8 14.500h1M11.500 14.500h1M15 14.500h1M8 17.500h1M11.500 17.500h1M15 17.500h1'), m('digits', 'M8 7h8', { scaleX: [1, .3, 1.08] }, [1, .5])],
 };
+export const KINDS = Object.keys(ICONS);
 
 // The empty space left of each drawing, in its 24px box, measured. Where an icon stands over a title, `margin-left:var(--flush)`
 // takes it out, so the icon starts exactly where the letters do (they begin .75px into their own box).

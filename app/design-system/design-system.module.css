@@ -1,5 +1,5 @@
 /* The design system page, drawn with its own type styles and its own colours. */
-.page{min-height:100svh;background:var(--page);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.page{--section-gap:104px;--radius-field:16px;min-height:100svh;background:var(--page);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
 :where(.page) ul,:where(.page) ol{list-style:none;margin:0;padding:0}
 :where(.page) code{font:var(--type-text);letter-spacing:0;color:var(--color-text-secondary)}
 .frame{width:min(1230px,calc(100% - 68px));margin-inline:auto}
@@ -9,9 +9,9 @@
 .bar nav{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
 .bar nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap;color:var(--color-text-secondary);transition:color 150ms ease}
 .bar nav a:focus-visible{outline-offset:-3px}
-.section{padding-top:104px;scroll-margin-top:0}
-.section>h2{font:var(--type-title);letter-spacing:var(--type-title-track);margin:0 0 36px}
-.section:last-child{padding-bottom:104px}
+.section{padding-top:var(--section-gap);scroll-margin-top:0}
+.section>h2{font:var(--type-title);letter-spacing:var(--type-title-track);margin:0 0 var(--head-gap)}
+.section:last-child{padding-bottom:var(--section-gap)}
 .title{font:var(--type-title);letter-spacing:var(--type-title-track);text-wrap:balance}
 .link,.toggle{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);text-underline-offset:4px}
 
@@ -21,10 +21,7 @@
 .question p{color:var(--color-text-secondary);max-width:28ch}
 .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .options>li>p:first-child{margin-bottom:16px;color:var(--color-text-secondary)}
-.options[data-of=tabs],.options[data-of=caps]{grid-template-columns:minmax(0,1fr)}
-.shape{display:block;height:56px;max-width:200px;background:var(--color-selected)}
-.shape[data-shape=press]{border-radius:var(--radius-pill)}
-.shape[data-shape=field]{border-radius:var(--radius-field)}
+.options[data-of=caps]{grid-template-columns:minmax(0,1fr)}
 
 /* One cell of the real grid, without the lines that run on to its neighbours */
 .single{--color-line:var(--gray-200);max-width:308px}
@@ -52,11 +49,11 @@
 .scale{margin-bottom:56px}
 .scale h3{margin-bottom:12px}
 .scale h3 span{margin-left:4px;font-weight:400;color:var(--color-text-secondary)}
-.scale ul{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.scale ul{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr))}
 .scale i{display:block;height:96px;margin-bottom:12px}
 .scale b{display:block;font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 .scale code{display:block}
-.base{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.base{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .base i{display:block;height:96px;margin-bottom:12px}
 .roles{display:grid;gap:40px;margin-top:72px}
 .roleGroup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:12px 32px}
@@ -67,8 +64,29 @@
 .ratio{text-align:right;font-variant-numeric:tabular-nums}
 .ratio[data-low]{color:var(--color-down)}
 
+/* Space */
+.steps{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-24) var(--space-40);margin-bottom:72px}
+.steps i,.gap i,.corners i{display:block;background:var(--color-selected)}
+.steps b,.gaps b{font:var(--type-strong);letter-spacing:var(--type-strong-track)}
+.steps b{display:block;margin-top:var(--space-12)}
+.gaps{display:grid;gap:var(--space-16);margin-bottom:72px}
+.gaps>li{display:grid;grid-template-columns:112px minmax(0,.8fr) minmax(0,2fr) minmax(0,1fr);gap:var(--space-4) var(--space-32);align-items:center}
+.gap i{height:24px;max-width:100%}
+.corners{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-40) var(--space-32)}
+.corners>li>i{height:96px;margin-bottom:var(--space-12)}
+.corners p{color:var(--color-text-secondary);text-wrap:pretty}
+.corners .raised{display:grid;place-items:center;border-radius:var(--radius-tile);background:var(--color-surface)}
+.raised>i{width:96px;height:36px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:var(--shadow-border)}
+
 /* Components */
 .parts{display:grid;gap:72px;margin-bottom:56px}
+.live{min-width:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-16)}
+.narrow{max-width:480px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24) var(--space-16);max-width:640px}
+.live .menu{position:relative;width:max-content;max-width:100%}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--space-32) var(--space-16)}
+.icons li{display:grid;grid-template-rows:28px auto;align-items:center;justify-items:start;gap:var(--space-8)}
 .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;margin-top:12px}
 .cells>li{display:grid;grid-template-columns:308px minmax(0,1fr);gap:24px;align-items:start}
 .part ul{display:grid;gap:4px;margin-top:4px;color:var(--color-text-secondary);max-width:28ch}
@@ -87,15 +105,19 @@
   .cells>li{grid-template-columns:minmax(0,1fr);align-content:start}
 }
 @media(max-width:760px){
+  .page{--section-gap:72px}
   .frame{width:calc(100% - 48px)}
   .bar>.frame{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
   .bar nav{gap:24px;margin-inline:-24px;padding-inline:24px}
-  .section{padding-top:72px}
-  .section:last-child{padding-bottom:72px}
-  .section>h2{margin-bottom:24px}
   .groups,.types>li{grid-template-columns:minmax(0,1fr)}
+  .types dl{grid-template-columns:repeat(4,auto);justify-content:space-between}
   .cells{grid-template-columns:minmax(0,1fr)}
   .options{gap:24px}
+  .stacked{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:var(--space-24);margin-bottom:var(--space-48)}
+  .gaps{gap:var(--space-24);margin-bottom:var(--space-48)}
+  .gaps>li{grid-template-columns:minmax(0,1fr)}
+  .corners{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-32) var(--space-16)}
   .scale{margin-bottom:40px}
   .scale ul{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}
   .scale i{height:64px}
@@ -105,4 +127,3 @@
   .roleGroup li code{grid-column:2;grid-row:2}
   .from{grid-column:3;grid-row:2;text-align:right}
 }
-/* on phones the page drops the space above a list's first cell; here the action cell stands alone and needs it back */

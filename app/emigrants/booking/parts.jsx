@@ -4,9 +4,10 @@
 import { useId, useState } from 'react';
 import Button from '../../../components/Button';
 import Field, { FieldBox } from '../../../components/Field';
+import Select from '../../../components/Select';
 import { RadioSwitch } from '../../../components/Switch';
+import TickBox from '../../../components/TickBox';
 import { TBILISI_UTC, countries, topics } from '../emigrants-data.mjs';
-import Select from './Select';
 import When from './When';
 import f from './booking.module.css';
 
@@ -73,5 +74,5 @@ function Extra({ b }) {
 export const Late = ({ b }) => <p className={f.late} role="status">{b.afterHours && `თბილისში ეს ${b.tbilisi}-ია. ბანკირი უახლოეს სამუშაო დროს დაგიკავშირდება.`}</p>;
 export const Zone = ({ b }) => b.countryId === 'other' && <Select aria-label="შენი დროის სარტყელი" value={String(b.offset)} onChange={n => b.setOffset(Number(n))} options={OFFSETS.map(n => [String(n), utcLabel(n)])} />;
 export const Time = ({ b }) => <When label="სასურველი დრო, შენი დროით" day={b.day} time={b.from} onChange={b.setWhen} />;
-export const Consent = () => <label className={f.consent}><input type="checkbox" required /><span>ვადასტურებ, რომ მოწოდებული ინფორმაცია ზუსტია და ვეთანხმები კრედო ბანკის მიერ ჩემი პერსონალური მონაცემების დამუშავებას.</span></label>;
+export const Consent = () => <TickBox required>ვადასტურებ, რომ მოწოდებული ინფორმაცია ზუსტია და ვეთანხმები კრედო ბანკის მიერ ჩემი პერსონალური მონაცემების დამუშავებას.</TickBox>;
 export const Send = () => <Button type="submit" className={f.send}>მოითხოვე კონსულტაცია</Button>;

@@ -5,7 +5,8 @@ import d from './design-system.module.css';
 
 const STYLES = [
   { id: 'title', name: 'Title', use: 'A section’s title', sample: 'გზავნილები და ვალუტის კურსები' },
-  { id: 'heading', name: 'Heading', use: 'A cell’s title, a main number', sample: 'საბერძნეთი 3.0450' },
+  { id: 'number', name: 'Number', use: 'The one big number: a rate, a calculator’s answer', sample: '743,91 $' },
+  { id: 'heading', name: 'Heading', use: 'A cell’s title, a window’s title, a typed amount', sample: 'საბერძნეთი 3.0450' },
   { id: 'strong', name: 'Strong', use: 'A title right above its text, a value, a tab, a link', sample: 'ტარიფები და პირობები' },
   { id: 'text', name: 'Text', use: 'Everything else', sample: 'MoneyGram, Western Union, Ria' },
 ];
