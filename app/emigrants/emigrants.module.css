@@ -1,11 +1,11 @@
 /* Every block shares the header's content edge: 1298px frame, 34px inset to the logo. */
-.root{--section-gap:104px;--radius-field:16px;--em-frame:min(1230px,calc(100% - 68px));--em-muted:#5d6c76;--em-line:rgb(0 0 0 / .065);min-height:100svh;background:var(--page);color:#243b47}
+.root{--section-gap:104px;--radius-field:16px;--em-frame:min(1230px,calc(100% - 68px));min-height:100svh;background:var(--page);color:var(--color-text)}
 .main{padding-bottom:0;overflow:clip;isolation:isolate}
 
 .hero{width:var(--em-frame);margin:0 auto;min-height:680px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:center;position:relative}
 .heroCopy{position:relative;z-index:1;padding-block:var(--space-48)}
-.hero h1{font-size:clamp(36px,3.6vw,52px);line-height:1.15;font-weight:600;letter-spacing:-.025em;color:#223946;text-wrap:balance}
-.lede{margin-top:var(--space-24);max-width:480px;font-size:18px;line-height:1.65;color:var(--em-muted);text-wrap:pretty}
+.hero h1{font-size:clamp(36px,3.6vw,52px);line-height:1.15;font-weight:600;letter-spacing:-.025em;color:var(--color-text);text-wrap:balance}
+.lede{margin-top:var(--space-24);max-width:480px;font-size:18px;line-height:1.65;color:var(--color-text-secondary);text-wrap:pretty}
 .heroActions{display:flex;margin-top:var(--space-40)}
 /* The homepage globe, unboxed; the stage fades out instead of ending on a hard edge. */
 .globeStage{position:relative;align-self:stretch;margin-right:calc((100vw - var(--em-frame))/-2);min-height:680px;mask-image:linear-gradient(to bottom,#000 70%,transparent),linear-gradient(to right,transparent,#000 12%);mask-composite:intersect;-webkit-mask-composite:source-in;pointer-events:none}
@@ -16,12 +16,13 @@
 /* Sections */
 .section{margin-top:var(--section-gap);scroll-margin-top:40px}
 /* the homepage MyCredo banner, spaced like the other sections */
-.content>.appBanner{margin-top:var(--section-gap);border-radius:24px}
+.content>.appBanner{margin-top:var(--section-gap);border-radius:var(--radius-block)}
+.content>.appBanner h2{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
 .rcheuliBlock{margin-top:var(--section-gap)}
-.footer{margin-top:90px;border-top:1px solid var(--em-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16) var(--space-24);padding:26px 0 30px;color:var(--em-muted);font-size:12px}
-.footer>a{color:#576f7c;font-weight:500}
+.footer{margin-top:var(--section-gap);border-top:1px solid var(--color-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16) var(--space-24);padding:var(--space-24) 0 var(--space-32);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.footer>a{font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
 .footerLinks{display:flex;gap:var(--space-24);flex-wrap:wrap;justify-content:flex-end}
-.credit{flex-basis:100%;margin:0;color:var(--em-muted);font-size:11px}
+.credit{flex-basis:100%;margin:0}
 .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 @media(hover:hover) and (pointer:fine){
