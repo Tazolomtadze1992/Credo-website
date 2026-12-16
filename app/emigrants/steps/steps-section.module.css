@@ -1,5 +1,5 @@
 /* One round frame with a plain line: the picture inside moves enough */
-.stage{position:relative;height:520px;overflow:hidden;border:1px solid var(--color-line);border-radius:24px}
+.stage{position:relative;height:520px;overflow:hidden;border:1px solid var(--color-line);border-radius:var(--radius-block)}
 /* faint squares behind the pictures, fading out to the sides: as behind the card on tazolomtadze.com/work/credo, Credo blue at 7% */
 .stage::before{--square:rgb(30 110 145 / .07);content:'';position:absolute;inset:0;background:linear-gradient(var(--square) 1px,transparent 1px) center/56px 56px,linear-gradient(90deg,var(--square) 1px,transparent 1px) center/56px 56px;
   mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 80%)}
@@ -8,22 +8,22 @@
 .canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* What the scene ended in. The scenes and their chips keep their own colours: they are the picture, the page around them is gray. */
-.chip{position:absolute;left:50%;bottom:26px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #0000000a,0 10px 24px -14px #1b3a4a66;font-size:13px;color:#223946;white-space:nowrap;transform:translateX(-50%)}
+.chip{position:absolute;left:50%;bottom:26px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:var(--space-8) 14px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px #0000000a,0 10px 24px -14px #1b3a4a66;font-size:13px;color:#223946;white-space:nowrap;transform:translateX(-50%)}
 .chip svg{color:var(--coral)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
-[data-play=true]>.chip{animation:pop 520ms cubic-bezier(.19,1,.22,1) var(--after,0s) both}
+[data-play=true]>.chip{animation:pop 520ms var(--ease-out) var(--after,0s) both}
 [data-held]>.chip{animation-play-state:paused!important}
 @keyframes pop{from{opacity:0;transform:translate(-50%,8px) scale(.94)}}
 
-.pause{position:absolute;z-index:1;top:8px;right:4px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);transition:color 150ms ease}
-.pause:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.pause{position:absolute;z-index:1;top:8px;right:4px;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;padding:0 var(--space-20);background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);transition:color 150ms ease}
+.pause:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 
 @media(hover:hover) and (pointer:fine){
   .pause:hover{color:var(--color-text)}
 }
 @media(max-width:640px){
-  .stage{height:400px;border-radius:20px}
-  .chip{bottom:16px;padding:7px 12px;font-size:12px}.chipMore{display:none}
+  .stage{height:400px}
+  .chip{bottom:16px;padding:7px var(--space-12);font-size:12px}.chipMore{display:none}
   .pause{top:0;right:-4px}
 }
 @media(prefers-reduced-motion:reduce){.scene,.pause{transition:none}.chip.chip{animation:none}}

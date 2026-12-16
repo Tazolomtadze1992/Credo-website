@@ -1,7 +1,7 @@
 /* Currency rates: the tab's own parts (its cells are in sections.module.css) and the calculator window. */
-.body,.dialog{--ink:#223946;--title:#2a4553;--sub:#5d6c76;--faint:#5d6c76;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:cubic-bezier(.19,1,.22,1);;
+.body,.dialog{--ink:#223946;--title:#2a4553;--sub:#5d6c76;--faint:#5d6c76;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:var(--ease-out);;
   /* better-ui shadow-as-border */
-  --shadow-border:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);
+  
   --shadow-border-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06)}
 .body dl,.body dd,.dialog dl,.dialog dd{margin:0}
 .body ul{list-style:none;margin:0;padding:0}

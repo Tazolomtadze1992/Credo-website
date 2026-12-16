@@ -17,7 +17,7 @@ export default function ColourPanel() {
   }, { id: 'emigrants-colour', persist: { storage: 'sessionStorage' } });
   useEffect(() => {
     const gray = lightness => `oklch(${lightness / 100} ${v.blueTint / 1000} 232)`;
-    const values = { '--color-text': gray(v.darkText), '--color-text-secondary': gray(v.grayText), '--color-line': gray(v.lines), '--color-mark': gray(v.grayText),
+    const values = { '--gray-tint': v.blueTint / 1000, '--color-text': gray(v.darkText), '--color-text-secondary': gray(v.grayText), '--color-line': gray(v.lines), '--color-mark': gray(v.grayText),
       '--color-selected': gray(v.pill), '--color-surface': gray(v.cell), '--color-surface-hover': gray(v.pill), '--color-icon': gray(v.darkText), '--color-link': `oklch(${v.linkLight / 100} ${v.linkVivid / 1000} ${v.linkHue})` };
     // 100 is plain white, below it a gray of the same family
     values['--page'] = v.pageBackground === 100 ? 'oklch(1 0 0)' : gray(v.pageBackground);

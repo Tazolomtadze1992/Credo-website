@@ -6,21 +6,24 @@
 @import './split-payment.css';
 @font-face{font-family:Georgian;src:url('/assets/georgian.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+20BE}
 :root{--font-ui:Georgian,'Helvetica Neue',Arial,sans-serif;--page:oklch(1 0 0);--ink:oklch(0.321 0 0);--muted:oklch(0.51 0 0);--blue:var(--blue-500);--coral:var(--coral-500);--ease-out:cubic-bezier(.19,1,.22,1);--gutter:clamp(24px,5.5556vw,80px);--section-gap:120px;--heading-gap:48px;--radius-control:8px;--radius-field:12px;--radius-card:16px;--radius-pill:999px;--control-bg:oklch(0.976 0.004 214.3);--control-hover:oklch(0.939 0.013 221.4)}
-/* Type styles: four, each with its tracking: `font:var(--type-text);letter-spacing:var(--type-text-track)`. Colour does the
+/* Type styles: four, and one for big numbers, each with its tracking: `font:var(--type-text);letter-spacing:var(--type-text-track)`. Colour does the
    rest (ink to read first, grey to support, blue to click). `font` resets font-variant, so tabular numbers go after it.
-   In use: the grid sections on /emigrants, where a DialKit panel tunes them (app/emigrants/grid/TypePanel.jsx). */
+   In use: /emigrants, where a DialKit panel tunes them (app/emigrants/grid/TypePanel.jsx). */
 :root{
   /* a section's title */
   --type-title-weight:500;--type-title-size:32px;--type-title-phone:26px;--type-title-line:1.3;--type-title-track:-.02em;
-  /* a card's title, a big number */
+  /* a card's title, a main value */
   --type-heading-weight:500;--type-heading-size:20px;--type-heading-line:1.3;--type-heading-track:-.015em;
   /* a title right above its text, a value, a tab, a link to press */
   --type-strong-weight:600;--type-strong-size:14px;--type-strong-line:1.57;--type-strong-track:0em;
+  /* the one big number of a card: a rate, a price */
+  --type-number-weight:500;--type-number-size:44px;--type-number-line:1.1;--type-number-track:-.03em;
   /* everything else */
   --type-text-weight:400;--type-text-size:14px;--type-text-line:1.57;--type-text-track:0em;
   --type-title:var(--type-title-weight) var(--type-title-size)/var(--type-title-line) var(--font-ui);
   --type-heading:var(--type-heading-weight) var(--type-heading-size)/var(--type-heading-line) var(--font-ui);
   --type-strong:var(--type-strong-weight) var(--type-strong-size)/var(--type-strong-line) var(--font-ui);
+  --type-number:var(--type-number-weight) var(--type-number-size)/var(--type-number-line) var(--font-ui);
   --type-text:var(--type-text-weight) var(--type-text-size)/var(--type-text-line) var(--font-ui);
 }
 /* Credo's two colours as scales: coral is the primary, blue the secondary. 500 is the brand's own colour; one hue all the
@@ -31,27 +34,45 @@
   --blue-50:oklch(0.955 0.009 232.09);--blue-100:oklch(0.92 0.018 232.09);--blue-200:oklch(0.87 0.034 232.09);--blue-300:oklch(0.78 0.06 232.09);--blue-400:oklch(0.65 0.082 232.09);--blue-500:oklch(0.508 0.092 232.09);
   --blue-600:oklch(0.45 0.084 232.09);--blue-700:oklch(0.39 0.073 232.09);--blue-800:oklch(0.33 0.061 232.09);--blue-900:oklch(0.275 0.049 232.09);--blue-950:oklch(0.21 0.036 232.09);
 }
-/* Colours for the same section: four grays, and blue only for what you press. All grays hold one hue with a trace of the
+/* Space. The number is the size in px. Inside a part use these; between parts use the names below them. */
+:root{
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-40:40px;--space-48:48px;--space-64:64px;
+  /* the air under every section heading, and under a row of tabs; 36 on the phone, below */
+  --head-gap:48px;
+  /* between two halves of a section: words and a photo, a form and its picture */
+  --split-gap:clamp(36px,7vw,104px);
+  /* inside a cell of a grid */
+  --cell-pad:28px;
+}
+/* Corners, with the ones at the top: a photo or a tile in a row, and a block as wide as the page. A step smaller on the phone, below. */
+:root{--radius-tile:20px;--radius-block:24px}
+/* Colours for /emigrants: seven grays, and blue only for what you press. All grays hold one hue with a trace of the
    brand's blue (--gray-tint); only lightness differs. Use the role names below, never the grays themselves. */
 :root{
   --gray-tint:.002;
-  /* the air under every section heading, and under a row of tabs; 36 on the phone, below */
-  --head-gap:48px;
   /* a white part lying on gray: a fine ring, a little lift, a soft fall-off (better-ui's recipe, the same as on /expats) */
   --shadow-border:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);
-  --gray-900:oklch(.32 var(--gray-tint) 232);--gray-600:oklch(.52 var(--gray-tint) 232);--gray-200:oklch(.94 var(--gray-tint) 232);--gray-100:oklch(.97 var(--gray-tint) 232);
+  --gray-900:oklch(.32 var(--gray-tint) 232);--gray-600:oklch(.52 var(--gray-tint) 232);--gray-500:oklch(.64 var(--gray-tint) 232);--gray-400:oklch(.74 var(--gray-tint) 232);--gray-300:oklch(.86 var(--gray-tint) 232);--gray-200:oklch(.94 var(--gray-tint) 232);--gray-100:oklch(.97 var(--gray-tint) 232);
   --color-text:var(--gray-900);--color-text-secondary:var(--gray-600);--color-icon:var(--gray-900);
   --color-line:var(--gray-200);--color-mark:var(--gray-600);
   --color-selected:var(--gray-200);--color-surface:var(--gray-100);--color-surface-hover:var(--gray-200);
+  /* white, lying on gray: the picked tab, the field you are in */
+  --color-raised:oklch(1 0 0);
+  --color-disabled:var(--gray-400);
+  /* a field's edge: under the mouse, and while you are in it (3:1 on white and on gray) */
+  --color-edge-hover:var(--gray-300);--color-edge-focus:var(--gray-500);
   --color-link:var(--blue);
+  --focus-ring:3px solid var(--blue);
   /* the picked step in a list: a gray-blue pill with blue words */
   --color-picked:var(--blue-50);--color-picked-text:var(--blue-500);
   /* a rate that went up or down, always beside an arrow */
   --color-up:oklch(0.533 0.113 159);--color-down:oklch(0.582 0.151 31.1);
+  /* a field with a mistake */
+  --color-error:var(--color-down);
   /* a cell that is itself the button: the words at its foot, and the corner marks it shows on hover. Dark, on hover too. */
   --color-action:var(--color-text);--color-corner:var(--color-text);
 }
-@media(max-width:640px){:root{--head-gap:36px}}
+@media(max-width:640px){:root{--head-gap:36px;--radius-tile:16px;--radius-block:20px}}
 @media(max-width:760px){:root{--type-title:var(--type-title-weight) var(--type-title-phone)/var(--type-title-line) var(--font-ui)}}
 *{box-sizing:border-box;border-width:0;border-style:solid}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit}button:disabled{cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[role=tabpanel]:focus-visible{outline:3px solid var(--blue);outline-offset:5px}img{display:block}button{border:0}main{padding-bottom:var(--section-gap)}.section-container{width:calc(100% - var(--gutter)*2);max-width:1280px;margin-inline:auto}section[id]{scroll-margin-top:40px}.skip-link{position:fixed;top:10px;left:10px;z-index:10;background:white;padding:16px;transform:translateY(-150%)}.skip-link:focus{transform:none}
 .hero{height:682px;margin-top:47px;border-radius:16px;background:rgba(0,0,0,.03);position:relative;display:grid;grid-template-columns:1fr 584px;gap:32px;align-items:center;padding:40px}.hero h1{font-size:48px;line-height:1.1;font-weight:600;text-wrap:balance;text-transform:none}.hero-content{display:flex;flex-direction:column;gap:24px;align-items:flex-start}.hero-content p{font-size:18px;line-height:1.5;max-width:474px;color:var(--muted)}.action{min-height:56px;padding:18px 32px;display:inline-flex;align-items:center;justify-content:center;gap:16px;border-radius:var(--radius-pill);background:linear-gradient(110deg,#fc6250,#a96b70);color:white;font-size:16px;font-weight:500;line-height:20px;text-transform:none;transition:transform 150ms cubic-bezier(.25,.46,.45,.94),opacity 150ms ease}.action:active{transform:scale(.97)}.hero .action{width:230px}.action-white{background:white;color:#0c2c3a}.action img{flex:none}.hero-photo{position:relative;width:584px;height:440px;overflow:hidden;border-radius:37.33px}.hero-photo img{width:110.27%;height:100%;max-width:none;position:absolute;left:-5.29%;top:0;margin:0;object-fit:fill}.hero-controls{display:flex;gap:8px;position:absolute;right:48px;bottom:49px}.hero-controls button{width:44px;height:44px;background:rgba(0,0,0,.04);border-radius:var(--radius-control);display:grid;place-items:center}.hero-controls button img{opacity:.55}.hero-controls button+button img{rotate:180deg}

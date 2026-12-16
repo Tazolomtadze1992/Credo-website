@@ -1,16 +1,16 @@
 /* Only colour answers: no plate, no moving icon, and the picked step stays in place. */
-.list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;isolation:isolate}
+.list{list-style:none;margin:var(--space-40) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-64);isolation:isolate}
 .list>li{display:grid;min-width:0}
 /* the picked step turns dark, and its timer is a ring */
 .step{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:0;background:none;text-align:left;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
 .step svg:first-child{transition:color 200ms ease}
 .step strong{font:var(--type-strong);letter-spacing:var(--type-strong-track);text-wrap:balance;transition:color 200ms ease}
 .step:is([aria-pressed=true],:active) :is(strong,svg:first-child){color:var(--color-text)}
-.step:focus-visible{outline:3px solid var(--blue);outline-offset:12px}
+.step:focus-visible{outline:var(--focus-ring);outline-offset:12px}
 
-.top{display:flex;align-items:center;justify-content:space-between;height:24px;margin-bottom:20px}
+.top{display:flex;align-items:center;justify-content:space-between;height:24px;margin-bottom:var(--space-20)}
 .top>svg:first-child{margin-left:var(--flush)}
-.detail{display:block;margin-top:4px}
+.detail{display:block;margin-top:var(--space-4)}
 .ring{fill:none;stroke:var(--color-line);stroke-width:2;rotate:-90deg}
 .ring circle+circle{stroke:var(--color-text);stroke-dasharray:1;animation:ring linear both}
 @keyframes ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -25,7 +25,7 @@
   .list>li,.list .step{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 }
 @media(max-width:640px){
-  .list{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}
-  .top{margin-bottom:12px}
+  .list{grid-template-columns:minmax(0,1fr);gap:var(--space-32);margin-top:var(--space-32)}
+  .top{margin-bottom:var(--space-12)}
 }
 @media(prefers-reduced-motion:reduce){.step strong,.step svg:first-child{transition:none}}

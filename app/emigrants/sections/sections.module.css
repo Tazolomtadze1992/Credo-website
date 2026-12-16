@@ -1,35 +1,35 @@
 /* Parts several sections share: the link with an arrow, the tabs' frame, and the cells of transfers and rates */
 
-.more{display:inline-flex;align-items:center;flex-shrink:0;gap:8px;min-height:44px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);white-space:nowrap}
-.more svg{transition:translate 300ms cubic-bezier(.19,1,.22,1)}
+.more{display:inline-flex;align-items:center;flex-shrink:0;gap:var(--space-8);min-height:44px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);white-space:nowrap}
+.more svg{transition:translate 300ms var(--ease-out)}
 @media(hover:hover) and (pointer:fine){.more:hover svg{translate:4px 0}}
 @media(prefers-reduced-motion:reduce){.more svg{transition:none}}
-.more:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.more:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:4px}
 
 /* Tabs on the left, the picked tab's link on the right, the panel below */
-.transferFrame{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px}
+.transferFrame{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-24)}
 .transferFrame>.more{grid-area:1/2;align-self:center;justify-self:end}
 .panels{grid-column:1/-1;min-width:0}
 .panels[data-gliding]{overflow-y:clip}
 /* room for the rates' date under the cells, inside the box that clips while it glides */
-.transferPanels{padding-block:var(--head-gap) 24px;margin-bottom:-24px}
+.transferPanels{padding-block:var(--head-gap) var(--space-24);margin-bottom:calc(-1 * var(--space-24))}
 
 /* The cells (grid.jsx). Each shares its four rows with its neighbours. */
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .grid>li{position:relative;min-width:0;display:grid;grid-row:span 4;grid-template-rows:subgrid}
-.gCell{position:relative;grid-row:1/-1;display:grid;grid-template-rows:subgrid;align-items:start;justify-items:start;padding:28px;color:inherit}
-.gTop{align-self:stretch;justify-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:24px}
+.gCell{position:relative;grid-row:1/-1;display:grid;grid-template-rows:subgrid;align-items:start;justify-items:start;padding:var(--cell-pad);color:inherit}
+.gTop{align-self:stretch;justify-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:var(--space-12);min-height:24px}
 .gIcon{display:inline-flex;color:var(--color-icon)}
 @media(min-width:641px){.gIcon>svg{margin-left:var(--flush)}}
-.gTitle{margin:24px 0 0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
-.gText{margin:10px 0 24px;max-width:32ch;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.gTitle{margin:var(--space-24) 0 0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+.gText{margin:10px 0 var(--space-24);max-width:32ch;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
 /* Two values side by side. The second column starts at the same place on every tab, with room for "GBP, EUR" before it. */
-.grid .gPair{align-self:stretch;justify-self:stretch;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px 20px;margin:0}
+.grid .gPair{align-self:stretch;justify-self:stretch;display:grid;grid-template-columns:76px minmax(0,1fr);gap:var(--space-12) var(--space-20);margin:0}
 .gPair dt{font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
-.grid .gPair dd{margin:4px 0 0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.grid .gPair dd{margin:var(--space-4) 0 0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);font-variant-numeric:tabular-nums}
 .gText+.gPair :is(dt,dd){white-space:nowrap}
 /* Rates: buy and sell take the place of a country's title and text, and are as tall together */
-.grid .gRates{grid-row:2/span 2;margin:24px 0 52px}
+.grid .gRates{grid-row:2/span 2;margin:var(--space-24) 0 52px}
 .grid .gRates dd{font:var(--type-heading);letter-spacing:var(--type-heading-track);font-variant-numeric:tabular-nums}
 .grid .gOfficial{grid-template-columns:minmax(0,1fr)}
 .gOfficial dd{display:flex;align-items:center;gap:10px}
@@ -39,10 +39,10 @@
 @keyframes moreIn{from{opacity:0}}
 
 /* The action that closes a grid, the only gray cell */
-.gAction{width:100%;border-radius:20px;background:var(--color-surface);text-align:left;transition:background-color 150ms ease}
-.gGo{display:inline-flex;align-items:center;gap:8px;align-self:end;min-height:24px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-action)}
-.gGo svg{transition:translate 300ms cubic-bezier(.19,1,.22,1)}
-.gAction:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.gAction{width:100%;border-radius:var(--radius-tile);background:var(--color-surface);text-align:left;transition:background-color 150ms ease}
+.gGo{display:inline-flex;align-items:center;gap:var(--space-8);align-self:end;min-height:24px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-action)}
+.gGo svg{transition:translate 300ms var(--ease-out)}
+.gAction:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 @media(hover:hover) and (pointer:fine){.gAction:hover{background:var(--color-surface-hover)}.gAction:hover .gGo svg{translate:4px 0}}
 @media(prefers-reduced-motion:reduce){.gGo svg{transition:none}}
 
@@ -54,14 +54,14 @@
   .grid>li:nth-child(4n+1)>.gCell:not(.gAction){padding-left:0}
   .grid>li[data-wide]{grid-column:span 3}
   /* the opened list: the columns' lines end above the wide plate, not on it */
-  .grid>li[data-wide]>.gAction{margin-top:8px;padding-top:16px}
+  .grid>li[data-wide]>.gAction{margin-top:var(--space-8);padding-top:var(--space-16)}
 }
-@media(min-width:1080px) and (max-width:1299px){.grid .gPair{column-gap:12px}.feeFrom{display:none}}
+@media(min-width:1080px) and (max-width:1299px){.grid .gPair{column-gap:var(--space-12)}.feeFrom{display:none}}
 @media(max-width:1079px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:641px) and (max-width:1079px){.grid>li:nth-child(2n+1)>.gCell:not(.gAction){padding-left:0}}
 /* Phones: one column has nothing to compare side by side, so the cells become plain rows: flag, name, value */
 @media(max-width:640px){
-  .transferPanels{padding-block:20px 0;margin-bottom:0}
+  .transferPanels{padding-block:var(--space-20) 0;margin-bottom:0}
   .grid{grid-template-columns:minmax(0,1fr)}
   .grid>li{display:block}
   .gCell{grid-template-columns:22px minmax(0,1fr) auto;grid-template-rows:none;column-gap:14px;align-items:baseline;padding:18px 0}
@@ -69,23 +69,23 @@
   .gTop{grid-area:1/1;align-self:center;min-height:0}
   .gTop:has(.gPairCode){grid-column:1/3;gap:14px}
   .gTitle{grid-area:1/2;margin:0}
-  .gText{grid-area:2/2/auto/-1;max-width:none;margin:4px 0 0}
+  .gText{grid-area:2/2/auto/-1;max-width:none;margin:var(--space-4) 0 0}
   .grid .gPair{display:contents}
   .grid .gPair dd{margin:0}
   /* a country's currency needs no label; its fee is a line of its own */
   .gText+.gPair>:first-child{grid-area:1/3}
   .gText+.gPair>:first-child dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .gText+.gPair>:nth-child(2){grid-area:3/2/auto/-1;display:flex;align-items:baseline;gap:8px;margin-top:6px}
+  .gText+.gPair>:nth-child(2){grid-area:3/2/auto/-1;display:flex;align-items:baseline;gap:var(--space-8);margin-top:6px}
   /* a rate: buy and sell on the right, the National Bank's on a line of its own */
   .grid .gRates{grid-area:1/3;display:flex;gap:18px;margin:0}
-  .gOfficial>div{grid-area:2/2/auto/-1;display:flex;align-items:baseline;gap:8px;margin-top:6px}
-  .gAction{margin-top:6px;padding:18px 16px;border-radius:16px}
+  .gOfficial>div{grid-area:2/2/auto/-1;display:flex;align-items:baseline;gap:var(--space-8);margin-top:6px}
+  .gAction{margin-top:6px;padding:18px var(--space-16)}
   .gAction .gText{text-wrap:balance}
   /* the action under the text, as the title and the action do not fit on one line */
   .gGo{grid-area:3/2;margin:10px 0 0}
   /* The link follows the cards instead of squeezing in beside the tabs */
   .transferFrame{grid-template-columns:minmax(0,1fr)}
-  .transferFrame>.more{grid-area:auto;justify-self:start;margin-top:8px}
+  .transferFrame>.more{grid-area:auto;justify-self:start;margin-top:var(--space-8)}
 }
 /* the narrowest phones: no room for "Mycredo-ს" before the fee */
 @media(max-width:359px){.feeFrom{display:none}}

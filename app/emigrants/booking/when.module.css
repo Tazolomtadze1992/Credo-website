@@ -1,18 +1,18 @@
 /* The day and hour field (When.jsx). Its window is the sort menu's panel (../../promotions/promo-sort.module.css); the days and
    hours are the round ones of step 1 (../steps/book-calendar.mjs): 40 high, the picked one gray-blue with blue words. */
-.field.field.field{padding-right:40px;text-overflow:ellipsis;cursor:pointer;caret-color:transparent;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field.field.field{padding-right:var(--space-40);text-overflow:ellipsis;cursor:pointer;caret-color:transparent;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 .field[aria-expanded=true]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 7.5 3-3 3 3'/%3E%3C/svg%3E")}
 .field::selection{background:none}
 
-.panel[role]{right:auto;display:grid;grid-template-columns:280px auto;gap:0 24px;width:max-content;padding:12px;border-radius:24px;transform-origin:top left;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.panel[role]{right:auto;display:grid;grid-template-columns:280px auto;gap:0 var(--space-24);width:max-content;padding:var(--space-12);border-radius:24px;transform-origin:top left;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
 .panel[data-up]{transform-origin:bottom left}
-.panel button{display:grid;place-items:center;height:40px;padding:0;border-radius:999px;background:transparent;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 150ms ease,color 150ms ease}
-.panel button:disabled{font:var(--type-text);color:oklch(.74 var(--gray-tint) 232);cursor:default}
+.panel button{display:grid;place-items:center;height:40px;padding:0;border-radius:var(--radius-pill);background:transparent;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 150ms ease,color 150ms ease}
+.panel button:disabled{font:var(--type-text);color:var(--color-disabled);cursor:default}
 .panel button[aria-pressed=true]{background:var(--color-picked);color:var(--color-picked-text)}
 .panel button:focus-visible{outline:2px solid var(--color-link);outline-offset:-2px}
 
 .calendar{min-width:0}
-.head{display:flex;align-items:center;height:40px;padding-left:12px}
+.head{display:flex;align-items:center;height:40px;padding-left:var(--space-12)}
 .head p{margin:0 auto 0 0;font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 .head button{width:40px}
 .week,.days{display:grid;grid-template-columns:repeat(7,1fr)}
@@ -21,14 +21,14 @@
 .days button{width:min(100%,40px);justify-self:center}
 .days[data-turned]{animation:turn 200ms var(--ease-out)}
 @keyframes turn{from{opacity:0;transform:translateX(calc(var(--turned)*12px))}}
-.hours{display:grid;grid-template-columns:repeat(2,68px);align-content:space-between;gap:4px}
+.hours{display:grid;grid-template-columns:repeat(2,68px);align-content:space-between;gap:var(--space-4)}
 
 /* the first time it opens it is also new on the page */
 @starting-style{.panel[data-open]{opacity:0;transform:scale(.96)}}
 @media(hover:hover) and (pointer:fine){.panel button:hover:not(:disabled,[aria-pressed=true]){background:var(--color-surface)}}
 /* Phones: the hours under the calendar, four in a row */
 @media(max-width:519px){
-  .panel[role]{grid-template-columns:minmax(0,1fr);gap:12px 0;width:100%}
+  .panel[role]{grid-template-columns:minmax(0,1fr);gap:var(--space-12) 0;width:100%}
   .hours{grid-template-columns:repeat(4,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.days[data-turned]{animation-name:fade}}

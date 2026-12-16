@@ -3,5 +3,5 @@
 .menu[aria-hidden]{--p-ink:var(--color-text);--p-soft:var(--color-surface);--p-blue:var(--color-link);--t-body:14px;right:auto;max-height:132px;overflow-y:auto;overscroll-behavior:contain;transform-origin:top left;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
 .menu[data-up]{transform-origin:bottom left}
 .menu>*{padding:0 10px}
-.menu>[data-on]{font-weight:600}
+.menu>[data-on]{font-weight:var(--type-strong-weight)}
 .menu[data-open]>[data-on] svg{visibility:visible}

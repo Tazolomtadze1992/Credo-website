@@ -1,4 +1,4 @@
-.variantBody{--ink:#223946;--title:#2a4553;--sub:#5d6c76;--faint:#5d6c76;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:cubic-bezier(.19,1,.22,1);animation:variant-in 420ms var(--ease)}
+.variantBody{--ink:#223946;--title:#2a4553;--sub:#5d6c76;--faint:#5d6c76;--line:rgb(0 0 0 / .07);--mist:#f3f8fa;--ease:var(--ease-out);animation:variant-in 420ms var(--ease)}
 @keyframes variant-in{from{opacity:0;transform:translateY(8px)}}
 .variantBody ul{list-style:none;padding:0;margin:0}
 .variantBody li{min-width:0}

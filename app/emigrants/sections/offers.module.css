@@ -1,26 +1,25 @@
 /* Special offers: four round photos with a title and a date, no boxes */
-.offers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.offers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-24)}
 .offers>li{display:grid;min-width:0}
 .offer{position:relative;display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none}
-.photo{display:block;overflow:hidden;aspect-ratio:4/3;border-radius:20px;background:var(--color-surface)}
+.photo{display:block;overflow:hidden;aspect-ratio:4/3;border-radius:var(--radius-tile);background:var(--color-surface)}
 .photo img{width:100%;height:100%;object-fit:cover;transition:scale 500ms var(--ease-out)}
-.text{position:relative;flex:1;display:flex;flex-direction:column;padding-top:20px}
+.text{position:relative;flex:1;display:flex;flex-direction:column;padding-top:var(--space-20)}
 /* so every title breaks in two and no date is left with a gap above it */
 .text h3{margin:0;max-width:15em;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 /* at the foot, so the dates of a row line up whatever the titles take */
-.time{margin-top:auto;padding-top:4px;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+.time{margin-top:auto;padding-top:var(--space-4);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
 /* ending soon: dark, not Strong, or it reads as one more line of the title */
 .time b{font-weight:inherit;color:var(--color-text)}
-.offer:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:20px}
+.offer:focus-visible{outline:var(--focus-ring);outline-offset:6px;border-radius:var(--radius-tile)}
 
 @media(hover:hover) and (pointer:fine) and (min-width:641px){.offer:hover .photo img{scale:1.04}}
 @media(max-width:1079px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Phone: rows, a photo on the left */
 @media(max-width:640px){
   .offers{grid-template-columns:none}
-  .offer{flex-direction:row;gap:16px}
+  .offer{flex-direction:row;gap:var(--space-16)}
   .photo{flex:0 0 112px;align-self:start}
-  .photo,.offer:focus-visible{border-radius:16px}
   .text{padding-top:0}
   .text h3{max-width:none}
   .time{margin-top:0}

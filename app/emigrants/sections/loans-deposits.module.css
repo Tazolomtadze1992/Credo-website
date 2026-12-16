@@ -1,47 +1,47 @@
 /* Loans and deposits (LoansDeposits.jsx): three products across, a line between neighbours and nothing around them. The first
    starts and the last ends at the page's own edges. The rows are shared across the cells, so numbers, facts and actions line
    up whatever the names' length. */
-.panel{padding-top:24px}
+.panel{padding-top:var(--space-24)}
 @media(min-width:641px){.panel{padding-top:var(--head-gap)}}
 .list{list-style:none;margin:0;padding:0}
 .list>li+li{border-top:1px solid var(--color-line)}
-.cell{padding:32px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
+.cell{padding:var(--space-32) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-16);align-content:start}
 .cell p{margin:0}
 .title{grid-column:1/-1;margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);text-wrap:balance}
 /* The one big number in a cell: dark, as it is not a link */
-.cell .main{grid-column:1/-1;margin-top:32px;color:var(--color-text);white-space:nowrap}
+.cell .main{grid-column:1/-1;margin-top:var(--space-32);color:var(--color-text);white-space:nowrap}
 .main span{display:block;margin-bottom:6px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
-.main b{font:500 44px/1.1 var(--font-ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.main b{font:var(--type-number);letter-spacing:var(--type-number-track);font-variant-numeric:tabular-nums}
 .main small{margin-left:2px;font:var(--type-heading);letter-spacing:var(--type-heading-track)}
 .second{grid-column:1/-1;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
-.cell .second{margin-top:8px}
+.cell .second{margin-top:var(--space-8)}
 
-.facts{grid-column:1/-1;list-style:none;display:grid;align-content:start;gap:8px;margin:24px 0 0;padding:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
-.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:32px}
+.facts{grid-column:1/-1;list-style:none;display:grid;align-content:start;gap:var(--space-8);margin:var(--space-24) 0 0;padding:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-20);margin-top:var(--space-32)}
 @media(min-width:1200px){
   .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .list>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;padding-inline:32px}
+  .list>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;padding-inline:var(--space-32)}
   .list>li:first-child{padding-left:0}
   .list>li:last-child{padding-right:0}
   .list>li+li{border-top:0;border-left:1px solid var(--color-line)}
-  .cell{grid-row:1/-1;grid-template-rows:subgrid;padding-block:8px}
+  .cell{grid-row:1/-1;grid-template-rows:subgrid;padding-block:var(--space-8)}
   /* room for a name on two lines in both tabs, so nothing moves; from 1360 every name fits on one */
   .title{min-height:2lh}
 }
 @media(min-width:1360px){.title{min-height:0}}
 /* Tablet and small laptop: one product per row, the facts and the actions beside its number */
 @media(min-width:641px) and (max-width:1199px){
-  .cell{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;grid-template-rows:auto auto 1fr}
-  .list>li:first-child .cell{padding-top:8px}
-  .cell .main{grid-column:1;margin-top:24px}
+  .cell{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-32);grid-template-rows:auto auto 1fr}
+  .list>li:first-child .cell{padding-top:var(--space-8)}
+  .cell .main{grid-column:1;margin-top:var(--space-24)}
   .second{grid-column:1}
-  .facts{grid-column:2;grid-row:2;margin-top:24px}
-  .actions{grid-column:2;grid-row:3;align-self:end;margin-top:20px}
+  .facts{grid-column:2;grid-row:2;margin-top:var(--space-24)}
+  .actions{grid-column:2;grid-row:3;align-self:end;margin-top:var(--space-20)}
 }
 @media(max-width:640px){
-  .cell{padding:24px 0}
-  .list>li:first-child .cell{padding-top:4px}
-  .cell .main{margin-top:20px}
-  .facts{margin-top:20px}
-  .actions{margin-top:24px}
+  .cell{padding:var(--space-24) 0}
+  .list>li:first-child .cell{padding-top:var(--space-4)}
+  .cell .main{margin-top:var(--space-20)}
+  .facts{margin-top:var(--space-20)}
+  .actions{margin-top:var(--space-24)}
 }
