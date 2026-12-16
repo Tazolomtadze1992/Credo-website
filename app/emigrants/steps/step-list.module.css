@@ -1,16 +1,13 @@
-/* Shared: the type, the grays, and how a step answers. Only colour answers: no plate, no moving icon, and the picked step stays in place. */
-.list{list-style:none;margin:0;padding:0;display:grid;isolation:isolate}
+/* Only colour answers: no plate, no moving icon, and the picked step stays in place. */
+.list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;isolation:isolate}
 .list>li{display:grid;min-width:0}
-.step{position:relative;min-width:0;padding:0;background:none;text-align:left;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
+/* the picked step turns dark, and its timer is a ring */
+.step{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:0;background:none;text-align:left;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
 .step svg:first-child{transition:color 200ms ease}
 .step strong{font:var(--type-strong);letter-spacing:var(--type-strong-track);text-wrap:balance;transition:color 200ms ease}
 .step:is([aria-pressed=true],:active) :is(strong,svg:first-child){color:var(--color-text)}
-.step:focus-visible{outline:3px solid var(--blue)}
+.step:focus-visible{outline:3px solid var(--blue);outline-offset:12px}
 
-/* Icons: the picked step turns dark, and its timer is a ring */
-.list[data-look=icons]{grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;margin-top:40px}
-.list[data-look=icons] .step{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
-.list[data-look=icons] .step:focus-visible{outline-offset:12px}
 .top{display:flex;align-items:center;justify-content:space-between;height:24px;margin-bottom:20px}
 .top>svg:first-child{margin-left:var(--flush)}
 .detail{display:block;margin-top:4px}
@@ -18,36 +15,17 @@
 .ring circle+circle{stroke:var(--color-text);stroke-dasharray:1;animation:ring linear both}
 @keyframes ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
-/* List: a pill on the picked step, its text opens under it beside the timer */
-.list[data-look=list]{align-self:end;gap:4px}
-.list[data-look=list] .step{display:flex;align-items:center;justify-self:start;gap:12px;min-height:44px;padding:0 20px 0 14px;border-radius:999px;transition:background-color 150ms ease}
-.list[data-look=list] .step[aria-pressed=true]{background:var(--color-picked)}
-.list[data-look=list] .step[aria-pressed=true] :is(strong,svg:first-child){color:var(--color-picked-text)}
-.list[data-look=list] .step:focus-visible{outline-offset:2px}
-.body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 350ms cubic-bezier(.645,.045,.355,1),visibility 0s 350ms}
-.body[data-active=true]{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 350ms cubic-bezier(.645,.045,.355,1)}
-.body>div{min-height:0;overflow:hidden}
-/* as tall as the longest text, so the page under it never moves */
-.body p{position:relative;box-sizing:content-box;min-height:var(--text-room,44px);margin:12px 0 16px 23px;padding-left:23px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty;opacity:0;transition:opacity 150ms ease}
-.body[data-active=true] p{opacity:1;transition:opacity 250ms ease 120ms}
-.timer{position:absolute;left:0;top:2px;bottom:2px;width:2px;background:var(--color-line);pointer-events:none}
-.timer i{position:absolute;inset:0;background:var(--color-text);transform-origin:top;animation:run-down linear both}
-.timer i[data-still]{animation:none}
-@keyframes run-down{from{transform:scaleY(0)}}
-
 @media(hover:hover) and (pointer:fine){
   .step[aria-pressed=false]:hover :is(strong,svg:first-child){color:var(--color-text)}
 }
 
-@media(max-width:1079px){.list[data-look=list]{margin-top:20px}}
 /* side by side, titles and texts share rows also when a title takes two lines */
 @media(min-width:641px){
-  .list[data-look=icons]{grid-template-rows:auto auto auto;row-gap:0}
-  .list[data-look=icons]>li,.list[data-look=icons] .step{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+  .list{grid-template-rows:auto auto auto;row-gap:0}
+  .list>li,.list .step{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 }
 @media(max-width:640px){
-  .list[data-look=icons]{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}
+  .list{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}
   .top{margin-bottom:12px}
-  .list[data-look=list]{--text-room:66px;margin-top:16px}
 }
-@media(prefers-reduced-motion:reduce){.list .step.step,.step strong,.step svg:first-child,.body.body,.body.body p{transition:none}}
+@media(prefers-reduced-motion:reduce){.step strong,.step svg:first-child{transition:none}}

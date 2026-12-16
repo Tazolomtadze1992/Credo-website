@@ -54,7 +54,7 @@ export default function Components() {
     <button type="button" className={d.toggle} aria-pressed={spacing} onClick={() => setSpacing(!spacing)}>{spacing ? 'Hide spacing' : 'Show spacing'}</button>
     <ul className={d.cells}>
       {CELLS.map(({ cell, grid, ...about }) => <li key={about.name}>
-        <Measured on={spacing}><div className={d.single}>{grid ?? <Grid cols={4} rows={4}>{cell}</Grid>}</div></Measured>
+        <Measured on={spacing}><div className={d.single}>{grid ?? <Grid>{cell}</Grid>}</div></Measured>
         <About {...about} />
       </li>)}
     </ul>

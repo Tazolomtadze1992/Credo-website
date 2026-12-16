@@ -2,10 +2,9 @@
 
 import { useRef } from 'react';
 import p from '../products/products.module.css';
-import { CalculatorDialog, RateIcon } from './RateCalculator';
+import { CalculatorDialog } from './RateCalculator';
 import { UPDATED, currencies, rate, signed } from './rates-data.mjs';
 import Grid, { ActionCell, Cell } from '../sections/grid';
-import g from '../grid/swiss-grid.module.css';
 import x from '../sections/sections.module.css';
 import r from './rates.module.css';
 
@@ -31,9 +30,9 @@ export function RateCell({ currency: c }) {
 /* The same grid and cells as the transfers tabs; the fourth cell is the calculator. The rates people get are
    the big numbers; the National Bank's is small, named, at the foot. */
 function RatesGrid({ onCalc }) {
-  return <Grid cols={4} rows={4}>
+  return <Grid>
     {currencies.map(c => <li key={c.code}><RateCell currency={c} /></li>)}
-    <ActionCell icon={<RateIcon kind="calc" size={24} />} kind="calc" title="კალკულატორი" text="დაითვალე, რამდენს მიიღებ Mycredo-ში." action="გამოთვლა" onClick={onCalc} />
+    <ActionCell kind="calc" title="კალკულატორი" text="დაითვალე, რამდენს მიიღებ Mycredo-ში." action="გამოთვლა" onClick={onCalc} />
   </Grid>;
 }
 
@@ -44,7 +43,7 @@ export default function Rates() {
     dialog.current?.showModal();
   }
   return <>
-    <div className={`${p.variantBody} ${r.body}`}><RatesGrid onCalc={openCalc} /><p className={`${r.foot} ${g.foot}`}>განახლდა {UPDATED}</p></div>
+    <div className={`${p.variantBody} ${r.body}`}><RatesGrid onCalc={openCalc} /><p className={r.foot}>განახლდა {UPDATED}</p></div>
     <CalculatorDialog dialogRef={dialog} />
   </>;
 }

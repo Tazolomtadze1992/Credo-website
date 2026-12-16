@@ -2,10 +2,9 @@ import AppShowcase from '../../components/AppShowcase';
 import { MenuJHeader } from '../../components/nav-variants/MenuJHeader';
 import TransferGlobe from '../../components/TransferGlobe';
 import Booking from './booking/Booking';
-import GridReview from './grid/review';
+import Dials from './grid/Dials';
 import Products from './products/Products';
 import Rcheuli from './rcheuli/Rcheuli';
-import AppPlace from './sections/AppPlace';
 import BookCall from './sections/BookCall';
 import CalculatorDialog from './sections/Calculators';
 import LoansDeposits from './sections/LoansDeposits';
@@ -14,7 +13,6 @@ import Transfers from './sections/Transfers';
 import Offers from './sections/Offers';
 import Steps from './steps/Steps';
 import { ALL_OFFERS, ALL_SERVICES_URL, FACEBOOK_URL, SOURCE_URL, heroCampaign } from './emigrants-data.mjs';
-import PageVersion from './versions/PageVersion';
 import styles from './emigrants.module.css';
 
 export const metadata = {
@@ -41,23 +39,24 @@ export default function EmigrantsPage() {
         </div>
       </section>
 
-      <div className={styles.content} data-ui="content">
+      <div className={styles.content}>
         {/* The brief's order, after the bank's review: hero · three steps · offers · transfers, rates and the currency calculator in tabs
             · loans and deposits (calculator in a dialog) · Mycredo, the colourful pause between the text sections · products · რჩეული · banker and booking.
             Taken off: the Mastercard block, community, FAQ and the contact list. */}
 
-        <section className={styles.section} id="steps" data-grid-section aria-labelledby="steps-heading">
-          <Steps heading={<div className={styles.headingRow}>
-            <div className={`${styles.sectionHeading} ${styles.typeTitle}`}>
+        <section className={styles.section} id="steps" aria-labelledby="steps-heading">
+          <div className={styles.headingRow}>
+            <div className={styles.sectionHeading}>
               <h2 id="steps-heading">როგორ ხდები მომხმარებელი</h2>
             </div>
             <BookCall link />
-          </div>} />
+          </div>
+          <Steps />
         </section>
 
-        <section className={styles.section} id="offers" data-grid-section aria-labelledby="offers-heading">
+        <section className={styles.section} id="offers" aria-labelledby="offers-heading">
           <div className={styles.headingRow}>
-            <div className={`${styles.sectionHeading} ${styles.typeTitle}`}>
+            <div className={styles.sectionHeading}>
               <h2 id="offers-heading">სპეციალური შეთავაზებები</h2>
             </div>
             <MoreLink href={ALL_OFFERS}>ყველა შეთავაზება</MoreLink>
@@ -65,34 +64,32 @@ export default function EmigrantsPage() {
           <Offers />
         </section>
 
-        <section className={styles.section} id="transfers" data-grid-section aria-labelledby="transfers-heading">
-          <div className={`${styles.sectionHeading} ${styles.typeTitle}`}>
+        <section className={styles.section} id="transfers" aria-labelledby="transfers-heading">
+          <div className={styles.sectionHeading}>
             <h2 id="transfers-heading">გზავნილები და ვალუტის კურსები</h2>
           </div>
           <Transfers />
         </section>
 
-        <section className={styles.section} id="loans" data-grid-section aria-labelledby="loans-heading">
-          <div className={`${styles.sectionHeading} ${styles.typeTitle}`}>
+        <section className={styles.section} id="loans" aria-labelledby="loans-heading">
+          <div className={styles.sectionHeading}>
             <h2 id="loans-heading">სესხები და ანაბრები</h2>
           </div>
           <LoansDeposits />
           <CalculatorDialog />
         </section>
 
-        <AppPlace at="between"><AppShowcase id="mycredo" title="მართე ფინანსები Mycredo-თი" className={styles.appBanner} switchable={false} /></AppPlace>
+        <AppShowcase id="mycredo" title="მართე ფინანსები Mycredo-თი" className={styles.appBanner} switchable={false} />
 
-        <section className={styles.section} id="products" data-grid-section aria-labelledby="products-heading">
+        <section className={styles.section} id="products" aria-labelledby="products-heading">
           <div className={styles.headingRow}>
-            <div className={`${styles.sectionHeading} ${styles.typeTitle}`}>
+            <div className={styles.sectionHeading}>
               <h2 id="products-heading">პროდუქტები და სერვისები</h2>
             </div>
             <MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink>
           </div>
           <Products />
         </section>
-
-        <AppPlace at="end"><AppShowcase id="mycredo" title="მართე ფინანსები Mycredo-თი" className={styles.appBanner} switchable={false} /></AppPlace>
 
         <Rcheuli className={styles.rcheuliBlock} />
 
@@ -109,7 +106,6 @@ export default function EmigrantsPage() {
         </footer>
       </div>
     </main>
-    <PageVersion />
-    <GridReview />
+    <Dials />
   </div>;
 }

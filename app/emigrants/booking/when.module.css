@@ -1,5 +1,5 @@
 /* The day and hour field (When.jsx). Its window is the sort menu's panel (../../promotions/promo-sort.module.css); the days and
-   hours are the round ones of step 1 (../steps/small-window.module.css): 40 high, the picked one gray-blue with blue words. */
+   hours are the round ones of step 1 (../steps/book-calendar.mjs): 40 high, the picked one gray-blue with blue words. */
 .field.field.field{padding-right:40px;text-overflow:ellipsis;cursor:pointer;caret-color:transparent;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 .field[aria-expanded=true]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 7.5 3-3 3 3'/%3E%3C/svg%3E")}
 .field::selection{background:none}

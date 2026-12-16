@@ -20,7 +20,7 @@
 .grid>li:nth-child(4n+1)::before,.stubs[data-side=top]::before{left:calc(-1px - var(--bleed));bottom:-4px;width:calc(var(--bleed) + 4px);height:7px;
   background:linear-gradient(var(--mark),var(--mark)) right center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) right 3px center/1px 7px no-repeat,linear-gradient(var(--grid-line),var(--grid-line)) left center/var(--bleed) 1px no-repeat}
 /* right end */
-.grid>li:nth-child(4n)::before,.grid>li[data-wide]::before{right:calc(-1px - var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
+.grid>li:nth-child(4n)::before{right:calc(-1px - var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
 .stubs[data-side=top]::after{right:calc(-1 * var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
 /* vertical run-outs, above and below */
 .stubs{position:absolute;left:0;right:0;height:var(--bleed);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--grid-line);pointer-events:none}
@@ -30,7 +30,6 @@
 .stubs[data-side=bottom] i::after{content:none}
 /* the last plus sits on top of the line running out to the right */
 .stubs i::after{z-index:2}
-.stubs[data-wide] i:last-child{grid-column:span 3}
 
 /* Cells */
 .frame .cell.cell{position:relative}
@@ -69,15 +68,9 @@
 .product p{margin:10px 0 0;max-width:32ch;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
 .product:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 
-/* the rates' date starts where the cells' text does, clear of the line running out below */
-@media(min-width:641px){.frame+.foot.foot{left:29px}}
-/* Transfers and rates: room for the lines above and below, and inside the box that clips while it glides */
-.panels{padding-block:var(--head-gap) 24px;margin-bottom:-24px}
-
 @media(min-width:641px) and (max-width:1079px){
   .grid,.stubs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stubs i:nth-child(n+3){display:none}
-  .stubs[data-wide] i:last-child{grid-column:auto}
   .grid>li:nth-child(4n+3)::before{left:calc(-1px - var(--bleed));bottom:-4px;width:calc(var(--bleed) + 4px);height:7px;
     background:linear-gradient(var(--mark),var(--mark)) right center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) right 3px center/1px 7px no-repeat,linear-gradient(var(--grid-line),var(--grid-line)) left center/var(--bleed) 1px no-repeat}
   .grid>li:nth-child(4n+2)::before{right:calc(-1px - var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
@@ -95,7 +88,6 @@
   .grid.grid>li::after{inset:auto calc(-1 * var(--bleed)) -4px auto;width:calc(var(--bleed) + 4px);height:7px;
     background:linear-gradient(var(--mark),var(--mark)) left center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) left 3px center/1px 7px no-repeat,linear-gradient(var(--grid-line),var(--grid-line)) right center/var(--bleed) 1px no-repeat}
   .corner{display:none}
-  .panels{padding-block:0;margin-bottom:0}
   .products{padding-top:0}
   .productsGrid.productsGrid>li:last-child{border-bottom:0}
   .productsGrid.productsGrid>li:last-child::before,.productsGrid.productsGrid>li:last-child::after{content:none}
@@ -103,6 +95,4 @@
   .product{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:16px;padding:20px 0}
   .product>svg:first-child{grid-row:1/3;margin:0}
   .product p{margin-top:4px;max-width:none}
-  /* the tabs' lists end on a tinted button: no line above or below it */
-  .tabGrid.tabGrid>li:nth-last-child(-n+2)::before,.tabGrid.tabGrid>li:nth-last-child(-n+2)::after{content:none}
 }

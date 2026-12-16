@@ -1,7 +1,7 @@
 'use client';
 
 // One field for the day and the hour. It opens a calendar with the hours beside it (under it on a phone): the look of
-// step 1 higher up the page (../steps/SmallWindow.jsx), in the shell of the form's menus.
+// step 1 higher up the page (../steps/book-calendar.mjs), in the shell of the form's menus.
 // The field is a real text input nobody types in, so "required", the red edge and the hover and typing looks are the same as in
 // the other fields. Pick an hour and it closes; the first free day is already picked when it opens.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';

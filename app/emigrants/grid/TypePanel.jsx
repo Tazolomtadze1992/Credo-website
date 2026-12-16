@@ -1,6 +1,6 @@
 'use client';
 
-// Review only: the page's four type styles as DialKit sliders. Each one sets a --type-… value
+// The page's four type styles as DialKit sliders. Each one sets a --type-… value
 // from globals.css on the page. Once picked, put the numbers there and remove this file. Values last until the browser
 // tab closes.
 import { useDialKitController } from 'dialkit';

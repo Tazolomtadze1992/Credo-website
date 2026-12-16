@@ -1,9 +1,8 @@
-/* The booking form. Shared first, then one block per design ([data-look]). */
-.booking{--gap:clamp(36px,7vw,104px);--high:52px;display:grid;gap:var(--head-gap) var(--gap)}
+/* The booking form (Booking.jsx) */
+.booking{--gap:clamp(36px,7vw,104px);--high:52px;--over:oklch(.86 var(--gray-tint) 232);--in:oklch(.64 var(--gray-tint) 232);display:grid;gap:var(--head-gap) var(--gap)}
 .booking:focus{outline:none}
 .heading h2{margin:0;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text);text-wrap:balance}
-.form{display:grid;gap:40px;min-width:0}
-.form fieldset{min-width:0;margin:0;padding:0;border:0}
+.form{display:grid;gap:24px;align-content:start;min-width:0}
 .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
 .group>.wide{grid-column:1/-1}
 /* the zone and the note belong to the hours above them */
@@ -23,25 +22,19 @@
 /* its menu is open (Select.jsx): the arrow turns, as in the sort menu */
 .field select[data-menu]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 7.5 3-3 3 3'/%3E%3C/svg%3E")}
 .field select:has(option[value='']:checked){color:var(--color-text-secondary)}
-.field :is(input:not([type=radio]),select):focus,.phone:focus-within{--edge:1.5px;--edge-color:var(--color-text)}
-.field :is(input:not([type=radio]),select):user-invalid{--edge:1.5px;--edge-color:var(--color-down)}
 /* the country's code stands inside the field, before the number */
 .field .phone{display:flex;align-items:center;height:var(--high);border-radius:16px;background-color:var(--color-surface);box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);transition:box-shadow 150ms ease}
-.phone:has(:user-invalid){--edge:1.5px;--edge-color:var(--color-down)}
 .phone>span{padding-left:16px;font:var(--type-text);line-height:24px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .field .phone>input{padding-left:8px;background:none;box-shadow:none}
-
-/* Picks: all answers in view. Only colour changes. */
-.picks{display:flex;flex-wrap:wrap;gap:8px}
-.picks label,.track label{position:relative;cursor:pointer}
-.picks input,.track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.picks span{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--color-surface);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);transition:background-color 150ms ease,color 150ms ease}
-.picks input:checked+span{background:var(--color-text);color:#fff}
-.picks input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+/* The one you are in turns white, as the picked part of the switch, with a clearer edge (3:1 on white and on the gray). The
+   same while the time's window is open. */
+.field :is(input:not([type=radio],.phone>input),select,.phone):is(:focus,:focus-within,[aria-expanded=true]){background-color:#fff;--filled:#fff;--edge:1.5px;--edge-color:var(--in)}
+.field :is(input:not([type=radio],.phone>input),select,.phone):is(:user-invalid,:has(:user-invalid)){--edge:1.5px;--edge-color:var(--color-down)}
 
 /* The page's switch, its size too (../grid/swiss-tabs.module.css): 44 high, as wide as its words, all of the width on phones */
 .field .track[data-design]{grid-auto-columns:minmax(0,1fr);margin:0}
-.track input{z-index:1;inset:-4px 0;height:calc(100% + 8px)}
+.track label{position:relative;cursor:pointer}
+.track input{position:absolute;z-index:1;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
 .track label:has(:checked){color:var(--color-text)}
 .track label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
 
@@ -54,10 +47,10 @@
 .consent input:checked{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 11.5 3 3 6-7'/%3E%3C/svg%3E");box-shadow:none}
 .consent input:focus-visible,.back:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .consent input:user-invalid{box-shadow:inset 0 0 0 1.5px var(--color-down)}
-.end{display:grid;gap:28px;justify-items:start}
+.end{display:grid;gap:28px;justify-items:start;margin-top:16px}
 .back{position:relative;min-height:44px;padding:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);cursor:pointer}
 
-.form.sent{align-content:start;justify-items:start;gap:8px;outline:none}
+.form.sent{justify-items:start;outline:none}
 .sent h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
 .sent p>span{white-space:nowrap}
 .sent p{max-width:36em;margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
@@ -70,173 +63,34 @@
 /* the browser's own blue for remembered answers */
 .form input:autofill{-webkit-text-fill-color:var(--color-text);box-shadow:inset 0 0 0 1.5px var(--color-line),inset 0 0 0 60px var(--filled,var(--color-surface))}
 
-/* Fable */
-.booking[data-look=soft] .form{gap:24px;align-content:start}
-.booking[data-look=soft] .end{margin-top:16px}
-
 /* The mark in particles, in the half beside the form (Emblem.jsx) */
 .emblem{display:none}
 /* the burst fades out in a circle: on plain white the canvas's square edge showed */
 .dots{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;mask-image:radial-gradient(circle closest-side,#000 80%,transparent)}
 .dots[hidden]{display:none}
 
-/* Shift Nudge: white fields with a fine edge that gets darker as you come closer */
-.side{display:grid;align-content:start;gap:32px;min-width:0}
-.side>.group{gap:32px 16px}
-.side>.end{margin-top:24px}
-.booking[data-look=picks] .form{--filled:#fff}
-.booking[data-look=picks] .field :is(input:not([type=radio]),select),.booking[data-look=picks] .phone{background-color:#fff;--edge:1px;--edge-color:oklch(.86 0 0)}
-.booking[data-look=picks] .field .phone>input:is(*,:hover,:focus){background:none;box-shadow:none}
-.booking[data-look=picks] :is(input,select):focus,.booking[data-look=picks] .phone:focus-within{--edge:1.5px;--edge-color:var(--color-text)}
-.booking[data-look=picks] :is(input,select):user-invalid,.booking[data-look=picks] .phone:has(:user-invalid){--edge:1.5px;--edge-color:var(--color-down)}
-
 @media(hover:hover) and (pointer:fine){
-  .picks label:hover input:not(:checked)+span{background:var(--color-surface-hover)}
   .track label:hover{color:var(--color-text)}
   .back:hover{text-decoration:underline;text-underline-offset:4px}
-  .field :is(input:not([type=radio]),select):hover:not(:focus,:user-invalid),.field .phone:hover:not(:focus-within){background-color:var(--color-surface-hover)}
-  .field .phone>input:hover:hover{background:none}
-  .booking[data-look=picks] .field :is(input:not([type=radio]),select):hover:not(:focus,:user-invalid),.booking[data-look=picks] .phone:hover:not(:focus-within){background-color:#fff;--edge-color:oklch(.66 0 0)}
+  /* a fine edge under the mouse */
+  .field :is(input:not([type=radio],.phone>input),select,.phone):hover:not(:focus,:focus-within,[aria-expanded=true],:user-invalid,:has(:user-invalid)){--edge:1px;--edge-color:var(--over)}
 }
 /* What the channel needs is one field wide, as the fields below */
-@media(min-width:641px){.extra{width:calc((100% - var(--col,16px)) / 2)}}
-/* Phones: the two names share a row, the rest take it all */
-@media(max-width:479px){.group{column-gap:8px}.group>:nth-child(n+3){grid-column:1/-1}}
-/* below this half a row is too short for the day and the hour */
-@media(max-width:599px){.booking[data-fields=now] .group>:nth-child(n+3){grid-column:1/-1}}
-@media(min-width:861px) and (max-width:1119px){.booking[data-fields=now] .group>:nth-child(n+5){grid-column:1/-1}}
-/* the button ends level with the last pills */
-@media(min-width:1200px){.side>.end{margin-top:34px}}
+@media(min-width:641px){.extra{width:calc((100% - 16px) / 2)}}
+/* Phones: the two names share a row; below 599 half a row is too short for the day and the hour */
+@media(max-width:599px){.group>:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:479px){.group{column-gap:8px}}
+@media(min-width:861px) and (max-width:1119px){.group>:nth-child(n+5){grid-column:1/-1}}
 @media(min-width:861px){
   /* Under the title, as wide as the text half of the lounge block above */
-  .booking:not([data-look=picks]){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .booking:not([data-look=picks]) .heading{grid-column:1/-1}
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heading{grid-column:1/-1}
   /* a fixed square, a little over its half on every side so the mark can be bigger: it stays put when a field opens in the form */
   .emblem{--out:clamp(24px,6vw - 32px,56px);display:block;position:relative;align-self:start;width:calc(100% + 2*var(--out));margin:calc(-1*var(--out));aspect-ratio:1;touch-action:pan-y}
-  .booking[data-look=picks] .form{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 }
 @media(max-width:640px){
-  .form{gap:32px}
   /* 16 and up, or iPhone zooms in on every field */
   .field :is(input:not([type=radio]),select),.phone>span{font-size:16px}
   .send{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.extra,.extra[data-open]{transition:opacity 150ms ease}}
-
-/* Hover and typing in the fields as they are now: a fine edge under the mouse; the one you are in turns white, as the picked part
-   of the switch above, with a clearer edge (3:1 on white and on the gray). The time's window is open: the same. */
-.booking[data-fields=now]{--over:oklch(.86 var(--gray-tint) 232);--in:oklch(.64 var(--gray-tint) 232)}
-.booking[data-fields=now] .field :is(input:not([type=radio],.phone>input),select,.phone):is(:focus,:focus-within,[aria-expanded=true]){background-color:#fff;--filled:#fff;--edge:1.5px;--edge-color:var(--in)}
-.booking[data-fields=now] .field :is(input:not([type=radio],.phone>input),select,.phone):is(:user-invalid,:has(:user-invalid)){--edge:1.5px;--edge-color:var(--color-down)}
-@media(hover:hover) and (pointer:fine){
-  .booking[data-fields=now] .field :is(input:not([type=radio],.phone>input),select,.phone):hover:not(:focus,:focus-within,[aria-expanded=true],:user-invalid,:has(:user-invalid)){background-color:var(--color-surface);--edge:1px;--edge-color:var(--over)}
-}
-
-/* ---------- Under review: how a field looks (?field=). Only the soft form. ---------- */
-
-/* The name inside the box. Empty, it stands in the middle in place of a blank; with an answer it moves up, same size. */
-.booking[data-names=inside]{--high:64px}
-.booking[data-names=inside] .group{gap:12px}
-.booking[data-names=inside] .group>.field:not(.wide)>:nth-child(2){margin-top:0}
-.booking[data-names=inside] .group>.field:not(.wide)>span:first-child{position:absolute;z-index:1;left:20px;right:20px;top:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;transition:translate 180ms var(--ease-out)}
-.booking[data-names=inside] .group>.field:has(input:placeholder-shown:not(:focus),option[value='']:checked):not(:has(.phone>span))>span:first-child{translate:0 11px}
-.booking[data-names=inside] .group>.field :is(input,select){padding:26px 20px 4px;font:var(--type-strong);letter-spacing:var(--type-strong-track)}
-.booking[data-names=inside] .group>.field:not(.wide) input{padding-block:25px 5px}
-.booking[data-names=inside] .group>.field select{padding-right:40px}
-.booking[data-names=inside] .group>.field select:has(option[value='']:checked){color:transparent}
-.booking[data-names=inside] .group>.field option{color:var(--color-text)}
-.booking[data-names=inside] .phone>span{padding:26px 0 4px 20px;font:var(--type-strong)}
-.booking[data-names=inside] .group>.field .phone>input{height:100%;padding-left:20px}
-.booking[data-names=inside] .group>.field .phone>span+input{padding-left:6px}
-.booking[data-names=inside] .extra input{padding-inline:20px}
-.booking[data-names=inside] .group>.wide{margin-top:-4px}
-.booking[data-names=inside] .group>.wide select{padding:0 40px 0 20px;font:var(--type-text)}
-/* from and to are one answer: one box */
-.booking[data-fields]:not([data-fields=now]) .time{height:var(--high);gap:0;border-radius:var(--round,16px);background:var(--fill,var(--color-surface));box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);transition:background-color 150ms ease,box-shadow 150ms ease}
-.booking[data-fields]:not([data-fields=now]) .time>select{flex:0 0 auto;width:auto;background-color:transparent;box-shadow:none;padding-right:32px;background-position:right 12px center}
-.booking[data-names=inside][data-fields]:not([data-fields=now]) .time>select{background-position:right 12px top 37px}
-.booking[data-names=inside] .time>select~select{padding-left:12px}
-.booking[data-names=inside] .time>span{padding-top:22px}
-
-/* 1 · Claude: the Mycredo app's own field */
-.booking[data-fields=app]{--round:20px;--col:12px}
-.booking[data-fields=app] .field :is(input:not([type=radio]),select),.booking[data-fields=app] .phone{border-radius:var(--round)}
-
-/* 2 · Shift Nudge: white with a wide, light edge; the same edge darkens on hover and again when you are in it */
-.booking[data-fields=edge]{--filled:#fff;--fill:#fff}
-.booking[data-fields=edge] .field{gap:10px}
-.booking[data-fields=edge] .group{gap:28px 16px}
-.booking[data-fields=edge] .field :is(input:not([type=radio]),select),.booking[data-fields=edge] :is(.phone,.time){background-color:#fff;--edge:2px;--edge-color:oklch(.925 0 0)}
-.booking[data-fields=edge] :is(.phone>input,.time>select):is(*,:hover,:focus){background-color:transparent;box-shadow:none}
-.booking[data-fields=edge] .field :is(input,select):focus,.booking[data-fields=edge] :is(.phone,.time):focus-within{--edge-color:var(--color-text)}
-.booking[data-fields=edge] .field :is(input,select):user-invalid,.booking[data-fields=edge] .phone:has(:user-invalid){--edge-color:var(--color-down)}
-
-/* 3 · Interface Craft: a row is one capsule, as the switch below is; the half you are in turns into its white pill */
-.booking[data-fields=capsule]{--round:32px;--col:0px}
-.booking[data-fields=capsule] .group{column-gap:0}
-.booking[data-fields=capsule] .group>.field:not(.wide){border-radius:var(--round);background:var(--color-surface);padding:4px}
-.booking[data-fields=capsule] .group{--high:56px;grid-auto-rows:auto}
-.booking[data-fields=capsule] .group>.field:not(.wide)>span:first-child{left:24px;right:24px;top:10px}
-.booking[data-fields=capsule] .group>.field:not(.wide) :is(input,select),.booking[data-fields=capsule] :is(.phone,.time){border-radius:28px;background-color:transparent;transition:background-color 150ms ease,box-shadow 150ms ease}
-.booking[data-fields=capsule] .group>.field:not(.wide) :is(input,select){padding:22px 20px 0}
-.booking[data-fields=capsule] .group>.field:not(.wide) input{padding-block:21px 1px}
-.booking[data-fields=capsule] .phone>span{padding:22px 0 0 20px}
-.booking[data-fields=capsule] .group>.field:not(.wide) .time>select{padding-right:32px}
-.booking[data-fields=capsule] .group>.field:not(.wide) .time>select~select{padding-left:12px}
-.booking[data-names=inside][data-fields=capsule]:not([data-fields=now]) .time>select{background-position:right 12px top 33px}
-.booking[data-fields=capsule] .group{--fill:transparent}
-.booking[data-fields=capsule] .group>.wide :is(select){border-radius:999px;height:56px}
-.booking[data-fields=capsule] .extra input{border-radius:999px;padding-inline:24px}
-.booking[data-fields=capsule] .group>.field:not(.wide)>:is(input,select,.phone,.time):is(:focus,:focus-within){background-color:#fff;box-shadow:var(--shadow-border)}
-.booking[data-fields=capsule] .group>.field:not(.wide)>:is(input,select):user-invalid,.booking[data-fields=capsule] .phone:has(:user-invalid){box-shadow:inset 0 0 0 1.5px var(--color-down)}
-
-/* 4 · Fable: the field of the calculator higher up the page: white, a thin edge, its name inside */
-.booking[data-fields=calc]{--filled:#fff;--fill:#fff}
-.booking[data-fields=calc] .group{gap:16px}
-.booking[data-fields=calc] .group>.wide{margin-top:-8px}
-.booking[data-fields=calc] .field :is(input:not([type=radio]),select),.booking[data-fields=calc] :is(.phone,.time){background-color:#fff;--edge:1px;--edge-color:oklch(.86 0 0)}
-.booking[data-fields=calc] :is(.phone>input,.time>select):is(*,:hover,:focus){background-color:transparent;box-shadow:none}
-.booking[data-fields=calc] .field :is(input,select):focus,.booking[data-fields=calc] :is(.phone,.time):focus-within{--edge:1.5px;--edge-color:var(--color-text)}
-.booking[data-fields=calc] .field :is(input,select):user-invalid,.booking[data-fields=calc] .phone:has(:user-invalid){--edge:1.5px;--edge-color:var(--color-down)}
-
-/* 5 · Fable: the name and the answer on one line, in the pill of the switch below. Nothing moves. */
-.booking[data-fields=line]{--col:12px}
-.booking[data-fields=line] .group{gap:12px}
-.booking[data-fields=line] .group>.field:not(.wide){flex-direction:row;align-items:center;gap:0;height:var(--high);border-radius:999px;background:var(--color-surface);box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);transition:background-color 150ms ease,box-shadow 150ms ease}
-.booking[data-fields=line] .group>.field:not(.wide)>span:first-child{flex:none;padding-left:20px;pointer-events:none}
-.booking[data-fields=line] .group>.field:not(.wide)>:nth-child(2){flex:1;margin:0}
-.booking[data-fields=line] .group>.field:not(.wide) :is(input,select,.phone,.time):is(*,:hover,:focus,:focus-within){background-color:transparent;box-shadow:none}
-.booking[data-fields=line] .group>.field:not(.wide) :is(input,select){padding-left:12px;border-radius:999px;font:var(--type-strong)}
-.booking[data-fields=line] .group>.field:not(.wide) select:has(option[value='']:checked){color:transparent}
-.booking[data-fields=line] .group>.field option{color:var(--color-text)}
-.booking[data-fields=line] .phone>span{padding-left:12px;font:var(--type-strong)}
-.booking[data-fields=line] .group>.field .phone>span+input{padding-left:6px}
-.booking[data-fields=line] .group>.field:not(.wide):focus-within{--edge:1.5px;--edge-color:var(--color-text)}
-.booking[data-fields=line] .group>.field:not(.wide):has(:user-invalid){--edge:1.5px;--edge-color:var(--color-down)}
-.booking[data-fields=line] .group>.wide{margin-top:-4px}
-.booking[data-fields=line] :is(.wide>select,.extra input){border-radius:999px;padding-left:20px}
-
-@media(hover:hover) and (pointer:fine){
-  .booking[data-fields=app] .time:hover:not(:focus-within){background-color:var(--color-surface-hover)}
-  .booking[data-fields=edge] .field :is(input:not([type=radio]),select):hover:not(:focus,:user-invalid),.booking[data-fields=edge] :is(.phone,.time):hover:not(:focus-within){background-color:#fff;--edge-color:oklch(.82 0 0)}
-  .booking[data-fields=calc] .field :is(input:not([type=radio]),select):hover:not(:focus,:user-invalid),.booking[data-fields=calc] :is(.phone,.time):hover:not(:focus-within){background-color:#fff;--edge-color:oklch(.66 0 0)}
-  .booking[data-fields=capsule] .group>.field:not(.wide)>:is(input,select,.phone,.time):hover:not(:focus,:focus-within){background-color:var(--color-surface-hover)}
-  .booking[data-fields=line] .group>.field:not(.wide):hover:not(:focus-within){background-color:var(--color-surface-hover)}
-  .booking[data-fields]:not([data-fields=now]) :is(.time>select,.phone>input):hover:hover:hover{background-color:transparent;box-shadow:none}
-}
-@media(min-width:480px){
-  .booking[data-fields=capsule] .group>.field:nth-child(odd):not(.wide){border-radius:var(--round) 0 0 var(--round)}
-  .booking[data-fields=capsule] .group>.field:nth-child(even):not(.wide){border-radius:0 var(--round) var(--round) 0}
-  .booking[data-fields=capsule] .group>.field:nth-child(even):not(.wide)::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:1px;background:oklch(.88 0 0);transition:opacity 150ms ease}
-  .booking[data-fields=capsule] .group>.field:nth-child(even):not(.wide):is(:focus-within,:focus-within+*)::before{opacity:0}
-}
-/* Phones: 16 in every box, or an iPhone zooms in. The two names still share one capsule. */
-@media(max-width:640px){.booking[data-fields][data-look=soft] .group>.field:not(.wide) :is(input,select){font-size:16px}}
-@media(max-width:479px){
-  .booking[data-fields=capsule] .group>.field:first-child{border-radius:var(--round) 0 0 var(--round)}
-  .booking[data-fields=capsule] .group>.field:nth-child(2){border-radius:0 var(--round) var(--round) 0}
-  .booking[data-fields=capsule] .group>.field:nth-child(2)::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:1px;background:oklch(.88 0 0);transition:opacity 150ms ease}
-  .booking[data-fields=capsule] .group>.field:nth-child(2):is(:focus-within,:focus-within+*)::before{opacity:0}
-}
-@media(prefers-reduced-motion:reduce){.booking[data-names=inside] .group>.field>span:first-child{transition:none}}
-@media(max-width:374px){.booking[data-fields=line] .group>.field{grid-column:1/-1}}

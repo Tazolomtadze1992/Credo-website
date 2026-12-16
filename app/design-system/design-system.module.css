@@ -28,13 +28,9 @@
 
 /* One cell of the real grid, without the lines that run on to its neighbours */
 .single{--color-line:var(--gray-200);max-width:308px}
-.single>div>ul,.single>ul,.single ul[data-cols]{grid-template-columns:minmax(0,1fr)}
-.single [data-side],.single [data-action] [data-corner]{display:none}
-/* as on the page: no box around a cell, and the action is round */
-.single [data-ui=loans],.single ul[data-cols]:not(:has(a[data-cell])),.single ul[data-cols]:not(:has(a[data-cell]))>li{border:0}
-.single [data-action]{border-radius:20px}
-.single ul[data-cols]:not(:has(a[data-cell]))>li::after{content:none}
-.single ul[data-cols]>li::before{content:none}
+.single>div>ul,.single>ul{grid-template-columns:minmax(0,1fr)}
+.single [data-side]{display:none}
+.single ul>li:first-child::before{content:none}
 
 /* Decisions */
 .section>.toggle{margin-bottom:24px}
@@ -110,4 +106,3 @@
   .from{grid-column:3;grid-row:2;text-align:right}
 }
 /* on phones the page drops the space above a list's first cell; here the action cell stands alone and needs it back */
-@media(max-width:640px){.single button[data-action]{padding-top:18px!important}}
