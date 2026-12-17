@@ -8,7 +8,7 @@
 .nvx-header .site-compact-groups>.site-product-group:first-child{border-left:0}
 
 /* Toggle (B mobile segment picker) — the header's own control tint and 4px radius. */
-.nvx-toggle{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:4px;background:#eff6f8;font-family:var(--nav-font,Georgian,Arial,sans-serif)}
+.nvx-toggle{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:4px;background:#eff6f8;font-family:var(--nav-font,var(--font-ui))}
 .nvx-toggle :is(button,a){height:36px;padding:0 12px;border-radius:3px;background:transparent;color:var(--nav-muted,#617580);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,box-shadow 150ms ease}
 .nvx-toggle button[aria-pressed=true]{background:#fff;color:var(--nav-blue,#1e6e91);box-shadow:0 1px 2px #1937461a}
 .nvx-toggle button:disabled{opacity:.4;cursor:not-allowed}
@@ -158,7 +158,7 @@
 
 /* Section bar: solid Credo blue, white links, a coral underline on the current or open section */
 .nvj-bar{background:var(--nav-blue)}
-.nvj-bar-inner{position:relative;display:flex;align-items:center;gap:32px;max-width:1298px;height:52px;margin-inline:auto;padding:0 34px}
+.nvj-bar-inner{position:relative;display:flex;align-items:center;gap:32px;max-width:calc(var(--page-width) + 68px);height:52px;margin-inline:auto;padding:0 34px}
 /* The panel spans the whole bar, not just the links: the frame stops being the positioning box.
    navigation.css whitens the frame on hover and when open, which would cover the white links. */
 .nvj-bar-header .site-nav-frame{position:static;flex:1;min-width:0}
@@ -285,8 +285,7 @@
    Digits and Latin used to fall back to Söhne (a single heavy cut), so "Mycredo", "English" and counts
    looked bold. The Georgian file carries its own Latin and digits at matching weight; this face uses
    it without the Georgian-only unicode-range. */
-@font-face{font-family:GeorgianText;src:url('/assets/georgian.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
-.nvj-drawer{--nav-font:GeorgianText,Georgian,Arial,sans-serif;font-family:var(--nav-font);color:var(--nav-ink,#193746)}
+.nvj-drawer{--nav-font:var(--font-ui);font-family:var(--nav-font);color:var(--nav-ink,#193746)}
 .nvj-drawer .site-mobile-root-list>li>a,.nvj-drawer .site-mobile-root-list>li>button{color:var(--nav-ink,#193746);font-size:18px;font-weight:500}
 .nvj-drawer .site-chevron,.nvj-drawer .site-mobile-root-list .site-hover-arrow,.nvj-drawer .nvx-acc-groups .site-chevron{color:var(--nav-ink,#193746)}
 .nvj-drawer .site-mobile-language{font-weight:500}
@@ -406,7 +405,8 @@ html[data-embed] .nvx-mobile-dialog{--safe-bottom:34px}
 .nvj-drawer .nvj-mobile-intro{gap:10px} /* + the pill row's 2px padding = 12px to the pills */
 .nvj-drawer .nvx-mobile-intro~.site-mobile-root-list{margin-top:9px} /* + 2px row padding + 13px row inset = 24px to the label */
 /* The logo artwork draws its globe 7px inside its box; pull it onto the 16px column (page header and drawer together). */
-@media(max-width:1199px){.nvj-header .site-brand,.nvj-drawer .site-mobile-heading .site-brand{margin-left:-7px}}
+/* the logo file has 4.86% of empty space on each side: this puts the drawing itself on the page's left edge, at every size */
+.nvj-header .site-brand .art-0,.nvj-drawer .site-brand .art-0{transform:translateX(-4.86%)}
 /* Slide-in section screens follow the same rule: back label ink → first group heading = 24px. */
 .nvj-drawer .site-mobile-products{padding-top:8px}
 /* Category rail: the selected/hovered row is a pill like the search above it. 14px sides put the category

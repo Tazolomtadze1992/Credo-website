@@ -2,8 +2,8 @@ import AppShowcase from '../../components/AppShowcase';
 import MoreLink from '../../components/MoreLink';
 import { MenuJHeader } from '../../components/nav-variants/MenuJHeader';
 import SectionHeading from '../../components/SectionHeading';
-import TransferGlobe from '../../components/TransferGlobe';
 import Booking from './booking/Booking';
+import HeroGlobe from './globe/HeroGlobe';
 import Dials from './grid/Dials';
 import Products from './products/Products';
 import Rcheuli from './rcheuli/Rcheuli';
@@ -13,16 +13,16 @@ import LoansDeposits from './sections/LoansDeposits';
 import Transfers from './sections/Transfers';
 import Offers from './sections/Offers';
 import Steps from './steps/Steps';
-import { ALL_OFFERS, ALL_SERVICES_URL, FACEBOOK_URL, SOURCE_URL, heroCampaign } from './emigrants-data.mjs';
+import { ALL_OFFERS, ALL_SERVICES_URL, FACEBOOK_URL, heroCampaign } from './emigrants-data.mjs';
 import styles from './emigrants.module.css';
 
 export const metadata = {
   title: 'ემიგრანტებისთვის · კრედო ბანკი',
-  description: 'გახდი კრედო ბანკის მომხმარებელი საქართველოში ჩამოსვლის გარეშე — ვიდეობანკინგით.',
+  description: 'გახდი კრედო ბანკის მომხმარებელი საქართველოში ჩამოსვლის გარეშე, ვიდეობანკინგით.',
 };
 
 export default function EmigrantsPage() {
-  return <div className={styles.root}>
+  return <div className={styles.root} data-ends="card-middle">
     <a className="skip-link" href="#emigrants-main">მთავარ შინაარსზე გადასვლა</a>
     <MenuJHeader switchable={false} />
     <main id="emigrants-main" className={styles.main}>
@@ -31,13 +31,11 @@ export default function EmigrantsPage() {
           {/* The campaign copy comes from one CMS slot (heroCampaign); the button stays. */}
           <h1 id="emigrants-title">{heroCampaign.title}</h1>
           <p className={styles.lede}>{heroCampaign.text}</p>
-          <div className={styles.heroActions}>
+          <div className={styles.heroActions} data-hero-button="like-text">
             <BookCall />
           </div>
         </div>
-        <div className={styles.globeStage}>
-          <TransferGlobe network="georgia" />
-        </div>
+        <HeroGlobe className={styles.globeStage} />
       </section>
 
       <div className={styles.content}>
@@ -81,10 +79,9 @@ export default function EmigrantsPage() {
           <a href="/#site-top">კრედო ბანკი</a>
           <span className={styles.footerLinks}>
             <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">ემიგრანტების Facebook გვერდი <span aria-hidden="true">↗</span></a>
-            <a href={SOURCE_URL} target="_blank" rel="noreferrer">მიმდინარე გვერდი <span aria-hidden="true">↗</span></a>
           </span>
           {/* the licence of the head in step 2 asks for this line */}
-          <p className={styles.credit}>3D სკანი: „Infinite“ — Lee Perry-Smith (Infinite Realities), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a></p>
+          <p className={styles.credit}>3D სკანი: „Infinite“, Lee Perry-Smith (Infinite Realities), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a></p>
         </footer>
       </div>
     </main>

@@ -6,7 +6,6 @@
 .tab:is([aria-selected=true],:has(:checked)){color:var(--color-text)}
 /* the whole height of the track answers, 44 */
 .switch .tab::before{content:'';position:absolute;inset:-4px 0}
-.tab>[data-short]{display:none}
 .tab:is(:focus-visible,:has(:focus-visible)){outline:var(--focus-ring);outline-offset:2px}
 .thumb{position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc((100% - 8px) / var(--n));border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:var(--shadow-border);translate:calc(var(--i) * 100%) 0;transition:translate 280ms var(--glide);pointer-events:none}
 .switch[data-keys] .thumb{transition:none}
@@ -20,7 +19,6 @@
 .tab input{position:absolute;z-index:1;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
 
 @media(hover:hover) and (pointer:fine){.tab:hover{color:var(--color-text)}}
-@media(max-width:1079px){.tab>span:has(+[data-short]){display:none}.tab>[data-short]{display:inline}}
 @media(max-width:640px){
   .switch{width:100%}
   .switch:not(.radios){margin-bottom:var(--space-8)}

@@ -17,7 +17,7 @@ const SORTED = [...transferCountries.filter(c => c.top), ...transferCountries.fi
 const TOP = SORTED.filter(c => c.top).length;
 
 // send and receive share a panel
-export const TABS = [...transferTabs.map(t => ({ ...t, panel: 'transfers' })), { id: 'rates', label: 'ვალუტის კურსები', short: 'კურსები' }];
+export const TABS = [...transferTabs.map(t => ({ ...t, panel: 'transfers' })), { id: 'rates', label: 'კურსები' }];
 // One country: its systems, then currency and fee. No fee given, no fee shown.
 export function CountryCell({ country: c, fee }) {
   return <Cell>
@@ -40,7 +40,7 @@ function Countries({ tab }) {
   const sameFee = transferCountries.every(c => c.fee[tab] === transferCountries[0].fee[tab]);
   return <Grid>
     {countries.map(c => <li key={c.id} data-more={!c.top || undefined} onAnimationEnd={e => { e.currentTarget.style.animation = 'none'; }}><CountryCell country={c} fee={!sameFee && c.fee[tab]} /></li>)}
-    <ActionCell key="all" kind="globe" wide={all} aria-expanded={all} onClick={() => setAll(!all)}
+    <ActionCell key="all" kind="globe" stays={all} aria-expanded={all} onClick={() => setAll(!all)}
       title={all ? 'ნაკლების ნახვა' : 'ყველა ქვეყანა'}
       text={all ? 'დატოვე მხოლოდ ხშირად გამოყენებული ქვეყნები.' : `კიდევ ${SORTED.length - TOP} ქვეყანა, მათ შორის ესპანეთი და გერმანია.`}
       action={all ? 'დახურვა' : 'ნახვა'} />

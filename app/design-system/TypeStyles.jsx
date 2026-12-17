@@ -4,6 +4,8 @@ import { useMeasured } from './tokens';
 import d from './design-system.module.css';
 
 const STYLES = [
+  { id: 'display', name: 'Display', use: 'The page’s h1, once', sample: 'შენი ბანკი საქართველოში' },
+  { id: 'lead', name: 'Lead', use: 'The text under the h1, once', sample: 'გახსენი ანგარიში, შეუკვეთე ბარათი' },
   { id: 'title', name: 'Title', use: 'A section’s title', sample: 'გზავნილები და ვალუტის კურსები' },
   { id: 'number', name: 'Number', use: 'The one big number: a rate, a calculator’s answer', sample: '743,91 $' },
   { id: 'heading', name: 'Heading', use: 'A cell’s title, a window’s title, a typed amount', sample: 'საბერძნეთი 3.0450' },

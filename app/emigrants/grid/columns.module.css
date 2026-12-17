@@ -1,0 +1,6 @@
+/* The 12 columns over the page (ColumnsPanel.jsx) */
+.columns{display:none}
+@media(min-width:1024px){
+  .columns{position:fixed;z-index:50;inset:0;width:var(--em-frame);margin-inline:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);pointer-events:none}
+  .columns i{background:oklch(.692 .192 29.5 / .08)}
+}

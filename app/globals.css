@@ -4,22 +4,31 @@
 @import './savings-panel.css';
 @import './bento-background.css';
 @import './split-payment.css';
+/* Inter (github.com/rsms/inter, v4.1) has every letter, number and sign except Georgian; Georgian is Noto Sans Georgian. Both are
+   variable, so every weight from 100 to 900 works, also the ones in between. */
+@font-face{font-family:Inter;src:url('/assets/inter/InterVariable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:Georgian;src:url('/assets/georgian.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+20BE}
-:root{--font-ui:Georgian,'Helvetica Neue',Arial,sans-serif;--page:oklch(1 0 0);--ink:oklch(0.321 0 0);--muted:oklch(0.51 0 0);--blue:var(--blue-500);--coral:var(--coral-500);--ease-out:cubic-bezier(.19,1,.22,1);--gutter:clamp(24px,5.5556vw,80px);--section-gap:120px;--heading-gap:48px;--radius-control:8px;--radius-field:12px;--radius-card:16px;--radius-pill:999px;--control-bg:oklch(0.976 0.004 214.3);--control-hover:oklch(0.939 0.013 221.4)}
-/* Type styles: four, and one for big numbers, each with its tracking: `font:var(--type-text);letter-spacing:var(--type-text-track)`. Colour does the
+:root{--font-ui:Inter,Georgian,'Helvetica Neue',Arial,sans-serif;--page:oklch(1 0 0);--ink:oklch(0.321 0 0);--muted:oklch(0.51 0 0);--blue:var(--blue-500);--coral:var(--coral-500);--ease-out:cubic-bezier(.19,1,.22,1);--gutter:clamp(24px,5.5556vw,80px);--section-gap:120px;--heading-gap:48px;--radius-control:8px;--radius-field:12px;--radius-card:16px;--radius-pill:999px;--control-bg:oklch(0.976 0.004 214.3);--control-hover:oklch(0.939 0.013 221.4)}
+/* Type styles: four, one for big numbers, and two for the top of the page (its h1 and the text under it), each with its tracking: `font:var(--type-text);letter-spacing:var(--type-text-track)`. Colour does the
    rest (ink to read first, grey to support, blue to click). `font` resets font-variant, so tabular numbers go after it.
    In use: /emigrants, where a DialKit panel tunes them (app/emigrants/grid/TypePanel.jsx). */
 :root{
+  /* the page's h1. Between the phone and a wide screen it grows with the window (fluid = size on a 1440 screen) */
+  --type-display-weight:550;--type-display-size:47px;--type-display-phone:36px;--type-display-fluid:3.264vw;--type-display-line:1.2;--type-display-track:-.045em;
+  /* the text under the h1 */
+  --type-lead-weight:450;--type-lead-size:18px;--type-lead-phone:16px;--type-lead-line:1.45;--type-lead-track:0em;
   /* a section's title */
-  --type-title-weight:500;--type-title-size:32px;--type-title-phone:26px;--type-title-line:1.3;--type-title-track:-.02em;
+  --type-title-weight:550;--type-title-size:32px;--type-title-phone:26px;--type-title-line:1.3;--type-title-track:-.02em;
   /* a card's title, a main value */
-  --type-heading-weight:500;--type-heading-size:20px;--type-heading-line:1.3;--type-heading-track:-.015em;
+  --type-heading-weight:550;--type-heading-size:20px;--type-heading-line:1.3;--type-heading-track:-.015em;
   /* a title right above its text, a value, a tab, a link to press */
-  --type-strong-weight:600;--type-strong-size:14px;--type-strong-line:1.57;--type-strong-track:0em;
+  --type-strong-weight:600;--type-strong-size:14px;--type-strong-line:1.4;--type-strong-track:0em;
   /* the one big number of a card: a rate, a price */
-  --type-number-weight:500;--type-number-size:44px;--type-number-line:1.1;--type-number-track:-.03em;
+  --type-number-weight:500;--type-number-size:48px;--type-number-line:1.1;--type-number-track:-.03em;
   /* everything else */
-  --type-text-weight:400;--type-text-size:14px;--type-text-line:1.57;--type-text-track:0em;
+  --type-text-weight:450;--type-text-size:14px;--type-text-line:1.45;--type-text-track:0em;
+  --type-display:var(--type-display-weight) clamp(var(--type-display-phone),var(--type-display-fluid),var(--type-display-size))/var(--type-display-line) var(--font-ui);
+  --type-lead:var(--type-lead-weight) var(--type-lead-size)/var(--type-lead-line) var(--font-ui);
   --type-title:var(--type-title-weight) var(--type-title-size)/var(--type-title-line) var(--font-ui);
   --type-heading:var(--type-heading-weight) var(--type-heading-size)/var(--type-heading-line) var(--font-ui);
   --type-strong:var(--type-strong-weight) var(--type-strong-size)/var(--type-strong-line) var(--font-ui);
@@ -39,7 +48,13 @@
   --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-40:40px;--space-48:48px;--space-64:64px;
   /* the air under every section heading, and under a row of tabs; 36 on the phone, below */
   --head-gap:48px;
-  /* between two halves of a section: words and a photo, a form and its picture */
+  /* between a small title and the text under it */
+  --text-gap:8px;
+  /* The page's grid, from 1024 up: 12 columns with this between them. Cells take 3, 4 or 6 columns, so any row of equal
+     columns with this gap stands on it. A line between two cells stands where the first one's column ends. */
+  --page-width:1230px; /* how wide the content and the menu may get; the 12 columns stand inside it */
+  --grid-gap:24px;
+  /* between two halves of a section on a tablet, where there are no 12 columns yet */
   --split-gap:clamp(36px,7vw,104px);
   /* inside a cell of a grid */
   --cell-pad:28px;
@@ -63,6 +78,8 @@
   --color-edge-hover:var(--gray-300);--color-edge-focus:var(--gray-500);
   --color-link:var(--blue);
   --focus-ring:3px solid var(--blue);
+  /* the main button: the brand's gradient, only as deep as its white words need: 4.5 to 1 at every point (the brand coral gave 3) */
+  --fill-action:linear-gradient(110deg,oklch(0.587 0.19 30),oklch(0.57 0.1 14));
   /* the picked step in a list: a gray-blue pill with blue words */
   --color-picked:var(--blue-50);--color-picked-text:var(--blue-500);
   /* a rate that went up or down, always beside an arrow */
@@ -73,9 +90,11 @@
   --color-action:var(--color-text);--color-corner:var(--color-text);
 }
 @media(max-width:640px){:root{--head-gap:36px;--radius-tile:16px;--radius-block:20px}}
-@media(max-width:760px){:root{--type-title:var(--type-title-weight) var(--type-title-phone)/var(--type-title-line) var(--font-ui)}}
+@media(max-width:760px){:root{--type-lead:var(--type-lead-weight) var(--type-lead-phone)/var(--type-lead-line) var(--font-ui);--type-title:var(--type-title-weight) var(--type-title-phone)/var(--type-title-line) var(--font-ui)}}
+/* Inter's big letters have a narrow space, drawn for Latin; Georgian titles need it as wide as in the small text */
+:is(h1,h2):lang(ka){word-spacing:.05em}
 *{box-sizing:border-box;border-width:0;border-style:solid}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit}button:disabled{cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[role=tabpanel]:focus-visible{outline:3px solid var(--blue);outline-offset:5px}img{display:block}button{border:0}main{padding-bottom:var(--section-gap)}.section-container{width:calc(100% - var(--gutter)*2);max-width:1280px;margin-inline:auto}section[id]{scroll-margin-top:40px}.skip-link{position:fixed;top:10px;left:10px;z-index:10;background:white;padding:16px;transform:translateY(-150%)}.skip-link:focus{transform:none}
-.hero{height:682px;margin-top:47px;border-radius:16px;background:rgba(0,0,0,.03);position:relative;display:grid;grid-template-columns:1fr 584px;gap:32px;align-items:center;padding:40px}.hero h1{font-size:48px;line-height:1.1;font-weight:600;text-wrap:balance;text-transform:none}.hero-content{display:flex;flex-direction:column;gap:24px;align-items:flex-start}.hero-content p{font-size:18px;line-height:1.5;max-width:474px;color:var(--muted)}.action{min-height:56px;padding:18px 32px;display:inline-flex;align-items:center;justify-content:center;gap:16px;border-radius:var(--radius-pill);background:linear-gradient(110deg,#fc6250,#a96b70);color:white;font-size:16px;font-weight:500;line-height:20px;text-transform:none;transition:transform 150ms cubic-bezier(.25,.46,.45,.94),opacity 150ms ease}.action:active{transform:scale(.97)}.hero .action{width:230px}.action-white{background:white;color:#0c2c3a}.action img{flex:none}.hero-photo{position:relative;width:584px;height:440px;overflow:hidden;border-radius:37.33px}.hero-photo img{width:110.27%;height:100%;max-width:none;position:absolute;left:-5.29%;top:0;margin:0;object-fit:fill}.hero-controls{display:flex;gap:8px;position:absolute;right:48px;bottom:49px}.hero-controls button{width:44px;height:44px;background:rgba(0,0,0,.04);border-radius:var(--radius-control);display:grid;place-items:center}.hero-controls button img{opacity:.55}.hero-controls button+button img{rotate:180deg}
+.hero{height:682px;margin-top:47px;border-radius:16px;background:rgba(0,0,0,.03);position:relative;display:grid;grid-template-columns:1fr 584px;gap:32px;align-items:center;padding:40px}.hero h1{font-size:48px;line-height:1.1;font-weight:600;text-wrap:balance;text-transform:none}.hero-content{display:flex;flex-direction:column;gap:24px;align-items:flex-start}.hero-content p{font-size:18px;line-height:1.5;max-width:474px;color:var(--muted)}.action{min-height:56px;padding:18px 32px;display:inline-flex;align-items:center;justify-content:center;gap:16px;border-radius:var(--radius-pill);background:var(--fill-action);color:white;font-size:16px;font-weight:500;line-height:20px;text-transform:none;transition:transform 150ms cubic-bezier(.25,.46,.45,.94),opacity 150ms ease}.action:active{transform:scale(.97)}.hero .action{width:230px}.action-white{background:white;color:#0c2c3a}.action img{flex:none}.hero-photo{position:relative;width:584px;height:440px;overflow:hidden;border-radius:37.33px}.hero-photo img{width:110.27%;height:100%;max-width:none;position:absolute;left:-5.29%;top:0;margin:0;object-fit:fill}.hero-controls{display:flex;gap:8px;position:absolute;right:48px;bottom:49px}.hero-controls button{width:44px;height:44px;background:rgba(0,0,0,.04);border-radius:var(--radius-control);display:grid;place-items:center}.hero-controls button img{opacity:.55}.hero-controls button+button img{rotate:180deg}
 .products{margin-top:var(--section-gap)}.products h2,.calculator h2,.mycredo h2{font-size:32px;line-height:1.2;font-weight:600;text-wrap:balance;text-transform:none}.product-grid{margin-top:var(--heading-gap);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.product-card{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-card);box-shadow:none}.product-loan{aspect-ratio:632/580;background:var(--bento-base)}.product-transfer{background:var(--bento-base);aspect-ratio:auto}.product-savings,.product-card.product-card{min-width:0}.product-savings,.product-card.product-card:nth-child(4){height:auto;aspect-ratio:632/422}.product-savings{background:var(--bento-base)}.product-card:nth-child(3){width:100%;max-width:none}.product-card:nth-child(4){width:100%;justify-self:end;background:var(--bento-base)}.product-heading{position:absolute;top:24px;left:24px;right:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;z-index:2}.product-heading h3{font-size:18px;line-height:1.2;font-weight:500;text-wrap:balance;text-transform:none;max-width:386px}.expand{background:var(--control-bg);border-radius:var(--radius-control);width:48px;height:48px;flex:none;display:grid;place-items:center;transition:transform 150ms var(--ease-out),background-color 150ms ease}.expand:active{transform:scale(.96)}.product-card-content>.art-stage{position:absolute;inset:0}.art-stage{position:relative;width:100%;overflow:visible;--art-scale:1;pointer-events:none}.art-canvas{position:absolute;top:0;left:0;transform:scale(var(--art-scale));transform-origin:top left}.bank-card-art{position:absolute;top:147px;left:50%;width:387px;transform:translateX(-50%)}
 .mycredo{height:844px;margin-top:var(--section-gap);position:relative;isolation:isolate;overflow:hidden;background:#14161d;display:flex;flex-direction:column;align-items:center;padding-block:80px;color:white}.blue-field{position:absolute;inset:0;z-index:-1;pointer-events:none}.blue-field .art-stage{min-width:1440px;position:absolute;left:50%;transform:translateX(-50%)}.mycredo h2{text-align:center;position:relative}.mycredo-phone{position:relative;width:244px;height:464px;margin-top:80px}.mycredo-phone>[class]{position:relative}.mycredo .action{margin-top:52px;min-width:318px}
 .calculator{margin-top:var(--section-gap)}.calculator h2{text-align:center}.calculator-tabs{position:relative;width:574px;max-width:100%;height:72px;margin:var(--heading-gap) auto 24px;background:#eef1f3;border-radius:var(--radius-pill);padding:12px;display:grid;grid-template-columns:repeat(3,1fr);box-shadow:none}.calculator-tabs button{z-index:1;position:relative;background:transparent;font-size:14px;line-height:16px;text-transform:none;border-radius:999px;padding:10px 8px;transition:color 150ms ease}.calculator-tabs button[aria-selected=true]{color:white}.tab-indicator{position:absolute;left:12px;top:12px;bottom:12px;width:calc((100% - 24px)/3);border:0 solid transparent;border-inline-width:8px;background:var(--blue);background-clip:padding-box;border-radius:999px;transition:transform 250ms cubic-bezier(.645,.045,.355,1)}.calculator-tabs[data-instant=true] .tab-indicator{transition:none}.calculator-box{min-height:523px;background:white;border-radius:var(--radius-card);box-shadow:0 0 0 1px #0000000d,0 1px 2px #00000008,0 8px 24px -12px #00000014;display:flex;align-items:center;justify-content:center;padding:40px}.calculator-content{width:1056px;max-width:100%;display:grid;grid-template-columns:400px 1px 406px;gap:124px;align-items:center;animation:panel-in 220ms var(--ease-out)}.calculator-box[data-instant=true] .calculator-content{animation:none}.calculator-form{display:flex;flex-direction:column;gap:32px}.field{display:flex;flex-direction:column;gap:16px}.field-label{font-size:16px;line-height:20px;font-weight:500;color:#000}.product-select{align-self:flex-start;border:1px solid #e6e6e6;padding:8px 34px 8px 16px;height:44px;border-radius:var(--radius-field);font-size:14px;line-height:20px;appearance:none;background:white url('/assets/3f7bd.svg') no-repeat right 12px center;color:#4d4d4d;max-width:100%}.input-shell{height:64px;border:1px solid #00000014;border-radius:var(--radius-field);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}.input-shell>span:first-child{min-width:0;flex:1}.input-caption{display:block;font-size:13px;line-height:1.3;color:var(--muted);margin-bottom:4px}.input-shell input{display:block;width:100%;border:0;padding:0;background:transparent;color:#000000e6;font-size:16px;line-height:20px;font-variant-numeric:tabular-nums;appearance:textfield}.input-shell input::-webkit-inner-spin-button,.input-shell input::-webkit-outer-spin-button{appearance:none;margin:0}.input-shell input:focus-visible{outline:none}.input-shell:focus-within{outline:2px solid var(--blue);outline-offset:2px}.input-unit{font-size:16px;color:#4d4d4d}.field-hint{font-size:13px;line-height:1.45;color:var(--muted);margin-top:4px}.calculator-divider{position:relative;height:419px;width:1px}.calculator-divider img{position:absolute;top:0;left:0;transform:rotate(90deg);transform-origin:top left}.calculator-result{min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.result-caption{font-size:14px;line-height:20px;color:var(--muted);margin-bottom:8px}.result-value{font-size:32px;line-height:32px;font-weight:700;color:#0e1724;font-variant-numeric:tabular-nums}.result-rule{height:1px;margin:16px 0;overflow:hidden}.result-details{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:0;font-size:14px}.result-details dt{line-height:20px;color:var(--muted);margin-bottom:12px}.result-details dd{margin:0;color:black;font-weight:500;line-height:16px;font-variant-numeric:tabular-nums}.example-note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:16px}.calculator-result .action{width:100%}.currency-pair{display:flex;gap:12px;align-items:flex-end}.currency-pair label{display:flex;flex-direction:column;gap:16px;font-size:14px;flex:1}.currency-pair select{padding:10px 12px;height:44px;border:1px solid #e6e6e6;border-radius:var(--radius-field);background:white;color:#333}.swap-currencies{margin-top:0;min-width:44px;min-height:44px;border-radius:var(--radius-control);background:var(--control-bg);font-size:24px;color:var(--blue)}
@@ -91,10 +110,14 @@
    turn those characters back into Mkhedruli in some browser engines. */
 h1,h2,h3,.action,.calculator-tabs button{text-transform:none}
 
-[data-node-id="89:10229"]{background-image:linear-gradient(110deg,#fc6250,#a96b70)!important}
+[data-node-id="89:10229"]{background-image:var(--fill-action)!important}
 @media(max-width:760px){.product-card.product-card:nth-child(4){min-height:264px}.bank-card-art{top:42%}}
 
 /* International money: point-cloud globe and geodesic transfers. */
+/* where the big globe stands, in px from its stage's corner; registered so the script reads the finished number (lib/create-transfer-globe.mjs) */
+@property --globe-radius{syntax:'<length>';inherits:true;initial-value:0px}
+@property --globe-x{syntax:'<length>';inherits:true;initial-value:0px}
+@property --globe-y{syntax:'<length>';inherits:true;initial-value:0px}
 .product-transfer{background:var(--bento-base)}
 .transfer-globe{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:transparent;border-radius:inherit}
 .transfer-globe-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -103,7 +126,7 @@ h1,h2,h3,.action,.calculator-tabs button{text-transform:none}
 .transfer-label{position:absolute;top:0;left:0;display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border-radius:4px;background:#fff;box-shadow:0 13.5px 27px -12.4px oklch(0 0 0 / 0.08),0 8.1px 16.2px -8.1px #0000000d;opacity:0;transform-origin:center;white-space:nowrap;backface-visibility:hidden}
 .transfer-flag{display:grid;place-items:center;width:24px;height:24px;border-radius:2px;overflow:hidden;background:#f4f5f8;flex:none}
 .transfer-flag img{width:24px;height:18px;object-fit:cover}
-.transfer-label-text{display:flex;align-items:baseline;gap:4px;font-family:Arial,sans-serif;font-size:12px;line-height:16px;color:#15252f;letter-spacing:0;font-variant-numeric:tabular-nums}
+.transfer-label-text{display:flex;align-items:baseline;gap:4px;font-family:var(--font-ui);font-size:12px;line-height:16px;color:#15252f;letter-spacing:0;font-variant-numeric:tabular-nums}
 .transfer-label-text [data-currency]{font-size:11px;color:#52606b}
 
 /* Keep the scaled phone clear of its title on compact two-column layouts. */

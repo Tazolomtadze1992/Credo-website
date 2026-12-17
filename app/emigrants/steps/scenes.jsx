@@ -31,6 +31,6 @@ function Scene({ create, play, held = false, after, children }) {
   </div>;
 }
 
-export const BookingScene = props => <Scene create={createCalendarScene} after="2.6s" {...props}><Check size={13} /> ზარი დაჯავშნილია</Scene>;
+export const BookingScene = props => <Scene create={createCalendarScene} after="2.6s" {...props}><Check size={13} /> ვიდეოზარი დაჯავშნილია</Scene>;
 export const FaceScene = props => <Scene create={createFaceScan} after="3.75s" {...props}><Check size={13} /> ვინაობა დადასტურებულია</Scene>;
 export const CardScene = props => <Scene create={createCardAssembly} after="2.7s" {...props}><Check size={13} /><span className={s.chipMore}>ანგარიში გახსნილია ·</span> <span className={s.mono}>GE29 CD00 … 4567 89</span></Scene>;

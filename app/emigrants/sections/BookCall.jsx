@@ -15,12 +15,12 @@ export default function BookCall({ link = false }) {
   const [open, setOpen] = useState(false);
   const opener = { href: '#booking', 'aria-haspopup': 'dialog', onClick: e => { e.preventDefault(); setOpen(true); } };
   return <>
-    {link ? <MoreLink {...opener}>დაჯავშნე ზარი</MoreLink> : <Button {...opener}>დაჯავშნე ვიდეოზარი</Button>}
+    {link ? <MoreLink {...opener}>დაჯავშნე ვიდეოზარი</MoreLink> : <Button {...opener}>დაჯავშნე ვიდეოზარი</Button>}
     <Window wide open={open} onClose={() => setOpen(false)} title="დაჯავშნე ვიდეოზარი" foot={leave => <Button onClick={() => leave('booking')}>გააგრძელე დაჯავშნა</Button>}>
       <h3 className={b.label}>ვიდეოინსტრუქციები</h3>
       <ul className={b.videos}>
         {videoGuides.new.map(v => <li key={v.title}><a href={v.href} target="_blank" rel="noreferrer">
-          <span className={b.poster} aria-hidden="true"><span className={b.play}><Play /></span><span className={b.length}>{v.length}</span></span>
+          <span className={b.poster} aria-hidden="true"><img src={v.poster} alt="" /><span className={b.play}><Play size={12} />{v.length}</span></span>
           <span className={b.videoTitle}>{v.title}<span className={b.srOnly}> · {v.length} წუთი, იხსნება Facebook-ზე</span></span>
         </a></li>)}
       </ul>

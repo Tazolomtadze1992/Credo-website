@@ -1,0 +1,17 @@
+/* The silver რჩეული card (Card.jsx). --rx and --ry are its angles, --light is where the light stands, 0 to 1 from left to right. */
+.stage{--rx:9deg;--ry:-13deg;--light:.56;display:grid;place-items:center;min-height:400px;perspective:1500px;transition:opacity 260ms ease}
+.stage[data-wait]{opacity:0}
+.card{position:relative;width:min(88%,512px);aspect-ratio:1.586;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(5deg);--corner:4.05% / 6.42%}
+.face,.side,.shadow{position:absolute;inset:0;border-radius:var(--corner)}
+.face{overflow:hidden;backface-visibility:hidden;background:#b1b3b6}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* a bright line along the top edge, as light on a cut edge */
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgb(255 255 255 / .6),inset 1px 0 0 rgb(255 255 255 / .28),inset 0 0 0 .5px rgb(20 26 32 / .16)}
+/* the card's thickness: four layers behind the face */
+.side{background:linear-gradient(to bottom,#85888d 90%,#00222f 94%);transform:translateZ(calc(var(--n) * -1px))}
+.shadow{inset:6% 3% -4% 3%;background:rgb(22 24 28 / .2);filter:blur(22px);transform:translateZ(-40px) translateY(6%)}
+/* the light: one soft band that crosses the whole card */
+.light{position:absolute;inset:-20% -60%;background:linear-gradient(102deg,transparent 28%,rgb(255 255 255 / .07) 40%,rgb(255 255 255 / .23) 50%,rgb(255 255 255 / .07) 60%,transparent 72%);transform:translateX(calc((var(--light) - .5) * 92%))}
+/* the pattern catches the same light a moment before the band */
+.glint{opacity:.7;mask-image:linear-gradient(102deg,transparent 30%,#000 50%,transparent 70%);mask-size:220% 100%;mask-repeat:no-repeat;mask-position:calc((1 - var(--light)) * 100%) 0}
+@media(max-width:640px){.stage{min-height:0;padding:var(--space-20) 0 var(--space-32)}.card{width:min(92%,420px)}}

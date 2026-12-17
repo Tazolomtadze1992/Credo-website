@@ -1,9 +1,8 @@
-@font-face{font-family:NavigationSohne;src:url('/assets/news/sohne.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 .skip-link{z-index:80}
 .site-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Source: Stripe's current shared-frame navigation, captured at 1440 and 1280px. */
-.site-header{height:104px;position:relative;z-index:30;--nav-font:Georgian,NavigationSohne,Arial,sans-serif;--nav-blue:#1e6e91;--nav-ink:#193746;--nav-muted:#617580;--nav-line:#e5edf0;--nav-mist:#f5f9fa;--nav-ease:cubic-bezier(.45,.05,.55,.95);font-family:var(--nav-font);font-size:14px;font-weight:400;font-synthesis:none;color:var(--nav-ink)}
-.site-header-layout{max-width:1298px;margin-inline:auto;padding:6px 18px}
+.site-header{height:104px;position:relative;z-index:30;--nav-font:var(--font-ui);--nav-blue:#1e6e91;--nav-ink:#193746;--nav-muted:#617580;--nav-line:#e5edf0;--nav-mist:#f5f9fa;--nav-ease:cubic-bezier(.45,.05,.55,.95);font-family:var(--nav-font);font-size:14px;font-weight:400;font-synthesis:none;color:var(--nav-ink)}
+.site-header-layout{max-width:calc(var(--page-width) + 68px);margin-inline:auto;padding:6px 18px}
 .site-nav-frame{position:relative;min-width:0;border-radius:6px;transition:background-color 100ms ease,box-shadow 300ms var(--nav-ease)}
 .site-nav-frame[data-open=true]{background:#fff;border-radius:6px 6px 0 0;box-shadow:0 30px 60px -50px #0000001a,0 30px 60px -10px #23455940}
 .site-nav-list{height:64px;list-style:none;padding:10px 16px;margin:0;display:flex;align-items:center;gap:24px}
@@ -80,7 +79,7 @@
 .site-spaces-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:24px 32px}
 .site-spaces-panel .site-product-link{display:flex;justify-content:center;min-height:44px;width:100%;font-size:16px}
 .site-modal-overlay{position:fixed;inset:0;z-index:60;background:#15374726;backdrop-filter:blur(5px);animation:site-fade-in 200ms ease}
-.site-search-dialog{position:fixed;z-index:61;top:90px;left:50%;translate:-50% 0;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 120px);padding:24px;overflow-y:auto;border-radius:6px;background:#fff;color:#193746;font-family:Georgian,NavigationSohne,Arial,sans-serif;font-synthesis:none;outline:none;box-shadow:0 30px 60px -10px #23455940;animation:site-fade-in 200ms ease}
+.site-search-dialog{position:fixed;z-index:61;top:90px;left:50%;translate:-50% 0;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 120px);padding:24px;overflow-y:auto;border-radius:6px;background:#fff;color:#193746;font-family:var(--font-ui);font-synthesis:none;outline:none;box-shadow:0 30px 60px -10px #23455940;animation:site-fade-in 200ms ease}
 .site-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}
 .site-dialog-heading h2{font-size:20px;font-weight:500;line-height:1.4;margin:0}
 .site-search-field{display:flex;align-items:center;gap:12px;min-height:56px;background:#f1f7f9;padding:0 16px;border-radius:4px;color:#1e6e91}
@@ -93,7 +92,7 @@
 .site-search-empty{font-size:14px;line-height:1.6;padding:12px 0;color:#617580}
 /* Mobile is a full-screen drill-down, with a persistent two-action footer. */
 .site-mobile-overlay{position:fixed;inset:0;z-index:60;background:#fff}
-.site-mobile-dialog{position:fixed;inset:0;z-index:61;overflow:hidden;background:#fff;color:#193746;font-family:Georgian,NavigationSohne,Arial,sans-serif;font-synthesis:none;outline:none;animation:site-fade-in 200ms ease;--nav-blue:#1e6e91;--nav-ink:#193746;--nav-muted:#617580;--nav-line:#e5edf0}
+.site-mobile-dialog{position:fixed;inset:0;z-index:61;overflow:hidden;background:#fff;color:#193746;font-family:var(--font-ui);font-synthesis:none;outline:none;animation:site-fade-in 200ms ease;--nav-blue:#1e6e91;--nav-ink:#193746;--nav-muted:#617580;--nav-line:#e5edf0}
 .site-mobile-heading{position:absolute;top:0;left:0;right:0;height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 16px;background:#fff;z-index:2}
 .site-mobile-heading .site-brand{width:140px}
 .site-mobile-heading .site-brand .art-0{scale:.666}

@@ -79,7 +79,7 @@ export function drawWeek(ctx, { t, width, height, fade = 1 }) {
     ctx.fillStyle = col === PICK.col && t >= T.fill ? COLORS.blue : LABEL;
     ctx.fillText(`${name} ${date}`, r.x + r.w / 2, r.y - 16);
   });
-  ctx.fillStyle = LABEL; ctx.textAlign = 'right'; ctx.font = `500 11px system-ui, -apple-system, sans-serif`;
+  ctx.fillStyle = LABEL; ctx.textAlign = 'right'; ctx.font = `500 11px ${FONT}`;
   const flag = loadImage(FLAGS.gr), head = L.rect(0, 0); // whose hours these are
   if (flag.complete && flag.naturalWidth) ctx.drawImage(flag, head.x - 26, head.y - 21.5, 16, 11);
   HOURS.forEach((hour, row) => { const r = L.rect(row, 0); ctx.fillText(hour, r.x - 10, r.y + r.h / 2); });
@@ -145,11 +145,11 @@ export function drawBooking(ctx, { x, y, w, pad }, { title = 1, rest = 1, there 
   // flag · city · time; the Tbilisi one is right-aligned to the card's edge
   const place = (flag, city, time, edge, alignRight) => {
     ctx.font = `500 12px ${FONT}`; const cityW = ctx.measureText(city).width;
-    ctx.font = `600 15px system-ui, -apple-system, sans-serif`; const timeW = ctx.measureText(time).width;
+    ctx.font = `600 15px ${FONT}`; const timeW = ctx.measureText(time).width;
     const left = alignRight ? edge - (22 + cityW + 7 + timeW) : edge, image = loadImage(flag);
     if (image.complete && image.naturalWidth) ctx.drawImage(image, left, y + 84, 16, 11);
     ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = `500 12px ${FONT}`; ctx.fillText(city, left + 22, y + 90);
-    ctx.fillStyle = '#fff'; ctx.font = `600 15px system-ui, -apple-system, sans-serif`; ctx.fillText(time, left + 22 + cityW + 7, y + 90);
+    ctx.fillStyle = '#fff'; ctx.font = `600 15px ${FONT}`; ctx.fillText(time, left + 22 + cityW + 7, y + 90);
   };
   line(rest, () => place(FLAGS.gr, 'ათენი', here, x + pad, false));
   line(there, () => place(FLAGS.ge, 'თბილისი', tbilisi, x + w - pad, true));

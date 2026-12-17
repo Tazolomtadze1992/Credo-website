@@ -58,7 +58,7 @@ export function seeded(seed) {
   };
 }
 
-export const FONT = '"Georgian", system-ui, -apple-system, "Segoe UI", sans-serif';
+export const FONT = 'Inter, Georgian, "Helvetica Neue", Arial, sans-serif';
 export const COLORS = Object.freeze({ ink: '#223946', sub: '#71808a', blue: '#1e6e91', coral: '#fc6250', mist: '#b8d2e1', soft: '#7fafc9' });
 
 const images = new Map();

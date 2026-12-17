@@ -89,7 +89,7 @@ export default function DotMap() {
         ctx.beginPath(); ctx.arc(P[0], P[1], 4 + t * 16, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(P[0], P[1], 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = on ? '#d94828' : '#e8a191'; ctx.beginPath(); ctx.arc(P[0], P[1], 3.5, 0, Math.PI * 2); ctx.fill();
-        ctx.font = `${on ? 600 : 500} 13px "Helvetica Neue", Arial, sans-serif`; ctx.fillStyle = on ? '#223946' : '#71808a';
+        ctx.font = `${on ? 600 : 500} 13px Inter, Georgian, "Helvetica Neue", Arial, sans-serif`; ctx.fillStyle = on ? '#223946' : '#71808a';
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(name, P[0] + 12, P[1] + 14);
       }
       if (!reduce && visible.current) raf = requestAnimationFrame(draw);

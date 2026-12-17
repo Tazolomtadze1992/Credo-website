@@ -42,4 +42,4 @@ export { clamp01, easeBack, easeInOut, easeOut, lerp, progress, roundRect, seede
 export const INK = [34, 57, 70], BLUE = [30, 110, 145], MIST = [127, 175, 201], CORAL = [252, 98, 80];
 export const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 export const mix = (a, b, p) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p].map(Math.round);
-export const FONT = 'Georgian, "Helvetica Neue", Arial, sans-serif';
+export const FONT = 'Inter, Georgian, "Helvetica Neue", Arial, sans-serif';

@@ -1,7 +1,7 @@
 /* The day and hour field (When.jsx). Its window is the menu's panel (components/Menu.jsx); the days and
    hours are the round ones of step 1 (../steps/book-calendar.mjs): 40 high, the picked one gray-blue with blue words. */
 .field.field.field{padding-right:var(--space-40);text-overflow:ellipsis;cursor:pointer;caret-color:transparent;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-.field[aria-expanded=true]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 7.5 3-3 3 3'/%3E%3C/svg%3E")}
+.field.field.field[aria-expanded=true]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 7.5 3-3 3 3'/%3E%3C/svg%3E")}
 .field::selection{background:none}
 
 .panel[role]{display:grid;grid-template-columns:280px auto;gap:0 var(--space-24);width:max-content;padding:var(--space-12);border-radius:24px;color:var(--color-text);font-variant-numeric:tabular-nums}
@@ -20,7 +20,8 @@
 .days button{width:min(100%,40px);justify-self:center}
 .days[data-turned]{animation:turn 200ms var(--ease-out)}
 @keyframes turn{from{opacity:0;transform:translateX(calc(var(--turned)*12px))}}
-.hours{display:grid;grid-template-columns:repeat(2,68px);align-content:space-between;gap:var(--space-4)}
+/* level with the rows of days: under the month (40) and the weekdays (32) */
+.hours{display:grid;grid-template-columns:repeat(2,68px);grid-auto-rows:40px;align-content:start;gap:0 var(--space-4);padding-top:72px}
 
 /* the first time it opens it is also new on the page */
 @starting-style{.panel[data-open]{opacity:0;transform:scale(.96)}}
@@ -28,7 +29,7 @@
 /* Phones: the hours under the calendar, four in a row */
 @media(max-width:519px){
   .panel[role]{grid-template-columns:minmax(0,1fr);gap:var(--space-12) 0;width:100%}
-  .hours{grid-template-columns:repeat(4,1fr)}
+  .hours{grid-template-columns:repeat(4,1fr);gap:var(--space-4);padding-top:0}
 }
 @media(prefers-reduced-motion:reduce){.days[data-turned]{animation-name:fade}}
 @keyframes fade{from{opacity:0}}

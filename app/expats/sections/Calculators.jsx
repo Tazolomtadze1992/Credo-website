@@ -176,7 +176,7 @@ export default function Calculators({ copy = EN, data = EXPATS, tabs = TAB_IDS, 
     <div className={x.calcPanel} id="calc-panel" role="tabpanel" aria-labelledby={`calc-tab-${tab}`} key={tab}>
       {tab === 'loan' && <Loan preset={preset} t={t} data={data} />}
       {tab === 'deposit' && <Deposit preset={depositPreset} t={t} data={data} />}
-      {tab === 'exchange' && <div className={x.exchange}><Converter labels={t.exchange} /></div>}
+      {tab === 'exchange' && <div className={x.exchange}><Converter en labels={t.exchange} /></div>}
     </div>
   </div>;
 }

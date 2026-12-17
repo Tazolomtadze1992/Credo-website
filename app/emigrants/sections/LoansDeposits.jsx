@@ -14,8 +14,8 @@ import { products } from './loans-data.mjs';
 import TabFrame from './TabFrame';
 
 const TABS = [
-  { id: 'loan', label: 'სესხები', short: 'სესხები', all: 'ყველა სესხი', href: LOAN_FORM_URL },
-  { id: 'deposit', label: 'ანაბრები', short: 'ანაბრები', all: 'ყველა ანაბარი', href: DEPOSITS_URL },
+  { id: 'loan', label: 'სესხები', all: 'ყველა სესხი', href: LOAN_FORM_URL },
+  { id: 'deposit', label: 'ანაბრები', all: 'ყველა ანაბარი', href: DEPOSITS_URL },
 ];
 const ORDER = ['mortgage', 'consumer', 'credit', 'term', 'growing', 'saving'];
 const LIST = ORDER.map(id => products.find(p => p.id === id));
@@ -28,8 +28,8 @@ export function LoanCell({ product: p }) {
     <p className={l.second}>{p.second}</p>
     <ul className={l.facts}>{p.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
     <Actions className={l.actions}>
-      <Button variant="secondary" size="small" onClick={() => openCalculator(p.kind, p)} aria-label={`გამოთვალე: ${p.title}`}>გამოთვალე</Button>
-      <MoreLink href={p.href} aria-label={`გაიგე მეტი: ${p.title}`}>გაიგე მეტი</MoreLink>
+      <Button variant="secondary" onClick={() => openCalculator(p.kind, p)} aria-label={`გამოთვალე: ${p.title}`}>გამოთვალე</Button>
+      <MoreLink plain href={p.href} aria-label={`გაიგე მეტი: ${p.title}`}>გაიგე მეტი</MoreLink>
     </Actions>
   </div>;
 }

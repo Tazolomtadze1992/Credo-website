@@ -2,7 +2,7 @@
 .ask{display:grid;gap:var(--space-12)}
 .answer.answer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--space-12);margin:var(--space-32) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
 .answer>span{flex-basis:100%;color:var(--color-text-secondary)}
-.answer output{font:var(--type-number);letter-spacing:var(--type-number-track);white-space:nowrap}
+.answer output{font:var(--type-number);letter-spacing:var(--type-number-track);font-variant-numeric:tabular-nums;white-space:nowrap}
 .answer small{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
 .answer b{font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-up);white-space:nowrap}
 .lines.lines{display:grid;gap:var(--space-8);margin:var(--space-24) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}

@@ -1,6 +1,11 @@
 .root{min-height:100svh;background:#fff;color:#243b47;--em-muted:#5d6c76;--em-line:rgb(0 0 0 / .065);--em-mist:#f3f8fa;--em-ease:cubic-bezier(.19,1,.22,1);
   /* One card and one panel: every white or tinted card uses --card, the two full-width banners use --panel */
   --card:16px;--panel:24px;--card-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04)}
+/* The site moved to Inter on 16 Dec 2026; this kept version stays in the fonts and type sizes it was drawn in */
+.root{--type-title-weight:500;--type-title-size:32px;--type-title-phone:26px;--type-title-line:1.3;--type-title-track:-.02em;--type-heading-weight:500;--type-heading-size:20px;--type-heading-line:1.3;--type-heading-track:-.015em;--type-strong-weight:600;--type-strong-size:14px;--type-strong-line:1.57;--type-strong-track:0em;--type-number-weight:500;--type-number-size:44px;--type-number-line:1.1;--type-number-track:-.03em;--type-text-weight:400;--type-text-size:14px;--type-text-line:1.57;--type-text-track:0em;--font-ui:Georgian,'Helvetica Neue',Arial,sans-serif;font-family:var(--font-ui);--type-title:var(--type-title-weight) var(--type-title-size)/var(--type-title-line) var(--font-ui);--type-heading:var(--type-heading-weight) var(--type-heading-size)/var(--type-heading-line) var(--font-ui);--type-strong:var(--type-strong-weight) var(--type-strong-size)/var(--type-strong-line) var(--font-ui);--type-number:var(--type-number-weight) var(--type-number-size)/var(--type-number-line) var(--font-ui);--type-text:var(--type-text-weight) var(--type-text-size)/var(--type-text-line) var(--font-ui)}
+.root{--fill-action:linear-gradient(110deg,#fc6250,#a96b70)}
+.root :is(h1,h2){word-spacing:normal}
+@media(max-width:760px){.root{--type-title:var(--type-title-weight) var(--type-title-phone)/var(--type-title-line) var(--font-ui)}}
 .main{padding-bottom:0;overflow:clip;isolation:isolate}
 
 /* Every block shares the header's content edge: 1298px frame, 34px inset to the logo. */

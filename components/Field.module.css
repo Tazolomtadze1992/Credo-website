@@ -23,13 +23,16 @@
 /* The one you are in turns white, as the picked part of the switch, with a clearer edge (3:1 on white and on the gray). The
    same while the time's window is open. */
 .field :is(input:not([type=radio],.box>input),select,.box):is(:focus,:focus-within,[aria-expanded=true]){background-color:var(--color-raised);--filled:var(--color-raised);--edge:1.5px;--edge-color:var(--color-edge-focus)}
-.field :is(input:not([type=radio],.box>input),select,.box):is(:user-invalid,:has(:user-invalid)){--edge:1.5px;--edge-color:var(--color-error)}
+.field :is(input:not([type=radio],.box>input),select,.box):is(:user-invalid,:has(:user-invalid),[aria-invalid=true]){--edge:1.5px;--edge-color:var(--color-error)}
+/* what is wrong, under the box; it comes and goes with the red edge */
+.error{display:none;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-error)}
+:has(:user-invalid)>.error,.error[data-on]{display:block}
 /* the browser's own blue for remembered answers */
 .field input:autofill{-webkit-text-fill-color:var(--color-text);box-shadow:inset 0 0 0 1.5px var(--color-line),inset 0 0 0 60px var(--filled,var(--color-surface))}
 
 @media(hover:hover) and (pointer:fine){
   /* a fine edge under the mouse */
-  .field :is(input:not([type=radio],.box>input),select,.box):hover:not(:focus,:focus-within,[aria-expanded=true],:user-invalid,:has(:user-invalid)){--edge:1px;--edge-color:var(--color-edge-hover)}
+  .field :is(input:not([type=radio],.box>input),select,.box):hover:not(:focus,:focus-within,[aria-expanded=true],[aria-invalid=true],:user-invalid,:has(:user-invalid)){--edge:1px;--edge-color:var(--color-edge-hover)}
 }
 /* 16 and up, or iPhone zooms in on every field */
 @media(max-width:640px){.field :is(input:not([type=radio]),select),.box>span{font-size:16px}}

@@ -3,7 +3,6 @@
 .tab{position:relative;display:flex;align-items:center;min-height:44px;border:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);white-space:nowrap;cursor:pointer;transition:color 150ms ease}
 .tab[aria-selected=true]{color:var(--color-text)}
 .tab:focus-visible{outline:var(--focus-ring);outline-offset:2px}
-.tab>[data-short]{display:none}
 .mark{position:absolute;left:0;pointer-events:none;transition:translate var(--ms) var(--glide),width var(--ms) var(--glide)}
 /* what an unpicked tab shows on hover: a paler pill, or a grey line */
 .tab::before{content:'';position:absolute;z-index:-1;transition:opacity 150ms ease,transform 200ms var(--glide)}
@@ -14,8 +13,6 @@
 /* Title: the tabs take the place and the size of a heading. Unpicked words are lighter than other gray text: at this size 3:1 is enough, and the picked one must stand out. */
 .rail[data-design=title]{gap:clamp(16px,6vw,40px)}
 .rail[data-design=title] .tab{min-height:48px;padding:0;font:var(--type-title);font-size:clamp(20px,5.9vw,var(--type-title-size,32px));letter-spacing:var(--type-title-track,0);color:oklch(.66 var(--gray-tint) 232)}
-.rail[data-design=title] .tab>span{display:none}
-.rail[data-design=title] .tab>[data-short]{display:inline}
 .rail[data-design=title] .tab[aria-selected=true]{color:var(--color-text)}
 .rail[data-design=title] .tab::before{content:none}
 
@@ -30,7 +27,6 @@
   .tab[aria-selected=false]:hover{color:var(--color-text)}
   .rail[data-design] .tab[aria-selected=false]:hover::before{opacity:1;transform:none}
 }
-@media(max-width:1079px){.tab>span:has(+[data-short]){display:none}.tab>[data-short]{display:inline}}
 @media(max-width:640px){
   .rail{margin-bottom:var(--space-8)}
   .rail[data-design=dash] .tab{padding:0 clamp(8px,5vw,20px)}

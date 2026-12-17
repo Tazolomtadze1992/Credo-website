@@ -1,9 +1,9 @@
 'use client';
 
-// A gray track with a white pill on the picked word. Two kinds, one look:
-//   <Switch tabs={[{ id, label, short }]} value onChange id label />   tabs: swaps the panels under it
+// A gray track with a white pill on the picked word, 44 high like the buttons and fields beside it. Two kinds, one look:
+//   <Switch tabs={[{ id, label }]} value onChange id label />          tabs in a row with buttons (/promotions)
 //   <RadioSwitch options={[{ id, label }]} name value onChange />       an answer in a form
-// `short` is the word for narrow screens. The pill slides by index, so nothing is measured.
+// The tabs over a section are smaller: SectionTabs.jsx. The pill slides by index, so nothing is measured.
 import { useRef } from 'react';
 import s from './Switch.module.css';
 
@@ -26,9 +26,7 @@ export function useTabKeys(tabs, value, onChange) {
 
 // `look`: the class of one tab. The panel's id is `${id}-${tab.panel ?? tab.id}-panel`; two tabs may share a panel.
 export const Tabs = ({ tabs, value, onChange, id, look }) => tabs.map(tab => <button key={tab.id} type="button" role="tab" id={`${id}-${tab.id}`} aria-selected={tab.id === value} tabIndex={tab.id === value ? 0 : -1} className={look}
-  aria-controls={`${id}-${tab.panel ?? tab.id}-panel`} onClick={() => onChange(tab.id)}>
-  <span>{tab.label}</span><span data-short>{tab.short}</span>
-</button>);
+  aria-controls={`${id}-${tab.panel ?? tab.id}-panel`} onClick={() => onChange(tab.id)}>{tab.label}</button>);
 
 export default function Switch({ tabs, value, onChange, id, label }) {
   const keys = useTabKeys(tabs, value, onChange);

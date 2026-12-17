@@ -1,15 +1,46 @@
-/* რჩეული (Rcheuli.jsx): words on the left, the lounge on the right; on a phone the photo comes first */
+/* რჩეული (Rcheuli.jsx): on a phone the card comes first, the words under it. From 641 up three layouts to pick from (grid/LayoutPanel.jsx) */
 .lounge{display:grid;gap:var(--space-32)}
-.lounge>img{display:block;width:100%;aspect-ratio:1.26;object-fit:cover;border-radius:var(--radius-block);order:-1}
+.lounge>[role=img]{order:-1}
 .details{list-style:none;display:grid;gap:var(--space-20);margin:var(--space-32) 0 0;padding:0}
 .details h3{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
-.details p{margin:2px 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.details p{margin:var(--text-gap) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
 .actions{margin-top:var(--space-40)}
 
 @media(min-width:641px){
   .lounge{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--split-gap);align-items:center}
-  .lounge>img{order:0;height:100%;min-height:400px;aspect-ratio:auto}
+  .lounge>[role=img]{order:0}
 }
+/* six of the 12 columns each */
+@media(min-width:1024px){.lounge{column-gap:var(--grid-gap)}}
 @media(max-width:640px){
   .actions{margin-top:var(--space-32)}
+}
+
+/* 2 Card on the left, words on the right */
+@media(min-width:641px){[data-ends=card-left] .lounge>[role=img]{order:-1}}
+
+/* 1 Card in the middle: the title over it, the buttons under it, the benefits under those two; from 1024 up two benefits stand on each side */
+@media(min-width:641px){
+  [data-ends=card-middle] .lounge{gap:0 var(--split-gap);align-items:start}
+  [data-ends=card-middle] :is(.words,.details){display:contents}
+  [data-ends=card-middle] .words>:first-child{grid-column:1/-1;justify-self:center;order:-2}
+  [data-ends=card-middle] .lounge>[role=img]{grid-column:1/-1;order:-1;min-height:0;padding:52px 0 68px}
+  [data-ends=card-middle] .lounge>[role=img]>*{width:var(--dial-rcheuli-card,360px)}
+  [data-ends=card-middle] .details li:nth-child(n+3){margin-top:var(--space-32)}
+  [data-ends=card-middle] .actions{grid-column:1/-1;justify-self:center}
+}
+@media(min-width:1024px){
+  /* the two middle rows hold the benefits; the rows above and below them share what is left of the card's height */
+  [data-ends=card-middle] .lounge{grid-template:auto 1fr auto auto 1fr auto / repeat(12,minmax(0,1fr));column-gap:var(--grid-gap)}
+  [data-ends=card-middle] .words>:first-child{grid-area:1/1/2/-1}
+  [data-ends=card-middle] .lounge>[role=img]{grid-area:2/4/6/10}
+  [data-ends=card-middle] .lounge>[role=img]>*{width:min(86%,var(--dial-rcheuli-card,360px))}
+  [data-ends=card-middle] .details li{width:100%;max-width:250px}
+  [data-ends=card-middle] .details li:nth-child(1){grid-area:3/1/4/4}
+  [data-ends=card-middle] .details li:nth-child(2){grid-area:4/1/5/4}
+  [data-ends=card-middle] .details li:nth-child(3){grid-area:3/10/4/13}
+  [data-ends=card-middle] .details li:nth-child(4){grid-area:4/10/5/13}
+  [data-ends=card-middle] .details li:nth-child(n+3){margin-top:0;justify-self:end}
+  [data-ends=card-middle] .details li:nth-child(even){margin-top:56px}
+  [data-ends=card-middle] .actions{grid-area:6/1/7/-1;margin-top:0}
 }

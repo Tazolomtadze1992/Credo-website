@@ -1,0 +1,10 @@
+/* The big globe: it goes off the right edge of the screen and fades out below the hero. Its left edge stays beside the text, and
+   Georgia, the point furthest to the right, at least 60px inside the screen. .86, -8px and 108px are his numbers from DialKit. */
+.stage{--to-edge:calc((100vw - min(var(--page-width),100vw - 68px))/-2);container-type:inline-size;position:relative;margin-right:var(--to-edge);margin-bottom:-72px;height:752px;mask-image:linear-gradient(to bottom,#000 62%,transparent),linear-gradient(to right,transparent,#000 calc(48px + max(0,var(--dial-globe,.86) - 1)*200px));mask-composite:intersect;-webkit-mask-composite:source-in;pointer-events:none}
+.stage :global(.transfer-globe){--globe-radius:calc(clamp(420px,66cqw,680px)*var(--dial-globe,.86));--globe-x:calc(min(24px + var(--globe-radius),100cqw - 60px - .35*var(--globe-radius)) + var(--dial-globe-right,-8px));--globe-y:calc(var(--globe-radius) - 28px + var(--dial-globe-down,108px))}
+@media(min-width:1024px){.stage{grid-area:1/7/auto/-1}}
+/* Under the text it keeps its own size */
+@media(max-width:860px){
+  .stage{height:min(108vw,560px);margin:0 calc(50% - 50vw);mask-image:linear-gradient(to bottom,#000 66%,transparent)}
+  .stage :global(.transfer-globe){--globe-radius:min(80cqw,480px);--globe-x:min(24px + var(--globe-radius),100cqw - 60px - .35*var(--globe-radius));--globe-y:calc(var(--globe-radius) + 12px)}
+}

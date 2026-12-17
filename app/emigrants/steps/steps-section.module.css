@@ -10,7 +10,7 @@
 /* What the scene ended in. The scenes and their chips keep their own colours: they are the picture, the page around them is gray. */
 .chip{position:absolute;left:50%;bottom:26px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:var(--space-8) 14px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px #0000000a,0 10px 24px -14px #1b3a4a66;font-size:13px;color:#223946;white-space:nowrap;transform:translateX(-50%)}
 .chip svg{color:var(--coral)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.mono{font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-size:13px}
 [data-play=true]>.chip{animation:pop 520ms var(--ease-out) var(--after,0s) both}
 [data-held]>.chip{animation-play-state:paused!important}
 @keyframes pop{from{opacity:0;transform:translate(-50%,8px) scale(.94)}}

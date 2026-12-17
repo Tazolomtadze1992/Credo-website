@@ -2,7 +2,7 @@
 @keyframes variant-in{from{opacity:0;transform:translateY(8px)}}
 .variantBody ul{list-style:none;padding:0;margin:0}
 .variantBody li{min-width:0}
-.index{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.04em;color:var(--faint);font-variant-numeric:tabular-nums}
+.index{font-family:var(--font-ui);font-size:11px;letter-spacing:.04em;color:var(--faint);font-variant-numeric:tabular-nums}
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--blue)}
 .cellIcon{color:var(--blue);flex:none}
 
@@ -66,7 +66,7 @@
 .plasticBack::after{display:none}
 .emblem{position:absolute;left:20px;top:18px;width:26px;height:26px;background:#fff;-webkit-mask:url('/assets/savings/credo-emblem-v5.svg') center/contain no-repeat;mask:url('/assets/savings/credo-emblem-v5.svg') center/contain no-repeat}
 .plasticChip{position:absolute;left:20px;top:64px;width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,#f2d9a6,#cfa964)}
-.plasticNumber{position:absolute;left:20px;bottom:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.08em;color:#fff}
+.plasticNumber{position:absolute;left:20px;bottom:20px;font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.08em;color:#fff}
 .plasticTag{position:absolute;right:18px;top:20px;font-size:11px;color:#ffffffb3}
 .rest{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px !important;border-top:1px solid var(--line)}
 .rest>li{border-bottom:1px solid var(--line)}

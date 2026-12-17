@@ -12,13 +12,13 @@ export default function Grid({ children }) { return <ul className={x.grid}>{chil
 // A cell that only shows something: no hover, as there is nothing to click.
 export function Cell({ children }) { return <div className={x.gCell}>{children}</div>; }
 
-// The last cell of a grid when it is an action: tinted, icon on the left like the flags beside it. `wide` fills the
-// rest of the row on a four-column grid. data-cell: the icon moves when the pointer is anywhere in it (LiveIcon).
-export function ActionCell({ kind, title, text, action, wide, ...button }) {
-  return <li data-wide={wide || undefined} data-last><button type="button" className={`${x.gCell} ${x.gAction}`} data-cell {...button}>
+// The last cell of a grid when it is an action: tinted, icon on the left like the flags beside it. `stays`: it closes
+// something here, so no arrow. data-cell: the icon moves when the pointer is anywhere in it (LiveIcon).
+export function ActionCell({ kind, title, text, action, stays, ...button }) {
+  return <li data-last><button type="button" className={`${x.gCell} ${x.gAction}`} data-cell {...button}>
     <span className={x.gTop}><span className={x.gIcon}><LiveIcon kind={kind} size={24} /></span></span>
     <span className={x.gTitle}>{title}</span>
     <span className={x.gText}>{text}</span>
-    <span className={x.gGo}>{action}<Arrow /></span>
+    <span className={x.gGo}>{action}{!stays && <Arrow />}</span>
   </button></li>;
 }

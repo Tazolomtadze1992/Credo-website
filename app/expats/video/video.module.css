@@ -13,13 +13,13 @@
 .heading[data-center] p{margin-inline:auto}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .btn,.btnGhost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:scale 150ms ease-out,box-shadow 150ms ease,opacity 150ms ease}
-.btn{background:linear-gradient(110deg,#fc6250,#a96b70);color:#fff}
+.btn{background:var(--fill-action);color:#fff}
 .btnGhost{background:#fff;color:var(--ink);box-shadow:var(--shadow-border)}
 .btnLight{background:#fff;color:var(--night)}
 .btnGhostDark{background:rgb(255 255 255 / .08);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12)}
 .btn:active,.btnGhost:active{scale:.96}
 .liveDot{flex:none;width:7px;height:7px;border-radius:50%;background:#1f9d6b;box-shadow:0 0 0 3px rgb(31 157 107 / .18)}
-.mono{margin-left:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--sub)}
+.mono{margin-left:4px;font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-size:12px;color:var(--sub)}
 .fullCanvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 
 /* timer: a thin rule that fills; its animation end moves to the next step */
@@ -138,7 +138,7 @@
 [data-play] .badge path{stroke-dasharray:1;animation:draw 500ms var(--ease) 250ms both}
 .iban{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;margin-top:18px;padding:10px 12px;border-radius:10px;background:#f4f7f9}
 .iban small{font-size:11px;color:var(--sub)}
-.iban span{grid-column:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iban span{grid-column:1;font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iban svg{grid-column:2;grid-row:1/3;color:var(--sub)}
 .ccy{display:flex;gap:6px;margin-top:10px}
 .ccy span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08);font-size:12px;font-weight:600;color:var(--ink)}

@@ -16,17 +16,17 @@ const byCode = Object.fromEntries(currencies.map(x => [x.code, x]));
 const CURRENCIES = calcCurrencies.map(x => ({ id: x.code, label: `${x.symbol} ${x.code}` }));
 const Currency = ({ label, value, onChange }) => <div role="radiogroup" aria-label={label}><RadioSwitch wide name={useId()} options={CURRENCIES} value={value} onChange={onChange} /></div>;
 
-function rateLine(from, to) {
-  if (from === 'GEL') return `1 ${to} = ${rate(byCode[to].mobile.sell)} ₾`;
-  if (to === 'GEL') return `1 ${from} = ${rate(byCode[from].mobile.buy)} ₾`;
-  return `1 ${from} = ${rate(convert(1, from, to))} ${to}`;
+function rateLine(from, to, en) {
+  if (from === 'GEL') return `1 ${to} = ${rate(byCode[to].mobile.sell, en)} ₾`;
+  if (to === 'GEL') return `1 ${from} = ${rate(byCode[from].mobile.buy, en)} ₾`;
+  return `1 ${from} = ${rate(convert(1, from, to), en)} ${to}`;
 }
 
-// Georgian by default; /expats passes English labels.
+// Georgian by default; /expats passes English labels and `en`, for its numbers.
 const LABELS = { amount: 'გადასაცვლელი თანხა', fromGroup: 'გადასაცვლელი ვალუტა', swap: 'ვალუტების გაცვლა', receive: 'მიიღებ', toGroup: 'მისაღები ვალუტა', rate: 'კურსი Mycredo-ში', branch: 'ფილიალში მიიღებდი', cta: 'გადაცვალე Mycredo-ში', href: '#mycredo' };
 
 // The converter itself: in the window below, and inline on /expats. `cta`: its own button, where there is no window around it.
-export function Converter({ cta = true, labels }) {
+export function Converter({ cta = true, en, labels }) {
   const t = { ...LABELS, ...labels };
   const id = useId();
   const [amount, setAmount] = useState('100');
@@ -51,9 +51,9 @@ export function Converter({ cta = true, labels }) {
       <Currency label={t.fromGroup} value={from} onChange={pickFrom} />
     </Ask>
     <button type="button" className={c.swap} onClick={swap} aria-label={t.swap} style={{ rotate: `${turns * 180}deg` }}><Swap /></button>
-    <Answer label={t.receive} value={money(mobile)} symbol={bySymbol[to]} gain={gain > 0.004 && `+${money(gain)} ${bySymbol[to]}`} htmlFor={`${id}-amount`} />
+    <Answer label={t.receive} value={money(mobile, en)} symbol={bySymbol[to]} gain={gain > 0.004 && `+${money(gain, en)} ${bySymbol[to]}`} htmlFor={`${id}-amount`} />
     <div className={c.pair}><Currency label={t.toGroup} value={to} onChange={pickTo} /></div>
-    <Lines rows={[[t.rate, rateLine(from, to)], [t.branch, <s key="branch">{money(branch)} {bySymbol[to]}</s>]]} />
+    <Lines rows={[[t.rate, rateLine(from, to, en)], [t.branch, <s key="branch">{money(branch, en)} {bySymbol[to]}</s>]]} />
     {cta && <Button className={c.cta} href={t.href}>{t.cta}</Button>}
   </div>;
 }

@@ -5,21 +5,22 @@ import { clamp01, createCanvasStage, easeBack, easeInOut, easeOut, lerp, progres
    leave the orbit to land in their slots on the finished card. */
 
 const ALPHABET = 'აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ';
-// The card's 8 × 6 letter grid; * marks the white letters.
+// The card's 8 × 6 letters, as on the real one (credobank.ge): * marks the white ones, which read კრედო from top to bottom.
+// Nothing stands under the card network's mark (-); letters the photo hides under the logo and the numbers are our guess.
 export const GRID = [
-  'ჯ ლ* ო* ჟ კ* ფ ყ ვ',
-  'ლ ძ ხ რ* ბ ჩ გ ლ',
-  'უ წ შ ც ჭ ე* ჰ წ',
+  'ჯ ლ ო ი კ* ფ ვ ყ',
+  'ლ ძ ხ რ* ბ ჩ გ თ',
+  'უ წ შ ს ჭ ე* ჰ წ',
   'ყ ქ ფ გ პ ზ რ ა',
-  'ს ნ მ ლ* ქ ჯ შ ჭ',
-  'ვ თ ი ზ ტ ო* ნ ვ',
+  'ც ნ მ დ* ქ ჯ - -',
+  'ვ ლ ჟ ზ ტ ო* - -',
 ].map(row => row.split(' ').map(cell => ({ glyph: cell[0], white: cell.endsWith('*') })));
 const COLS = 8, ROWS = 6, TILE_COLS = 4, TILE_ROWS = 2;
 const TILE_ORDER = [0, 5, 2, 7, 1, 6, 3, 4];
 const T = { outline: 0, tilesFrom: 650, tileGap: 165, flight: 620, trace: 260, fill: 320, cardMarks: 3150, sheen: 3350, chip: 3900 };
 const PACE = 1.45; // built quickly, so the finished card has time to be looked at
 export const PEACH = [255, 222, 211];
-const INK = 'rgba(34,57,70,', FONT = '"Georgian", system-ui, sans-serif';
+const INK = 'rgba(34,57,70,', FONT = 'Inter, Georgian, "Helvetica Neue", Arial, sans-serif';
 
 const rand = seeded(26);
 const tiles = TILE_ORDER.map((slot, order) => {
@@ -41,11 +42,12 @@ const orbiters = Array.from({ length: ORBITERS }, (_, i) => ({
   glyph: Math.floor(rand() * ALPHABET.length),
   tone: rand() < .16 ? 'coral' : 'ink',
 }));
-// 48 orbiters (never the plain dots) become the card's letters.
+// 44 orbiters (never the plain dots) become the card's letters.
 const letters = [];
 {
   const pool = orbiters.map((o, i) => i).filter(i => !orbiters[i].dot);
   for (let row = 0; row < ROWS; row++) for (let col = 0; col < COLS; col++) {
+    if (GRID[row][col].glyph === '-') continue;
     const tile = tileAt(col, row);
     const pick = pool.splice(Math.floor(rand() * pool.length), 1)[0];
     orbiters[pick].letter = letters.length;

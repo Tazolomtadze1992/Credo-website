@@ -1,7 +1,9 @@
-/* On top of .action in globals.css: a focus ring, and for the secondary its colours as tokens (Blue 50, words in Blue 500,
+/* On top of .action in globals.css: its one size, a focus ring, and for the secondary its colours as tokens (Blue 50, words in Blue 500,
    measured 4.99 to 1) with a hover that shows; there the words go a step darker too, as Blue 500 is only 4.5 on Blue 100. */
 .button:focus-visible{outline:3px solid var(--blue-500);outline-offset:3px}
-.small.small{min-height:44px;padding:0 20px;gap:8px;font:var(--type-strong);letter-spacing:var(--type-strong-track);white-space:nowrap}
+.button.button{min-height:44px;padding:0 20px;gap:8px;font:var(--type-strong);letter-spacing:var(--type-strong-track);white-space:nowrap}
 .secondary.secondary{background:var(--blue-50);color:var(--blue-500);transition:background-color 150ms ease,color 150ms ease,transform 150ms cubic-bezier(.25,.46,.45,.94)}
-@media(hover:hover) and (pointer:fine){.secondary.secondary:hover{opacity:1;background:var(--blue-100);color:var(--blue-600)}}
-@media(prefers-reduced-motion:reduce){.secondary.secondary{transition:none}}
+/* darker under the mouse: fading it would take its white words under 4.5 to 1 */
+.primary.primary{transition:filter 150ms ease,transform 150ms cubic-bezier(.25,.46,.45,.94)}
+@media(hover:hover) and (pointer:fine){.primary.primary:hover{opacity:1;filter:brightness(.94)}.secondary.secondary:hover{opacity:1;background:var(--blue-100);color:var(--blue-600)}}
+@media(prefers-reduced-motion:reduce){:is(.primary,.secondary).button{transition:none}}

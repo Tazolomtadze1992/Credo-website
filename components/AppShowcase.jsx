@@ -37,7 +37,7 @@ export default function AppShowcase({ id = 'mycredo', title = 'ყველა �
     <div className={styles.artwork} aria-hidden="true">
       <div className={styles.phone}>
         <div className={styles.screen}>
-          <img src="/assets/mycredo/app-banner/mycredo-home.webp" width="1170" height="2532" alt="" loading="lazy" draggable={false} />
+          <img src="/assets/mycredo/app-banner/mycredo-home-v2.webp" width="1170" height="2532" alt="" loading="lazy" draggable={false} />
           <div className={styles.statusBar}><span>9:41</span><i className={styles.island} /><svg width="35" height="10" viewBox="0 0 35 10" fill="none"><path d="M1 7v2M4 5v4M7 3v6M10 1v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><path d="M14 4a6 6 0 0 1 7 0m-5.5 2a3.6 3.6 0 0 1 4 0M17.5 8h.01" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /><rect x="25" y="2" width="8" height="6" rx="1.5" stroke="currentColor" strokeWidth=".8" /><path d="M34 4v2" stroke="currentColor" /><rect x="26.5" y="3.5" width="5" height="3" rx=".5" fill="currentColor" /></svg></div>
         </div>
       </div>

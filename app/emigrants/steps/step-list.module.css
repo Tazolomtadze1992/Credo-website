@@ -10,7 +10,7 @@
 
 .top{display:flex;align-items:center;justify-content:space-between;height:24px;margin-bottom:var(--space-20)}
 .top>svg:first-child{margin-left:var(--flush)}
-.detail{display:block;margin-top:var(--space-4)}
+.detail{display:block;margin-top:var(--text-gap)}
 .ring{fill:none;stroke:var(--color-line);stroke-width:2;rotate:-90deg}
 .ring circle+circle{stroke:var(--color-text);stroke-dasharray:1;animation:ring linear both}
 @keyframes ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -23,6 +23,11 @@
 @media(min-width:641px){
   .list{grid-template-rows:auto auto auto;row-gap:0}
   .list>li,.list .step{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+}
+/* four of the 12 columns each, as the loans; the texts keep their distance from each other */
+@media(min-width:1024px){
+  .list{column-gap:var(--grid-gap)}
+  .detail{padding-right:var(--space-24)}
 }
 @media(max-width:640px){
   .list{grid-template-columns:minmax(0,1fr);gap:var(--space-32);margin-top:var(--space-32)}

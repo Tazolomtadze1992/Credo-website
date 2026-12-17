@@ -47,7 +47,7 @@ export function LoanCell({ product: p }) {
     <p className={l.second}>{cell.few ? p.line : p.second}</p>
     <ul className={l.facts}>{(cell.few ? p.short : p.facts).map(fact => <li key={fact}>{fact}</li>)}</ul>
     <div className={l.actions} data-ui="actions">
-      <Button variant="secondary" size="small" onClick={() => openCalculator(p.kind, p)} aria-label={`გამოთვალე: ${p.title}`}>გამოთვალე</Button>
+      <Button variant="secondary" onClick={() => openCalculator(p.kind, p)} aria-label={`გამოთვალე: ${p.title}`}>გამოთვალე</Button>
       {cell.actions.includes('apply') && <MoreLink href={p.apply} aria-label={`${APPLY[p.kind]}: ${p.title}`}>{APPLY[p.kind]}</MoreLink>}
       {cell.actions.includes('about') && <MoreLink href={p.href} aria-label={about}>გაიგე მეტი</MoreLink>}
     </div>

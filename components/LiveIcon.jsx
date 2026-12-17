@@ -39,8 +39,8 @@ function useCellBeat(ref) {
 
 const m = (key, d, move, origin) => ({ key, d, variants: move && variants(move), origin });
 const ICONS = {
-  // the arrow reaches the bar
-  remittance: [m('bar', 'M20 5v14'), m('arrow', 'M3.5 12H16M12 8l4 4-4 4', { x: [0, 3, -1] })],
+  // the paper plane takes off
+  remittance: [m('plane', 'M20.5 3.5 3.5 10l7 3.500 3.500 7zM10.500 13.500l10-10', { x: [0, 2.5, -.8], y: [0, -2.5, .8] })],
   // the two directions pull apart
   transfer: [m('top', 'M4 8h14.5M15 4.5 18.5 8 15 11.5', { x: [0, 2.5, -1] }), m('bottom', 'M20 16H5.5M9 12.5 5.5 16 9 19.5', { x: [0, -2.5, 1] })],
   // the lid lifts off the box
@@ -54,12 +54,12 @@ const ICONS = {
   // the door swings open on its left side
   home: [m('house', 'm3 11 9-8 9 8M5 9.5V21h14V9.5'), m('door', 'M10 21v-6.5h4V21', { scaleX: [1, .35, 1.12] }, [0, .5])],
   // the coin turns
-  loan: [m('coin', 'M12 3.75a8.25 8.25 0 1 0 0 16.5 8.25 8.25 0 0 0 0-16.5zM14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.25V8m0 8v1.75', { scaleX: [1, .35, 1.08] })],
+  loan: [m('coin', 'M12 3.75a8.25 8.25 0 1 0 0 16.5 8.25 8.25 0 0 0 0-16.5zM15.5 12.750a3.500 3.500 0 1 0-3.500 3.500M8.500 16.250h7M11 7.500v4.250M13 7.500v4.250', { scaleX: [1, .35, 1.08] })],
   // the corners open up like a scanner
   qr: [m('a', 'M4 4h6v6H4z', { x: [0, -1.5, .5], y: [0, -1.5, .5] }), m('b', 'M14 4h6v6h-6z', { x: [0, 1.5, -.5], y: [0, -1.5, .5] }),
     m('c', 'M4 14h6v6H4z', { x: [0, -1.5, .5], y: [0, 1.5, -.5] }), m('d', 'M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 18.5V20M18.5 14H20', { x: [0, 1.5, -.5], y: [0, 1.5, -.5] })],
-  // the rays turn a notch
-  services: [m('hub', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'), m('rays', 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1', { rotate: [0, 30, -8] })],
+  // the desk bell is pressed
+  services: [m('bell', 'M4 16.500a8 8 0 0 1 16 0zM2.750 19.500h18.500'), m('knob', 'M12 8.500V5.500M9.750 5.500h4.500', { y: [0, 1.75, -.5] })],
   // the globe turns
   globe: [m('ball', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18'), m('meridian', 'M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.400 5.500 12 3z', { scaleX: [1, .25, 1.15] })],
   // a number goes in on the display
@@ -69,7 +69,7 @@ export const KINDS = Object.keys(ICONS);
 
 // The empty space left of each drawing, in its 24px box, measured. Where an icon stands over a title, `margin-left:var(--flush)`
 // takes it out, so the icon starts exactly where the letters do (they begin .75px into their own box).
-const EDGE = { remittance: 3.5, transfer: 4, deposit: 2.6, card: 2.3, calendar: 3.3, face: 3.3, home: 2.55, loan: 3.05, qr: 3.3, services: 3, globe: 2.3, calc: 4.3 };
+const EDGE = { remittance: 1.75, transfer: 4, deposit: 2.6, card: 2.3, calendar: 3.3, face: 3.3, home: 2.55, loan: 3.05, qr: 3.3, services: 2.75, globe: 2.3, calc: 4.3 };
 
 export default function LiveIcon({ kind, size = 28 }) {
   const ref = useRef(null);

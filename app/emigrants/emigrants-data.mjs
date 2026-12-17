@@ -1,6 +1,6 @@
 // Source: https://credobank.ge/emigrants, checked 2026-11-17.
 // Product copy and destinations follow the live page; typos there are corrected.
-export const SOURCE_URL = 'https://credobank.ge/emigrants';
+export const PRIVACY_URL = 'https://credobank.ge/data-protection';
 export const VIDEO_BANKING_URL = 'https://videobanking.credo.ge/';
 export const FACEBOOK_URL = 'https://www.facebook.com/CredoforEmigrants';
 export const ALL_OFFERS = '/promotions?filter=emigrants';
@@ -14,9 +14,9 @@ export const products = [
   { id: 'deposits', icon: 'deposit', title: 'ანაბრები', description: 'გახსენი მაღალსარგებლიანი ანაბარი და დააგროვე უსაფრთხოდ.', href: filtered('products/deposits') },
   { id: 'cards', icon: 'card', title: 'ბარათები', description: 'მიიღე ციფრული ბარათი მომენტალურად და ისარგებლე უპირატესობებით.', href: filtered('products/cards') },
   { id: 'binoteka', icon: 'home', title: 'ბინოთეკა', description: 'შეიძინე უძრავი ქონება ემიგრანტებზე მორგებული პირობებით.', href: filtered('services/binoteka') },
-  { id: 'loans', icon: 'loan', title: 'სესხები', description: 'მიიღე საჭირო თანხა შენზე მორგებული პირობებით.', href: filtered('products/loans') },
-  { id: 'keepz', icon: 'qr', title: 'Keepz-ის QR ტერმინალი', description: 'მიიღე გადახდები ციფრულად, შენზე მორგებული პირობებით.', href: filtered('services/keepz-qr-terminal') },
-  { id: 'services', icon: 'services', title: 'სერვისები', description: 'ისარგებლე შენზე მორგებული მომსახურებით.', href: filtered('services') },
+  { id: 'loans', icon: 'loan', title: 'სესხები', description: 'სამომხმარებლო, იპოთეკური და საკრედიტო ისტორიის სესხი.', href: filtered('products/loans') },
+  { id: 'keepz', icon: 'qr', title: 'Keepz QR', description: 'მიიღე გადახდები QR კოდით, POS\u00a0ტერმინალის გარეშე.', href: filtered('services/keepz-qr-terminal') },
+  { id: 'services', icon: 'services', title: 'სერვისები', description: 'ვიდეობანკინგი, პირადი ბანკირი და სხვა.', href: filtered('services') },
 ];
 
 export const topics = ['ანგარიშის გახსნა', 'პირადი ბანკირი', 'ბარათი', 'გზავნილი ან გადარიცხვა', 'ანაბარი', 'სესხი ან ბინოთეკა', 'Mycredo-ს აქტივაცია', 'სხვა'];
@@ -39,6 +39,8 @@ export const countries = [
   { id: 'other', name: 'სხვა', dial: '+', utc: null },
 ];
 export const TBILISI_UTC = 4;
+// When the bankers work, Tbilisi time: a stand-in. The form offers only the hours that fall in it.
+export const BANKER_HOURS = { from: 10, to: 18 };
 
 export const PHONE = '+995 32 2 42 42 42';
 export const CARD_URL = 'https://credobank.ge/products/mastercard-debit-card-for-emigrants';
@@ -46,11 +48,11 @@ export const LOAN_FORM_URL = filtered('products/loans');
 export const DEPOSITS_URL = filtered('products/deposits');
 
 // Calculator (spec #8). Each loan counts with the bank's "from" rate and its effective rate (credobank.ge, checked 2026-12-16);
-// the mortgage is in dollars. `terms`, in months, are the lengths offered as chips, within the bank's limits; the credit history loan's are stand-ins.
+// the mortgage is in dollars. `terms`, in months, are the lengths offered as chips, within the bank's limits.
 export const calcLoans = [
   { id: 'mortgage', label: 'იპოთეკური', rate: 8.5, effective: 10.76, months: 120, terms: [36, 60, 84, 120], amount: 60000, symbol: '$' },
   { id: 'consumer', label: 'სამომხმარებლო', rate: 10.9, effective: 18.9, months: 48, terms: [12, 24, 36, 48], amount: 10000 },
-  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, effective: 30.52, months: 24, terms: [6, 12, 18, 24], amount: 5000 },
+  { id: 'credit', label: 'საკრედიტო ისტორიისთვის', rate: 17, effective: 30.15, months: 24, terms: [12, 24, 36, 60], amount: 5000 },
 ];
 
 // ── Step 2 placeholders ─────────────────────────────────────────────────────────────────────────────────────────
@@ -75,8 +77,8 @@ export const deposits = [
 // `top` marks the three shown first; the rest open with "ყველა ქვეყანა" (a guess until the bank sends its numbers).
 export const TRANSFERS_URL = filtered('products/remittances');
 export const transferTabs = [
-  { id: 'send', label: 'გააგზავნე საქართველოში', short: 'გააგზავნე', receiveLabel: 'როგორ მიიღებენ', receive: ['Mycredo-ში, ანგარიშზე ან ბარათზე — წამებში', 'ნაღდად, ნებისმიერ ფილიალში'] },
-  { id: 'receive', label: 'მიიღე საქართველოდან', short: 'მიიღე', receiveLabel: 'როგორ მიიღებ', receive: ['სისტემის აგენტთან, ნაღდად', 'ბანკის ანგარიშზე, თუ სისტემა ამას იძლევა'] },
+  { id: 'send', label: 'გააგზავნე', receiveLabel: 'როგორ მიიღებენ', receive: ['Mycredo-ში, ანგარიშზე ან ბარათზე, წამებში', 'ნაღდად, ნებისმიერ ფილიალში'] },
+  { id: 'receive', label: 'მიიღე', receiveLabel: 'როგორ მიიღებ', receive: ['სისტემის აგენტთან, ნაღდად', 'ბანკის ანგარიშზე, თუ სისტემა ამას იძლევა'] },
 ];
 const SYSTEMS_EU = ['Ria', 'MoneyGram', 'Western Union', 'Intel Express'];
 export const transferCountries = [
@@ -95,18 +97,18 @@ export const transferCountries = [
 
 // Hero (spec #1): one campaign slot the CMS can replace; the button stays.
 export const heroCampaign = {
-  title: 'შენი ბანკი საქართველოში — ჩამოსვლის გარეშე',
-  text: 'გახსენი ანგარიში, შეუკვეთე ბარათი, მიიღე გზავნილები და დააგროვე ანაბარზე — საზღვარგარეთიდან, ერთი ვიდეოზარით.',
+  title: 'შენი ბანკი საქართველოში ჩამოსვლის გარეშე',
+  text: 'გახსენი ანგარიში, შეუკვეთე ბარათი, მიიღე გზავნილები და დააგროვე ანაბარზე საზღვარგარეთიდან, ერთი ვიდეოზარით.',
 };
 
 // Video guides in the "book a call" pop-up (sections/BookCall.jsx). Links are stand-ins (the Facebook page's videos)
-// until the guides are recorded.
+// until the guides are recorded; the pictures are stills of the page's own steps and of Mycredo.
 const VIDEOS_URL = `${FACEBOOK_URL}/videos`;
 export const videoGuides = {
   new: [
-    { title: 'როგორ დავჯავშნო ვიდეოზარი', length: '1:20', href: VIDEOS_URL },
-    { title: 'როგორ გავიარო იდენტიფიკაცია', length: '1:45', href: VIDEOS_URL },
-    { title: 'Mycredo-ს პირველი გააქტიურება', length: '2:05', href: VIDEOS_URL },
+    { title: 'როგორ დავჯავშნო ვიდეოზარი', poster: '/assets/emigrants/video-book.webp', length: '1:20', href: VIDEOS_URL },
+    { title: 'როგორ გავიარო იდენტიფიკაცია', poster: '/assets/emigrants/video-identify.webp', length: '1:45', href: VIDEOS_URL },
+    { title: 'Mycredo-ს პირველი გააქტიურება', poster: '/assets/emigrants/video-mycredo.webp', length: '2:05', href: VIDEOS_URL },
   ],
   existing: [
     { title: 'გზავნილის მიღება Mycredo-ში', length: '1:10', href: VIDEOS_URL },
@@ -115,8 +117,8 @@ export const videoGuides = {
   ],
 };
 export const documents = {
-  new: ['საქართველოს მოქალაქის პირადობის მოწმობა ან პასპორტი', 'ტელეფონის ნომერი და ელფოსტა', 'სმარტფონი ან კომპიუტერი კამერით', 'სტაბილური ინტერნეტი, 15 წუთი'],
-  existing: ['Mycredo-ს მომხმარებელი და პაროლი', 'მოქმედი პირადობის მოწმობა ან პასპორტი — მონაცემების განახლებისთვის', 'სესხისთვის: შემოსავლის დამადასტურებელი დოკუმენტი'],
+  new: ['საქართველოს მოქალაქის პირადობის მოწმობა ან პასპორტი', 'ტელეფონის ნომერი', 'სმარტფონი ან კომპიუტერი კამერით', 'სტაბილური ინტერნეტი, 15 წუთი'],
+  existing: ['Mycredo-ს მომხმარებელი და პაროლი', 'მოქმედი პირადობის მოწმობა ან პასპორტი მონაცემების განახლებისთვის', 'სესხისთვის: შემოსავლის დამადასტურებელი დოკუმენტი'],
 };
 
 // Products and services (spec #9): accounts and cards as links, services as cards. Loans and deposits have their own section.

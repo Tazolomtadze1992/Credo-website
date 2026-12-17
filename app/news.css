@@ -1,10 +1,3 @@
-@font-face {
-  font-family: NewsSohne;
-  src: url('/assets/news/sohne.woff2') format('woff2');
-  font-weight: 1 1000;
-  font-display: swap;
-}
-
 .home-news {
   --news-ink: #061b31;
   --news-muted: #64748d;

@@ -33,19 +33,23 @@
 @media(hover:hover) and (pointer:fine){.gAction:hover{background:var(--color-surface-hover)}.gAction:hover .gGo svg{translate:4px 0}}
 @media(prefers-reduced-motion:reduce){.gGo svg{transition:none}}
 
-@media(min-width:1080px){
+@media(min-width:1024px){
+  /* Three of the 12 columns each: words start where a column starts, and a line stands where the column before it ends */
+  .grid{column-gap:var(--grid-gap)}
   /* one row of cells has the same height on every tab, so nothing jumps; the spare space goes above the values */
   .grid{grid-template-rows:auto auto 1fr auto;min-height:276px}
-  .grid>li:not(:nth-child(4n+1),[data-last]){border-left:1px solid var(--color-line)}
-  .grid>li:nth-child(n+5):not([data-last]){border-top:1px solid var(--color-line)}
-  .grid>li:nth-child(4n+1)>.gCell:not(.gAction){padding-left:0}
-  .grid>li[data-wide]{grid-column:span 3}
-  /* the opened list: the columns' lines end above the wide plate, not on it */
-  .grid>li[data-wide]>.gAction{margin-top:var(--space-8);padding-top:var(--space-16)}
+  .grid>li::before,.grid>li::after{position:absolute;background:var(--color-line);pointer-events:none}
+  .grid>li:not(:nth-child(4n+1),[data-last])::before{content:'';top:0;bottom:0;left:calc(-1 * var(--grid-gap));width:1px}
+  .grid>li:nth-child(n+5):not([data-last])::after{content:'';top:0;left:calc(-1 * var(--grid-gap));right:0;height:1px}
+  .grid>li:nth-child(4n+1):not([data-last])::after{left:0}
+  /* the words keep off the line on their right */
+  .gCell:not(.gAction){padding-inline:0 var(--space-16)}
+  /* the gray cell starts at the line, not at the column, so it is as wide as the cells around it; its words stay on the column */
+  .grid>li:not(:nth-child(4n+1))>.gAction{width:calc(100% + var(--grid-gap));margin-left:calc(-1 * var(--grid-gap));padding-left:var(--grid-gap)}
 }
-@media(min-width:1080px) and (max-width:1299px){.grid .gPair{column-gap:var(--space-12)}.feeFrom{display:none}}
-@media(max-width:1079px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:641px) and (max-width:1079px){.grid>li:nth-child(2n+1)>.gCell:not(.gAction){padding-left:0}}
+@media(min-width:1024px) and (max-width:1299px){.grid .gPair{column-gap:var(--space-12)}.feeFrom{display:none}}
+@media(max-width:1023px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:641px) and (max-width:1023px){.grid>li:nth-child(2n+1)>.gCell:not(.gAction){padding-left:0}}
 /* Phones: one column has nothing to compare side by side, so the cells become plain rows: flag, name, value */
 @media(max-width:640px){
   .transferPanels{padding-block:var(--space-20) 0;margin-bottom:0}
@@ -56,7 +60,7 @@
   .gTop{grid-area:1/1;align-self:center;min-height:0}
   .gTop:has(.gPairCode){grid-column:1/3;gap:14px}
   .gTitle{grid-area:1/2;margin:0}
-  .gText{grid-area:2/2/auto/-1;max-width:none;margin:var(--space-4) 0 0}
+  .gText{grid-area:2/2/auto/-1;max-width:none;margin:var(--text-gap) 0 0}
   .grid .gPair{display:contents}
   .grid .gPair dd{margin:0}
   /* a country's currency needs no label; its fee is a line of its own */
