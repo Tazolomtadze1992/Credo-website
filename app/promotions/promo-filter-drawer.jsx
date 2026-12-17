@@ -4,6 +4,7 @@
 // with the header, titles and short lists of this page's phone sheet (promo-filter-sheet).
 // Groups arrive as data: { id, label, kind: 'check' | 'radio', options: [{ v, label, icon?, kids? }] }.
 // A checked option with kids (a category's products) opens them underneath, like the rail; group.kidsId names their key (default product).
+// With `sorts`, დალაგება comes first and applies with the filters, as in the phone sheet.
 import { useId, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -26,7 +27,7 @@ const overlayMotion = {
 };
 
 function Row({ type, name, option, checked, onChange, renderIcon }) {
-  return <label className={styles.option}>
+  return <label className={`${styles.option} ${d.row}`}>
     <input type={type} name={name} checked={checked} onChange={onChange} />
     <span className={styles.check} style={type === 'radio' ? { borderRadius: '50%' } : undefined} aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="m2.5 6 2.3 2.3 4.7-4.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
     {option.icon && <span className={styles.optionIcon} aria-hidden="true">{renderIcon(option.icon)}</span>}
@@ -41,10 +42,10 @@ const chosenCount = (group, value) => (Array.isArray(value) ? value.length : val
 function Options({ group, value, draft, name, onPick, renderIcon }) {
   const kidsId = group.kidsId ?? 'product';
   const kidOn = k => draft[kidsId].includes(k.v);
-  return <FoldList items={group.options} picked={o => isOn(value, o.v)}>{o => <div key={o.v}>
+  return <FoldList items={group.options} picked={o => isOn(value, o.v)} className={d.more}>{o => <div key={o.v}>
     <Row type={group.kind === 'radio' ? 'radio' : 'checkbox'} name={name} option={o} checked={isOn(value, o.v)} onChange={() => onPick(group, o.v)} renderIcon={renderIcon} />
     {o.kids?.length > 1 && isOn(value, o.v) && <div role="group" aria-label={o.label} className={d.kids}>
-      <FoldList items={o.kids} picked={kidOn}>{k => <Row key={k.v} type="checkbox" option={k} checked={kidOn(k)} onChange={() => onPick({ id: kidsId, kind: 'check' }, k.v)} renderIcon={renderIcon} />}</FoldList>
+      <FoldList items={o.kids} picked={kidOn} className={d.more}>{k => <Row key={k.v} type="checkbox" option={k} checked={kidOn(k)} onChange={() => onPick({ id: kidsId, kind: 'check' }, k.v)} renderIcon={renderIcon} />}</FoldList>
     </div>}
   </div>}</FoldList>;
 }
@@ -68,25 +69,29 @@ function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }
 }
 
 // applied/draft are the page's filter object; groups[0] is shown open-ended (no accordion), like the drawer's სტატუსი.
-export default function PromoFilterDrawer({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება' }) {
+export default function PromoFilterDrawer({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება', sort, sorts, onSort }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(applied);
+  const [draftSort, setDraftSort] = useState(sort);
+  const defaultSort = sorts?.[0][0];
   const [expanded, setExpanded] = useState(groups[1]?.id ?? '');
   const [instant, setInstant] = useState(false);
   const openRef = useRef(false);
   const reduced = useReducedMotion();
   const motionSettings = { reduced, instant };
   const [first, ...rest] = groups;
-  const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k]));
+  const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k])) || (sorts && draftSort !== defaultSort);
+  const reset = () => { setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset })); if (sorts) setDraftSort(defaultSort); };
 
   function changeOpen(value) {
     openRef.current = value;
-    if (value) setDraft(applied);
+    if (value) { setDraft(applied); setDraftSort(sort); }
     setOpen(value);
   }
   function apply(event) {
     setInstant(event.detail === 0);
     onApply(draft);
+    if (sorts) onSort(draftSort);
     changeOpen(false);
   }
   const onPick = (group, v) => setDraft(d => pick(d, group, v));
@@ -106,10 +111,14 @@ export default function PromoFilterDrawer({ applied, groups, count, countFor, on
           <motion.div className={styles.drawer} custom={motionSettings} variants={panelMotion} initial="hidden" animate="visible" exit="exit">
             <header className={`${styles.header} ${d.header}`}>
               <Dialog.Title className={`${styles.title} ${d.title}`}>ფილტრები</Dialog.Title>
-              {dirty && <button type="button" className={d.reset} onClick={() => setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset }))}>გასუფთავება</button>}
+              {dirty && <button type="button" className={d.reset} onClick={reset}>გასუფთავება</button>}
               <Dialog.Close asChild><button type="button" className={`${styles.close} ${d.close}`} aria-label="ფილტრების დახურვა" onClick={event => setInstant(event.detail === 0)}><CloseIcon /></button></Dialog.Close>
             </header>
             <div className={styles.scrollArea}>
+              {sorts && <fieldset className={`${styles.statusGroup} ${d.status}`}>
+                <legend>დალაგება</legend>
+                <div className={styles.optionList}>{sorts.map(([v, label]) => <Row key={v} type="radio" name="sort" option={{ label }} checked={draftSort === v} onChange={() => setDraftSort(v)} />)}</div>
+              </fieldset>}
               {first && <fieldset className={`${styles.statusGroup} ${d.status}`}>
                 <legend>{first.label}</legend>
                 <div className={styles.optionList}><Options group={first} value={draft[first.id]} draft={draft} name={first.id} onPick={onPick} renderIcon={renderIcon} /></div>

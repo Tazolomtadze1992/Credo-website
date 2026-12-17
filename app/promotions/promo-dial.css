@@ -1,0 +1,4 @@
+/* An open window switches the page off for the pointer; the panel stays on, to compare windows while one is open */
+.dialkit-root,.dialkit-root *,.dialkit-select-dropdown,.dialkit-select-dropdown *{pointer-events:auto}
+.dialkit-panel.dialkit-panel{z-index:2147483100}
+.dialkit-select-dropdown.dialkit-select-dropdown{z-index:2147483200}

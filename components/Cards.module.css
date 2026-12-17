@@ -1,0 +1,90 @@
+/* The cards of Cards.jsx: the page's type styles and grays, round photos, no lines and no boxes. The columns follow the list's
+   own width, not the window's. */
+.box{container-type:inline-size}
+.list{--cols:4;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--space-48) var(--grid-gap)}
+.list>li{position:relative;display:grid;min-width:0}
+
+/* Urgent text: coral 600 on white, 700 on the gray plate (measured: 4.67 and 5.66 to 1). */
+.card{--round:var(--radius-tile);--color-urgent:var(--coral-600);position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+/* the plate behind a card on hover, half the gap wide */
+.card::before{content:'';position:absolute;z-index:-1;inset:-12px -12px -16px;border-radius:calc(var(--round) + 12px);background:var(--color-surface);opacity:0;transition:opacity 150ms ease}
+.card:focus-visible{outline:var(--focus-ring);outline-offset:8px;border-radius:var(--round)}
+.photo{position:relative;flex:none;display:block;overflow:hidden;border-radius:var(--round);aspect-ratio:4/3;background:var(--color-surface)}
+.photo>img{width:100%;height:100%;object-fit:cover;transition:scale 500ms var(--ease-out)}
+/* A partner's logo on white, lower than a photo, with a stroke in the hover plate's own gray: on hover the stroke runs out
+   into the plate. Multiply drops the white box some files carry. */
+.logo{display:grid;place-items:center;aspect-ratio:16/9;background:var(--page);box-shadow:inset 0 0 0 2px var(--color-surface);color:var(--color-text-secondary)}
+.logo>img{width:auto;height:auto;max-width:56%;max-height:30%;object-fit:contain;mix-blend-mode:multiply}
+/* one optical size: the bold wordmarks outweigh the others at full width, the symbols need more height */
+.logo>img[data-logo=ispace]{max-width:42%}
+.logo>img[data-logo=veli]{max-width:40%}
+.logo>img:is([data-logo=citrus],[data-logo=megatechnica]){max-height:42%}
+.text{flex:1;display:flex;flex-direction:column;min-width:0;padding-top:var(--space-16)}
+.title{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+/* a short list: every title breaks in two, so no date is left with a hole above it */
+.list[data-even] .title{max-width:15em}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.head .title{flex:1}
+/* at the foot, so the dates of a row line up whatever the titles take */
+.lines{display:flex;flex-direction:column;margin-top:auto;padding-top:var(--text-gap);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+
+/* The partner's logo in a row with Keepz, which keeps its own colours */
+.brandRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;height:24px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.brand img{display:block;max-width:96px;max-height:22px;object-fit:contain;mix-blend-mode:multiply}
+/* the heavy wordmarks, a size down */
+.brand img[data-logo=ispace]{max-height:17px}
+.brand img[data-logo=veli]{max-height:14px}
+.brand img[data-logo=senses]{max-width:76px}
+/* these two files carry no size of their own and would shrink to nothing */
+.brand img[data-logo=extra]{height:22px}
+.brand img[data-logo=teget]{height:16px}
+.keepz{flex:none;display:inline-flex;align-items:center;gap:5px;height:22px;font-size:12px;font-weight:800;letter-spacing:-.2px;color:#2b2a6b}
+
+/* The term and the place; the dot stands in the gap, so it is cut off when the second part takes its own line */
+.terms{display:flex;flex-wrap:wrap;column-gap:12px;overflow:hidden}
+.terms>span{position:relative;white-space:nowrap}
+.terms>span+span::before{content:'·';position:absolute;left:-8px}
+/* The deadline: a clock, in the text colour and a little apart from the terms, so it is found at once; red in the last days */
+.end{display:flex;align-items:flex-start;margin-top:6px}
+.until{display:flex;align-items:flex-start;gap:6px;min-width:0;color:var(--color-text)}
+/* centred on the number beside it, not on the letters' tails; 1px left its circle starts on the text's edge */
+.until>svg{flex:none;margin:4px 0 0 -1px}
+.until[data-urgent]{color:var(--color-urgent);transition:color 150ms ease}
+/* An offer that has ended. A gray pill where the days left stand, white on the gray plate; it takes the line's own height, so
+   the dates beside it stay in line */
+.pill{display:block;flex:none;align-self:flex-start;width:fit-content;max-width:100%;margin:2px 0 -6px;padding:2px 10px;border-radius:999px;background:var(--color-selected);color:var(--color-text);transition:background-color 150ms ease}
+
+/* An empty place among the shops, as big as a shop's card */
+.empty{border:1.5px dashed var(--coral-500);background:none;box-shadow:none;font:var(--type-heading);letter-spacing:var(--type-heading-track);transition:background-color 150ms ease,color 150ms ease}
+
+@media(hover:hover) and (pointer:fine){
+  .card:hover{--color-urgent:var(--coral-700)}
+  .card:hover::before{opacity:1}
+  .card:hover .photo:not(.logo)>img{scale:1.04}
+  .card:hover .pill{background:var(--page)}
+  .card:hover .empty{background:var(--page);color:var(--color-text)}
+}
+
+/* Three columns: the sidebar view, and windows where four would squeeze the titles */
+@container (max-width:1099px){.list{--cols:3}}
+@container (max-width:999px){.list[data-even]{--cols:2}}
+@container (max-width:799px){.list{--cols:2}}
+/* Phone: rows, a photo on the left; 88 and 12 leave the longest date on one line */
+@container (max-width:559px){
+  .list,.list[data-even]{--cols:1;gap:var(--space-24)}
+  .list .card{flex-direction:row;gap:12px}
+  .list .photo{flex:0 0 88px;align-self:start;aspect-ratio:4/3}
+  .list .logo>img{max-width:76%;max-height:40%}
+  .list .logo>img:is([data-logo=ispace],[data-logo=veli]){max-width:60%}
+  .list .logo>img:is([data-logo=citrus],[data-logo=megatechnica]){max-height:56%}
+  .list .text{padding-top:0}
+  .list[data-even] .title{max-width:none}
+  .list .lines{margin-top:0}
+  .brandRow{margin-bottom:6px}
+  .end{margin-top:2px}
+  .list .empty{padding:0 16px;font:var(--type-text);letter-spacing:0;text-align:center;line-height:1.35}
+  /* a title alone stands in the middle of its picture */
+  .card:has(.empty){align-items:center}
+}
+@media(prefers-reduced-motion:reduce){.photo>img,.empty{transition:none}.card:hover .photo:not(.logo)>img{scale:none}}

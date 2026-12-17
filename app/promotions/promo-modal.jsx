@@ -3,29 +3,38 @@
 // One modal for both და-ყა-ვი offers and partner stores, after the agency's Figma: the offer modal is the partner
 // modal plus the offer's own layers. Marketing's brief decides the contents:
 //   partner: logo, name, და-ყა-ვი term, Keepz (in-store), 1–2 sentence description, addresses by city (folding),
-//            "გადადი მაღაზიაში" only with an online store. No timer.
+//            "იყიდე ონლაინ" only with an online store. No timer.
 //   offer:   title, body text, the deadline, addresses from the partner, the limit. No terms (the bank's review).
 //            No "How it works" (it repeats the body text).
 // Top to bottom, each one shows only its own parts:
-//   cover (photo / logo; Keepz and the term in one pill) → who and where (as on the card)
-//   → title → (offer) until when, one line → text
+//   cover (photo with the term and the place in a pill / logo) → who, with Keepz (as on the card)
+//   → title → text → (offer) until when, one line → the ways to a limit
 //   → (partner) offers in this store → addresses as a folding row → the same two buttons.
-// Each fact is said once: the term on the cover, where beside the store, what in the body, until when under it.
+// Each fact is said once: the term and the place on the cover, what in the body, until when under it.
 // Type: 21 title · 15 content · 13 notes (buttons keep the site's 16). Space: 8–12 inside a group, 40 between
 // groups (one body line); a 20px edge on phones.
 import { useEffect, useRef, useState } from 'react';
+import Button from '../../components/Button';
 import D from './promo-dayavi.json';
 import { COVER, LIMIT_URL, PhotoIcon, Row, partnerOf } from './promo-dayavi';
 import { Cover, PARTNERS } from './promo-partners';
 import { statusOf } from './promo-dayavi-filters';
 import { CloseIcon, Sheet } from './promo-sheet';
-import { Channel, PartnerLogo, TermPill, Timer, dateText, deadlineText, leftText, timing } from './promo-card';
+import { KeepzMark } from '../../components/Cards';
+import { WHERE, endText, isUrgent, termText, timing } from './promo-card';
+import { Info, TermsPill } from './promo-info';
+import { Limit } from './promo-limit';
+import { AskButton } from './promo-limit-ideas';
+import { Places } from './promo-addresses';
 import m from './promo-dayavi.module.css';
-import p$ from './promo-partners.module.css';
 import x from './promo-modal.module.css';
+import w from './promo-window.module.css';
+
+// The card opened up (Tazo's pick, 16 Dec 2026): the photo set in, the card's own rows and type under it
+const WINDOW = `${w.card} ${w.inset}`;
 
 // Placeholder body text until the API sends each offer's own (marketing's brief: title + main text).
-// It says what is on offer; the term is on the cover, where beside the store, until when under the title.
+// It says what is on offer; the term and the place are on the cover, until when under the text.
 const OFFER_TEXT = {
   o1: 'EA7 Emporio Armani-ის ტანსაცმელი, ფეხსაცმელი და აქსესუარები უპროცენტოდ, მაღაზიის მიმდინარე ფასდაკლებით სრულ ასორტიმენტზე.',
   o2: 'Beko-ს სარეცხი მანქანები 20%-იანი ფასდაკლებით, დარჩენილი თანხის თვეებზე განაწილებით.',
@@ -57,26 +66,26 @@ const Chevron = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none
 
 // The same two buttons on both, side by side in the site's secondary style (the bank's review): the store when there
 // is an online one, then the limit.
-function Actions({ url, over }) {
+function Actions({ url, over, ask }) {
   return <div className={`${m.actions} ${x.footer}`} data-pair={url ? '' : undefined} data-over={over || undefined}>
-    {url && <a className="action action-secondary" href={url} target="_blank" rel="noopener">გადადი მაღაზიაში</a>}
-    <a className="action action-secondary" href={LIMIT_URL}>მოითხოვე ლიმიტი</a>
+    {url && <Button variant="secondary" href={url} target="_blank" rel="noopener">იყიდე ონლაინ</Button>}
+    {ask ? <AskButton /> : <Button variant="secondary" href={LIMIT_URL}>მოითხოვე ლიმიტი</Button>}
   </div>;
 }
 
-// The window's scrolling part and its fixed buttons. Groups are set apart by space, not lines; the one line left sits
-// over the buttons, and only while there is more content under them.
-function Frame({ url, children }) {
+// The window's scrolling part and its fixed buttons. Groups are set apart by space, not lines; over the
+// buttons the content fades out, and only while there is more of it under them.
+function Frame({ url, ask, children }) {
   const [over, setOver] = useState(false);
   const scroller = useRef(null), end = useRef(null);
   useEffect(() => {
-    const seen = new IntersectionObserver(([e]) => setOver(!e.isIntersecting), { root: scroller.current, rootMargin: '0px 0px 6px' });
+    const seen = new IntersectionObserver(([e]) => setOver(!e.isIntersecting), { root: scroller.current, rootMargin: '0px 0px -6px' });
     seen.observe(end.current);
     return () => seen.disconnect();
   }, []);
   return <>
-    <div ref={scroller} className={m.scroll}>{children}<div ref={end} className={x.end} /></div>
-    <Actions url={url} over={over} />
+    <div ref={scroller} className={`${m.scroll} ${x.scroller}`}>{children}<div ref={end} className={x.end} /></div>
+    <Actions url={url} over={over} ask={ask} />
   </>;
 }
 
@@ -91,42 +100,24 @@ function Addresses({ branches }) {
   </Row>;
 }
 
-// Until when, one line under the title: the end date, then the time left; coral in the last days, as on the card.
-function Until({ offer, t }) {
-  const left = t.state !== 'done' && t.days != null ? leftText(t) : null;
-  return <p className={x.until} data-tone={t.state}><Timer />
-    <span><b>{t.state === 'done' ? deadlineText(offer, t) : dateText(offer.end)}</b>{left && <>{' '}<small>· {left}</small></>}</span>
-  </p>;
-}
+// ?where=… the ideas for this block (promo-addresses.jsx)
+const Where = ({ p, kind }) => (kind === 'now' ? <div className={x.rows}><Addresses branches={p.branches} /></div> : <Places p={p} kind={kind} />);
 
-export function OfferSheet({ id, onClose }) {
+export function OfferSheet({ id, onClose, limit = 'buttons', where = 'now' }) {
   const current = D.offers.find(o => o.id === id);
   const offer = useLast(current);
   const p = offer ? { id: offer.partner, ...partnerOf(offer) } : null;
   const [now, setNow] = useState(null);
   useEffect(() => setNow(new Date()), []);
   const t = offer ? timing(offer, now) : null;
-  return <Sheet open={!!current} onClose={onClose} describedBy={offer ? 'sheet-text' : undefined}>
-    {K => offer && <Frame url={p.url}>
-        <div className={m.modalCover} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
+  return <Sheet open={!!current} onClose={onClose} describedBy={offer ? 'sheet-text' : undefined} overlayClassName={w.shade} className={WINDOW}>
+    {K => offer && <Frame url={p.url} ask={limit === 'ask'}>
+        <div className={`${m.modalCover} ${w.photo}`} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
           {!COVER[offer.id] && <><PhotoIcon /><span>აქციის ფოტო</span></>}
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
-          {/* The card's own pill: Keepz with the term in one */}
-          <span className={x.coverPills}><TermPill term={offer.term} keepz={p.ch !== 'online'} /></span>
+          <TermsPill offer={offer} p={p} />
         </div>
-        <div className={`${m.content} ${x.body}`}>
-          <div className={x.head}>
-            <span className={x.who}>
-              <PartnerLogo id={p.id} />
-              {p.name}
-            </span>
-            <Channel ch={p.ch} className={x.channel} />
-          </div>
-          <K.Title className={x.title}>{offer.title}</K.Title>
-          <Until offer={offer} t={t} />
-          <p id="sheet-text" className={x.text}>{OFFER_TEXT[offer.id]}</p>
-          {p.branches.length > 0 && <div className={x.rows}><Addresses branches={p.branches} /></div>}
-        </div>
+        <Info K={K} offer={offer} p={p} t={t} text={OFFER_TEXT[offer.id]} limit={<Limit kind={limit} />} addresses={p.branches.length > 0 && <Where p={p} kind={where} />} />
     </Frame>}
   </Sheet>;
 }
@@ -140,31 +131,31 @@ function StoreOffers({ p, onOffer }) {
   return <section className={x.section} aria-labelledby="sheet-offers">
     <h3 id="sheet-offers" className={x.sectionTitle}>აქციები ამ მაღაზიაში</h3>
     <ul className={x.links}>
-      {offers.map(o => <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
+      {offers.map(o => { const t = timing(o, now); return <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
           {/* The offer's own photo: the shop's logo is already the cover above */}
           <i className={x.thumb} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})`, ...THUMB_CROP[o.id] } : undefined} aria-hidden="true">{!COVER[o.id] && <PhotoIcon />}</i>
-          <span>{o.title}<small data-tone={timing(o, now).state}>{deadlineText(o, timing(o, now))}</small></span><Chevron />
-        </button></li>)}
+          <span>{o.title}<small data-urgent={isUrgent(t) || undefined}>{endText(o, t)}</small></span><Chevron />
+        </button></li>; })}
     </ul>
   </section>;
 }
 
-export function PartnerSheet({ id, onClose, onOffer }) {
+export function PartnerSheet({ id, onClose, onOffer, where = 'now' }) {
   const p = useLast(PARTNERS.find(q => q.id === id));
-  return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined}>
+  return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined} overlayClassName={w.shade} className={WINDOW}>
     {K => p && <Frame url={p.url}>
-        <Cover p={p} className={`${m.modalCover} ${p$.modalCover}`}>
+        <Cover p={p} className={`${m.modalCover} ${w.photo} ${w.logo}`}>
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
-          <span className={x.coverPills}><TermPill term={p.term} keepz={p.ch !== 'online'} /></span>
         </Cover>
         <div className={`${m.content} ${x.body}`}>
           <div className={x.head}>
             <K.Title className={x.name}>{p.name}</K.Title>
-            <Channel ch={p.ch} className={x.channel} />
+            {p.ch !== 'online' && <KeepzMark />}
           </div>
+          <p className={w.terms}>{termText(p.term)} · {WHERE[p.ch]}</p>
           <p id="sheet-text" className={x.text}>{p.desc}</p>
           <StoreOffers p={p} onOffer={onOffer} />
-          {p.branches.length > 0 && <div className={x.rows}><Addresses branches={p.branches} /></div>}
+          {p.branches.length > 0 && <Where p={p} kind={where} />}
         </div>
     </Frame>}
   </Sheet>;

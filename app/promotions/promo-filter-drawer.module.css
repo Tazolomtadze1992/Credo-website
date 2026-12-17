@@ -8,8 +8,14 @@
 /* 44px to tap, the 36px circle to see */
 .close.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}
 .status.status legend,.trigger.trigger{font-weight:700;color:#193746}
-/* Cities under ოფლაინი, sub-categories under their category */
-.kids{display:flex;flex-direction:column;gap:2px;margin:0 0 6px 9px;padding-left:21px;border-left:1px solid #ebebeb}
+/* With a mouse the rows stand 36px apart (34 and the lists' 2px gap); a touch screen keeps the prototype's 44px rows */
+@media(hover:hover) and (pointer:fine){
+  .row.row{min-height:34px;padding-block:5px}
+  .more.more{min-height:34px}
+  .kids.kids{padding-top:10px}
+}
+/* Cities under ოფლაინი, sub-categories under their category: their boxes stand in the same column, and space sets the group apart */
+.kids{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
 .footer.footer{padding-bottom:20px}
 @media(hover:hover) and (pointer:fine){.reset:hover{background:#f2f7f9}.close.close:hover{background:#e1ebf0}.trigger.trigger:hover{color:#1e6e91}}
 @media(max-width:540px){.header.header{padding-right:22px}.footer.footer{padding-bottom:16px}}

@@ -1,5 +1,5 @@
-// The banking offer card, shared by /promotions and the audience pages (e.g. /emigrants, which lists its own
-// offers with it): photo, the product, the title, then the deadline.
+// The banking offers' photos, names and icons, for /promotions and the audience pages, and the rounded card /emigrants-swiss
+// still shows them in: photo, the product, the title, then the deadline.
 import D from './promo-bank.json';
 import J from '../../components/nav-variants/menu-j.json';
 import { CardFoot, U } from './promo-card';

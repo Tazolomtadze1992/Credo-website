@@ -1,20 +1,13 @@
 'use client';
 
-// და-ყა-ვის აქციები: offer cards that open in a modal (banking offers go to the lending page instead).
-// Modal content and order follow marketing's W-Promo-Shopping board: cover, partner + term, title, income note,
-// countdown, addresses by city, how to get the limit, offer terms, then the store / limit actions.
-import { useEffect, useState } from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
-import { Drawer } from 'vaul';
-import { usePhone } from './promo-filter-sheet';
+// და-ყა-ვის აქციები: the photos and the folding row. The card is DayaviCards in promo-cards.jsx, the window promo-modal.jsx.
+import { useState } from 'react';
 import D from './promo-dayavi.json';
-import s from './promotions.module.css';
 import m from './promo-dayavi.module.css';
-import { CardFoot, Channel, Keepz, PartnerLogo, TermPill, U, WHERE, countdown, dateText, timing, useNow } from './promo-card';
-import c from './promo-card.module.css';
+import { U } from './promo-card';
 
 // Moved to promo-card (shared by all three cards); re-exported for the modules that import them from here.
-export { Keepz, U, countdown, endOf } from './promo-card';
+export { countdown, endOf } from './promo-card';
 
 // Stand-in photos (Unsplash, hotlinked) until marketing sends each partner's campaign image.
 export const COVER = {
@@ -38,45 +31,6 @@ export const partnerOf = o => D.partners[o.partner] ?? { name: '', ch: 'offline'
 export const PhotoIcon = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="8.5" cy="9.5" r="1.6" /><path d="M21 16l-5-5-6 6" /></svg>;
 const Caret = ({ open }) => <svg className={m.caret} data-open={open || undefined} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
-// After the agency's card: photo with Keepz + term on it; merchant and channel, the title, then the deadline.
-export function DayaviGrid({ offers, onOpen }) {
-  const now = useNow();
-  return <ul className={s.grid}>
-    {offers.map(o => {
-      const p = partnerOf(o), t = timing(o, now);
-      return <li key={o.id}>
-        <button type="button" className={m.card} data-done={t.state === 'done' || undefined} onClick={() => onOpen(o.id)} aria-haspopup="dialog">
-          <span className={`${m.cover} ${c.cover}`} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})` } : undefined}>
-            {!COVER[o.id] && <PhotoIcon />}
-            <TermPill term={o.term} keepz={p.ch !== 'online'} at="bottom" />
-          </span>
-          <span className={`${m.cardBody} ${c.body}`}>
-            <span className={`${c.meta} ${c.merchant}`}><PartnerLogo id={o.partner} /><span>{p.name}</span><Channel ch={p.ch} /></span>
-            <span className={`${s.cardTitle} ${c.title}`}>{o.title}</span>
-            <CardFoot offer={o} t={t} />
-          </span>
-        </button>
-      </li>;
-    })}
-  </ul>;
-}
-
-// The deadline as words; a live countdown only in the last 24 hours (updated each minute, not each second).
-function Deadline({ offer }) {
-  const [now, setNow] = useState(() => new Date());
-  const cd = offer.status !== 'done' ? countdown(offer, now) : null;
-  const lastDay = cd && cd.d === 0;
-  useEffect(() => {
-    if (!lastDay) return;
-    const t = setInterval(() => setNow(new Date()), 60000);
-    return () => clearInterval(t);
-  }, [lastDay]);
-  if (!cd) return <dd>{offer.status === 'done' ? 'დასრულდა' : 'სრულდება დღეს'}</dd>;
-  if (lastDay) return <dd data-tone="soon">დარჩა {cd.h} სთ {cd.m} წთ</dd>;
-  return <dd>{dateText(offer.end)}<small>დარჩა {cd.d} დღე</small></dd>;
-}
-
-
 export function Row({ label, summary, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen);
   return <div className={m.row}>
@@ -88,60 +42,4 @@ export function Row({ label, summary, defaultOpen = false, children }) {
   </div>;
 }
 
-function Addresses({ branches }) {
-  const cities = [...new Set(branches.map(b => b.city))];
-  return <Row label="მისამართები" summary={`${branches.length} მაღაზია · ${cities.map(c => D.cities[c]).join(', ')}`}>
-    {cities.map(c => <div key={c}>
-      <h4>{D.cities[c]}</h4>
-      <ul>{branches.filter(b => b.city === c).map(b => <li key={b.addr}>{b.addr}</li>)}</ul>
-    </div>)}
-  </Row>;
-}
-
 export const LIMIT_URL = 'https://lending.credo.ge/loans/loan-limits';
-
-// Reads top to bottom as: what (cover, merchant, title), the deal at a glance (term, deadline, where),
-// addresses on demand, then the actions.
-export function DayaviModal({ id, onClose }) {
-  const current = D.offers.find(o => o.id === id);
-  // On close the id goes to null at once, but the sheet / dialog still animates out for a moment:
-  // keep showing the last offer so it leaves with its content instead of as an empty box.
-  const [last, setLast] = useState(current);
-  if (current && current !== last) setLast(current);
-  const offer = current ?? last;
-  const p = offer ? partnerOf(offer) : null;
-  const online = p && p.ch !== 'offline';
-  // Phones get a Vaul bottom sheet (drag down to close); larger screens a centred dialog. Same parts, same API.
-  const K = usePhone() ? Drawer : Dialog;
-  return <K.Root open={!!current} onOpenChange={open => { if (!open) onClose(); }}>
-    <K.Portal>
-      <K.Overlay className={m.overlay} />
-      <K.Content className={m.modal} aria-describedby={undefined}>
-        {K === Drawer && <span className={m.handle} aria-hidden="true" />}
-        {offer && <>
-          <div className={m.scroll}>
-            <div className={m.modalCover} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
-              {!COVER[offer.id] && <><PhotoIcon /><span>აქციის ფოტო</span></>}
-              <K.Close className={m.close} aria-label="დახურვა"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></K.Close>
-            </div>
-            <div className={m.content}>
-              <span className={m.merchant}><PartnerLogo id={offer.partner} />{p.name}</span>
-              <K.Title className={m.title}>{offer.title}</K.Title>
-              <dl className={m.facts}>
-                <div><dt>განვადება</dt><dd>{D.terms[offer.term] ?? 'სტანდარტული'}</dd></div>
-                <div><dt>ვადა</dt><Deadline offer={offer} /></div>
-                <div><dt>სად</dt><dd>{WHERE[p.ch] ?? WHERE.offline}{p.ch !== 'online' && <Keepz />}</dd></div>
-              </dl>
-              {p.branches.length > 0 && <Addresses branches={p.branches} />}
-            </div>
-          </div>
-          <div className={m.actions}>
-            {/* Both are the site's secondary button, after the bank's review. */}
-            {online && <a className="action action-secondary" href="#go">გადადი მაღაზიაში</a>}
-            <a className="action action-secondary" href={LIMIT_URL}>მოითხოვე ლიმიტი</a>
-          </div>
-        </>}
-      </K.Content>
-    </K.Portal>
-  </K.Root>;
-}

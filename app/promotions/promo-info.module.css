@@ -1,0 +1,11 @@
+/* The facts in an offer's window (promo-info.jsx). 8 inside a group, 24 between groups; everything on one left edge. */
+.info.info{--gap:32px}
+.info.info[data-end]{padding-bottom:16px}
+.info.info h2{margin-top:16px}
+.info.info p{margin:8px 0 0}
+.info.info .text{color:var(--color-text)}
+.info.info .gap{margin-top:24px}
+.info.info .gap>:first-child{margin-top:0}
+
+/* The term and the place on the photo, in the corner under the close button */
+.pill.pill{position:absolute;right:12px;bottom:12px;max-width:calc(100% - 24px);padding:5px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 4px #0e152b24;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text);text-wrap:balance}

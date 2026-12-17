@@ -1,0 +1,32 @@
+/* Ideas for the shop's addresses (promo-addresses.jsx). Doubled classes outweigh the window's own rules. */
+.streets.streets{--row:40px;display:grid;grid-template-columns:1fr auto;margin:0;padding:0;list-style:none;font:var(--type-text);letter-spacing:var(--type-text-track)}
+/* a long city (სოფ. ფარცხანაყანევი) takes two lines, so the street keeps its own one */
+.streets[data-cities]{grid-template-columns:fit-content(40%) 1fr auto}
+.streets li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;margin:0;padding:0}
+.streets a{display:grid;grid-column:1/-1;grid-template-columns:subgrid;column-gap:24px;align-items:center;min-height:var(--row);margin-inline:-12px;padding:4px 12px;border-radius:14px;color:var(--color-text);text-decoration:none;transition:background-color 150ms ease}
+.streets svg{color:var(--color-text-secondary)}
+.city{color:var(--color-text-secondary)}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.streets a:active{background:var(--color-surface-hover)}
+.streets a:focus-visible,.more:focus-visible,.pills button:focus-visible{outline:2px solid var(--color-link);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.streets a:hover{background:var(--color-surface)}}
+
+/* A: the fold clips what opens, so its inside reaches 12px out for the rows' hover plate */
+.fold>div>div>div{margin-inline:-12px;padding-inline:12px}
+.fold button[aria-expanded=true] .names{display:none}
+
+.open.open{margin-top:32px;color:var(--color-text)}
+.open.open h3{margin:0 0 4px;font:var(--type-strong);letter-spacing:var(--type-strong-track)}
+
+/* B: the rest of a long list */
+.more{min-height:40px;margin-inline:-12px;padding:0 12px;border:0;border-radius:14px;background:none;color:var(--color-link);font:var(--type-strong);letter-spacing:var(--type-strong-track);cursor:pointer;transition:background-color 150ms ease}
+@media(hover:hover) and (pointer:fine){.more:hover{background:var(--color-surface)}}
+
+/* C: the picked city changes colour only */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.pills button{min-height:36px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text-secondary);font:var(--type-text);letter-spacing:var(--type-text-track);cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.pills button[aria-pressed=true]{background:var(--color-selected);color:var(--color-text)}
+@media(hover:hover) and (pointer:fine){.pills button:hover{color:var(--color-text)}}
+.pills+.streets{min-height:calc(var(--most)*var(--row));align-content:start}
+
+@media(pointer:coarse),(max-width:599px){.streets.streets{--row:44px}.streets a{column-gap:16px}.more{min-height:44px}.pills button{min-height:40px}}

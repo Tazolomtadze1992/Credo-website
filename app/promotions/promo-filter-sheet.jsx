@@ -9,6 +9,7 @@ import { useRef, useState, useSyncExternalStore } from 'react';
 import { Drawer } from 'vaul';
 import { FilterIcon } from '../prototypes/dayavi/shop-filter-drawer';
 import { CloseIcon } from './close-icon';
+import FoldList from './fold-list';
 import d from '../prototypes/dayavi/shop-filter-drawer.module.css';
 import s from './promo-filter-sheet.module.css';
 
@@ -18,8 +19,6 @@ const subscribe = onChange => { const mq = window.matchMedia(PHONE); mq.addEvent
 // Server and first paint render the desktop version; phones switch right after hydration.
 export const usePhone = () => useSyncExternalStore(subscribe, () => window.matchMedia(PHONE).matches, () => false);
 
-// A long kids list (cities) shows this many first.
-const FEW = 5;
 const isOn = (value, v) => (Array.isArray(value) ? value.includes(v) : value === v);
 
 function Chip({ option, on, radio, onClick, renderIcon }) {
@@ -31,11 +30,10 @@ function Chip({ option, on, radio, onClick, renderIcon }) {
 export default function PromoFilterSheet({ applied, groups, count, countFor, onApply, pick, renderIcon, extraReset = {}, applyLabel = 'შეთავაზებების ჩვენება', sort, sorts, onSort }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
-  const [more, setMore] = useState({});
   const [draft, setDraft] = useState(applied);
   const [draftSort, setDraftSort] = useState(sort);
   const defaultSort = sorts?.[0][0];
-  const changeOpen = value => { if (value) { setDraft(applied); setDraftSort(sort); setMore({}); } setOpen(value); };
+  const changeOpen = value => { if (value) { setDraft(applied); setDraftSort(sort); } setOpen(value); };
   const onPick = (group, v) => setDraft(x => pick(x, group, v));
   const dirty = groups.some(g => String(draft[g.id]) !== String(g.reset)) || Object.keys(extraReset).some(k => String(draft[k]) !== String(extraReset[k])) || (sorts && draftSort !== defaultSort);
   const reset = () => { setDraft(x => ({ ...x, ...Object.fromEntries(groups.map(g => [g.id, g.reset])), ...extraReset })); if (sorts) setDraftSort(defaultSort); };
@@ -83,23 +81,10 @@ export default function PromoFilterSheet({ applied, groups, count, countFor, onA
                 return <div key={o.v} className={s.reveal} data-open={shown || undefined} inert={!shown}><div className={s.revealInner}>
                   <div className={s.kids} role="group" aria-label={o.label}>
                     <span className={s.kidsLabel}>{o.label}</span>
-                    {/* Long lists (cities) show the first few plus anything picked; the rest opens in place on ყველა. */}
-                    {(() => {
-                      const kidChip = k => <Chip key={k.v} option={k} on={draft[kidsKey].includes(k.v)} onClick={() => onPick({ id: kidsKey, kind: 'check' }, k.v)} renderIcon={renderIcon} />;
-                      const long = o.kids.length > FEW + 1;
-                      const first = long ? o.kids.filter((k, i) => i < FEW || draft[kidsKey].includes(k.v)) : o.kids;
-                      const rest = o.kids.filter(k => !first.includes(k));
-                      const open = !!more[o.v];
-                      return <>
-                        <div className={s.chips}>
-                          {first.map(kidChip)}
-                          {long && !open && <button type="button" className={`${s.chip} ${s.more}`} aria-expanded="false" onClick={() => setMore(x => ({ ...x, [o.v]: true }))}>{kidsKey === 'city' ? 'ყველა ქალაქი' : 'ყველა'} ({o.kids.length})</button>}
-                        </div>
-                        {long && <div className={s.reveal} data-open={open || undefined} inert={!open}><div className={s.revealInner}>
-                          <div className={`${s.chips} ${s.restChips}`}>{rest.map(kidChip)}</div>
-                        </div></div>}
-                      </>;
-                    })()}
+                    {/* A long list (cities) folds, as in the drawer on a computer */}
+                    <FoldList items={o.kids} picked={k => draft[kidsKey].includes(k.v)} chips={s.chips} className={s.more}>
+                      {k => <Chip key={k.v} option={k} on={draft[kidsKey].includes(k.v)} onClick={() => onPick({ id: kidsKey, kind: 'check' }, k.v)} renderIcon={renderIcon} />}
+                    </FoldList>
                   </div>
                 </div></div>;
               })}

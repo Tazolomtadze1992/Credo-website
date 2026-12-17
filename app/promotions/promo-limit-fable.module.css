@@ -1,0 +1,24 @@
+/* The limit, one gray plate: the photo's width and corners (20), so the two rhyme. Margins of the section are set by the window.
+   8 around the rows, 20 around the words: a row's plate (12) sits concentric in the corner (20 - 8). */
+.root.root{padding:20px 8px 8px;border-radius:var(--round,20px);background:var(--color-surface);color:var(--color-text)}
+
+/* one sentence; the sum is its first line and the only big thing */
+.root.root .head{margin:0;padding:0 12px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);text-wrap:pretty}
+.root.root .sum{display:block;margin-bottom:4px;font:var(--type-heading);letter-spacing:var(--type-heading-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.root.root .ways{margin:12px 0 0;padding:0;list-style:none}
+.root.root .ways li{margin:0;padding:0}
+.root.root .way{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:12px;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);text-decoration:none;transition:background-color 150ms ease}
+.root.root .way>svg:first-child{flex:none;color:var(--color-icon)}
+.root.root .way>span{flex:1;min-width:0}
+.root.root .arrow{flex:none;color:var(--color-text-secondary);transition:transform 200ms var(--ease-out),color 150ms ease}
+.root.root .way:focus-visible{outline:2px solid var(--color-link);outline-offset:-2px}
+.root.root .way:active{background:var(--page)}
+
+/* gray on gray: the row under the pointer turns white, its arrow darkens and steps on */
+@media(hover:hover) and (pointer:fine){
+  .root.root .way:hover{background:var(--page)}
+  .root.root .way:hover .arrow{color:var(--color-text);transform:translateX(2px)}
+}
+@media(pointer:coarse){.root.root .way{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.root.root .arrow{transition:none}}

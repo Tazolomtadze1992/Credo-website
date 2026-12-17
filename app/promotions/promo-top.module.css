@@ -1,0 +1,85 @@
+/* The page's top (promo-top.jsx): the title, the tabs with the search and the filters, then what was asked for. One height for
+   every control, 44, and one kind of button: Blue 50 with Blue 500 words. */
+.top{--p-ink:var(--color-text);--p-muted:var(--color-text-secondary);--p-soft:var(--color-surface);--p-hover:var(--color-surface-hover);display:contents}
+.title{margin-bottom:16px;font-size:var(--t-title);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px 24px}
+.row>*{min-width:0}
+.row>[role=tablist]{flex:none}
+.mark{position:absolute;width:0;height:0}
+.tools{display:flex;align-items:center;gap:8px}
+
+/* Under it all: what you asked for. Without a filter or a search it is only the space before the cards. */
+.found{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0}
+.found[data-empty]{height:0;margin:0 0 32px}
+.count{margin-right:8px;white-space:nowrap;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 14px;border-radius:999px;background:var(--color-surface);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);transition:background-color 150ms ease,transform 150ms ease}
+.chip svg{color:var(--color-text-secondary)}
+.chip:active{transform:scale(.97)}
+.clear{height:32px;margin-left:-8px;padding:0 8px;border-radius:999px;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link)}
+
+/* The field and the filters button */
+.search{flex:1;display:flex;align-items:center;gap:8px;min-width:120px;height:44px;padding:0 6px 0 16px;border-radius:999px;background:var(--color-surface);color:var(--color-text-secondary);transition:background-color 150ms ease}
+.search>svg{flex:none}
+.search input{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;outline:none;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.search input::placeholder{color:var(--color-text-secondary);opacity:1}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search:has(input:focus-visible){outline:1px solid var(--blue-500);outline-offset:-1px}
+.top button[aria-haspopup=dialog]{min-height:44px;gap:8px;padding:0 20px 0 16px;background:var(--blue-50);color:var(--blue-500);font:var(--type-strong);letter-spacing:var(--type-strong-track)}
+.top button[aria-haspopup=dialog]>span[aria-label]{background:var(--blue-500);font-variant-numeric:tabular-nums}
+.top button[aria-haspopup=dialog]:focus-visible,.chip:focus-visible,.clear:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
+
+@media(hover:hover) and (pointer:fine){
+  .chip:hover{background:var(--color-surface-hover)}
+  .clear:hover{background:var(--color-surface)}
+  .search:not(:focus-within):hover{background:var(--color-surface-hover)}
+  .top button[aria-haspopup=dialog]:hover{background:var(--blue-100);color:var(--blue-600)}
+}
+
+/* 64 over the title (32 of it is the page's own), then the design system's 48 under a heading and under tabs. With a filter on,
+   the line of chips stands in that last space. The phone keeps its tighter steps. */
+@media(min-width:600px){
+  .title{margin:32px 0 var(--head-gap)}
+  .found[data-empty]{margin-bottom:var(--head-gap)}
+}
+/* The search is a circle, a secondary button like the filters beside it, that opens to the left when pressed, and stays open
+   while there are words in it. The field itself is always there, under the icon, so the keyboard and screen readers meet a
+   plain search field. */
+@media(min-width:900px){
+  .top .search{position:relative;flex:none;justify-content:flex-end;width:44px;min-width:44px;background:var(--blue-50);color:var(--blue-500);transition:width 200ms var(--ease-out),background-color 150ms ease}
+  .top .search:is(:focus-within,:has(input:not(:placeholder-shown))){width:232px;transition-duration:320ms,150ms}
+  .search>svg{position:absolute;left:22px;top:50%;translate:-50% -50%;pointer-events:none}
+  /* the same 1.35px line as the filters icon, whose drawing is on a smaller grid */
+  .search>svg,.search>svg *{stroke-width:1.8}
+  .top .search input{position:absolute;inset:0;width:100%;padding:0 40px;border-radius:999px;cursor:pointer}
+  .top .search input::placeholder{opacity:0;transition:opacity 150ms ease}
+  .top .search input:focus{cursor:text}
+  .top .search input:focus::placeholder{opacity:1;transition-delay:80ms}
+  .search>button{z-index:1}
+}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){.top .search:not(:focus-within):hover{background:var(--blue-100);color:var(--blue-600)}}
+/* The tabs take a line of their own, and the search what is left of the next one */
+@media(max-width:899px){
+  .row{flex-wrap:wrap}
+  .tools{width:100%}
+}
+@media(max-width:640px){.top [role=tablist]{margin-bottom:0}}
+/* The phone: the tabs, then the field and the filters, which stay at the top of a long list */
+@media(max-width:599px){
+  .row{display:contents}
+  .mark{position:static;display:block;width:auto;height:8px}
+  .tools{position:sticky;top:0;z-index:20;width:auto;margin:0 calc(var(--gutter)*-1);padding:8px var(--gutter);background:#fff;transition:box-shadow 200ms ease}
+  .tools[data-stuck]{box-shadow:0 1px 0 var(--color-line)}
+  .search{min-width:0}
+  /* 16px keeps iOS Safari from zooming the page when the field is focused. */
+  .top .search input{font-size:16px}
+  .found{margin:8px 0 16px}
+  .found[data-empty]{margin:0 0 12px}
+  .count{margin-top:4px}
+  /* The switch: the middle word is the longest, so here the three are not equally wide, and the pill takes each one's width. */
+  .top [role=tablist][style]{--w:calc(100% - 8px);grid-template-columns:30fr 38fr 32fr}
+  .top [role=tablist][style]>i{width:calc(var(--w)*.3);translate:0 0;transition-property:translate,width}
+  .top [role=tablist][style]:has([role=tab]:nth-of-type(2)[aria-selected=true])>i{width:calc(var(--w)*.38);translate:78.947% 0}
+  .top [role=tablist][style]:has([role=tab]:nth-of-type(3)[aria-selected=true])>i{width:calc(var(--w)*.32);translate:212.5% 0}
+  .top [role=tablist][style]>[role=tab]{padding:0 4px}
+}
+@media(prefers-reduced-motion:reduce){.top .search.search,.top .search input::placeholder,.chip{transition:none}}

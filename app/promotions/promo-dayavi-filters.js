@@ -8,6 +8,7 @@ import D from './promo-dayavi.json';
 import { countdown, endOf, partnerOf } from './promo-dayavi';
 import { SOON_DAYS } from './promo-card';
 
+// As in the bank's tab: active offers only, until the filter asks for the ended ones.
 export const DAYAVI_BASE = { status: ['live', 'soon'], ch: [], city: [], cat: [], subcat: [], term: [], pkg: 'all' };
 const PKG = [['all', 'ყველა პაკეტი'], ['digital', 'დიჯითალი', '#2F6F86'], ['kredoeli', 'კრედოელი', '#D85842'], ['partniori', 'პარტნიორი', '#C9A33A'], ['rcheuli', 'რჩეული', '#023042']];
 const TERMS = Object.entries(D.terms);
@@ -66,8 +67,8 @@ export function useDayaviFilters(initial, needle, normalise, sort) {
   let results = run(f);
   if (sort === 'ending') results = [...results].sort((a, b) => (endOf(a.end) ?? 0) - (endOf(b.end) ?? 0));
   else if (sort === 'new') results = [...results].reverse();
-  // Finished offers always sit after the live ones.
-  results = [...results.filter(o => statusOf(o, now) !== 'done'), ...results.filter(o => statusOf(o, now) === 'done')];
+  // Finished offers always sit after the live ones, the latest to end first, as in the bank's tab.
+  results = [...results.filter(o => statusOf(o, now) !== 'done'), ...results.filter(o => statusOf(o, now) === 'done').map(o => ({ ...o, status: 'done' })).sort((a, b) => endOf(b.end) - endOf(a.end))];
 
   const opts = (key, defs) => defs.map(([v, label, color]) => ({ v, label, color, count: countFor(key, v), on: Array.isArray(f[key]) ? f[key].includes(v) : f[key] === v }));
   const G = {
@@ -93,7 +94,7 @@ export function useDayaviFilters(initial, needle, normalise, sort) {
 
   const chip = (key, v) => ({ key, label: LABEL[key][v], remove: () => setF(x => toggle(x, key, v)) });
   const applied = [
-    // The default (live and ending soon) is not something the visitor chose, so it shows no chip.
+    // The default is not something the visitor chose, so it shows no chip.
     ...(String(f.status) === String(DAYAVI_BASE.status) ? [] : f.status.map(v => chip('status', v))),
     ...['ch', 'city', 'cat', 'subcat', 'term'].flatMap(key => f[key].map(v => chip(key, v))),
     ...(f.pkg === 'all' ? [] : [{ key: 'pkg', label: LABEL.pkg[f.pkg], remove: () => setF(x => ({ ...x, pkg: 'all' })) }]),

@@ -1,0 +1,63 @@
+/* Five ideas for the limit block (promo-limit-ideas.jsx). Doubled classes outweigh the window's own rules for p, h3 and li. */
+.limit.limit{margin-top:32px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.limit.limit h3{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);text-wrap:balance}
+.limit.limit p{margin:0;font:inherit;color:var(--color-text-secondary)}
+.limit ul,.menu.menu{margin:0;padding:0;list-style:none}
+.limit.limit li,.menu li{margin:0;padding:0;font:inherit}
+.limit a,.menu a{color:var(--color-text);text-decoration:none}
+.limit svg,.menu svg{flex:none}
+
+/* List: text on the content edge, the hover plate 12px past it, as on the addresses' row */
+.limit .list{margin-top:8px;margin-bottom:-16px}
+.list a{display:flex;align-items:center;gap:12px;min-height:44px;margin-inline:-12px;padding:0 12px;border-radius:14px;font:var(--type-strong);letter-spacing:var(--type-strong-track);transition:background-color 150ms ease}
+.list span{flex:1;min-width:0}
+.list svg{color:var(--color-text-secondary)}
+.list a:active{background:var(--color-surface-hover)}
+.list a:focus-visible,.menu a:focus-visible{outline:2px solid var(--color-link);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.list a:hover,.menu a:hover{background:var(--color-surface)}}
+
+/* Sum: the words on one side, the ways as blue links on the other; a pill shows behind the word on hover */
+.sum.sum{display:grid;grid-template-columns:1fr auto;gap:16px 48px;align-items:start}
+.sum.sum h3{font:var(--type-title);letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum.sum p{margin-top:4px;text-wrap:balance}
+.sum ul{display:grid;justify-items:start}
+.sum.sum a{display:inline-flex;align-items:center;min-height:32px;margin-inline:-12px;padding:0 12px;border-radius:var(--radius-pill);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);transition:background-color 150ms ease}
+.sum a:active{background:var(--color-surface-hover)}
+.sum a:focus-visible{outline:2px solid var(--color-link);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.sum a:hover{background:var(--color-surface)}}
+
+/* One: a single white box with the shadow for a border; its parts are told apart by space, and by a plate on hover.
+   20 corner = 14 plate + 6 around it */
+.limit .one{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding:6px;border-radius:20px;background:#fff;outline:1px solid transparent;box-shadow:var(--shadow-border)}
+.one a{display:grid;justify-items:center;gap:8px;padding:12px 4px;border-radius:14px;font:var(--type-strong);letter-spacing:var(--type-strong-track);white-space:nowrap;transition:background-color 150ms ease}
+.one svg{color:var(--color-text-secondary)}
+.one a:active{background:var(--color-surface-hover)}
+.one a:focus-visible{outline:2px solid var(--color-link);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.one a:hover{background:var(--color-surface)}}
+
+/* Round: the app's quick actions. The press moves the circle, not the link, so the pointer never loses it. */
+.limit .round{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
+.round a{display:grid;justify-items:center;gap:8px;border-radius:16px;text-align:center}
+.round i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--color-surface);transition:background-color 150ms ease,transform 150ms cubic-bezier(.25,.46,.45,.94)}
+.round a:active i{transform:scale(.96)}
+.round a:focus-visible{outline:2px solid var(--color-link);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.round a:hover i{background:var(--color-surface-hover)}}
+
+/* Ask: the menu over the footer's button, the sort menu's look; it grows out of the button */
+.ask.ask.ask{position:relative;display:grid;padding:0}
+.ask>div{display:grid}
+/* beside the store's button, whose own 32px of padding counts in how the row is shared */
+@media(min-width:600px){[data-pair]>.ask.ask.ask{flex-basis:32px}}
+.menu.menu{position:absolute;z-index:2;bottom:calc(100% + 8px);left:0;right:0;padding:6px;border-radius:20px;background:#fff;outline:1px solid transparent;box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 12px 32px -12px #19374640,0 2px 6px oklch(0 0 0 / .05);transform-origin:bottom center;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity 100ms ease,transform 100ms ease,visibility 0s 100ms}
+.menu.menu[data-open]{opacity:1;visibility:visible;transform:none;transition:opacity 150ms ease,transform 150ms var(--ease-out),visibility 0s}
+.menu a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:14px;font:var(--type-strong);letter-spacing:var(--type-strong-track);transition:background-color 150ms ease}
+.menu svg{color:var(--color-text-secondary)}
+.menu a:active{background:var(--color-surface-hover)}
+
+@media(prefers-reduced-motion:reduce){.menu.menu,.menu.menu[data-open]{transform:none;transition-property:opacity,visibility}.round i{transition:background-color 150ms ease}.round a:active i{transform:none}}
+@media(max-width:599px){
+  .sum.sum{grid-template-columns:1fr;gap:8px}
+  .sum ul{display:flex;gap:24px}
+  .sum.sum a{min-height:44px}
+  .limit .one{grid-template-columns:auto auto auto;justify-content:space-between}
+}
