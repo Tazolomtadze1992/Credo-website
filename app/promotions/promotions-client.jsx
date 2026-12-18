@@ -73,7 +73,7 @@ const pick = (f, group, v) => (group.kind === 'radio' ? { ...f, [group.id]: v } 
 
 export default function Promotions({ initial }) {
   const [variant, setVariant] = useState(initial.v ?? 0);
-  // The და-ყა-ვი limit in an offer's window: ?limit=…
+  // The და-ყა-ვი limit in both windows: ?limit=…
   const [limit, setLimit] = useState(LIMITS.some(o => o.value === initial.limit) ? initial.limit : 'buttons');
   // The addresses in both windows: ?where=…
   const [where, setWhere] = useState(PLACES.some(o => o.value === initial.where) ? initial.where : 'now');
@@ -268,7 +268,7 @@ export default function Promotions({ initial }) {
         </div>
       </>}
       <OfferSheet limit={limit} where={where} id={offerId} onClose={() => setOfferId(null)} />
-      <PartnerSheet where={where} id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
+      <PartnerSheet limit={limit} where={where} id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
     </main>
     {!initial.embed && <PromoDial limit={limit} onLimit={setLimit} where={where} onWhere={setWhere} filters={view} onFilters={chooseFilters} />}
   </div>;

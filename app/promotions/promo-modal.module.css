@@ -6,6 +6,9 @@
 /* No lines between groups: --gap sets them apart (40px, 36px on phones), 12px ties a title to its rows. */
 .body.body{--p-body:#3e5663;--gap:40px;padding-top:24px;padding-bottom:8px}
 
+/* the limit's tiles end the partner's window: a little more room over the buttons than under a row */
+.body.body[data-end]{padding-bottom:16px}
+
 .close.close{top:20px;right:28px}
 /* 44px to tap, the 36px circle to see */
 .close.close::before{content:'';position:absolute;inset:-4px;border-radius:50%}

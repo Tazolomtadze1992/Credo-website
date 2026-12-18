@@ -1,7 +1,7 @@
 'use client';
 
-// The და-ყა-ვი limit in an offer's window: up to 12 000 ₾ in advance, for any kind of income, and the three ways to get it
-// (marketing's brief; the same in every offer, never in a partner's window). They are ways to choose from, not steps: no numbers.
+// The და-ყა-ვი limit in an offer's and a shop's window: up to 12 000 ₾ in advance, for any kind of income, and the three ways to get it
+// (marketing's brief; the same in every window). They are ways to choose from, not steps: no numbers.
 // White tiles is on trial as the page's own (16 Dec 2026), One panel was before it; all are in DialKit (?limit=…) and the rest can go when Tazo says so.
 import { LIMIT_URL, Row } from './promo-dayavi';
 import { GlobeIcon } from './promo-card';

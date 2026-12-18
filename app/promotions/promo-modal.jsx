@@ -3,13 +3,13 @@
 // One modal for both და-ყა-ვი offers and partner stores, after the agency's Figma: the offer modal is the partner
 // modal plus the offer's own layers. Marketing's brief decides the contents:
 //   partner: logo, name, და-ყა-ვი term, Keepz (in-store), 1–2 sentence description, addresses by city (folding),
-//            "იყიდე ონლაინ" only with an online store. No timer.
+//            the limit (their 15 Dec file), "იყიდე ონლაინ" only with an online store. No timer.
 //   offer:   title, body text, the deadline, addresses from the partner, the limit. No terms (the bank's review).
 //            No "How it works" (it repeats the body text).
 // Top to bottom, each one shows only its own parts:
 //   cover (photo with the term and the place in a pill / logo) → who, with Keepz (as on the card)
 //   → title → text → (offer) until when, one line → the ways to a limit
-//   → (partner) offers in this store → addresses as a folding row → the same two buttons.
+//   → (partner) offers in this store → addresses as a folding row → (partner) the same ways to a limit → the same two buttons.
 // Each fact is said once: the term and the place on the cover, what in the body, until when under it.
 // Type: 21 title · 15 content · 13 notes (buttons keep the site's 16). Space: 8–12 inside a group, 40 between
 // groups (one body line); a 20px edge on phones.
@@ -140,14 +140,14 @@ function StoreOffers({ p, onOffer }) {
   </section>;
 }
 
-export function PartnerSheet({ id, onClose, onOffer, where = 'now' }) {
+export function PartnerSheet({ id, onClose, onOffer, limit = 'buttons', where = 'now' }) {
   const p = useLast(PARTNERS.find(q => q.id === id));
   return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined} overlayClassName={w.shade} className={WINDOW}>
-    {K => p && <Frame url={p.url}>
+    {K => p && <Frame url={p.url} ask={limit === 'ask'}>
         <Cover p={p} className={`${m.modalCover} ${w.photo} ${w.logo}`}>
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
         </Cover>
-        <div className={`${m.content} ${x.body}`}>
+        <div className={`${m.content} ${x.body}`} data-end="">
           <div className={x.head}>
             <K.Title className={x.name}>{p.name}</K.Title>
             {p.ch !== 'online' && <KeepzMark />}
@@ -156,6 +156,7 @@ export function PartnerSheet({ id, onClose, onOffer, where = 'now' }) {
           <p id="sheet-text" className={x.text}>{p.desc}</p>
           <StoreOffers p={p} onOffer={onOffer} />
           {p.branches.length > 0 && <Where p={p} kind={where} />}
+          <Limit kind={limit} />
         </div>
     </Frame>}
   </Sheet>;

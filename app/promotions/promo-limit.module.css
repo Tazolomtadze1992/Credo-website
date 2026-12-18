@@ -1,4 +1,4 @@
-/* The და-ყა-ვი limit in an offer's window (promo-limit.jsx). Doubled classes outweigh the window's own rules for p, h3 and li. */
+/* The და-ყა-ვი limit in an offer's and a shop's window (promo-limit.jsx). Doubled classes outweigh the window's own rules for p, h3 and li. */
 .limit.limit{margin-top:24px;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
 .limit.limit :is(p,li){margin:0;font:inherit}
 .limit.limit p{color:var(--color-text-secondary)}
