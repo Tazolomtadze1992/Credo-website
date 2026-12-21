@@ -1,0 +1,3 @@
+/* The offers page's lists: photos as low as the partners' logo tiles and the window's photo, 16:9 (21 Dec 2026: 4:3 was
+   too tall). A phone keeps its small 4:3 photo on the left (components/Cards.module.css). */
+.short{--photo-ratio:16/9}

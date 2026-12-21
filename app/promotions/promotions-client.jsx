@@ -20,6 +20,7 @@ import { EndJoin, JOIN_AT, JoinCard } from './promo-join';
 import { LIMITS } from './promo-limit';
 import { PLACES } from './promo-addresses';
 import { BankCards, DayaviCards, PartnerCards } from './promo-cards';
+import pc from './promo-cards.module.css';
 import { useLook } from './promo-swiss';
 import { WINDOWS } from './promo-windows';
 import { FACTS } from './promo-info';
@@ -80,6 +81,8 @@ export default function Promotions({ initial }) {
   const variant = initial.v ?? 0;
   // The Swiss grid or the design before it (?design=now); three or four cards in a row (?row=4)
   const { design, chooseDesign, row, chooseRow, columns, setColumns, sides, setSides, corners, setCorners, corner, swiss, three, list } = useLook(initial);
+  // this page's card photos are 16:9 (promo-cards.module.css); /emigrants keeps its 4:3 with the same cards
+  const cards = { ...list, className: `${pc.short} ${list.className ?? ''}`.trim() };
   // The redesigned windows to compare: ?window=…
   const [look, setLook] = useState(WINDOWS.some(o => o.value === initial.window) ? initial.window : 'now');
   // Icons on the cards' term and place lines: calendar, globe, shop by default (picked 21 Dec 2026); the others by ?marks=…
@@ -237,13 +240,13 @@ export default function Promotions({ initial }) {
   const here = {
     bank: { id: 'promo-count', label: `${results.length} შეთავაზება`, chips: bankChips, onClear: clearAll,
       rail: { groups: sidebarGroups, appliedCount: applied.length, onPick: (g, v) => setF(x => pick(x, g, v)) },
-      body: results.length ? <BankCards {...list} offers={results} /> : none('შეთავაზება ვერ მოიძებნა', clearAll) },
+      body: results.length ? <BankCards {...cards} offers={results} /> : none('შეთავაზება ვერ მოიძებნა', clearAll) },
     dayavi: { id: 'dayavi-count', label: `${dv.results.length} აქცია`, chips: dayaviChips, onClear: clearDayavi,
       rail: { groups: dv.sidebarGroups, appliedCount: dv.applied.length, onPick: (g, v) => dv.setF(x => pickDayavi(x, g, v)) },
-      body: dv.results.length ? <DayaviCards {...list} marks={marks} offers={dv.results} onOpen={setOfferId} /> : none('აქცია ვერ მოიძებნა', clearDayavi) },
+      body: dv.results.length ? <DayaviCards {...cards} marks={marks} offers={dv.results} onOpen={setOfferId} /> : none('აქცია ვერ მოიძებნა', clearDayavi) },
     partners: { id: 'partners-count', label: `${pv.results.length} პარტნიორი`, chips: partnerChips, onClear: clearPartners,
       rail: { groups: pv.sidebarGroups, appliedCount: pv.applied.length, onPick: (g, v) => pv.setF(x => pickPartner(x, g, v)) },
-      body: pv.results.length ? <><PartnerCards {...list} marks={marks} partners={pv.results} onOpen={setPartnerId} insert={joinAmong} />{!joinAmong && <EndJoin />}</> : none('პარტნიორი ვერ მოიძებნა', clearPartners) },
+      body: pv.results.length ? <><PartnerCards {...cards} marks={marks} partners={pv.results} onOpen={setPartnerId} insert={joinAmong} />{!joinAmong && <EndJoin />}</> : none('პარტნიორი ვერ მოიძებნა', clearPartners) },
   }[tab];
   // One filters button per tab.
   const shared = { ...(sortInSheet && sortProps), renderIcon: name => <Icon name={name} size={18} /> };
