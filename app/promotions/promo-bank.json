@@ -240,7 +240,7 @@
    "line": "l0",
    "product": "l0_4",
    "status": "live",
-   "end": "31 დეკ 2026",
+   "end": "31 მარ 2027",
    "segs": [
     "emigrants"
    ],
@@ -258,7 +258,7 @@
    "line": "l3",
    "product": "l3_1",
    "status": "live",
-   "end": "31 დეკ 2026",
+   "end": "28 თებ 2027",
    "segs": [
     "emigrants",
     "expats"
@@ -278,7 +278,7 @@
    "line": "l6",
    "product": "l6_3",
    "status": "live",
-   "end": "20 დეკ 2026",
+   "end": "31 იან 2027",
    "segs": [
     "emigrants",
     "expats"
@@ -299,7 +299,7 @@
    "line": "l4",
    "product": "l4_1",
    "status": "live",
-   "end": "15 იან 2027",
+   "end": "15 აპრ 2027",
    "segs": [
     "emigrants"
    ],

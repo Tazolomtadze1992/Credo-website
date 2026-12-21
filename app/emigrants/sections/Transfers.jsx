@@ -38,9 +38,9 @@ function Countries({ tab }) {
   const countries = all ? SORTED : SORTED.slice(0, TOP);
   // a fee that is the same everywhere is left to the tariffs link, not repeated in every cell
   const sameFee = transferCountries.every(c => c.fee[tab] === transferCountries[0].fee[tab]);
-  return <Grid>
+  return <Grid wide={all}>
     {countries.map(c => <li key={c.id} data-more={!c.top || undefined} onAnimationEnd={e => { e.currentTarget.style.animation = 'none'; }}><CountryCell country={c} fee={!sameFee && c.fee[tab]} /></li>)}
-    <ActionCell key="all" kind="globe" stays={all} aria-expanded={all} onClick={() => setAll(!all)}
+    <ActionCell key="all" kind="globe" stays={all} wide={all} aria-expanded={all} onClick={() => setAll(!all)}
       title={all ? 'ნაკლების ნახვა' : 'ყველა ქვეყანა'}
       text={all ? 'დატოვე მხოლოდ ხშირად გამოყენებული ქვეყნები.' : `კიდევ ${SORTED.length - TOP} ქვეყანა, მათ შორის ესპანეთი და გერმანია.`}
       action={all ? 'დახურვა' : 'ნახვა'} />

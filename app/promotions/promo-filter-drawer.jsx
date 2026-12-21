@@ -60,7 +60,7 @@ function Section({ group, value, draft, onPick, expanded, onExpand, renderIcon }
       <svg className={styles.chevron} data-expanded={expanded} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </button></h3>
     {!expanded && chosen.length > 0 && <p className={styles.selectionSummary}>{chosen.map(o => o.label).join(' · ')}</p>}
-    <div id={contentId} hidden={!expanded} className={styles.groupContent}>
+    <div id={contentId} hidden={!expanded} className={`${styles.groupContent} ${d.content}`}>
       <div role={group.kind === 'radio' ? 'radiogroup' : 'group'} aria-label={group.label} className={styles.optionList}>
         <Options group={group} value={value} draft={draft} name={contentId} onPick={onPick} renderIcon={renderIcon} />
       </div>

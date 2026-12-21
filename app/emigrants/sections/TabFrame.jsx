@@ -5,19 +5,21 @@
 // `children` are the panels, each with role="tabpanel" and the id its tab points at.
 import { useRef } from 'react';
 import SectionTabs from '../../../components/SectionTabs';
+import { useTabsLook } from '../grid/lines';
+import TabLooks from './TabLooks';
 import { useGlide } from './use-glide';
 import t from './tab-frame.module.css';
 
 export default function TabFrame({ tabs, value, onChange, id, label, link, className = '', children }) {
-  const panels = useRef(null);
+  const panels = useRef(null), look = useTabsLook(), Rail = look ? TabLooks : SectionTabs;
   const beforeSwitch = useGlide(panels, value);
   function choose(next, how) {
     if (next === value) return;
     if (!how?.keys) beforeSwitch();
     onChange(next);
   }
-  return <div className={t.frame}>
-    <SectionTabs tabs={tabs} value={value} onChange={choose} id={id} label={label} />
+  return <div className={t.frame} data-tabs={look ?? undefined}>
+    <Rail key={look} look={look} tabs={tabs} value={value} onChange={choose} id={id} label={label} />
     <div ref={panels} className={`${t.panels} ${className}`.trim()}>{children}</div>
     <div className={t.link}>{link}</div>
   </div>;

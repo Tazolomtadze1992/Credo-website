@@ -6,6 +6,8 @@ import Button from '../../../components/Button';
 import Field, { FieldBox, FieldError } from '../../../components/Field';
 import Select from '../../../components/Select';
 import { RadioSwitch } from '../../../components/Switch';
+import { useTabsLook } from '../grid/lines';
+import { RadioLooks } from '../sections/TabLooks';
 import TickBox from '../../../components/TickBox';
 import { PRIVACY_URL, countries, topics } from '../emigrants-data.mjs';
 import When, { fits, inTbilisi } from './When';
@@ -50,10 +52,11 @@ export const Phone = ({ b }) => <Field label="ტელეფონი" error="�
 </Field>;
 export const Topic = ({ b }) => <Field label="საკითხი" error="საკითხი ჯერ არ აგირჩევია">{described => <Select {...described} name="topic" required value={b.topic} onChange={b.setTopic} placeholder="აირჩიე საკითხი" options={same(topics)} />}
 </Field>;
-export const Channel = ({ b }) => <Choice label="როგორ დაგიკავშირდეთ?">
-  <RadioSwitch options={CHANNELS} name="channel" value={b.channel} onChange={b.setChannel} />
+// In the Swiss grid design it looks as the tabs over the sections do
+export const Channel = ({ b }) => { const look = useTabsLook(), Answers = look ? RadioLooks : RadioSwitch; return <Choice label="როგორ დაგიკავშირდეთ?">
+  <Answers key={look} look={look} options={CHANNELS} name="channel" value={b.channel} onChange={b.setChannel} />
   <Extra b={b} />
-</Choice>;
+</Choice>; };
 // Only what the picked channel needs. It opens right under it, so what you pressed stays where it is.
 const EXTRA = {
   whatsapp: { type: 'tel', inputMode: 'tel', autoComplete: 'off', placeholder: 'WhatsApp-ის ნომერი, თუ სხვაა' },

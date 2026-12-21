@@ -24,7 +24,6 @@ export function nextWeek() {
 }
 const busy = (row, col) => (row + col) % 3 === 0 && !(row === PICK.row && col === PICK.col);
 
-const LABEL = '#5c6a74'; // readable on the gray container
 
 const rand = seeded(5);
 const SLOTS = [];
@@ -73,13 +72,13 @@ export function drawWeek(ctx, { t, width, height, fade = 1 }) {
   // labels
   const labels = easeOut(progress(t, T.labels, 600)) * dim;
   ctx.globalAlpha = labels; ctx.textBaseline = 'middle';
-  ctx.font = `500 ${L.slotW < 40 ? 9 : 11}px ${FONT}`; ctx.fillStyle = LABEL; ctx.textAlign = 'center';
+  ctx.font = `500 ${L.slotW < 40 ? 9 : 11}px ${FONT}`; ctx.fillStyle = COLORS.label; ctx.textAlign = 'center';
   days.forEach(({ name, date }, col) => {
     const r = L.rect(0, col);
-    ctx.fillStyle = col === PICK.col && t >= T.fill ? COLORS.blue : LABEL;
+    ctx.fillStyle = col === PICK.col && t >= T.fill ? COLORS.main : COLORS.label;
     ctx.fillText(`${name} ${date}`, r.x + r.w / 2, r.y - 16);
   });
-  ctx.fillStyle = LABEL; ctx.textAlign = 'right'; ctx.font = `500 11px ${FONT}`;
+  ctx.fillStyle = COLORS.label; ctx.textAlign = 'right'; ctx.font = `500 11px ${FONT}`;
   const flag = loadImage(FLAGS.gr), head = L.rect(0, 0); // whose hours these are
   if (flag.complete && flag.naturalWidth) ctx.drawImage(flag, head.x - 26, head.y - 21.5, 16, 11);
   HOURS.forEach((hour, row) => { const r = L.rect(row, 0); ctx.fillText(hour, r.x - 10, r.y + r.h / 2); });
@@ -91,7 +90,7 @@ export function drawWeek(ctx, { t, width, height, fade = 1 }) {
     const r = L.rect(slot.row, slot.col), g = easeOut(progress(t, slot.delay * T.slots, T.gather));
     if (g <= 0) continue;
     const pts = outline(r, radius, 5.5);
-    ctx.fillStyle = '#6f9fb9'; ctx.globalAlpha = g * .85 * dim;
+    ctx.fillStyle = COLORS.dots; ctx.globalAlpha = g * .85 * dim;
     ctx.beginPath();
     pts.forEach(([x, y], i) => {
       const [ox, oy] = slot.seed[i % slot.seed.length], spread = (1 - g) * 70;
@@ -120,7 +119,7 @@ export function drawWeek(ctx, { t, width, height, fade = 1 }) {
     for (let i = 1; i < HOPS.length; i++) if (t >= HOPS[i].at - 260) { from = HOPS[i - 1]; to = HOPS[i]; move = easeInOut(progress(t, HOPS[i].at - 260, 260)); }
     const a = L.rect(from.row, from.col), b = L.rect(to.row, to.col);
     const x = lerp(a.x, b.x, move), y = lerp(a.y, b.y, move);
-    ctx.globalAlpha = hopIn * (1 - lift) * fade; ctx.strokeStyle = COLORS.coral; ctx.lineWidth = 2;
+    ctx.globalAlpha = hopIn * (1 - lift) * fade; ctx.strokeStyle = COLORS.accent; ctx.lineWidth = 2;
     roundRect(ctx, x - 3, y - 3, L.slotW + 6, L.slotH + 6, radius + 3); ctx.stroke();
     ctx.globalAlpha = 1;
   }
@@ -164,8 +163,8 @@ export function drawPick(ctx, { t, width, height }) {
   const x = lerp(s.x, target.x, lift), y = lerp(s.y, target.y, lift), w = lerp(s.w, target.w, lift), h = lerp(s.h, target.h, lift);
   ctx.save();
   ctx.save();
-  ctx.shadowColor = `rgba(18,62,84,${.32 * lift})`; ctx.shadowBlur = 40 * lift; ctx.shadowOffsetY = 18 * lift;
-  ctx.globalAlpha = fill; ctx.fillStyle = COLORS.blue;
+  ctx.shadowColor = `rgba(${COLORS.shadow},${.32 * lift})`; ctx.shadowBlur = 40 * lift; ctx.shadowOffsetY = 18 * lift;
+  ctx.globalAlpha = fill; ctx.fillStyle = COLORS.main;
   const k = lift > 0 ? 1 + (pop - lift) * .06 : 1;
   ctx.translate(x + w / 2, y + h / 2); ctx.scale(k, k);
   roundRect(ctx, -w / 2, -h / 2, w, h, lerp(Math.min(9, L.slotH * .25), target.r, lift)); ctx.fill();

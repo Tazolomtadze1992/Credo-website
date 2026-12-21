@@ -2,9 +2,10 @@
 
 // The და-ყა-ვი limit in an offer's and a shop's window: up to 12 000 ₾ in advance, for any kind of income, and the three ways to get it
 // (marketing's brief; the same in every window). They are ways to choose from, not steps: no numbers.
-// White tiles is on trial as the page's own (16 Dec 2026), One panel was before it; all are in DialKit (?limit=…) and the rest can go when Tazo says so.
+// White tiles is on trial as the page's own (16 Dec 2026), One panel was before it; the others open by address (?limit=…) and the rest can go when Tazo says so.
 import { LIMIT_URL, Row } from './promo-dayavi';
 import { GlobeIcon } from './promo-card';
+import { LimitCells } from './promo-swiss';
 import { LimitFable } from './promo-limit-fable';
 import { LimitAsk, LimitList, LimitOne, LimitRound, LimitSum } from './promo-limit-ideas';
 import s from './promo-limit.module.css';
@@ -40,7 +41,8 @@ const WAYS = [
 const Ways = ({ icons, short }) => <ul className={s.ways}>
   {WAYS.map(({ words, short: name, Icon, link }) => <li key={name}><a {...link}>{icons && <Icon />}<span>{short ? name : words}</span><Chevron /></a></li>)}
 </ul>;
-const Part = ({ kind, children }) => <section className={`${s.limit} ${s[kind] ?? ''}`} aria-labelledby="sheet-limit">{children}</section>;
+// data-group: one of the window's parts after the offer (promo-windows.module.css)
+const Part = ({ kind, children }) => <section className={`${s.limit} ${s[kind] ?? ''}`} aria-labelledby="sheet-limit" data-group="">{children}</section>;
 const TITLE = 'წინასწარ მოითხოვე და-ყა-ვის ლიმიტი';
 const SUM = '12 000 ₾-მდე';
 
@@ -71,6 +73,13 @@ const KINDS = {
     <h3 id="sheet-limit">{TITLE}</h3>
     <p>12{' '}000 ლარამდე, ნებისმიერი ტიპის შემოსავლით</p>
     <ul className={`${s.three} ${s.tiles}`}>{WAYS.map(({ short, Icon, link }) => <li key={short}><a {...link}><Icon /><span>{short}</span></a></li>)}</ul>
+  </Part>,
+
+  // The same in the Swiss grid: the ways are cells of it
+  cells: () => <Part kind="buttons">
+    <h3 id="sheet-limit">{TITLE}</h3>
+    <p>12{' '}000 ლარამდე, ნებისმიერი ტიპის შემოსავლით</p>
+    <LimitCells ways={WAYS} />
   </Part>,
 
   // Said in one line; the ways come when asked for, in the same row as the addresses
@@ -119,7 +128,7 @@ const Before = () => <section className={`${s.limit} ${s.before}`} aria-labelled
   </ul>
 </section>;
 
-export function Limit({ kind }) {
-  const Kind = KINDS[kind] ?? Before;
+export function Limit({ kind, lined }) {
+  const Kind = KINDS[lined && kind === 'buttons' ? 'cells' : kind] ?? Before;
   return <Kind />;
 }

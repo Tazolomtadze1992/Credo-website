@@ -5,14 +5,14 @@ import styles from './AppBanner.module.css';
 
 /* The MyCredo download banner. The homepage uses the defaults; other pages can
    pass their own heading and drop the design-review switch. */
-export default function AppShowcase({ id = 'mycredo', title = 'ყველა შენი საბანკო საქმე ერთ სივრცეში'.toUpperCase(), className = 'section-container', switchable = true }) {
+export default function AppShowcase({ id = 'mycredo', title = 'ყველა შენი საბანკო საქმე ერთ სივრცეში'.toUpperCase(), className = 'section-container', switchable = true, background = '/assets/mycredo/app-banner/blue-fold-v1.webp' }) {
   const [storeDownloads, setStoreDownloads] = useState(true);
   const [instantSwitch, setInstantSwitch] = useState(false);
   return <section className={`${className} ${styles.section}`} id={id} aria-labelledby={`${id}-title`} data-download-variant={storeDownloads ? 'stores' : 'button'}>
     {switchable && <button type="button" role="switch" aria-checked={storeDownloads} aria-label="ჩამოტვირთვის ვარიანტის გადართვა" aria-controls={`${id}-download-options`} className={styles.variantSwitch} data-instant={instantSwitch} onClick={event => { setInstantSwitch(event.detail === 0); setStoreDownloads(value => !value); }}>
       <span className={styles.switchTrack} aria-hidden="true"><span className={styles.switchThumb} /></span>
     </button>}
-    <img className={styles.background} src="/assets/mycredo/app-banner/blue-fold-v1.webp" width="1998" height="787" alt="" loading="lazy" draggable={false} />
+    <img className={styles.background} src={background} width="1998" height="787" alt="" loading="lazy" draggable={false} />
     <div className={styles.copy}>
       <h2 id={`${id}-title`}>{title}</h2>
       <div id={`${id}-download-options`}>

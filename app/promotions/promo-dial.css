@@ -2,3 +2,8 @@
 .dialkit-root,.dialkit-root *,.dialkit-select-dropdown,.dialkit-select-dropdown *{pointer-events:auto}
 .dialkit-panel.dialkit-panel{z-index:2147483100}
 .dialkit-select-dropdown.dialkit-select-dropdown{z-index:2147483200}
+
+/* The Georgian tips beside the panel's rows (promo-dial-tips.jsx): dark, the page's text colour as the ground, on the page's type */
+.promo-dial-tip{position:fixed;z-index:2147483300;max-width:280px;padding:10px 12px;border-radius:12px;background:var(--gray-900);box-shadow:0 4px 16px #0e152b33;font:var(--type-text);letter-spacing:var(--type-text-track);color:#fff;text-wrap:pretty;pointer-events:none;box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){.promo-dial-tip{animation:promo-dial-tip .15s ease-out both}}
+@keyframes promo-dial-tip{from{opacity:0}}

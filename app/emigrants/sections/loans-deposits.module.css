@@ -45,3 +45,70 @@
   .facts{margin-top:var(--space-20)}
   .actions{margin-top:var(--space-24)}
 }
+
+/* In the Swiss grid (../grid/lines.jsx, useLoansGrid): data-grid=open hangs the products under a line with plus marks, like the
+   offers; data-grid=full closes them in the grid of the transfers. The lines are drawn over the cells: the list draws the
+   line above and below, each cell the one on its left, the last one also on its right. A clear border keeps their pixel, so
+   the space inside is the same on every side. Phones keep their rows. */
+@media(min-width:641px){
+  .list[data-grid]{--bleed:var(--swiss-overhang,12px);--out:max(3px,var(--bleed));position:relative;column-gap:0}
+  .list[data-grid]::before,.list[data-grid=full]::after{content:'';position:absolute;top:0;left:calc(-1*var(--bleed));right:calc(-1*var(--bleed));height:1px;background:var(--color-line);pointer-events:none}
+  .list[data-grid=full]::after{top:auto;bottom:0}
+  .list[data-grid]>li{--up:var(--out);--down:var(--out);position:relative}
+  .list[data-grid]>li::before,.list[data-grid]>li::after{content:'';position:absolute;z-index:1;top:calc(-1*var(--up));bottom:auto;left:-3px;width:7px;height:calc(100% + var(--up) + var(--down));pointer-events:none;
+    background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px 100% no-repeat}
+  .list[data-grid]>li::after{left:auto;right:-3px}
+  .list[data-grid]>li .cell{border:solid transparent;border-width:1px 0 1px 1px;padding:var(--cell-pad)}
+}
+@media(min-width:641px) and (max-width:760px){.list[data-grid]{--bleed:16px}}
+@media(min-width:1024px){
+  .list[data-grid]>li:not(:last-child)::after{content:none}
+  .list[data-grid=full]>li::before,.list[data-grid=full]>li::after{background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 0 calc(100% - var(--down))/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(100% - var(--down) + 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px 100% no-repeat}
+  .list[data-grid=open]>li{--down:0px}
+  .list[data-grid]>li:last-child .cell{border-right-width:1px}
+  .list[data-grid=open]>li .cell{border-bottom-width:0;padding-bottom:0}
+  .list[data-grid=open]>li:first-child::before,.list[data-grid=open]>li:last-child::after{height:calc(2*var(--up) + 1px)}
+  /* no empty second line under the short names; a long one keeps the cell's padding and wraps, and only its own row grows */
+  .list[data-grid] .title{min-height:0}
+}
+/* Tablet, one product per row: the line above stands over the first, the full grid goes round all three */
+@media(min-width:641px) and (max-width:1023px){
+  .list[data-grid=open]>li:first-child::before,.list[data-grid=open]>li:first-child::after{height:calc(2*var(--up) + 1px)}
+  .list[data-grid=open]>li+li::before,.list[data-grid=open]>li+li::after{content:none}
+  .list[data-grid]>li .cell{border-right-width:1px}
+  .list[data-grid=open]>li+li .cell{border-top-width:0}
+  .list[data-grid=open]>li:last-child .cell{border-bottom-width:0;padding-bottom:0}
+  .list[data-grid=full]>li+li{--up:3px;border-top:0}
+  .list[data-grid=full]>li:not(:last-child){--down:0px}
+  .list[data-grid=full]>li:last-child::before,.list[data-grid=full]>li:last-child::after{background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 0 calc(100% - var(--down))/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(100% - var(--down) + 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px 100% no-repeat}
+  .list[data-grid=full]>li+li>.cell::before{content:'';position:absolute;top:0;left:calc(-1*var(--bleed));right:calc(-1*var(--bleed));height:1px;background:var(--color-line)}
+}
+
+/* All dashed (DialKit, Swiss grid, Lines): each cell dashes its own sides, 9px short of every plus, as the steps do */
+:global(html[data-swiss-lines=dashed]) .list{--dash:oklch(.87 var(--gray-tint) var(--gray-hue)) 0 4px,transparent 4px 8px;--h:repeating-linear-gradient(90deg,var(--dash));--v:repeating-linear-gradient(var(--dash))}
+:global(html[data-swiss-lines=dashed]) .list:not([data-grid])>li+li{border-top-color:transparent;background:var(--h) 0 0/100% 1px no-repeat;background-origin:border-box}
+@media(max-width:640px){:global(html[data-swiss-lines=dashed]) .list>li+li{border-top-color:transparent;background:var(--h) 0 0/100% 1px no-repeat;background-origin:border-box}}
+@media(min-width:1024px){
+  :global(html[data-swiss-lines=dashed]) .list:not([data-grid])>li+li{background:none}
+  :global(html[data-swiss-lines=dashed]) .list:not([data-grid])>li+li::before{background:var(--v)}
+}
+@media(min-width:641px){
+  :global(html[data-swiss-lines=dashed]) .list[data-grid]::before,:global(html[data-swiss-lines=dashed]) .list[data-grid=full]::after{background:linear-gradient(var(--color-line),var(--color-line)) 0 0/calc(var(--bleed) - 3px) 1px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 100% 0/calc(var(--bleed) - 3px) 1px no-repeat}
+}
+@media(min-width:1024px){
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li{background:var(--h) 10px 0/calc(100% - 19px) 1px no-repeat,var(--h) 10px 100%/calc(100% - 19px) 1px no-repeat,var(--v) 0 10px/1px calc(100% - 20px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li:last-child{background:var(--h) 10px 0/calc(100% - 20px) 1px no-repeat,var(--h) 10px 100%/calc(100% - 20px) 1px no-repeat,var(--v) 0 10px/1px calc(100% - 20px) no-repeat,var(--v) 100% 10px/1px calc(100% - 20px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li::before,:global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li::after{background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 0 calc(100% - var(--down))/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(100% - var(--down) + 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px calc(var(--up) - 3px) no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 100%/1px calc(var(--down) - 3px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=open]>li{background:var(--h) 10px 0/calc(100% - 19px) 1px no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=open]>li+li{background:var(--h) 10px 0/calc(100% - 19px) 1px no-repeat,var(--v) 0 10px/1px calc(100% - 10px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=open]>li+li::before{background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px calc(var(--up) - 3px) no-repeat}
+}
+@media(min-width:641px) and (max-width:1023px){
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li{background:var(--h) 10px 0/calc(100% - 20px) 1px no-repeat,var(--v) 0 10px/1px calc(100% - 19px) no-repeat,var(--v) 100% 10px/1px calc(100% - 19px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li:last-child{background:var(--h) 10px 0/calc(100% - 20px) 1px no-repeat,var(--h) 10px 100%/calc(100% - 20px) 1px no-repeat,var(--v) 0 10px/1px calc(100% - 20px) no-repeat,var(--v) 100% 10px/1px calc(100% - 20px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li:not(:last-child)::before,:global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li:not(:last-child)::after{background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px calc(var(--up) - 3px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li:last-child::before,:global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li:last-child::after{background:linear-gradient(var(--color-mark),var(--color-mark)) 0 var(--up)/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(var(--up) - 3px)/1px 7px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 0 calc(100% - var(--down))/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) 3px calc(100% - var(--down) + 3px)/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 3px 100%/1px calc(var(--down) - 3px) no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=full]>li+li>.cell::before{background:linear-gradient(var(--color-line),var(--color-line)) 0 0/calc(var(--bleed) - 3px) 1px no-repeat,linear-gradient(var(--color-line),var(--color-line)) 100% 0/calc(var(--bleed) - 3px) 1px no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=open]>li:first-child{background:var(--h) 10px 0/calc(100% - 20px) 1px no-repeat}
+  :global(html[data-swiss-lines=dashed]) .list[data-grid=open]>li+li{border-top-color:transparent;background:var(--h) 0 0/100% 1px no-repeat;background-origin:border-box}
+}

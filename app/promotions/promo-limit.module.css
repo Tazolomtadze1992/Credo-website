@@ -42,7 +42,8 @@
 /* 8 · On white, the ways as three equal tiles: icon over word, white with the partner
    thumbnail's stroke (components/Cards.module.css): 2px of --color-surface, no shadow.
    On phones each takes its word's width, so the longest one keeps one line. */
-.buttons.buttons{margin-top:32px}
+.buttons.buttons{margin-top:var(--gap,32px)}
+.buttons.buttons h3+p{margin-top:var(--text-gap)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .limit ul.tiles{margin-top:16px}
 .tiles.tiles a{gap:12px;padding:14px;border:2px solid var(--color-surface);border-radius:16px;background:#fff;transition:background-color 150ms ease,transform 150ms cubic-bezier(.25,.46,.45,.94)}

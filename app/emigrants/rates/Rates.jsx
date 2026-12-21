@@ -6,6 +6,7 @@ import { Change } from '../../../components/icons';
 import p from '../products/products.module.css';
 import { CalculatorWindow } from './RateCalculator';
 import { UPDATED, currencies, rate, signed } from './rates-data.mjs';
+import { useLines } from '../grid/lines';
 import Grid, { ActionCell, Cell } from '../sections/grid';
 import x from '../sections/sections.module.css';
 import r from './rates.module.css';
@@ -41,7 +42,7 @@ function RatesGrid({ onCalc }) {
 export default function Rates() {
   const [open, setOpen] = useState(false);
   return <>
-    <div className={`${p.variantBody} ${r.body}`}><RatesGrid onCalc={() => setOpen(true)} /><p className={r.foot}>განახლდა {UPDATED}</p></div>
+    <div className={`${p.variantBody} ${r.body}`}><RatesGrid onCalc={() => setOpen(true)} /><p className={r.foot} data-lined={useLines() || undefined}>განახლდა {UPDATED}</p></div>
     <CalculatorWindow open={open} onClose={() => setOpen(false)} />
   </>;
 }

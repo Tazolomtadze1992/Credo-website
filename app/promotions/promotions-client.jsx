@@ -3,7 +3,7 @@
 // შეთავაზებები — საბანკო (claude.ai/artifact/BHk843Qzwa4f9aebQNhthV, W-Promo-Bank): the prototype's offers with two
 // filter presentations to compare (?v=1 Drawer like და-ყა-ვი, ?v=2 Sidebar rail). Cards, search and sort are shared.
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import HeaderSwitch from '../../components/nav-variants/HeaderSwitch';
 import { normaliseSearch } from '../../data/site-search.mjs';
 import D from './promo-bank.json';
@@ -20,6 +20,10 @@ import { EndJoin, JOIN_AT, JoinCard } from './promo-join';
 import { LIMITS } from './promo-limit';
 import { PLACES } from './promo-addresses';
 import { BankCards, DayaviCards, PartnerCards } from './promo-cards';
+import { useLook } from './promo-swiss';
+import { WINDOWS } from './promo-windows';
+import { FACTS } from './promo-info';
+import { MARKS } from './promo-marks';
 import PromoTop from './promo-top';
 import s from './promotions.module.css';
 import topCss from './promo-top.module.css';
@@ -72,17 +76,25 @@ function toggle(f, key, v) {
 const pick = (f, group, v) => (group.kind === 'radio' ? { ...f, [group.id]: v } : toggle(f, group.id, v));
 
 export default function Promotions({ initial }) {
-  const [variant, setVariant] = useState(initial.v ?? 0);
+  // The filters in a drawer, or in a rail with ?v=2. Like the limit and the addresses below, only the address picks it now.
+  const variant = initial.v ?? 0;
+  // The Swiss grid or the design before it (?design=now); three or four cards in a row (?row=4)
+  const { design, chooseDesign, row, chooseRow, columns, setColumns, sides, setSides, corners, setCorners, corner, swiss, three, list } = useLook(initial);
+  // The redesigned windows to compare: ?window=…
+  const [look, setLook] = useState(WINDOWS.some(o => o.value === initial.window) ? initial.window : 'now');
+  // Icons on the cards' term and place lines: calendar, globe, shop by default (picked 21 Dec 2026); the others by ?marks=…
+  // The window's term and place: one line, or two: ?lines=two
+  const [lines, setLines] = useState(FACTS.some(o => o.value === initial.lines) ? initial.lines : 'one');
+  const [marks] = useState(MARKS.some(o => o.value === initial.marks) ? initial.marks : 'fable');
   // The და-ყა-ვი limit in both windows: ?limit=…
-  const [limit, setLimit] = useState(LIMITS.some(o => o.value === initial.limit) ? initial.limit : 'buttons');
+  const limit = LIMITS.some(o => o.value === initial.limit) ? initial.limit : 'buttons';
   // The addresses in both windows: ?where=…
-  const [where, setWhere] = useState(PLACES.some(o => o.value === initial.where) ? initial.where : 'now');
+  const where = PLACES.some(o => o.value === initial.where) ? initial.where : 'now';
   // და-ყა-ვი offers and partners open in a modal; banking offers go to their lending page.
   const [tab, setTab] = useState(initial.tab === 'dayavi' || initial.tab === 'partners' ? initial.tab : 'bank');
   const [offerId, setOfferId] = useState(initial.tab === 'dayavi' ? initial.offer ?? null : null);
   const [partnerId, setPartnerId] = useState(initial.tab === 'partners' ? initial.partner ?? null : null);
   const view = VARIANTS[variant], sidebar = view === 'Sidebar';
-  const chooseFilters = useCallback(name => setVariant(VARIANTS.indexOf(name)), []);
   // Inside the prototype's phone frame there is no real safe area, but the frame draws a home indicator:
   // give sheets the iPhone's 34px bottom inset so their last line clears it.
   useEffect(() => {
@@ -179,6 +191,15 @@ export default function Promotions({ initial }) {
     if (tab !== 'bank') p.set('tab', tab);
     if (tab === 'dayavi' && offerId) p.set('offer', offerId);
     if (tab === 'partners' && partnerId) p.set('partner', partnerId);
+    // only what differs from the defaults (promo-swiss.jsx)
+    if (!swiss) p.set('design', 'now');
+    if (!three) p.set('row', '4');
+    if (swiss && !columns) p.set('columns', '0');
+    if (swiss && !sides) p.set('sides', '0');
+    if (swiss && corners !== '8') p.set('corners', corners);
+    if (look !== 'now') p.set('window', look);
+    if (lines !== 'one') p.set('lines', lines);
+    if (marks !== 'fable') p.set('marks', marks);
     if (limit !== 'buttons') p.set('limit', limit);
     if (where !== 'now') p.set('where', where);
     if (biz) p.set('audience', 'business');
@@ -195,7 +216,7 @@ export default function Promotions({ initial }) {
     if (tabSort !== 'popular') p.set('sort', tabSort);
     if (query.trim()) p.set('q', query.trim());
     return p.toString().replaceAll('%2C', ',');
-  }, [variant, limit, where, tab, offerId, partnerId, biz, f, dvKey, pvKey, tabSort, query]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [variant, swiss, three, columns, sides, corner, look, lines, marks, limit, where, tab, offerId, partnerId, biz, f, dvKey, pvKey, tabSort, query]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const url = new URL(window.location.href);
     url.search = qs;
@@ -212,17 +233,17 @@ export default function Promotions({ initial }) {
 
   // What each tab shows: its list, the number of cards in it, the chips and, beside the Sidebar, its rail.
   const none = (text, onClear) => <div className={s.empty}><p>{text}</p><button type="button" className={s.emptyAction} onClick={onClear}>ყველას ჩვენება</button></div>;
-  const joinAmong = !partnerChips.length && !query.trim() ? { at: JOIN_AT, node: <JoinCard /> } : null;
+  const joinAmong = !partnerChips.length && !query.trim() ? { at: three ? JOIN_AT - 1 : JOIN_AT, node: <JoinCard {...list.card} /> } : null;
   const here = {
     bank: { id: 'promo-count', label: `${results.length} შეთავაზება`, chips: bankChips, onClear: clearAll,
       rail: { groups: sidebarGroups, appliedCount: applied.length, onPick: (g, v) => setF(x => pick(x, g, v)) },
-      body: results.length ? <BankCards offers={results} /> : none('შეთავაზება ვერ მოიძებნა', clearAll) },
+      body: results.length ? <BankCards {...list} offers={results} /> : none('შეთავაზება ვერ მოიძებნა', clearAll) },
     dayavi: { id: 'dayavi-count', label: `${dv.results.length} აქცია`, chips: dayaviChips, onClear: clearDayavi,
       rail: { groups: dv.sidebarGroups, appliedCount: dv.applied.length, onPick: (g, v) => dv.setF(x => pickDayavi(x, g, v)) },
-      body: dv.results.length ? <DayaviCards offers={dv.results} onOpen={setOfferId} /> : none('აქცია ვერ მოიძებნა', clearDayavi) },
+      body: dv.results.length ? <DayaviCards {...list} marks={marks} offers={dv.results} onOpen={setOfferId} /> : none('აქცია ვერ მოიძებნა', clearDayavi) },
     partners: { id: 'partners-count', label: `${pv.results.length} პარტნიორი`, chips: partnerChips, onClear: clearPartners,
       rail: { groups: pv.sidebarGroups, appliedCount: pv.applied.length, onPick: (g, v) => pv.setF(x => pickPartner(x, g, v)) },
-      body: pv.results.length ? <><PartnerCards partners={pv.results} onOpen={setPartnerId} insert={joinAmong} />{!joinAmong && <EndJoin />}</> : none('პარტნიორი ვერ მოიძებნა', clearPartners) },
+      body: pv.results.length ? <><PartnerCards {...list} marks={marks} partners={pv.results} onOpen={setPartnerId} insert={joinAmong} />{!joinAmong && <EndJoin />}</> : none('პარტნიორი ვერ მოიძებნა', clearPartners) },
   }[tab];
   // One filters button per tab.
   const shared = { ...(sortInSheet && sortProps), renderIcon: name => <Icon name={name} size={18} /> };
@@ -267,9 +288,9 @@ export default function Promotions({ initial }) {
           </section>
         </div>
       </>}
-      <OfferSheet limit={limit} where={where} id={offerId} onClose={() => setOfferId(null)} />
-      <PartnerSheet limit={limit} where={where} id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
+      <OfferSheet lined={swiss} look={look} lines={lines} limit={limit} where={where} id={offerId} onClose={() => setOfferId(null)} />
+      <PartnerSheet lined={swiss} look={look} lines={lines} limit={limit} where={where} id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
     </main>
-    {!initial.embed && <PromoDial limit={limit} onLimit={setLimit} where={where} onWhere={setWhere} filters={view} onFilters={chooseFilters} />}
+    {!initial.embed && <PromoDial design={design} onDesign={chooseDesign} row={row} onRow={chooseRow} columns={columns} onColumns={setColumns} sides={sides} onSides={setSides} corners={corners} onCorners={setCorners} look={look} onLook={setLook} lines={lines} onLines={setLines} />}
   </div>;
 }

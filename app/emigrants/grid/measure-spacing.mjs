@@ -27,6 +27,8 @@ function measure(el, css, rect) {
     pad[key] = Math.max(0, all - out);
     box[key] += key === 'left' || key === 'top' ? out : -out;
   }
+  // Nor is the room that the grid's lines run out into (data-line-ends has no other padding): it is part of the grid
+  if ('lineEnds' in el.dataset) pad.top = pad.bottom = 0;
   return { el, css, rect: box, pad };
 }
 
@@ -59,6 +61,9 @@ export function measureSpacing(root) {
     add(rect.left, box.top, box.left, box.bottom, pad.left, clip);
     add(box.right, box.top, rect.right, box.bottom, pad.right, clip);
     if (css.overflowX !== 'visible') clip = { left: Math.max(clip.left, rect.left), top: Math.max(clip.top, rect.top), right: Math.min(clip.right, rect.right), bottom: Math.min(clip.bottom, rect.bottom) };
+
+    // a list pulled up from below ends there for what is in it too
+    if (px(css.marginBottom) < 0) clip = { ...clip, bottom: Math.min(clip.bottom, rect.bottom) };
 
     const parts = inside(el);
     // A line of text with a block in it: the letters' own boxes say nothing, the block's margins do

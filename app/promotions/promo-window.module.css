@@ -1,24 +1,30 @@
 /* The offer and partner windows: the card opened up. Doubled classes outweigh promo-dayavi and promo-modal. */
 
+/* Space, the same in both windows: 8 under a name or a small title (--text-gap), 12 from the logo to the title and 16 from the photo,
+   as on the card, 16 from a title to what you press, 24 to the window's edge, 32 between the groups and over the buttons. */
+
 /* Like the card: the page's grays and type styles, the card's own rows */
-.card.card{--p-ink:var(--color-text);--p-muted:var(--color-text-secondary);--p-body:var(--color-text-secondary);--p-soft:var(--color-surface);--p-line:var(--color-line);--p-blue:var(--blue-500);--round:20px;--color-urgent:var(--coral-600);font:var(--type-text);letter-spacing:var(--type-text-track)}
+.card.card{--p-ink:var(--color-text);--p-muted:var(--color-text-secondary);--p-body:var(--color-text-secondary);--p-soft:var(--color-surface);--p-line:var(--color-line);--p-blue:var(--color-accent);--round:20px;font:var(--type-text);letter-spacing:var(--type-text-track)}
 .card h2{font:var(--type-heading);letter-spacing:var(--type-heading-track);text-wrap:balance}
 .card.card .photo+div{--p-body:var(--color-text-secondary)}
 .card p,.card p[id]{font:var(--type-text);letter-spacing:var(--type-text-track)}
+/* Keepz a step bigger than on the card: the window has the room */
+.keepz.keepz{gap:6px;height:24px;font-size:14px}
+.keepz>svg{width:17px;height:17px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card .terms{margin:4px 0 0;color:var(--color-text-secondary)}
+.card .terms{margin:var(--text-gap) 0 0;color:var(--color-text-secondary)}
 .card .until{display:flex;align-items:flex-start;gap:6px;margin:6px 0 0;color:var(--color-text);font-variant-numeric:tabular-nums}
 .until>svg{flex:none;margin:4px 0 0 -1px}
 .until[data-urgent]>svg,.until[data-urgent]>span>span{color:var(--color-urgent)}
 .until :is(span span,small){white-space:nowrap}
 .until small{font-size:inherit;color:var(--color-text-secondary)}
-.card .terms+p{margin-top:20px;color:var(--color-text)}
+.card .terms+p{margin-top:16px;color:var(--color-text)}
 /* rows: the name Strong, the rest Text */
 .card li>button>span,.card h3{font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 .card button>span{font-size:var(--type-strong-size)}
 .card button small{font:var(--type-text);color:var(--color-text-secondary)}
 .card li>button small[data-urgent]{color:var(--color-urgent)}
-.card li>button:hover{--color-urgent:var(--coral-700)}
+.card li>button:hover{--color-urgent:var(--color-urgent-plate)}
 /* the addresses inside their row */
 .card h4{font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 .card li{font:var(--type-text);letter-spacing:var(--type-text-track)}
@@ -33,15 +39,15 @@
 .inset .photo.photo{height:auto;margin:24px 24px 0;aspect-ratio:16/9;border-radius:var(--round)}
 /* a logo needs less room than a photo; white with the stroke, as on the partner's card (components/Cards.module.css) */
 .inset .photo.photo.logo{aspect-ratio:5/2;background:var(--page);box-shadow:inset 0 0 0 2px var(--color-surface)}
-.inset .photo+div{padding:20px 24px 8px}
+.inset.inset .photo+div{padding:16px 24px}
 .inset .photo>button{top:12px;right:12px}
 .inset>div:last-child{padding:16px 24px 24px}
 @media(max-width:599px){
   /* the window scrolls below the handle, not under it */
   .inset.inset{border-radius:24px 24px 0 0;padding-top:24px}
   .inset .photo.photo{margin:0 20px}
-  .inset .photo+div{padding:20px 20px 8px}
-  .inset>div:last-child{padding:12px 20px max(16px, env(safe-area-inset-bottom), var(--safe-bottom, 0px))}
+  .inset.inset .photo+div{padding:16px 20px}
+  .inset>div:last-child{padding:16px 20px max(16px, env(safe-area-inset-bottom), var(--safe-bottom, 0px))}
   /* the handle lies on white here */
   .inset>span:first-child{background:var(--color-selected);box-shadow:none}
 }

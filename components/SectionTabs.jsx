@@ -7,14 +7,13 @@ import { useLayoutEffect } from 'react';
 import { Tabs, useTabKeys } from './Switch';
 import t from './SectionTabs.module.css';
 
-export default function SectionTabs({ tabs, value, onChange, id, label }) {
-  const { ref: rail, ...keys } = useTabKeys(tabs, value, onChange);
-
-  // Every part is as wide as its word, so the pill is measured. The first time, and on a resize, it is put in place without moving.
+// Every part is as wide as its word, so the pill (the first thing in the rail) is measured. The first time, and on a resize, it is
+// put in place without moving.
+export function useSlidingMark(rail, value) {
   useLayoutEffect(() => {
     const el = rail.current, pill = el.firstElementChild;
     const place = () => {
-      const box = el.getBoundingClientRect(), picked = el.querySelector('[aria-selected=true]').getBoundingClientRect();
+      const box = el.getBoundingClientRect(), picked = el.querySelector('[aria-selected=true],label:has(:checked)').getBoundingClientRect();
       pill.style.width = `${picked.width}px`;
       pill.style.translate = `${picked.left - box.left}px 0`;
     };
@@ -25,7 +24,11 @@ export default function SectionTabs({ tabs, value, onChange, id, label }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [value, rail]);
+}
 
+export default function SectionTabs({ tabs, value, onChange, id, label }) {
+  const { ref: rail, ...keys } = useTabKeys(tabs, value, onChange);
+  useSlidingMark(rail, value);
   return <div ref={rail} className={t.rail} role="tablist" aria-label={label} {...keys}>
     <i className={t.pill} aria-hidden="true" />
     <Tabs tabs={tabs} value={value} onChange={onChange} id={id} look={t.tab} />

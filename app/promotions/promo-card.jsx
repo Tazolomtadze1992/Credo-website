@@ -1,12 +1,9 @@
 'use client';
 
-// What the offer cards and their windows share: the partners' logos, the term, the place and the time left; and the foot of
-// the rounded banking card, which /emigrants-swiss still shows.
+// What the offer cards and their windows share: the partners' logos, the term, the place and the time left.
 // Dates are "14 იან 2027" strings until the CMS sends real ones; time is worked out on the client after mount.
 import { useEffect, useState } from 'react';
 import D from './promo-dayavi.json';
-import m from './promo-dayavi.module.css';
-import c from './promo-card.module.css';
 
 // Partner logos from each shop's own site (Beko: the Figma offer card, Alta: its Wolt store), until marketing sends
 // the agreed files. A partner without one shows a shop icon.
@@ -84,11 +81,3 @@ export const endOfOffer = (offer, t) => ({ text: endText(offer, t), urgent: isUr
 
 export const WHERE = { online: 'ონლაინ', offline: 'მაღაზიებში', both: 'ონლაინ და მაღაზიებში' };
 export const GlobeIcon = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>;
-const Timer = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" /><path d="M12 10v3.5l2 1.5M9.5 3h5M19 6.5l-1.3 1.3" /></svg>;
-
-// Footer: the deadline. The whole card is the link, so it needs no "more" link of its own.
-export function CardFoot({ offer, t }) {
-  return <span className={`${m.cardEnd} ${c.foot}`}>
-    <span className={c.time} data-tone={t.state}><Timer />{deadlineText(offer, t)}</span>
-  </span>;
-}

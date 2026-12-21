@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export const STEPS = [
   { id: 'book', icon: 'calendar', title: 'დაჯავშნე ვიდეოზარი', detail: 'აირჩიე დღე და საათი შენი ქვეყნის დროით. ჩვენ თბილისის დროს თავად გადავიყვანთ.' },
@@ -23,14 +23,17 @@ export function useReducedMotion() {
 
 /* True while the element is at least 35% on screen — autoplay and scene
    animations wait for it, so nobody misses the start. */
+// A callback ref, so it follows the element when React puts a new one in its place (the stage moves into another column
+// when the Steps look changes after the first render).
 export function useInView() {
-  const ref = useRef(null);
+  const [node, ref] = useState(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
+    if (!node) return;
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .35 });
-    observer.observe(ref.current);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [node]);
   return [ref, inView];
 }
 

@@ -7,7 +7,7 @@ const GlobeDialKit = dynamic(() => import('./GlobeDialKit'), { ssr: false });
 
 /* network: 'georgia' keeps every route to or from Georgia (the emigrants page); 'georgia-close' does too, for its
    big version; the homepage shows the whole world. */
-export default function TransferGlobe({ network }) {
+export default function TransferGlobe({ network, theme = 'blue' }) {
   const rootRef = useRef(null), canvasRef = useRef(null), labelRefs = useRef([]), engineRef = useRef(null);
   const [controlsEnabled, setControlsEnabled] = useState(false);
   const framingRef = useRef(null);
@@ -29,13 +29,13 @@ export default function TransferGlobe({ network }) {
       engineRef.current?.setReduced(reduce);
     };
     readPreference(); preference.addEventListener('change', readPreference);
-    Promise.all([import('../lib/create-transfer-globe.mjs'), import('../lib/globe-motion.mjs')]).then(([{ createTransferGlobe }, { GEORGIA_NETWORK, GEORGIA_CLOSE }]) => {
+    Promise.all([import('../lib/create-transfer-globe.mjs'), import('../lib/globe-motion.mjs'), import('../lib/globe-colors.mjs')]).then(([{ createTransferGlobe }, { GEORGIA_NETWORK, GEORGIA_CLOSE }, { GLOBE_PALETTES }]) => {
       if (disposed) return;
-      engineRef.current = createTransferGlobe({ root: rootRef.current, canvas: canvasRef.current, labels: labelRefs.current, reduced: preference.matches || forceReduced, network: { georgia: GEORGIA_NETWORK, 'georgia-close': GEORGIA_CLOSE }[network] ?? null });
+      engineRef.current = createTransferGlobe({ root: rootRef.current, canvas: canvasRef.current, labels: labelRefs.current, reduced: preference.matches || forceReduced, network: { georgia: GEORGIA_NETWORK, 'georgia-close': GEORGIA_CLOSE }[network] ?? null, tones: GLOBE_PALETTES[theme] });
       if (framingRef.current) engineRef.current.setFraming(framingRef.current);
     });
     return () => { disposed = true; window.removeEventListener('globe-framing', reframe); preference.removeEventListener('change', readPreference); engineRef.current?.dispose(); engineRef.current = null; };
-  }, [network]);
+  }, [network, theme]);
   return <><div className="transfer-globe" id="transfer-globe" ref={rootRef} data-globe-state="loading">
     <canvas className="transfer-globe-canvas" ref={canvasRef} aria-hidden="true" />
     <div className="transfer-globe-labels" aria-hidden="true">

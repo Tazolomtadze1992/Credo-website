@@ -1,7 +1,7 @@
 'use client';
 
-// The shop's addresses in an offer's and a partner's window. Ideas for what the folding row opens (16 Dec 2026), picked in
-// DialKit (?where=…). In all of them a city is said once and a street leads to the map: the reason to look it up.
+// The shop's addresses in an offer's and a partner's window. Ideas for what the folding row opens (16 Dec 2026), opened by
+// address (?where=…). In all of them a city is said once and a street leads to the map: the reason to look it up.
 // Marketing's rule: grouped by city, folding and closed at first; hidden for online-only shops.
 import { useState } from 'react';
 import D from './promo-dayavi.json';

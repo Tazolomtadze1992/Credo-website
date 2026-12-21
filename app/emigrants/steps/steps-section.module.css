@@ -1,15 +1,33 @@
 /* One round frame with a plain line: the picture inside moves enough */
 .stage{position:relative;height:520px;overflow:hidden;border:1px solid var(--color-line);border-radius:var(--radius-block)}
 /* faint squares behind the pictures, fading out to the sides: as behind the card on tazolomtadze.com/work/credo, Credo blue at 7% */
-.stage::before{--square:rgb(30 110 145 / .07);content:'';position:absolute;inset:0;background:linear-gradient(var(--square) 1px,transparent 1px) center/56px 56px,linear-gradient(90deg,var(--square) 1px,transparent 1px) center/56px 56px;
+.stage::before{--square:var(--step-squares,rgb(30 110 145 / .07));content:'';position:absolute;inset:0;background:linear-gradient(var(--square) 1px,transparent 1px) center/56px 56px,linear-gradient(90deg,var(--square) 1px,transparent 1px) center/56px 56px;
   mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 80%)}
+/* The Swiss grid's frame: the page's plus on each corner, quiet dashes between them */
+.stage[data-dashed]{overflow:visible;border:0;border-radius:0}
+.dashes{--p:var(--color-mark);--dash:oklch(.87 var(--gray-tint) var(--gray-hue)) 0 4px,transparent 4px 8px;position:absolute;inset:-3px;pointer-events:none;background:
+  linear-gradient(var(--p),var(--p)) 0 3px/7px 1px,linear-gradient(var(--p),var(--p)) 3px 0/1px 7px,
+  linear-gradient(var(--p),var(--p)) 100% 3px/7px 1px,linear-gradient(var(--p),var(--p)) calc(100% - 3px) 0/1px 7px,
+  linear-gradient(var(--p),var(--p)) 0 calc(100% - 3px)/7px 1px,linear-gradient(var(--p),var(--p)) 3px 100%/1px 7px,
+  linear-gradient(var(--p),var(--p)) 100% calc(100% - 3px)/7px 1px,linear-gradient(var(--p),var(--p)) calc(100% - 3px) 100%/1px 7px;background-repeat:no-repeat}
+.dashes::before,.dashes::after{content:'';position:absolute}
+.dashes::before{inset:3px 13px;background:repeating-linear-gradient(90deg,var(--dash)) top/100% 1px no-repeat,repeating-linear-gradient(90deg,var(--dash)) bottom/100% 1px no-repeat}
+.dashes::after{inset:13px 3px;background:repeating-linear-gradient(var(--dash)) left/1px 100% no-repeat,repeating-linear-gradient(var(--dash)) right/1px 100% no-repeat}
+/* its lines run on past the corners, as the page's grid does (--bleed in ../grid/swiss-grid.module.css). On a phone they run to
+   the screen's edges instead, further down. */
+@media(min-width:641px){
+  .stage[data-dashed]::after{--bleed:var(--swiss-overhang,12px);--out:calc(var(--bleed) - 3px);--l:linear-gradient(var(--color-line),var(--color-line));content:'';position:absolute;inset:calc(-1*var(--bleed));pointer-events:none;background:
+    var(--l) 0 var(--bleed)/var(--out) 1px,var(--l) 100% var(--bleed)/var(--out) 1px,var(--l) 0 calc(100% - var(--bleed))/var(--out) 1px,var(--l) 100% calc(100% - var(--bleed))/var(--out) 1px,
+    var(--l) var(--bleed) 0/1px var(--out),var(--l) calc(100% - var(--bleed)) 0/1px var(--out),var(--l) var(--bleed) 100%/1px var(--out),var(--l) calc(100% - var(--bleed)) 100%/1px var(--out);background-repeat:no-repeat}
+}
+@media(min-width:641px) and (max-width:760px){.stage[data-dashed]::after{--bleed:16px}}
 .scene{position:absolute;inset:0;opacity:0;transition:opacity 350ms ease;pointer-events:none}
 .scene[data-active=true]{opacity:1;transition-delay:100ms}
 .canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* What the scene ended in. The scenes and their chips keep their own colours: they are the picture, the page around them is gray. */
-.chip{position:absolute;left:50%;bottom:26px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:var(--space-8) 14px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px #0000000a,0 10px 24px -14px #1b3a4a66;font-size:13px;color:#223946;white-space:nowrap;transform:translateX(-50%)}
-.chip svg{color:var(--coral)}
+.chip{position:absolute;left:50%;bottom:26px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:var(--space-8) 14px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px #0000000a,0 10px 24px -14px #1b3a4a66;font-size:13px;color:var(--step-ink,#223946);white-space:nowrap;transform:translateX(-50%)}
+.chip svg{color:var(--step-check,var(--coral))}
 .mono{font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-size:13px}
 [data-play=true]>.chip{animation:pop 520ms var(--ease-out) var(--after,0s) both}
 [data-held]>.chip{animation-play-state:paused!important}
@@ -25,5 +43,55 @@
   .stage{height:400px}
   .chip{bottom:16px;padding:7px var(--space-12);font-size:12px}.chipMore{display:none}
   .pause{top:0;right:-4px}
+  /* to the screen's edges, with a plus where the lines pass the content's, as in the page's grid */
+  .stage[data-dashed]{isolation:isolate;margin-inline:calc((100vw - 100%)/-2);overflow:clip;overflow-clip-margin:4px}
+  .dashes{inset:-3px 13px}
+  /* under the plus marks, which it runs through here */
+  .dashes::before{z-index:-1;inset:3px -16px}
+  .dashes::after{content:none}
 }
 @media(prefers-reduced-motion:reduce){.scene,.pause{transition:none}.chip.chip{animation:none}}
+
+/* All solid (DialKit, Swiss grid, Lines): the page's own line, from plus to plus */
+:global(html[data-swiss-lines=solid]) .dashes{--dash:var(--color-line) 0 8px}
+@media(min-width:641px){
+  :global(html[data-swiss-lines=solid]) .dashes::before{inset:3px 7px}
+  :global(html[data-swiss-lines=solid]) .dashes::after{inset:7px 3px}
+}
+
+/* Steps left (DialKit, Swiss grid, Steps), as on /expats and accessgrid.com: one column (1 to 5) holds the title, the steps, the
+   two buttons and the videos, from the picture's top to its foot, and the picture (6 to 12) is nearly square, a stage and not a
+   band, and at least as tall as that column. 'plate' looks are /expats' stage: one round gray plate, the page's 24 corner, no
+   lines. The column keeps 24 clear of the frame's run-out lines. */
+.left{display:flex;flex-direction:column}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--space-12);margin-top:var(--space-40)}
+/* the guides sit at the column's foot, level with the picture's, and never closer than 48 to the buttons */
+.videos{margin:auto 0 0;padding-top:var(--space-48)}
+@media(min-width:1024px){
+  .side{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);align-items:stretch}
+  .side>.left{grid-column:1/span 5;grid-row:1;padding-right:var(--space-24)}
+  /* the picture's top on the title's top and its foot on the guides' foot; a frame's lines run past both */
+  .side>:last-child{grid-column:6/-1;grid-row:1;display:flex;padding-block:0}
+  /* nearly square at least; taller when the column beside it is, never wider than its seven columns */
+  .side .stage[data-side]{flex:1;min-width:0;height:auto;min-height:0;aspect-ratio:11/10}
+}
+/* Below a laptop's width: the title, then the picture, then the steps, the buttons and the guides */
+@media(max-width:1023px){
+  .side{display:flex;flex-direction:column}
+  .left{display:contents}
+  .left>:first-child{order:-2}
+  .side>:last-child{order:-1}
+}
+@media(max-width:640px){
+  .ctas{margin-top:var(--space-32)}
+  .ctas>*{flex:1 1 100%}
+}
+.stage[data-plate]{border:0;background:var(--color-surface)}
+
+/* One open, window (DialKit), as /expats and accessgrid.com: on the gray plate only slow dashed cubes, no squares, and the
+   scene in a white window in the middle, the tile's corner and the page's border shadow plus a soft fall below it */
+.stage[data-window]::before{content:none}
+.cubes{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.window{position:absolute;inset:14% 12%;overflow:hidden;border-radius:var(--radius-tile);background:var(--color-raised);
+  box-shadow:var(--shadow-border),0 30px 60px -30px rgb(2 48 66 / .3)}
+@media(max-width:640px){.window{inset:var(--space-48) var(--space-8)}}

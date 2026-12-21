@@ -1,20 +1,22 @@
-import AppShowcase from '../../components/AppShowcase';
 import MoreLink from '../../components/MoreLink';
 import { MenuJHeader } from '../../components/nav-variants/MenuJHeader';
 import SectionHeading from '../../components/SectionHeading';
 import Booking from './booking/Booking';
 import HeroGlobe from './globe/HeroGlobe';
-import Dials from './grid/Dials';
+import Versions from './grid/Versions';
 import Products from './products/Products';
 import Rcheuli from './rcheuli/Rcheuli';
 import BookCall from './sections/BookCall';
 import CalculatorWindow from './sections/Calculators';
 import LoansDeposits from './sections/LoansDeposits';
+import Mycredo from './sections/Mycredo';
 import Transfers from './sections/Transfers';
 import Offers from './sections/Offers';
 import Steps from './steps/Steps';
+import StepsLink from './steps/StepsLink';
 import { ALL_OFFERS, ALL_SERVICES_URL, FACEBOOK_URL, heroCampaign } from './emigrants-data.mjs';
 import styles from './emigrants.module.css';
+import '../theme-orange.css';
 
 export const metadata = {
   title: 'ემიგრანტებისთვის · კრედო ბანკი',
@@ -22,7 +24,7 @@ export const metadata = {
 };
 
 export default function EmigrantsPage() {
-  return <div className={styles.root} data-ends="card-middle">
+  return <Versions><div className={styles.root} data-ends="card-middle">
     <a className="skip-link" href="#emigrants-main">მთავარ შინაარსზე გადასვლა</a>
     <MenuJHeader switchable={false} />
     <main id="emigrants-main" className={styles.main}>
@@ -31,7 +33,7 @@ export default function EmigrantsPage() {
           {/* The campaign copy comes from one CMS slot (heroCampaign); the button stays. */}
           <h1 id="emigrants-title">{heroCampaign.title}</h1>
           <p className={styles.lede}>{heroCampaign.text}</p>
-          <div className={styles.heroActions} data-hero-button="like-text">
+          <div className={styles.heroActions} data-hero-button="like-text" data-hero-button-size="big">
             <BookCall />
           </div>
         </div>
@@ -44,8 +46,7 @@ export default function EmigrantsPage() {
             Taken off: the Mastercard block, community, FAQ and the contact list. */}
 
         <section className={styles.section} id="steps" aria-labelledby="steps-heading">
-          <SectionHeading id="steps-heading" title="როგორ ხდები მომხმარებელი"><BookCall link /></SectionHeading>
-          <Steps />
+          <Steps heading={<SectionHeading id="steps-heading" title="როგორ ხდები მომხმარებელი"><StepsLink /></SectionHeading>} />
         </section>
 
         <section className={styles.section} id="offers" aria-labelledby="offers-heading">
@@ -64,7 +65,7 @@ export default function EmigrantsPage() {
           <CalculatorWindow />
         </section>
 
-        <AppShowcase id="mycredo" title="მართე ფინანსები Mycredo-თი" className={styles.appBanner} switchable={false} />
+        <Mycredo className={styles.appBanner} />
 
         <section className={styles.section} id="products" aria-labelledby="products-heading">
           <SectionHeading id="products-heading" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink></SectionHeading>
@@ -85,6 +86,5 @@ export default function EmigrantsPage() {
         </footer>
       </div>
     </main>
-    <Dials />
-  </div>;
+  </div></Versions>;
 }

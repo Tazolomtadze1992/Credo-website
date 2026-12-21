@@ -1,0 +1,116 @@
+/* The four buttons. Shared first, then one block per button. --bt-… comes from the picked colour (Buttons.jsx), --lab-h and
+   --lab-px from the place it stands in (the hero is bigger). Going in is slower and may overshoot, going out is quick and flat. */
+.button{--h-in:var(--lab-h,44px);--px:var(--lab-px,20px);--out:cubic-bezier(.25,.46,.45,.94);--pop:cubic-bezier(.34,1.56,.64,1);
+  --elastic:linear(0,.063,.217,.412,.613,.794,.939,1.044,1.109,1.14,1.144,1.129,1.104,1.075,1.047,1.022,1.003,.99,.982,.979,.98,.982,.986,.991,.994,.998,1,1.002,1.003,1.003,1.002,1.001,1);
+  position:relative;display:inline-flex;flex:none;min-height:0!important;height:var(--h-in);padding:0!important;border:0;border-radius:999px;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--text);white-space:nowrap;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.button:focus-visible{outline:3px solid var(--bt-ink);outline-offset:3px}
+.button[data-kind=fill]{--face:var(--bt-fill);--text:var(--bt-on);--face-2:var(--bt-deep);--text-2:var(--bt-on-deep);--chip:var(--bt-on);--chip-ink:var(--bt-fill);--chip-2:var(--bt-deep);--chip-ink-2:var(--bt-on-deep)}
+.button[data-kind=soft]{--face:var(--bt-soft);--text:var(--bt-ink);--face-2:var(--bt-fill);--text-2:var(--bt-on);--chip:var(--bt-fill);--chip-ink:var(--bt-on);--chip-2:var(--bt-deep);--chip-ink-2:var(--bt-on-deep)}
+.button[data-kind=link]{--px:0px;--face:transparent;--text:var(--bt-ink);--face-2:transparent;--text-2:var(--bt-ink-deep);--chip:var(--bt-fill);--chip-ink:var(--bt-on);--chip-2:var(--bt-deep);--chip-ink-2:var(--bt-on-deep)}
+.body{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;padding-inline:var(--px);border-radius:inherit}
+.button[data-press] .body{scale:.97}
+.body{transition:scale 150ms var(--out)}
+.button:disabled{opacity:.45;pointer-events:none}
+.button i,.button b{font-style:normal;font-weight:inherit}
+.plate,.fill,.rise{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--face)}
+.words{position:relative;display:block}
+.triangle{flex:none}
+.chip{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--chip-ink)}
+.box,.pair,.face,.clip,.reel,.sides,.fill,.rise{display:block}
+/* as wide as a window: the words in the middle, the sign at the end */
+.swap:not([data-side=left]) .words,.roll .reel{margin-left:auto}
+:is(.pair,.box){margin-left:auto}
+/* reduced motion: a change of shade, nothing moves */
+.button[data-calm]{filter:brightness(.9)}
+.button[data-kind=link][data-calm]{text-decoration:underline!important;text-underline-offset:4px}
+
+/* 013 · the second colour opens from the middle, the same distance on every side. The layer is 2px bigger all round and
+   cut back to size, which leaves room for the overshoot */
+.centre .fill{inset:-2px;background:var(--face-2);opacity:0;clip-path:inset(13px round 999px);transition:clip-path 200ms var(--out),opacity 160ms ease}
+.centre .words{transition:color 150ms ease}
+.centre[data-on] .fill{opacity:1;clip-path:inset(2px round 999px);transition:clip-path 380ms cubic-bezier(.34,2,.5,1),opacity 120ms ease}
+.centre[data-on] .words{color:var(--text-2)}
+.centre[data-kind=link]{--face-2:var(--bt-soft);--text-2:var(--bt-ink)}
+.centre[data-kind=link] .fill{inset:2px -16px}
+.centre[data-plain] .fill{inset:2px -12px}
+
+/* 014 · two circles in one place: one shrinks and turns away, the other comes up. The pill grows by the same 2px on every side */
+.swap .plate{transition:scale 200ms var(--out)}
+.swap[data-on] .plate{scale:calc(1 + 4/var(--w)) calc(1 + 4/var(--h));transition:scale 350ms var(--pop)}
+.swap:not([data-kind=link],[data-side]) .body{padding-right:8px}
+.swap[data-side=left] .body{flex-direction:row-reverse;padding-left:8px}
+.swap[data-side=only]{width:var(--h-in)}
+.pair{display:grid}
+.pair>*{grid-area:1/1}
+.pair>*,.face{transition:scale 220ms var(--out),rotate 220ms var(--out)}
+.pair>:last-child{scale:0;rotate:-45deg;background:var(--chip-2);color:var(--chip-ink-2)}
+.swap[data-on] .pair>*{transition:scale 350ms var(--pop),rotate 350ms var(--pop)}
+.swap[data-on] .pair>:first-child{scale:0;rotate:45deg;transition:scale 200ms ease-in-out,rotate 200ms ease-in-out}
+.swap[data-on] .pair>:last-child{scale:1;rotate:0deg}
+.swap[data-on][data-press] .body{scale:1}
+.swap[data-on][data-press] .pair>:last-child{scale:1.14;transition:scale 150ms var(--out)}
+.swap[data-kind=link] .chip{width:20px;height:20px}
+.swap[data-kind=link] .chip svg{width:12px}
+.swap[data-side=only] .plate{display:none}
+.face{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--face);color:var(--text)}
+.face:nth-of-type(2){scale:0;rotate:-45deg;background:var(--face-2);color:var(--text-2)}
+.swap[data-on] .face{scale:0;rotate:45deg;transition:scale 350ms var(--pop),rotate 350ms var(--pop)}
+.swap[data-on] .face:nth-of-type(1){transition:scale 200ms ease-in-out,rotate 200ms ease-in-out}
+.swap[data-on] .face:nth-of-type(2){scale:1;rotate:0deg}
+.swap[data-on][data-press] .face:nth-of-type(2){scale:1.08}
+.swap[data-plain][data-on] .words{text-decoration:underline;text-underline-offset:4px}
+
+/* 034 · over like a block with two painted sides: the front tips back, the side under it comes up. It turns round its own
+   middle, half its height behind the page. The side that faces away is in the shade */
+.flip{border-radius:8px}
+.flip .body{padding:0;perspective:320px}
+.sides{display:grid;width:100%;height:100%}
+.sides{--half:calc(var(--h-in)/2);transform-style:preserve-3d;transform-origin:50% 50%;translate:0 0 calc(-1*var(--half));transition:rotate 650ms var(--elastic)}
+.sides>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:8px;padding-inline:var(--px);border-radius:8px;background:var(--face);color:var(--text);backface-visibility:hidden;transform:translateZ(var(--half));transition:filter 200ms linear,opacity 120ms linear}
+.sides>:last-child{background:var(--face-2);color:var(--text-2);transform:rotateX(-90deg) translateZ(var(--half));filter:brightness(.6)}
+.flip[data-on] .sides{rotate:x 90deg}
+.flip[data-on] .sides>:first-child{filter:brightness(.6)}
+.flip[data-on] .sides>:last-child{filter:none}
+/* without a ground the far side would show through */
+.flip[data-kind=link] .sides>:last-child,.flip[data-kind=link][data-on] .sides>:first-child{opacity:0}
+.flip[data-kind=link][data-on] .sides>:last-child{opacity:1}
+
+/* 034, round · the same quarter turn for a pill. The bar is drawn in round-bar.mjs while it turns; at rest it is a plain pill.
+   The words stand on the front and the lower side, as in the square one */
+.capsule{--shade:color-mix(in oklab,var(--bt-deep) 60%,black)}
+.capsule:focus-visible{outline-offset:5px}
+.capsule .body{padding:0;perspective:320px}
+.capsule[data-on] .plate{background:var(--face-2)}
+.capsule[data-turning] .plate{visibility:hidden}
+.bar{position:absolute;left:50%;top:50%;width:1px;height:1px;overflow:visible;visibility:hidden}
+.capsule[data-turning] .bar{visibility:visible}
+.around{--half:calc(var(--h-in)/2);display:grid;width:100%;height:100%;transform-style:preserve-3d;translate:0 0 calc(-1*var(--half))}
+.around>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:8px;padding-inline:var(--px);color:var(--text);backface-visibility:hidden;transform:translateZ(var(--half))}
+.around>:last-child{color:var(--text-2);transform:rotateX(-90deg) translateZ(var(--half))}
+
+/* 043 · the second colour rises on a slope, the words roll up with it, the sign's box turns a quarter and its arrow runs through */
+.roll{--turn:400ms cubic-bezier(.6,0,.1,1);--spin:300ms cubic-bezier(.6,0,.2,1);--corner:8px;border-radius:var(--corner)}
+.roll[data-shape=round],.roll[data-side=none]{--corner:999px}
+.clip{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
+.rise{inset:-30% -10%;border-radius:0;background:var(--face-2);translate:0 120%;rotate:9deg;transition:translate var(--turn),rotate var(--turn)}
+.roll[data-on] .rise{translate:0 0;rotate:0deg}
+.reel{position:relative;overflow:hidden;padding-block:6px}
+.reel>span{display:block;transition:translate var(--turn),rotate var(--turn);transform-origin:0 50%}
+.reel>:last-child{position:absolute;left:0;top:6px;color:var(--text-2);translate:0 170%;rotate:9deg}
+.roll[data-on] .reel>:first-child{translate:0 -170%;rotate:-9deg}
+.roll[data-on] .reel>:last-child{translate:0 0;rotate:0deg}
+.roll:not([data-kind=link],[data-side=none]) .body{padding-right:12px;gap:14px}
+.box{position:relative;flex:none;width:22px;height:22px;color:var(--chip-ink)}
+.box>i{position:absolute;inset:0;border-radius:4px;background:var(--chip);transition:rotate var(--spin)}
+.roll[data-shape=round] .box>i{border-radius:50%}
+.box>span{position:absolute;inset:0;overflow:hidden}
+.box b{position:absolute;inset:0;display:grid;place-items:center;transition:translate var(--spin)}
+.box b+b{translate:-110% 0}
+.roll[data-on] .box>i{rotate:90deg}
+/* here the rising colour is the box's own, so the box turns light */
+.roll[data-kind=soft] .box{transition:color 160ms 160ms ease}
+.roll[data-kind=soft] .box>i{transition:rotate var(--spin),background-color 160ms 160ms ease}
+.roll[data-kind=soft][data-on] .box{color:var(--bt-fill)}
+.roll[data-kind=soft][data-on] .box>i{background:var(--bt-on)}
+.roll[data-on] .box b{translate:110% 0}
+.roll[data-on] .box b+b{translate:0 0}

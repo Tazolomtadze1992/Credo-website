@@ -9,7 +9,7 @@
 .tools{display:flex;align-items:center;gap:8px}
 
 /* Under it all: what you asked for. Without a filter or a search it is only the space before the cards. */
-.found{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0}
+.found{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 32px}
 .found[data-empty]{height:0;margin:0 0 32px}
 .count{margin-right:8px;white-space:nowrap;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 14px;border-radius:999px;background:var(--color-surface);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text);transition:background-color 150ms ease,transform 150ms ease}
@@ -36,7 +36,8 @@
 }
 
 /* 64 over the title (32 of it is the page's own), then the design system's 48 under a heading and under tabs. With a filter on,
-   the line of chips stands in that last space. The phone keeps its tighter steps. */
+   the line of chips stands in that last space. The phone has the design system's 36 under the title,
+   16 between the two rows of controls and 24 before the cards, as much as between them. */
 @media(min-width:600px){
   .title{margin:32px 0 var(--head-gap)}
   .found[data-empty]{margin-bottom:var(--head-gap)}
@@ -65,6 +66,7 @@
 @media(max-width:640px){.top [role=tablist]{margin-bottom:0}}
 /* The phone: the tabs, then the field and the filters, which stay at the top of a long list */
 @media(max-width:599px){
+  .title{margin-bottom:var(--head-gap)}
   .row{display:contents}
   .mark{position:static;display:block;width:auto;height:8px}
   .tools{position:sticky;top:0;z-index:20;width:auto;margin:0 calc(var(--gutter)*-1);padding:8px var(--gutter);background:#fff;transition:box-shadow 200ms ease}
@@ -72,8 +74,8 @@
   .search{min-width:0}
   /* 16px keeps iOS Safari from zooming the page when the field is focused. */
   .top .search input{font-size:16px}
-  .found{margin:8px 0 16px}
-  .found[data-empty]{margin:0 0 12px}
+  .found{margin:8px 0 24px}
+  .found[data-empty]{margin:0 0 16px}
   .count{margin-top:4px}
   /* The switch: the middle word is the longest, so here the three are not equally wide, and the pill takes each one's width. */
   .top [role=tablist][style]{--w:calc(100% - 8px);grid-template-columns:30fr 38fr 32fr}

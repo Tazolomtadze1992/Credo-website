@@ -4,7 +4,9 @@
    The cards and the row over them have files of their own (components/Cards, promo-top); here are the page, the Sidebar view with its
    tabs, search and rail, and the empty list. */
 .root{--p-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);--p-shadow-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06);--p-ink:#193746;--p-muted:#5d717c;--p-line:#ebebeb;--p-soft:#f4f8f9;--p-hover:#eaf1f4;--p-blue:var(--blue,#1e6e91);--p-ease:cubic-bezier(.32,.72,0,1);--t-title:clamp(28px,3vw,34px);--t-card:15px;--t-body:14px;--t-small:12.5px;color:var(--p-ink)}
-.main{width:calc(100% - var(--gutter)*2);max-width:1280px;margin-inline:auto;padding-top:32px;padding-bottom:64px}
+/* As wide as the header, at every size, like /emigrants */
+.main{--gutter:34px;width:calc(100% - var(--gutter)*2);max-width:var(--page-width);margin-inline:auto;padding-top:32px;padding-bottom:64px}
+@media(max-width:760px){.main{--gutter:16px}}
 
 /* Head: title, tabs */
 .head{display:grid;gap:16px}
@@ -40,7 +42,6 @@
 .chip:hover{background:var(--p-hover)}
 .chip:active{transform:scale(.97)}
 
-.cardTitle{font-size:var(--t-card);line-height:1.4;font-weight:700}
 
 /* Sidebar: the filter rail beside the list */
 .body{display:flex;align-items:flex-start;gap:40px;margin-top:32px}

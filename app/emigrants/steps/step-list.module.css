@@ -1,19 +1,24 @@
-/* Only colour answers: no plate, no moving icon, and the picked step stays in place. */
+/* The steps (StepList.jsx). Only colour answers a pick: no plate, no moving icon. */
 .list{list-style:none;margin:var(--space-40) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-64);isolation:isolate}
 .list>li{display:grid;min-width:0}
-/* the picked step turns dark, and its timer is a ring */
+/* the picked step turns dark, and its timer is a ring or a line */
 .step{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:0;background:none;text-align:left;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
 .step svg:first-child{transition:color 200ms ease}
 .step strong{font:var(--type-strong);letter-spacing:var(--type-strong-track);text-wrap:balance;transition:color 200ms ease}
 .step:is([aria-pressed=true],:active) :is(strong,svg:first-child){color:var(--color-text)}
 .step:focus-visible{outline:var(--focus-ring);outline-offset:12px}
 
-.top{display:flex;align-items:center;justify-content:space-between;height:24px;margin-bottom:var(--space-20)}
+/* the timer ring sits right beside its step's icon, so it reads as that step's, not as something loading at the row's end */
+.top{display:flex;align-items:center;gap:var(--space-12);height:24px;margin-bottom:var(--space-20)}
 .top>svg:first-child{margin-left:var(--flush)}
 .detail{display:block;margin-top:var(--text-gap)}
 .ring{fill:none;stroke:var(--color-line);stroke-width:2;rotate:-90deg}
 .ring circle+circle{stroke:var(--color-text);stroke-dasharray:1;animation:ring linear both}
 @keyframes ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* the line timer: dark from the top down */
+.fill{position:absolute;inset:0;border-radius:inherit;background:var(--color-text);transform-origin:top;animation:fill linear both}
+@keyframes fill{from{scale:1 0}}
+.rail{display:none}
 
 @media(hover:hover) and (pointer:fine){
   .step[aria-pressed=false]:hover :is(strong,svg:first-child){color:var(--color-text)}
@@ -21,10 +26,9 @@
 
 /* side by side, titles and texts share rows also when a title takes two lines */
 @media(min-width:641px){
-  .list{grid-template-rows:auto auto auto;row-gap:0}
-  .list>li,.list .step{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+  .list:not([data-kind=open]){grid-template-rows:auto auto auto;row-gap:0}
+  .list:not([data-kind=open])>li,.list:not([data-kind=open]) .step{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 }
-/* four of the 12 columns each, as the loans; the texts keep their distance from each other */
 @media(min-width:1024px){
   .list{column-gap:var(--grid-gap)}
   .detail{padding-right:var(--space-24)}
@@ -33,4 +37,41 @@
   .list{grid-template-columns:minmax(0,1fr);gap:var(--space-32);margin-top:var(--space-32)}
   .top{margin-bottom:var(--space-12)}
 }
-@media(prefers-reduced-motion:reduce){.step strong,.step svg:first-child{transition:none}}
+
+/* Beside the picture (Steps.jsx, from a laptop's width): one above the other */
+@media(min-width:1024px){
+  .list:is([data-kind=stack],[data-kind=rail]){grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:var(--space-48);margin:0}
+  .list:is([data-kind=stack],[data-kind=rail])>li,.list:is([data-kind=stack],[data-kind=rail]) .step{grid-row:auto;grid-template-rows:none}
+  .list[data-kind=stack] .step{display:flex}
+  .list:is([data-kind=stack],[data-kind=rail]) .detail{padding-right:0}
+}
+
+/* With the icon beside its name (open, rail) the icons are one column, so they keep their whole 24 box instead of being
+   pulled onto the text edge (each by its own amount): the names then start on one line and the timer line runs through
+   the icons' centre. */
+.list:is([data-kind=open],[data-kind=rail]) .top>svg:first-child{margin-left:0}
+/* Open: short rows of icon and name, as on /expats and accessgrid.com; the picked one opens to its text, which a thin line
+   runs down beside, filling as the step's timer. One column at every width. The opening is the only motion: 300ms, the
+   text fading in after it. */
+.list[data-kind=open]{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--space-32)}
+.list[data-kind=open] .top{height:auto;min-height:44px;margin:0}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms var(--ease-out)}
+.list>li[data-on] .fold{grid-template-rows:1fr}
+.fold>div{overflow:hidden;min-height:0}
+.text{position:relative;margin:0 0 var(--space-12);padding-left:36px;max-width:44ch;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty;opacity:0;transition:opacity 200ms ease}
+.list>li[data-on] .text{opacity:1;transition-delay:100ms}
+.line{position:absolute;top:2px;bottom:2px;left:11px;width:2px;border-radius:1px;background:var(--color-line);overflow:hidden}
+@media(min-width:1024px){.list[data-kind=open]{margin:0}}
+
+/* Rail: icon to the left of its name and text, and under each icon a line down to the next, whose piece by the picked step
+   fills as its timer */
+@media(min-width:1024px){
+  .list[data-kind=rail] .step{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--space-12);align-items:center}
+  .list[data-kind=rail] .top{grid-column:1;grid-row:1;margin:0}
+  .list[data-kind=rail] .step strong{grid-column:2;grid-row:1}
+  .list[data-kind=rail] .detail{grid-column:2;grid-row:2;align-self:start}
+  .list[data-kind=rail] .rail{position:relative;display:block;grid-column:1;grid-row:2;align-self:stretch;justify-self:center;width:2px;margin:var(--space-8) 0 calc(var(--space-8) - var(--space-48));border-radius:1px;background:var(--color-line);overflow:hidden}
+  .list[data-kind=rail]>li:last-child .rail{margin-bottom:0}
+}
+
+@media(prefers-reduced-motion:reduce){.step strong,.step svg:first-child,.fold,.text{transition:none}}

@@ -1,0 +1,41 @@
+/* The offers in the Swiss grid (../grid/lines.jsx): the shared cards under one line with the grid's plus marks, each with a
+   short line up and down, above the next section's columns. On hover a card is a cell of that grid: gray to its edges, with the corner marks. On a phone they are the
+   shared rows, without the line. */
+/* crisper photos beside the lines; DialKit tries the sizes (../grid/VersionPanel.jsx) */
+.list .card{--round:var(--swiss-corner,8px)}
+@container (min-width:560px){
+  /* nothing closes the cells below, so the space to the next section starts at the last words, not at the cells' clear padding;
+     the clear side borders take the room the grid's own lines do, so both sections share columns to the pixel */
+  /* each card draws its own piece of the top line, so with fewer offers than columns the line ends at the last card */
+  .list.list{gap:0;margin-bottom:calc(-1*var(--cell-pad));border-top:1px solid transparent;border-left:1px solid transparent}
+  .list>li{border-right:1px solid transparent;box-shadow:0 -1px var(--color-line)}
+  .list:has(>li:last-child:nth-child(1)){--n:1}
+  .list:has(>li:last-child:nth-child(2)){--n:2}
+  .list:has(>li:last-child:nth-child(3)){--n:3}
+  .list::before,.list::after{content:'';position:absolute;top:-1px;width:var(--bleed);height:1px;background:var(--color-line)}
+  .list::before{right:calc(100% + 1px)}
+  .list::after{left:calc(100%*min(var(--n,99),var(--cols))/var(--cols))}
+  .list>li::before,.list>li:last-child::after{content:'';position:absolute;z-index:1;top:calc(-1px - max(3px,var(--bleed)));left:-4px;width:7px;height:calc(2*max(3px,var(--bleed)) + 1px);pointer-events:none;
+    background:linear-gradient(var(--color-mark),var(--color-mark)) center/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) center/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) center/1px 100% no-repeat}
+  .list>li:last-child::after{left:auto;right:-4px}
+  .list .card{padding:var(--cell-pad)}
+  .list .card::before{content:none}
+  .list .card:focus-visible{outline-offset:-3px;border-radius:0}
+}
+/* two across: the line is over the first row only */
+@container (min-width:560px) and (max-width:999px){
+  .list>li:nth-child(n+3)::before,.list>li:last-child::after{content:none}
+  .list>li:nth-child(n+3){box-shadow:none}
+  .list:has(>li:only-child)>li::after{content:'';position:absolute;z-index:1;top:calc(-1px - max(3px,var(--bleed)));right:-4px;width:7px;height:calc(2*max(3px,var(--bleed)) + 1px);pointer-events:none;
+    background:linear-gradient(var(--color-mark),var(--color-mark)) center/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) center/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) center/1px 100% no-repeat}
+  .list>li:nth-child(2)::after{content:'';position:absolute;z-index:1;top:calc(-1px - max(3px,var(--bleed)));right:-4px;width:7px;height:calc(2*max(3px,var(--bleed)) + 1px);pointer-events:none;
+    background:linear-gradient(var(--color-mark),var(--color-mark)) center/7px 1px no-repeat,linear-gradient(var(--color-mark),var(--color-mark)) center/1px 7px no-repeat,linear-gradient(var(--color-line),var(--color-line)) center/1px 100% no-repeat}
+}
+@container (max-width:559px){.list .card i{display:none}}
+
+/* All dashed (DialKit, Swiss grid, Lines): each card in the first row dashes its piece of the line above */
+@container (min-width:560px){
+  :global(html[data-swiss-lines=dashed]) .list>li{box-shadow:none}
+  :global(html[data-swiss-lines=dashed]) .list>li:nth-child(-n+2) .card::before{--dash:oklch(.87 var(--gray-tint) var(--gray-hue)) 0 4px,transparent 4px 8px;--h:repeating-linear-gradient(90deg,var(--dash));--v:repeating-linear-gradient(var(--dash));content:'';z-index:auto;inset:-1px 9px auto;height:1px;border-radius:0;background:var(--h);opacity:1;transition:none}
+}
+@container (min-width:1000px){:global(html[data-swiss-lines=dashed]) .list>li .card::before{--dash:oklch(.87 var(--gray-tint) var(--gray-hue)) 0 4px,transparent 4px 8px;--h:repeating-linear-gradient(90deg,var(--dash));--v:repeating-linear-gradient(var(--dash));content:'';z-index:auto;inset:-1px 9px auto;height:1px;border-radius:0;background:var(--h);opacity:1;transition:none}}

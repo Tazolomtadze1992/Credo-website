@@ -1,4 +1,4 @@
-import { clamp01, createCanvasStage, easeBack, easeOut, progress, seeded } from './canvas-stage.mjs';
+import { COLORS, clamp01, createCanvasStage, easeBack, easeOut, progress, rgb, seeded } from './canvas-stage.mjs';
 
 /* Step 2 — a dot-cloud head in the globe's colours: it gathers from loose
    points, a coral band scans it top to bottom, then a check confirms it.
@@ -7,7 +7,6 @@ import { clamp01, createCanvasStage, easeBack, easeOut, progress, seeded } from 
    "Infinite, 3D Head Scan" by Lee Perry-Smith (Infinite Realities),
    CC BY 3.0 — baked by scripts/bake-head-scan.mjs. */
 
-const BLUE = [30, 110, 145], MIST = [127, 175, 201], CORAL = [252, 98, 80];
 const T = { gather: 1500, frame: 500, scanFrom: 1450, scan: 2000, check: 3500 };
 const TOP = 1.07, BOTTOM = -1.12;
 
@@ -52,7 +51,7 @@ const light = (() => { const l = Math.hypot(.7, .45, .75); return [.7 / l, .45 /
 
 /* The head around (cx, cy). `amount(point)` 0…1 says how far each dot has gathered, `scan` 0…1 where the coral band is.
    `from`/`to` are the colours of the faint and the strong dots. */
-export function drawHead(ctx, { cx, cy, scale, now = 0, live = false, amount = () => 1, scan = 0, yaw = .62, from = MIST, to = BLUE }) {
+export function drawHead(ctx, { cx, cy, scale, now = 0, live = false, amount = () => 1, scan = 0, yaw = .62, from = rgb(COLORS.soft), to = rgb(COLORS.main) }) {
   const turn = yaw + (live ? Math.sin(now / 1000 * .55) * .14 : 0), pitch = .06;
   const cyaw = Math.cos(turn), syaw = Math.sin(turn), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const scanning = scan > 0 && scan < 1;
@@ -86,7 +85,7 @@ export function drawHead(ctx, { cx, cy, scale, now = 0, live = false, amount = (
     const bucket = Math.min(BUCKETS - 1, Math.round(alpha * (BUCKETS - 1)));
     (inBand > .25 ? coral : blue)[bucket].push(sx, sy, radius);
   }
-  for (const [list, color] of [[blue, null], [coral, CORAL]]) {
+  for (const [list, color] of [[blue, null], [coral, rgb(COLORS.scan)]]) {
     for (let b = 1; b < BUCKETS; b++) {
       const items = list[b];
       if (!items.length) continue;
@@ -100,12 +99,12 @@ export function drawHead(ctx, { cx, cy, scale, now = 0, live = false, amount = (
 }
 
 /* Corner brackets around a head of this size; `done` 0…1 turns them coral. */
-export function drawBrackets(ctx, { cx, cy, scale, alpha = 1, done = 0, color = [34, 57, 70] }) {
+export function drawBrackets(ctx, { cx, cy, scale, alpha = 1, done = 0, color = rgb(COLORS.ink) }) {
   if (alpha <= 0) return;
   const w = scale * 1.75 * (1.08 - .08 * alpha), h = scale * 2.1 * (1.08 - .08 * alpha);
   const fx = cx + scale * .06 - w / 2, fy = cy - scale * .02 - h / 2, len = Math.min(28, w * .12), r = 8;
   ctx.lineWidth = 2; ctx.lineCap = 'round';
-  ctx.strokeStyle = rgba(mix(color, CORAL, done), .85 * alpha);
+  ctx.strokeStyle = rgba(mix(color, rgb(COLORS.accent), done), .85 * alpha);
   ctx.beginPath();
   corner(ctx, fx, fy, 1, 1, len, r); corner(ctx, fx + w, fy, -1, 1, len, r);
   corner(ctx, fx, fy + h, 1, -1, len, r); corner(ctx, fx + w, fy + h, -1, -1, len, r);
@@ -128,7 +127,7 @@ export function drawFaceCheck(ctx, { cx, cy, scale, t }) {
     if (drawn <= l1) ctx.lineTo(pts[0][0] + (pts[1][0] - pts[0][0]) * drawn / l1, pts[0][1] + (pts[1][1] - pts[0][1]) * drawn / l1);
     else { ctx.lineTo(pts[1][0], pts[1][1]); const f = (drawn - l1) / l2; ctx.lineTo(pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f); }
     ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 9; ctx.stroke();
-    ctx.strokeStyle = rgba(CORAL, 1); ctx.lineWidth = 4.5; ctx.stroke();
+    ctx.strokeStyle = rgba(rgb(COLORS.accent), 1); ctx.lineWidth = 4.5; ctx.stroke();
     ctx.restore();
   }
 }

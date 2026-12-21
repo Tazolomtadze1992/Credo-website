@@ -7,13 +7,15 @@ import { useEffect, useRef, useState } from 'react';
 import Field from '../../../components/Field';
 import SectionHeading from '../../../components/SectionHeading';
 import styles from '../emigrants.module.css';
+import { useFieldsLook } from '../grid/lines';
 import f from './booking.module.css';
 import Emblem from './Emblem';
+import k from './field-looks.module.css';
 import { onDay } from './When';
 import { CHANNELS, Channel, Consent, Country, Name, Phone, Send, Surname, Time, Topic, Zone, useBooking } from './parts';
 
 function Form() {
-  const b = useBooking();
+  const b = useBooking(), look = useFieldsLook();
   const [sent, setSent] = useState(null);
   const form = useRef(null), done = useRef(null);
   useEffect(() => { if (sent) done.current.focus({ preventScroll: true }); }, [sent]);
@@ -33,7 +35,7 @@ function Form() {
     <p>ვიდეოზარი ბანკირთან: <span>{sent.when}</span> შენი დროით (<span>{sent.tbilisi}</span> თბილისში). დაგიკავშირდებით {sent.by}.</p>
     <button type="button" className={f.back} onClick={() => setSent(null)}>ახალი მოთხოვნა</button>
   </div>;
-  return <form ref={form} className={f.form} onSubmit={submit} onInvalidCapture={explain}>
+  return <form ref={form} className={`${f.form} ${k.form}`} data-fields={look ?? undefined} onSubmit={submit} onInvalidCapture={explain}>
     <Channel b={b} />
     <div className={f.group}><Name /><Surname /><Country b={b} /><Phone b={b} /><Topic b={b} /><Time b={b} />
       {b.countryId === 'other' && <Field as="div" className={f.wide}><Zone b={b} /></Field>}

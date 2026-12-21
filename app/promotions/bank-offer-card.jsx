@@ -1,11 +1,7 @@
-// The banking offers' photos, names and icons, for /promotions and the audience pages, and the rounded card /emigrants-swiss
-// still shows them in: photo, the product, the title, then the deadline.
+// The banking offers' photos, names and icons, for /promotions and the audience pages.
 import D from './promo-bank.json';
 import J from '../../components/nav-variants/menu-j.json';
-import { CardFoot, U } from './promo-card';
-import m from './promo-dayavi.module.css';
-import c from './promo-card.module.css';
-import s from './promotions.module.css';
+import { U } from './promo-card';
 
 export const L = Object.fromEntries(D.lines.map(([k, v]) => [k, v]));
 export const P = Object.fromEntries(D.products.map(([k, , v]) => [k, v]));
@@ -33,16 +29,4 @@ export const LINE_ICON = { l0: 'coins', l1: 'percent', l2: 'card', l3: 'piggy', 
 
 export function Icon({ name, size = 18 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: J.icons[name] }} />;
-}
-
-// t: timing(offer, now). Outside /promotions, wrap the list in c.tokens so the card has its colours and shadows.
-export function BankOfferCard({ offer: o, t, href }) {
-  return <a className={m.card} href={href} data-done={t.state === 'done' || undefined}>
-    <span className={`${m.cover} ${c.cover}`} style={COVER[o.id] ? { backgroundImage: `url(${COVER[o.id]})` } : undefined} />
-    <span className={`${m.cardBody} ${c.body}`}>
-      <span className={c.meta}><span className={c.tag}><Icon name={LINE_ICON[o.line] ?? 'wallet'} size={15} /><span>{P[o.product] ?? L[o.line]}</span></span></span>
-      <h3 className={`${s.cardTitle} ${c.title}`}>{o.title}</h3>
-      <CardFoot offer={o} t={t} />
-    </span>
-  </a>;
 }

@@ -12,7 +12,9 @@
 @media(hover:hover) and (pointer:fine){
   .row.row{min-height:34px;padding-block:5px}
   .more.more{min-height:34px}
-  .kids.kids{padding-top:10px}
+  /* as much under a folding title as under a fixed one */
+  .content.content{padding-top:6px}
+  .kids.kids{padding-top:8px}
 }
 /* Cities under ოფლაინი, sub-categories under their category: their boxes stand in the same column, and space sets the group apart */
 .kids{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}

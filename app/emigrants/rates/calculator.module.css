@@ -14,9 +14,9 @@
 .lines [data-total] :is(dt,dd){font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
 
 /* The two currencies change places */
-.swap{justify-self:center;display:grid;place-items:center;width:44px;height:44px;margin:var(--space-20) auto calc(-1*var(--space-12));border-radius:50%;background:var(--blue-50);color:var(--blue-500);cursor:pointer;transition:rotate 450ms var(--ease-out),background-color 150ms ease}
+.swap{justify-self:center;display:grid;place-items:center;width:44px;height:44px;margin:var(--space-20) auto calc(-1*var(--space-12));border-radius:50%;background:var(--fill-secondary);color:var(--color-secondary-text);cursor:pointer;transition:rotate 450ms var(--ease-out),background-color 150ms ease}
 .swap:focus-visible{outline:var(--focus-ring);outline-offset:3px}
 .pair{margin-top:var(--space-16)}
 .cta{width:100%;margin-top:var(--space-32)}
-@media(hover:hover) and (pointer:fine){.swap:hover{background:var(--blue-100)}}
+@media(hover:hover) and (pointer:fine){.swap:hover{background:var(--fill-secondary-hover)}}
 @media(prefers-reduced-motion:reduce){.swap{transition:none}}

@@ -21,17 +21,20 @@ import { Cover, PARTNERS } from './promo-partners';
 import { statusOf } from './promo-dayavi-filters';
 import { CloseIcon, Sheet } from './promo-sheet';
 import { KeepzMark } from '../../components/Cards';
-import { WHERE, endText, isUrgent, termText, timing } from './promo-card';
-import { Info, TermsPill } from './promo-info';
+import { endText, isUrgent, termText, timing } from './promo-card';
+import { Facts, Info, UntilPill } from './promo-info';
 import { Limit } from './promo-limit';
 import { AskButton } from './promo-limit-ideas';
 import { Places } from './promo-addresses';
+import { LINED_WINDOW } from './promo-swiss';
+import { windowClass } from './promo-windows';
 import m from './promo-dayavi.module.css';
 import x from './promo-modal.module.css';
 import w from './promo-window.module.css';
 
 // The card opened up (Tazo's pick, 16 Dec 2026): the photo set in, the card's own rows and type under it
 const WINDOW = `${w.card} ${w.inset}`;
+const classOf = (lined, look) => [WINDOW, lined && LINED_WINDOW, windowClass[look]].filter(Boolean).join(' ');
 
 // Placeholder body text until the API sends each offer's own (marketing's brief: title + main text).
 // It says what is on offer; the term and the place are on the cover, until when under the text.
@@ -101,23 +104,23 @@ function Addresses({ branches }) {
 }
 
 // ?where=… the ideas for this block (promo-addresses.jsx)
-const Where = ({ p, kind }) => (kind === 'now' ? <div className={x.rows}><Addresses branches={p.branches} /></div> : <Places p={p} kind={kind} />);
+const Where = ({ p, kind }) => (kind === 'now' ? <div className={x.rows} data-group="fold"><Addresses branches={p.branches} /></div> : <Places p={p} kind={kind} />);
 
-export function OfferSheet({ id, onClose, limit = 'buttons', where = 'now' }) {
+export function OfferSheet({ id, onClose, limit = 'buttons', where = 'now', lined, look = 'now', lines }) {
   const current = D.offers.find(o => o.id === id);
   const offer = useLast(current);
   const p = offer ? { id: offer.partner, ...partnerOf(offer) } : null;
   const [now, setNow] = useState(null);
   useEffect(() => setNow(new Date()), []);
   const t = offer ? timing(offer, now) : null;
-  return <Sheet open={!!current} onClose={onClose} describedBy={offer ? 'sheet-text' : undefined} overlayClassName={w.shade} className={WINDOW}>
+  return <Sheet open={!!current} onClose={onClose} describedBy={offer ? 'sheet-text' : undefined} overlayClassName={w.shade} className={classOf(lined, look)}>
     {K => offer && <Frame url={p.url} ask={limit === 'ask'}>
         <div className={`${m.modalCover} ${w.photo}`} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
           {!COVER[offer.id] && <><PhotoIcon /><span>აქციის ფოტო</span></>}
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
-          <TermsPill offer={offer} p={p} />
+          <UntilPill offer={offer} t={t} />
         </div>
-        <Info K={K} offer={offer} p={p} t={t} text={OFFER_TEXT[offer.id]} limit={<Limit kind={limit} />} addresses={p.branches.length > 0 && <Where p={p} kind={where} />} />
+        <Info K={K} offer={offer} p={p} t={t} text={OFFER_TEXT[offer.id]} limit={<Limit kind={limit} lined={lined} />} addresses={p.branches.length > 0 && <Where p={p} kind={where} />} lines={lines} />
     </Frame>}
   </Sheet>;
 }
@@ -128,7 +131,7 @@ function StoreOffers({ p, onOffer }) {
   const [now] = useState(() => new Date());
   const offers = D.offers.filter(o => o.partner === p.id && statusOf(o, now) !== 'done');
   if (!offers.length) return null;
-  return <section className={x.section} aria-labelledby="sheet-offers">
+  return <section className={x.section} aria-labelledby="sheet-offers" data-group="">
     <h3 id="sheet-offers" className={x.sectionTitle}>აქციები ამ მაღაზიაში</h3>
     <ul className={x.links}>
       {offers.map(o => { const t = timing(o, now); return <li key={o.id}><button type="button" onClick={() => onOffer(o.id)}>
@@ -140,9 +143,9 @@ function StoreOffers({ p, onOffer }) {
   </section>;
 }
 
-export function PartnerSheet({ id, onClose, onOffer, limit = 'buttons', where = 'now' }) {
+export function PartnerSheet({ id, onClose, onOffer, limit = 'buttons', where = 'now', lined, look = 'now', lines }) {
   const p = useLast(PARTNERS.find(q => q.id === id));
-  return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined} overlayClassName={w.shade} className={WINDOW}>
+  return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined} overlayClassName={w.shade} className={classOf(lined, look)}>
     {K => p && <Frame url={p.url} ask={limit === 'ask'}>
         <Cover p={p} className={`${m.modalCover} ${w.photo} ${w.logo}`}>
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
@@ -150,13 +153,15 @@ export function PartnerSheet({ id, onClose, onOffer, limit = 'buttons', where = 
         <div className={`${m.content} ${x.body}`} data-end="">
           <div className={x.head}>
             <K.Title className={x.name}>{p.name}</K.Title>
-            {p.ch !== 'online' && <KeepzMark />}
+            {p.ch !== 'online' && <KeepzMark className={w.keepz} />}
           </div>
-          <p className={w.terms}>{termText(p.term)} · {WHERE[p.ch]}</p>
           <p id="sheet-text" className={x.text}>{p.desc}</p>
-          <StoreOffers p={p} onOffer={onOffer} />
-          {p.branches.length > 0 && <Where p={p} kind={where} />}
-          <Limit kind={limit} />
+          <Facts term={termText(p.term)} p={p} lines={lines} />
+          <div data-after="">
+            <StoreOffers p={p} onOffer={onOffer} />
+            {p.branches.length > 0 && <Where p={p} kind={where} />}
+            <Limit kind={limit} lined={lined} />
+          </div>
         </div>
     </Frame>}
   </Sheet>;

@@ -1,4 +1,4 @@
-import { clamp01, createCanvasStage, easeBack, easeInOut, easeOut, lerp, progress, seeded } from './canvas-stage.mjs';
+import { COLORS, clamp01, createCanvasStage, easeBack, easeInOut, easeOut, lerp, progress, rgb, seeded } from './canvas-stage.mjs';
 
 /* Step 3 — the emigrant card builds itself. Georgian letters orbit an empty
    card outline; the card's tiles fly in and lock into place, and the letters
@@ -20,7 +20,8 @@ const TILE_ORDER = [0, 5, 2, 7, 1, 6, 3, 4];
 const T = { outline: 0, tilesFrom: 650, tileGap: 165, flight: 620, trace: 260, fill: 320, cardMarks: 3150, sheen: 3350, chip: 3900 };
 const PACE = 1.45; // built quickly, so the finished card has time to be looked at
 export const PEACH = [255, 222, 211];
-const INK = 'rgba(34,57,70,', FONT = 'Inter, Georgian, "Helvetica Neue", Arial, sans-serif';
+const ink = alpha => `rgba(${rgb(COLORS.ink)},${alpha})`, accent = alpha => `rgba(${rgb(COLORS.accent)},${alpha})`;
+const FONT = 'Inter, Georgian, "Helvetica Neue", Arial, sans-serif';
 
 const rand = seeded(26);
 const tiles = TILE_ORDER.map((slot, order) => {
@@ -102,10 +103,10 @@ export function createCardAssembly(canvas) {
       ctx.globalAlpha = alpha * intro;
       if (o.dot) {
         const size = (1.4 + near * 1.6) * o.size;
-        ctx.fillStyle = o.tone === 'coral' ? '#fc6250' : '#223946';
+        ctx.fillStyle = o.tone === 'coral' ? COLORS.accent : COLORS.ink;
         ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
       } else {
-        ctx.fillStyle = o.tone === 'coral' ? '#fc6250' : '#223946';
+        ctx.fillStyle = o.tone === 'coral' ? COLORS.accent : COLORS.ink;
         ctx.font = `500 ${(10 + near * 6) * o.size}px ${FONT}`;
         ctx.fillText(glyphAt(o, orbitTime), p.x, p.y);
       }
@@ -118,9 +119,9 @@ export function createCardAssembly(canvas) {
     // skeleton: dashed card outline and slot dots, until the tiles cover it
     const outline = easeOut(progress(t, T.outline, 500)) * (1 - finished);
     if (outline > 0) {
-      ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2; ctx.strokeStyle = `${INK}${.35 * outline})`;
+      ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2; ctx.strokeStyle = ink(.35 * outline);
       roundRect(ctx, x0, y0, cw, ch, radius); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = `${INK}${.14 * outline})`;
+      ctx.fillStyle = ink(.14 * outline);
       for (const l of letters) {
         if (t >= tileAt(l.col, l.row).land) continue;
         ctx.beginPath(); ctx.arc(x0 + (0.096 + l.col * .1155) * cw, y0 + (.12 + l.row * .153) * ch, 1.8, 0, Math.PI * 2); ctx.fill();
@@ -129,7 +130,7 @@ export function createCardAssembly(canvas) {
 
     // tiles: dashed frames fly and flip in, a coral edge traces them, then they fill
     const fillGradient = ctx.createLinearGradient(x0, y0, x0 + cw * .35, y0 + ch);
-    fillGradient.addColorStop(0, '#e25a43'); fillGradient.addColorStop(.55, '#dc4838'); fillGradient.addColorStop(1, '#d43a2f');
+    fillGradient.addColorStop(0, COLORS.card[0]); fillGradient.addColorStop(.55, COLORS.card[1]); fillGradient.addColorStop(1, COLORS.card[2]);
     for (const tile of tiles) {
       const tx = x0 + tile.col * tw, ty = y0 + tile.row * th;
       const fly = easeOut(progress(t, tile.land - T.flight, T.flight));
@@ -141,8 +142,8 @@ export function createCardAssembly(canvas) {
         ctx.translate(tx + tw / 2 + Math.cos(tile.angle) * off, ty + th / 2 + Math.sin(tile.angle) * off);
         ctx.rotate(tile.spin * (1 - fly));
         ctx.scale(Math.max(.08, Math.abs(Math.cos(tile.flip * (1 - fly) * 1.4))), 1);
-        ctx.fillStyle = `rgba(252,98,80,${.05 + .07 * fly})`; ctx.fillRect(-tw / 2, -th / 2, tw, th);
-        ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.strokeStyle = `${INK}${.3 + .35 * fly})`;
+        ctx.fillStyle = accent(.05 + .07 * fly); ctx.fillRect(-tw / 2, -th / 2, tw, th);
+        ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.strokeStyle = ink(.3 + .35 * fly);
         ctx.strokeRect(-tw / 2, -th / 2, tw, th); ctx.setLineDash([]);
         ctx.restore();
         continue;
@@ -156,8 +157,8 @@ export function createCardAssembly(canvas) {
       }
       const trace = progress(t, tile.land, T.trace), fade = 1 - progress(t, tile.land + T.trace, 380);
       if (fade > 0) {
-        ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(252,98,80,${.9 * fade})`;
-        if (fill < 1) { ctx.setLineDash([4, 4]); ctx.strokeStyle = `${INK}${.35 * fade})`; ctx.strokeRect(tx, ty, tw, th); ctx.setLineDash([]); ctx.strokeStyle = `rgba(252,98,80,${.9 * fade})`; }
+        ctx.lineWidth = 1.4; ctx.strokeStyle = accent(.9 * fade);
+        if (fill < 1) { ctx.setLineDash([4, 4]); ctx.strokeStyle = ink(.35 * fade); ctx.strokeRect(tx, ty, tw, th); ctx.setLineDash([]); ctx.strokeStyle = accent(.9 * fade); }
         perimeter(ctx, tx, ty, tw, th, easeInOut(trace));
       }
     }
@@ -166,8 +167,8 @@ export function createCardAssembly(canvas) {
     if (finished > 0) {
       ctx.save();
       ctx.globalCompositeOperation = 'destination-over';
-      ctx.shadowColor = `rgba(122,36,24,${.28 * finished})`; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
-      ctx.fillStyle = '#dc4838'; roundRect(ctx, x0 + 6, y0 + 8, cw - 12, ch - 10, radius); ctx.fill();
+      ctx.shadowColor = `rgba(${COLORS.cardShadow},${.28 * finished})`; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+      ctx.fillStyle = COLORS.card[1]; roundRect(ctx, x0 + 6, y0 + 8, cw - 12, ch - 10, radius); ctx.fill();
       ctx.restore();
     }
 
@@ -184,7 +185,7 @@ export function createCardAssembly(canvas) {
       const glow = landed ? 1 - progress(t, l.leave + l.flight, 500) : 0;
       ctx.font = `500 ${size}px ${FONT}`;
       if (landed) ctx.fillStyle = l.white ? '#fff' : `rgba(${PEACH[0]},${PEACH[1]},${PEACH[2]},${.62 + glow * .38})`;
-      else ctx.fillStyle = e < .6 ? `rgba(34,57,70,${.7})` : `rgba(255,255,255,${.75 + e * .25})`;
+      else ctx.fillStyle = e < .6 ? ink(.7) : `rgba(255,255,255,${.75 + e * .25})`;
       ctx.fillText(landed ? l.glyph : glyphAt(o, (l.leave + fp * l.flight) / 1000 * 1.6), x, y);
     }
 

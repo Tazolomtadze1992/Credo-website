@@ -1,6 +1,8 @@
 /* Every block shares the header's content edge: --page-width, with at least 34px free on each side. */
 /* --dial-… comes from DialKit while the space is being tuned (grid/SpacePanel.jsx) */
-.root{--section-gap:var(--dial-section-gap,160px);--radius-field:16px;--em-frame:min(var(--page-width),calc(100% - 68px));min-height:100svh;background:var(--page);color:var(--color-text)}
+/* --swiss-room: in the Swiss grid, how far the lines run out above and below. That belongs to the grid, so --head-gap and
+   --section-gap start where the lines end. In the present design it is not set. */
+.root{--swiss-room:var(--swiss-overhang);--section-gap:var(--dial-section-gap,160px);--radius-field:16px;--em-frame:min(var(--page-width),calc(100% - 68px));min-height:100svh;background:var(--page);color:var(--color-text)}
 .main{padding-bottom:0;overflow:clip;isolation:isolate}
 
 /* --hero-top is the space from the menu to the title. Only the text moves with it: the globe has its own height and stays. */
@@ -14,6 +16,8 @@
 .heroActions[data-hero-button=semibold]>a{font-size:16px}
 .heroActions[data-hero-button-size=small]>a{min-height:40px;padding-inline:16px}
 .heroActions[data-hero-button-size=big]>a{min-height:52px;padding-inline:28px}
+/* the same size for the buttons being tried (buttons/) */
+.heroActions[data-hero-button-size=big]{--lab-h:52px;--lab-px:28px}
 /* The homepage globe, unboxed: it runs off the right edge of the screen and fades out at the bottom */
 .globeStage{position:relative;margin-right:calc((100vw - var(--em-frame))/-2);height:680px;mask-image:linear-gradient(to bottom,#000 70%,transparent),linear-gradient(to right,transparent,#000 12%);mask-composite:intersect;-webkit-mask-composite:source-in;pointer-events:none}
 .globeStage :global(.transfer-globe){--globe-frame-zoom:1.3;--globe-frame-x:-.15;--globe-frame-y:-.06}
@@ -31,7 +35,7 @@
 /* Sections */
 .section{margin-top:var(--section-gap);scroll-margin-top:40px}
 /* the homepage MyCredo banner, spaced like the other sections */
-.content>.appBanner{margin-top:var(--section-gap);border-radius:var(--radius-block)}
+.content>.appBanner{margin-top:var(--section-gap);border-radius:var(--swiss-corner,var(--radius-block))}
 .content>.appBanner h2{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
 .rcheuliBlock{margin-top:var(--section-gap)}
 .footer{margin-top:var(--section-gap);border-top:1px solid var(--color-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16) var(--space-24);padding:var(--space-24) 0 var(--space-32);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
@@ -59,3 +63,5 @@
 }
 /* Header drops its outer padding at 760px; the logo then sits 16px from the edge. */
 @media(max-width:760px){.root{--em-frame:calc(100% - 32px)}}
+@media(min-width:641px) and (max-width:760px){.root{--swiss-room:calc(var(--swiss-overhang)*0 + 16px)}}
+@media(max-width:640px){.root{--swiss-room:0px}}

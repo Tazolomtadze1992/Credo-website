@@ -1,6 +1,6 @@
 /* The hairline grid after the Swiss Grid concept (lab/pieces/swiss-grid). Values are the concept's: lines run 24px past
    the grid, a 7px plus on every crossing, corner marks that spring 16px inward, a 150ms tint. Colours are Credo's. */
-.frame{--grid-line:var(--color-line);--mark:var(--color-mark);--bleed:24px;
+.frame{--grid-line:var(--color-line);--mark:var(--color-mark);--bleed:var(--swiss-overhang,12px);
   --travel:16px;--arm-rest:4;--arm-hover:6;--frame-ease:cubic-bezier(.44,1.12,.14,1);
   position:relative}
 /* The spring sampled into linear(): stiffness 439, damping 33.5, mass 1 */
@@ -17,10 +17,10 @@
 .grid>li::after,.stubs i::after{right:-4px;bottom:-4px;width:7px;height:7px;
   background:linear-gradient(var(--mark),var(--mark)) center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) center/1px 7px no-repeat}
 /* left end of each horizontal line: the run-out and its plus */
-.grid>li:nth-child(4n+1)::before,.stubs[data-side=top]::before{left:calc(-1px - var(--bleed));bottom:-4px;width:calc(var(--bleed) + 4px);height:7px;
+.grid>li:nth-child(4n+1)::before,.stubs[data-side=top]::before{left:calc(-1px - max(3px,var(--bleed)));bottom:-4px;width:calc(max(3px,var(--bleed)) + 4px);height:7px;
   background:linear-gradient(var(--mark),var(--mark)) right center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) right 3px center/1px 7px no-repeat,linear-gradient(var(--grid-line),var(--grid-line)) left center/var(--bleed) 1px no-repeat}
 /* right end */
-.grid>li:nth-child(4n)::before{right:calc(-1px - var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
+.grid>li:nth-child(4n)::before,.grid>li[data-wide]::before{right:calc(-1px - var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
 .stubs[data-side=top]::after{right:calc(-1 * var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
 /* vertical run-outs, above and below */
 .stubs{position:absolute;left:0;right:0;height:var(--bleed);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--grid-line);pointer-events:none}
@@ -30,6 +30,14 @@
 .stubs[data-side=bottom] i::after{content:none}
 /* the last plus sits on top of the line running out to the right */
 .stubs i::after{z-index:2}
+/* a last cell three columns wide */
+.grid>li[data-wide]{grid-column:span 3}
+.stubs[data-wide] i:last-child{grid-column:span 3}
+@media(min-width:1080px){.stubs[data-wide] i:last-child{border-right:0}}
+
+/* The room its lines take above and below, so the page's distances start where the lines end (--swiss-room, emigrants.module.css) */
+.room{padding-block:var(--swiss-room,0px)}
+.room[data-line-ends=top]{padding-bottom:0}
 
 /* Cells */
 .frame .cell.cell{position:relative}
@@ -55,7 +63,8 @@
 }
 
 /* Products and services */
-.products{padding-top:var(--space-16)}
+/* The products have their lines in the present design too, 24 long (16 on a small tablet) */
+.products{padding-block:var(--swiss-room,24px) var(--swiss-room,0px)}
 .product{color:inherit;text-decoration:none}
 /* icon, title and text share rows across the grid, so the texts line up where one title needs two lines */
 @media(min-width:641px){
@@ -65,24 +74,26 @@
 }
 .product>svg:first-child{flex:none;color:var(--color-icon);margin-bottom:72px}
 .product h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+:global(html[data-cell-names=same]) .product h3{font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 .product p{margin:10px 0 0;max-width:32ch;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
 .product:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 
 @media(min-width:641px) and (max-width:1079px){
   .grid,.stubs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stubs i:nth-child(n+3){display:none}
-  .grid>li:nth-child(4n+3)::before{left:calc(-1px - var(--bleed));bottom:-4px;width:calc(var(--bleed) + 4px);height:7px;
+  .grid>li[data-wide],.stubs[data-wide] i:last-child{grid-column:auto}
+  .grid>li:nth-child(4n+3)::before{left:calc(-1px - max(3px,var(--bleed)));bottom:-4px;width:calc(max(3px,var(--bleed)) + 4px);height:7px;
     background:linear-gradient(var(--mark),var(--mark)) right center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) right 3px center/1px 7px no-repeat,linear-gradient(var(--grid-line),var(--grid-line)) left center/var(--bleed) 1px no-repeat}
   .grid>li:nth-child(4n+2)::before{right:calc(-1px - var(--bleed));bottom:-1px;width:var(--bleed);height:1px;background:var(--grid-line)}
   .product>svg:first-child{margin-bottom:var(--space-48)}
 }
-@media(max-width:760px){.frame{--bleed:16px}}
+@media(max-width:760px){.products{padding-top:var(--swiss-room,16px)}.frame{--bleed:16px}}
 /* Phone: one column is a list, so only the lines between rows stay. They run to the screen's edges, with a plus where
    they pass the content's. */
 @media(max-width:640px){
   .stubs{display:none}
   .grid.grid{grid-template-columns:minmax(0,1fr);border:0}
-  .grid.grid>li{border-right:0}
+  .grid.grid>li{grid-column:auto;border-right:0}
   .grid.grid>li::before{inset:auto auto -4px calc(-1 * var(--bleed));width:calc(var(--bleed) + 4px);height:7px;
     background:linear-gradient(var(--mark),var(--mark)) right center/7px 1px no-repeat,linear-gradient(var(--mark),var(--mark)) right 3px center/1px 7px no-repeat,linear-gradient(var(--grid-line),var(--grid-line)) left center/var(--bleed) 1px no-repeat}
   .grid.grid>li::after{inset:auto calc(-1 * var(--bleed)) -4px auto;width:calc(var(--bleed) + 4px);height:7px;
@@ -95,4 +106,19 @@
   .product{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:var(--space-16);padding:var(--space-20) 0}
   .product>svg:first-child{grid-row:1/3;margin:0}
   .product p{margin-top:var(--text-gap);max-width:none}
+}
+
+/* All dashed (DialKit, Swiss grid, Lines): the borders go clear and keep their pixel, and each cell dashes its own sides, 9px
+   short of every plus, as the steps do. What runs out past the last plus stays solid. */
+:global(html[data-swiss-lines=dashed]) :is(.grid,.stubs){--dash:oklch(.87 var(--gray-tint) var(--gray-hue)) 0 4px,transparent 4px 8px;--h:repeating-linear-gradient(90deg,var(--dash));--v:repeating-linear-gradient(var(--dash))}
+:global(html[data-swiss-lines=dashed]) .grid,:global(html[data-swiss-lines=dashed]) .grid>li{border-color:transparent}
+@media(min-width:641px){
+  :global(html[data-swiss-lines=dashed]) .grid>li{background:var(--v) 100% 9px/1px calc(100% - 19px) no-repeat,var(--h) 9px 100%/calc(100% - 19px) 1px no-repeat;background-origin:border-box}
+  :global(html[data-swiss-lines=dashed]) .stubs[data-side=top] i::before{content:'';position:absolute;left:9px;right:9px;bottom:-1px;height:1px;background:var(--h)}
+  :global(html[data-swiss-lines=dashed]) .grid>li:nth-child(4n+1)>:first-child::before{content:'';position:absolute;top:9px;bottom:9px;left:-1px;width:1px;background:var(--v)}
+}
+@media(min-width:641px) and (max-width:1079px){:global(html[data-swiss-lines=dashed]) .grid>li:nth-child(4n+3)>:first-child::before{content:'';position:absolute;top:9px;bottom:9px;left:-1px;width:1px;background:var(--v)}}
+@media(max-width:640px){
+  :global(html[data-swiss-lines=dashed]) .grid>li{background:var(--h) 10px 100%/calc(100% - 20px) 1px no-repeat;background-origin:border-box}
+  :global(html[data-swiss-lines=dashed]) .productsGrid>li:last-child{background:none}
 }

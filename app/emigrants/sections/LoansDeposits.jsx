@@ -8,6 +8,8 @@ import Actions from '../../../components/Actions';
 import Button from '../../../components/Button';
 import MoreLink from '../../../components/MoreLink';
 import { DEPOSITS_URL, LOAN_FORM_URL } from '../emigrants-data.mjs';
+import { useLoansGrid } from '../grid/lines';
+import g from '../grid/swiss-grid.module.css';
 import { openCalculator } from './calc-events';
 import l from './loans-deposits.module.css';
 import { products } from './loans-data.mjs';
@@ -34,7 +36,11 @@ export function LoanCell({ product: p }) {
   </div>;
 }
 
-export const LoanList = ({ items }) => <ul className={l.list}>{items.map(p => <li key={p.id}><LoanCell product={p} /></li>)}</ul>;
+export function LoanList({ items }) {
+  const grid = useLoansGrid();
+  const list = <ul className={l.list} data-grid={grid ?? undefined}>{items.map(p => <li key={p.id}><LoanCell product={p} /></li>)}</ul>;
+  return grid ? <div className={g.room} data-line-ends={grid === 'open' ? 'top' : ''}>{list}</div> : list;
+}
 
 export default function LoansDeposits() {
   const id = useId();

@@ -1,25 +1,36 @@
 'use client';
 
-// Review only: the limit and the addresses in the windows and the kind of filters, picked in a DialKit panel like on /emigrants. Once picked, remove this file.
+// Review only: the page's design, the cards in a row and the Swiss grid's lines and corners (promo-swiss.jsx), picked in a DialKit panel like on /emigrants. Once picked, remove this file.
+// And that page's two overlays: Shift + G the 12 columns, Shift + F the distances.
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 import './promo-dial.css';
 import { useEffect, useState } from 'react';
-import { LIMITS } from './promo-limit';
-import { PLACES } from './promo-addresses';
+import { CORNERS, DESIGNS, ROWS } from './promo-swiss';
+import { WINDOWS } from './promo-windows';
+import { FACTS } from './promo-info';
+import ColumnsView from '../emigrants/grid/ColumnsView';
+import SpacingView from '../emigrants/grid/SpacingView';
+import DialTips from './promo-dial-tips';
 
-const FILTERS = [{ value: 'Drawer', label: 'Drawer' }, { value: 'Sidebar', label: 'Sidebar' }];
-
-export default function PromoDial({ limit, where, filters, onLimit, onWhere, onFilters }) {
-  const [initial] = useState({ limit, where, filters });
+export default function PromoDial({ design, onDesign, row, onRow, columns, onColumns, sides, onSides, corners, onCorners, look, onLook, lines, onLines }) {
+  const [initial] = useState({ design, row, columns, sides, corners, look, lines });
   const picked = useDialKit('Offers page', {
-    limit: { type: 'select', options: LIMITS, default: initial.limit },
-    addresses: { type: 'select', options: PLACES, default: initial.where },
-    filters: { type: 'select', options: FILTERS, default: initial.filters },
+    design: { type: 'select', options: DESIGNS, default: initial.design },
+    inARow: { type: 'select', options: ROWS, default: initial.row },
+    columnLines: initial.columns,
+    sideLines: initial.sides,
+    corners: { type: 'select', options: CORNERS, default: initial.corners },
+    window: { type: 'select', options: WINDOWS, default: initial.look },
+    termAndPlace: { type: 'select', options: FACTS, default: initial.lines },
   }, { id: 'promotions-offers' });
-  useEffect(() => onLimit(picked.limit), [picked.limit, onLimit]);
-  useEffect(() => onWhere(picked.addresses), [picked.addresses, onWhere]);
-  useEffect(() => onFilters(picked.filters), [picked.filters, onFilters]);
+  useEffect(() => onDesign(picked.design), [picked.design, onDesign]);
+  useEffect(() => onRow(picked.inARow), [picked.inARow, onRow]);
+  useEffect(() => onColumns(picked.columnLines), [picked.columnLines, onColumns]);
+  useEffect(() => onSides(picked.sideLines), [picked.sideLines, onSides]);
+  useEffect(() => onCorners(picked.corners), [picked.corners, onCorners]);
+  useEffect(() => onLook(picked.window), [picked.window, onLook]);
+  useEffect(() => onLines(picked.termAndPlace), [picked.termAndPlace, onLines]);
   // An open window keeps the focus to itself, which shuts the panel's menus: it is not told about focus in the panel
   useEffect(() => {
     const inPanel = el => el?.closest?.('[class*=dialkit]');
@@ -28,5 +39,10 @@ export default function PromoDial({ limit, where, filters, onLimit, onWhere, onF
     window.addEventListener('focusout', keep, true);
     return () => { window.removeEventListener('focusin', keep, true); window.removeEventListener('focusout', keep, true); };
   }, []);
-  return <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />;
+  return <>
+    <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />
+    <ColumnsView />
+    <SpacingView />
+    <DialTips />
+  </>;
 }

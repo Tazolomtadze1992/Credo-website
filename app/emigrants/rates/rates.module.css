@@ -10,6 +10,8 @@
 /* Sits in the space under the section without taking any, so showing it moves nothing below */
 .body.body{position:relative}
 .foot{position:absolute;left:0;margin:16px 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* in the Swiss grid it starts where the cells' words do, clear of the line running out beside it */
+@media(min-width:641px){.foot[data-lined]{left:calc(var(--cell-pad) + 1px)}}
 /* On a phone it has a line of its own, above the link, and shows once the height has settled */
 @media(max-width:640px){
   .foot{position:static;margin-top:20px;transition:opacity 150ms ease-out 300ms}

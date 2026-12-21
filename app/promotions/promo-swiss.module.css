@@ -1,0 +1,56 @@
+/* The Swiss grid version (promo-swiss.jsx). The lines, the marks and the hover are the grid's own (../emigrants/grid). */
+
+/* A row of plus marks on a line, at the edges of --n equal columns: the strip is 7px high and reaches 3px out on both sides */
+.list>li::after{--tile:calc((100% - 7px)/var(--n)) 7px;content:'';position:absolute;z-index:1;height:7px;pointer-events:none;
+  background:linear-gradient(90deg,var(--color-mark) 7px,transparent 0) 0 3px/calc((100% - 7px)/var(--n)) 1px repeat-x,linear-gradient(90deg,transparent 3px,var(--color-mark) 3px 4px,transparent 4px) 0 0/var(--tile) repeat-x}
+
+/* The photos' corners, when others are picked */
+.list.list .card{--round:var(--swiss-corner,var(--radius-tile))}
+
+/* The cards: every row under one line that runs on past it. The row's first card draws it. */
+@container (min-width:560px){
+  .list.list{--n:4;gap:0}
+  .list>li{padding-top:1px}
+  .list>li::before,.list>li::after{content:none}
+  .list>li::before{position:absolute;top:0;left:calc(-1*var(--bleed));width:calc(100%*var(--n) + 2*var(--bleed));height:1px;background:var(--color-line);pointer-events:none}
+  .list>li::after{top:-3px;left:-3px;width:calc(100%*var(--n) + 7px)}
+  .list .card{padding:var(--cell-pad)}
+  .list .card::before{content:none}
+  .list .card:focus-visible{outline-offset:-3px;border-radius:0}
+}
+@container (min-width:1100px){.list:not(.three)>li:nth-child(4n+1)::before,.list:not(.three)>li:nth-child(4n+1)::after,.list.three>li:nth-child(3n+1)::before,.list.three>li:nth-child(3n+1)::after{content:''}}
+/* Three in a row where there is room for four, in both designs */
+@container (min-width:1100px){.three.three{--cols:3}.list.list.three{--n:3}}
+@container (min-width:800px) and (max-width:1099px){.list.list{--n:3}.list>li:nth-child(3n+1)::before,.list>li:nth-child(3n+1)::after{content:''}}
+@container (min-width:560px) and (max-width:799px){.list.list{--n:2}.list>li:nth-child(2n+1)::before,.list>li:nth-child(2n+1)::after{content:''}}
+/* The lines between the columns, an option: from just above the first row down through all of them */
+@container (min-width:560px){.columns::before{content:'';position:absolute;z-index:1;top:calc(-1*var(--bleed));bottom:0;left:calc(100%/var(--n));right:0;clip-path:inset(0 2px 0 0);pointer-events:none;
+  background:linear-gradient(90deg,var(--color-line) 1px,transparent 0) 0 0/calc(100%/(var(--n) - 1)) 100% repeat-x}}
+/* and down the two sides, an option of its own: under the plus marks, through their middles */
+@container (min-width:560px){.sides::after{content:'';position:absolute;z-index:0;inset:calc(-1*var(--bleed)) -1px 0 0;border:solid var(--color-line);border-width:0 1px;pointer-events:none}}
+/* a phone has the shared rows, without the line */
+@container (max-width:559px){.list>li::after{content:none}.list .card>i{display:none}}
+
+/* The window: round, with the Now design's corners (photo 20, window 32) whatever the cards' corners: the cards' 8 inside
+   the round window looked off (21 Dec 2026). No lines run out of it onto the page. A phone keeps its sheet, pulled by hand. */
+.window.window.window{position:fixed}
+/* The three ways to a limit: cells between two lines, inside the window. Every line runs 8px past the row (--over), like the
+   page's grid lines run past its cards, but far from the window's edge. Each cell draws the line on its left, its two overhangs
+   and its two plus marks, so they meet whatever the widths are; the last one closes the row. */
+.cells.cells.cells{--over:8px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:calc(16px + var(--over));margin-bottom:var(--over);border:solid var(--color-line);border-width:1px 0}
+/* the two lines running out on the left and the right */
+.cells.cells.cells::before{content:'';position:absolute;inset:-1px calc(-1 * var(--over));border:solid var(--color-line);border-width:1px 0;pointer-events:none}
+.cells li{position:relative;border-left:1px solid var(--color-line)}
+.cells li:last-child{border-right:1px solid var(--color-line)}
+.cells li::before,.cells li:last-child::after{--m:linear-gradient(var(--color-mark),var(--color-mark));content:'';position:absolute;z-index:1;inset:calc(-1px - var(--over)) auto calc(-1px - var(--over)) -4px;width:7px;pointer-events:none;
+  background:var(--m) 0 var(--over)/7px 1px,var(--m) 3px calc(var(--over) - 3px)/1px 7px,var(--m) 0 calc(100% - var(--over))/7px 1px,var(--m) 3px calc(100% - var(--over) + 3px)/1px 7px,
+    linear-gradient(var(--color-line),var(--color-line)) 3px 0/1px 100%;background-repeat:no-repeat}
+.cells li:last-child::after{inset-inline:auto -4px}
+/* the corner marks that come in on hover stop 6px in, short of the icon and the word */
+.cells{--travel:6px}
+.cells a{position:relative;display:grid;justify-items:start;gap:12px;height:100%;padding:20px;font:var(--type-strong);letter-spacing:var(--type-strong-track)}
+.cells svg{width:20px;height:20px;margin-left:-1px}
+.cells.cells.cells a:focus-visible{outline-offset:-3px;border-radius:0}
+/* a phone gives each cell its word's width, so the longest one keeps one line */
+@media(max-width:599px){.cells.cells.cells{grid-template-columns:auto auto auto}.cells a{padding:14px 10px;white-space:nowrap}}
+@media(max-width:374px){.cells a{padding-inline:7px}}

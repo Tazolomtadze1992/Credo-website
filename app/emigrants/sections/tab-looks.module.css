@@ -1,0 +1,60 @@
+/* Five looks of words with a line (TabLooks.jsx). Words in Strong, gray until picked; hover is colour only. The first word starts
+   where the title and the grid start. 36 high and 44 for a finger, as the tabs of the present design. */
+.rail{--glide:linear(0,.025,.075,.143,.221,.304,.387,.468,.544,.615,.679,.736,.786,.829,.867,.898,.924,.945,.963,.976,.987,.996,1);
+  position:relative;isolation:isolate;display:flex;gap:var(--space-24);width:max-content;max-width:100%}
+.tab{position:relative;display:flex;align-items:center;min-height:36px;padding:0;border:0;border-radius:4px;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);white-space:nowrap;cursor:pointer;transition:color 150ms ease}
+.tab:is([aria-selected=true],:has(:checked)){color:var(--color-text)}
+/* half of the space to the next word answers too */
+.tab::before{content:'';position:absolute;inset:-4px -12px}
+.tab input{position:absolute;z-index:1;inset:-4px -12px;width:calc(100% + 24px);height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
+.tab:is(:focus-visible,:has(:focus-visible)){outline:var(--focus-ring);outline-offset:4px}
+.mark{position:absolute;z-index:1;left:0;bottom:0;height:2px;background:var(--color-text);pointer-events:none;transition:translate 280ms var(--glide),width 280ms var(--glide)}
+.rail[data-keys] .mark{transition:none}
+@media(hover:hover) and (pointer:fine){.tab:hover{color:var(--color-text)}}
+
+/* 1 Word line: a dark line under the picked word, nothing else */
+
+/* 2 to 5 are made of the grid's own parts: its line, 1px, its plus, 7px, and the line running on past the last plus. */
+.rail:not([data-look=line]){--run:var(--swiss-overhang,12px);--plus:linear-gradient(var(--color-mark),var(--color-mark));--line:linear-gradient(var(--color-line),var(--color-line))}
+.rail:not([data-look=line],[data-look=cells]) .mark{background:none}
+
+/* 2 Plus ends: the picked word stands on a piece of that line, a plus at both ends */
+.rail[data-look=ends]{gap:var(--space-32)}
+[data-look=ends] .mark::before{content:'';position:absolute;bottom:0;inset-inline:-10px;height:1px;background:var(--color-line)}
+/* 3 Plus line: the line runs under all the words, and the two pluses travel on it */
+.rail:is([data-look=rail],[data-look=strip]){gap:var(--space-32)}
+.rail:is([data-look=rail],[data-look=strip])::before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--run));border-bottom:1px solid var(--color-line);pointer-events:none}
+:is([data-look=ends],[data-look=rail]) .mark{height:1px}
+:is([data-look=ends],[data-look=rail]) .mark::after{content:'';position:absolute;top:-3px;inset-inline:-3px;height:7px;
+  background:var(--plus) 0 3px/7px 1px,var(--plus) 3px 0/1px 7px,var(--plus) 100% 3px/7px 1px,var(--plus) calc(100% - 3px) 0/1px 7px;background-repeat:no-repeat}
+/* 4 Two lines: the words between two of them, a plus at the picked word's four corners */
+[data-look=strip] .tab{min-height:40px}
+.rail[data-look=strip]:not([role=tablist]){margin-top:var(--space-8)}
+.rail[data-look=strip]::before{border-top:1px solid var(--color-line)}
+[data-look=strip] .mark{top:0;height:auto}
+[data-look=strip] .mark::after{content:'';position:absolute;inset:-3px;
+  background:var(--plus) 0 3px/7px 1px,var(--plus) 3px 0/1px 7px,var(--plus) 100% 3px/7px 1px,var(--plus) calc(100% - 3px) 0/1px 7px,
+    var(--plus) 0 calc(100% - 3px)/7px 1px,var(--plus) 3px 100%/1px 7px,var(--plus) 100% calc(100% - 3px)/7px 1px,var(--plus) calc(100% - 3px) 100%/1px 7px;background-repeat:no-repeat}
+
+/* 5 Small grid: one row of cells, its words over the words of the grid below. The picked cell is gray, as that grid's last one.
+   In the form the cells share its width. */
+.rail[data-look=cells]{--run:8px;gap:0}
+[data-look=cells] .tab{justify-content:center;min-height:48px;padding:0 var(--cell-pad,28px);border-radius:0}
+.rail[data-look=cells]::before{content:'';position:absolute;z-index:1;inset:0 calc(-1*var(--run));border-block:1px solid var(--color-line);pointer-events:none}
+[data-look=cells] .mark{z-index:-1;top:0;height:auto;background:var(--color-surface)}
+[data-look=cells] .tab::after,[data-look=cells] .tab:last-child::before{content:'';position:absolute;z-index:1;inset:calc(-1*var(--run)) auto calc(-1*var(--run)) -3px;width:7px;pointer-events:none;
+  background:var(--plus) 0 var(--run)/7px 1px,var(--plus) 3px calc(var(--run) - 3px)/1px 7px,var(--plus) left 0 bottom var(--run)/7px 1px,var(--plus) left 3px bottom calc(var(--run) - 3px)/1px 7px,var(--line) 3px 0/1px 100%;background-repeat:no-repeat}
+[data-look=cells] .tab:not(:last-child)::before{content:none}
+[data-look=cells] .tab:last-child::before{inset-inline:auto -3px}
+[data-look=cells] .tab input{inset:0;width:100%;height:100%}
+[data-look=cells] .tab:is(:focus-visible,:has(:focus-visible)){outline-offset:-4px}
+.rail[data-look=cells]:not([role=tablist]){display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;margin-top:var(--space-8)}
+
+@media(max-width:640px){
+  .rail[role=tablist]{margin-bottom:var(--space-8)}
+  .rail:not([data-look=line]){--run:16px}
+  .rail[data-look=cells]{--run:8px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%}
+  [data-look=cells] .tab{padding:0 var(--space-8)}
+}
+@media(forced-colors:active){.tab:is([aria-selected=true],:has(:checked)){text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){.mark,.tab{transition:none}}

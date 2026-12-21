@@ -1,0 +1,37 @@
+/* The five looks (promo-windows.jsx). [data-group] is a part after the offer; a folding row's 10px padding (--pad) is part of the
+   space over it. --window-gap sets the space between the parts (promo-modal.module.css), 56 in the window as it is (More space, picked 21 Dec 2026). */
+.lined [data-group=fold],.zone [data-group=fold]{--pad:10px}
+
+/* 2 · A line between, Shift Nudge: one 1px line halfway between two parts, on the text's edges */
+/* 5 · Grid rows, mine: the same line as the page's rows of cards, a plus mark at each end */
+.lined.lined{--window-gap:48px}
+.lined [data-group]{position:relative}
+.lined [data-group]::before,.rows [data-group]::after{content:'';position:absolute;left:0;right:0;top:calc(var(--pad,0px) - var(--gap)/2);height:1px;background:var(--color-line);pointer-events:none}
+.rows [data-group]::after{--m:linear-gradient(var(--color-mark),var(--color-mark));left:-3px;right:-3px;height:7px;margin-top:-3px;background:
+  var(--m) 0 3px/7px 1px,var(--m) 3px 0/1px 7px,var(--m) 100% 3px/7px 1px,var(--m) calc(100% - 3px) 0/1px 7px;background-repeat:no-repeat}
+
+/* 3 · Gray below, Interface Craft: the shop's offer on white, everything after it on the lightest gray, to the window's
+   edges and under the buttons. Rows hover white on it, the limit's cells are white. */
+.zone.zone{--zone:var(--gray-100);--edge:24px}
+.zone.zone [data-after]{display:flex;flex-direction:column;margin:32px calc(-1*var(--edge)) calc(-16px - var(--lap,16px));padding:0 var(--edge) calc(32px + var(--lap,16px));background:var(--zone);--p-soft:var(--page);--color-surface:var(--page)}
+.zone.zone [data-after]>:first-child{margin-top:32px}
+.zone [data-after] ul a{background:var(--page)}
+.zone.zone.zone>div:last-child{background:linear-gradient(to bottom,transparent var(--lap),var(--zone) var(--lap))}
+.zone.zone.zone>div:last-child::before{background:linear-gradient(to top,var(--zone),transparent)}
+@media(max-width:599px){.zone.zone{--edge:20px}}
+
+/* 4 · Names on the left, Fable: a part's name in a 128px column, what it holds beside it, so every part starts at one point.
+   The folding row lays its name, its line and its arrow out on the same columns. Phones have no room: one column there. */
+@media(min-width:600px){
+  .rail.rail{--window-gap:40px;--name:112px}
+  .rail [data-group]:not([data-group=fold]){display:grid;grid-template-columns:var(--name) minmax(0,1fr);column-gap:24px;align-items:start}
+  .rail [data-group]:not([data-group=fold])>h3{grid-row:1/span 9;margin:0}
+  .rail [data-group]:not([data-group=fold])>:not(h3){grid-column:2}
+  .rail [data-group]:not([data-group=fold])>h3+*{margin-top:0}
+  .rail [data-group=fold] button{display:grid;grid-template-columns:var(--name) minmax(0,1fr) auto;column-gap:24px;align-items:start}
+  .rail [data-group=fold] button>span{display:contents}
+  .rail [data-group=fold] button>svg{align-self:center}
+  .rail [data-group=fold] [data-open]>div>div{padding-left:calc(var(--name) + 24px)}
+  /* the ways keep one line in the narrower column */
+  .rail [data-group] ul a{padding-inline:12px;white-space:nowrap}
+}

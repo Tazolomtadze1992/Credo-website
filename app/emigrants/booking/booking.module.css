@@ -25,6 +25,8 @@
 .extra[data-open]{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 280ms cubic-bezier(.32,.72,0,1),opacity 200ms ease 80ms}
 .extra>div{overflow:hidden}
 .extra :is(input,input+span){margin-top:var(--space-8)}
+/* further from the line of the answers than from the gray switch (TabLooks.jsx) */
+[data-look]+.extra input{margin-top:var(--space-16)}
 
 /* The mark in particles, in the half beside the form (Emblem.jsx) */
 .emblem{display:none}

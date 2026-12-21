@@ -1,8 +1,8 @@
 /* Field.jsx */
 /* Its name above, 8 apart */
-.field{--high:52px;--radius-field:16px;position:relative;display:flex;flex-direction:column;gap:var(--space-8);min-width:0}
+.field{--high:var(--field-high,52px);--radius-field:var(--field-radius,16px);position:relative;display:flex;flex-direction:column;gap:var(--space-8);min-width:0}
 .label{font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
-.field :is(input:not([type=radio]),select){width:100%;min-width:0;height:var(--high);padding:0 var(--space-16);border:0;border-radius:var(--radius-field);background-color:var(--color-surface);box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);font:var(--type-text);line-height:24px;letter-spacing:var(--type-text-track);color:var(--color-text);outline:none;transition:box-shadow 150ms ease,background-color 150ms ease}
+.field :is(input:not([type=radio]),select){width:100%;min-width:0;height:var(--high);padding:0 var(--space-16);border:0;border-radius:var(--radius-field);background-color:var(--field-fill,var(--color-surface));box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);font:var(--type-text);line-height:24px;letter-spacing:var(--type-text-track);color:var(--color-text);outline:none;transition:box-shadow 150ms ease,background-color 150ms ease}
 .field ::placeholder{color:var(--color-text-secondary);opacity:1}
 /* Every field has the same line height, so its words stand level with the field beside it. On a computer the browser draws typed
    text up to 1px lower than a placeholder or a dropdown's answer; on a phone it does not. */
@@ -12,7 +12,7 @@
 .field select[data-menu]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 12 12'%3E%3Cpath d='m3 7.5 3-3 3 3'/%3E%3C/svg%3E")}
 .field select:has(option[value='']:checked){color:var(--color-text-secondary)}
 /* Something stands inside the box beside the words: the country's code, a currency. */
-.field .box{display:flex;align-items:center;height:var(--high);border-radius:var(--radius-field);background-color:var(--color-surface);box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);transition:box-shadow 150ms ease}
+.field .box{display:flex;align-items:center;height:var(--high);border-radius:var(--radius-field);background-color:var(--field-fill,var(--color-surface));box-shadow:inset 0 0 0 var(--edge,0) var(--edge-color,transparent);transition:box-shadow 150ms ease}
 .box>span{flex:none;font:var(--type-text);line-height:24px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .field .box>input{flex:1;background:none;box-shadow:none}
 .box>span:first-child{padding-left:var(--space-16)}
@@ -28,7 +28,7 @@
 .error{display:none;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-error)}
 :has(:user-invalid)>.error,.error[data-on]{display:block}
 /* the browser's own blue for remembered answers */
-.field input:autofill{-webkit-text-fill-color:var(--color-text);box-shadow:inset 0 0 0 1.5px var(--color-line),inset 0 0 0 60px var(--filled,var(--color-surface))}
+.field input:autofill{-webkit-text-fill-color:var(--color-text);box-shadow:inset 0 0 0 1.5px var(--color-line),inset 0 0 0 60px var(--filled,var(--field-fill,var(--color-surface)))}
 
 @media(hover:hover) and (pointer:fine){
   /* a fine edge under the mouse */

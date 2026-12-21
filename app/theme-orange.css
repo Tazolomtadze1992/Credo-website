@@ -1,0 +1,51 @@
+/* The orange theme, a test on /emigrants (DialKit, Page: Theme), 18 Dec 2026. data-theme="orange" on <html> turns it on.
+   The scale: the orange of credobank.ge (#ea4c38, hue 30.5) moved to hue 35 and made more vivid, one hue all the way. 500 is for
+   what carries no words: lines, marks, the globe, the pictures. Words, and fills under white words, need 600 or darker.
+   The grays: a trace of the same warmth, and a darker text. Every pair below is measured, the numbers are contrast to 1. */
+:root[data-theme=orange]{
+  --orange-50:oklch(0.972 0.013 35);--orange-100:oklch(0.938 0.03 35);--orange-200:oklch(0.888 0.057 35);--orange-300:oklch(0.82 0.098 35);--orange-400:oklch(0.742 0.158 35);--orange-500:oklch(0.655 0.22 35);
+  --orange-600:oklch(0.568 0.197 35);--orange-700:oklch(0.505 0.17 35);--orange-800:oklch(0.42 0.14 35);
+
+  --gray-tint:.001;--gray-hue:45;
+  --gray-900:oklch(.27 var(--gray-tint) var(--gray-hue));--gray-600:oklch(.51 var(--gray-tint) var(--gray-hue));
+
+  --color-accent:var(--orange-600);
+  /* one flat colour, as light and vivid as white words allow: 4.5 */
+  --action:oklch(0.589 0.206 35);--fill-action:linear-gradient(var(--action) 0 0);
+  --fill-secondary:var(--orange-50);--fill-secondary-hover:var(--orange-100);--color-secondary-text:var(--orange-600);--color-secondary-text-hover:var(--orange-700);
+  --color-picked:var(--orange-50);--color-picked-text:var(--orange-600);
+  /* what is wrong, falls or ends soon is red, 17 degrees away from the orange, so the two never mean the same */
+  --color-down:oklch(0.53 0.21 18);--color-urgent:oklch(0.53 0.21 18);--color-urgent-plate:oklch(0.52 0.2 18);
+
+  --step-squares:oklch(0.655 0.22 35 / .07);--step-check:var(--orange-500);--step-ink:var(--gray-900);
+  --banner-fill:var(--orange-50);--banner-text:var(--gray-900);--banner-edge:transparent;--banner-line:var(--gray-200);
+}
+/* Screens that can show more colour get it: the same light, so the same contrast, only more vivid. */
+@media(color-gamut:p3){:root[data-theme=orange]{--orange-500:oklch(0.655 0.255 35);--orange-600:oklch(0.568 0.222 35);--action:oklch(0.589 0.231 35)}}
+
+/* The menu. Its section bar is gray with dark words, so the one orange fill at the top is the main button. */
+[data-theme=orange] :is(.site-header,.site-mobile-dialog,.site-search-dialog){--nav-blue:var(--orange-600);--nav-ink:var(--gray-900);--nav-muted:var(--gray-600);--nav-line:var(--gray-200);--nav-mist:var(--gray-100)}
+[data-theme=orange] .nvj-bar{background:var(--gray-100)}
+[data-theme=orange] .nvj-bar :is(.site-nav-link,.nvj-bar-link,.site-nav-link[aria-current=page],.site-nav-link[data-state=open]){color:var(--gray-900)}
+[data-theme=orange] :is(.nvj-bar .site-nav-link,.nvj-bar-header .nvj-segments .nvx-segment)::after{background:var(--orange-500)}
+[data-theme=orange] .nvj-bar :is(a,button):focus-visible{outline-color:var(--orange-600)}
+[data-theme=orange] .site-action-primary{background:var(--fill-secondary);color:var(--color-secondary-text)}
+[data-theme=orange] .site-action-secondary{border-color:var(--orange-200)}
+[data-theme=orange] .site-product-group h3::after{background:var(--orange-500)}
+[data-theme=orange] .site-nav-backdrop{background:linear-gradient(transparent,oklch(.94 var(--gray-tint) var(--gray-hue) / .8))}
+[data-theme=orange] .site-modal-overlay{background:oklch(.27 var(--gray-tint) var(--gray-hue) / .15)}
+[data-theme=orange] .nvj-mark{background:linear-gradient(transparent 58%,var(--orange-200) 58%)}
+[data-theme=orange] .nvj-search:focus-within{border-color:var(--orange-400);box-shadow:0 0 0 2px var(--orange-100)}
+[data-theme=orange] .site-search-field{background:var(--gray-100);color:var(--orange-600)}
+[data-theme=orange] .site-search-field:focus-within{box-shadow:0 0 0 2px var(--orange-200)}
+[data-theme=orange] .site-search-field input{color:var(--gray-900)}
+[data-theme=orange] :is(.site-mobile-toggle,.site-mobile-close){background:var(--gray-100);color:var(--gray-900)}
+[data-theme=orange] :is(.site-back-button,.site-mobile-all,.site-mobile-root-list .site-chevron,.site-mobile-root-list .site-hover-arrow){color:var(--orange-600)}
+[data-theme=orange] .site-mobile-all{border-color:var(--gray-200)}
+@media(hover:hover) and (pointer:fine){
+  [data-theme=orange] .nvj-bar :is(.site-nav-link,.nvj-bar-link):hover{color:var(--orange-700)}
+  [data-theme=orange] .site-action-primary:hover{background:var(--fill-secondary-hover);color:var(--color-secondary-text-hover)}
+  [data-theme=orange] .site-action-secondary:hover{background:var(--orange-50);border-color:var(--orange-300)}
+  [data-theme=orange] :is(.site-featured,.site-footer-link):hover{color:var(--orange-700)}
+  [data-theme=orange] .nvj-search-clear:hover{background:var(--gray-100)}
+}

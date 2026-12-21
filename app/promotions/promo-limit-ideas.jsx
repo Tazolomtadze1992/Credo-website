@@ -1,7 +1,7 @@
 'use client';
 
 // Five ideas for the და-ყა-ვი limit block (16 Dec 2026), after three white tiles did not work: three equal boxes shouted as
-// loud as the buttons under them. Picked in DialKit (?limit=…); the ones not picked can go with promo-limit-ideas.module.css.
+// loud as the buttons under them. By address (?limit=…); the ones not picked can go with promo-limit-ideas.module.css.
 import { useEffect, useId, useRef, useState } from 'react';
 import Button from '../../components/Button';
 import { LIMIT_URL } from './promo-dayavi';
