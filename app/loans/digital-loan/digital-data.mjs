@@ -40,11 +40,11 @@ export const heroPhoto = OURS.phone;
 
 export const stepsTitle = 'როგორ მოითხოვო';
 export const steps = [
-  { name: 'გადმოწერე Mycredo', text: 'და დარეგისტრირდი, თუ ჯერ არ გაქვს.' },
-  { name: 'აირჩიე სესხი', text: 'პროდუქტებში იპოვე „სესხი ციფრულად“.' },
-  { name: 'შეავსე განაცხადი', text: 'მიუთითე თანხა და ვადა.' },
-  { name: 'მიიღე პასუხი', text: 'გადაწყვეტილებას SMS-⁠ით გაიგებ.' },
-  { name: 'მიიღე თანხა', text: 'ხელშეკრულებას აპში ეთანხმები და თანხა მაშინვე გერიცხება.' },
+  { icon: 'download', name: 'გადმოწერე Mycredo', text: 'და დარეგისტრირდი, თუ ჯერ არ გაქვს.' },
+  { icon: 'list', name: 'აირჩიე სესხი', text: 'პროდუქტებში იპოვე „სესხი ციფრულად“.' },
+  { icon: 'form', name: 'შეავსე განაცხადი', text: 'მიუთითე თანხა და ვადა.' },
+  { icon: 'answer', name: 'მიიღე პასუხი', text: 'გადაწყვეტილებას SMS-⁠ით გაიგებ.' },
+  { icon: 'loan', name: 'მიიღე თანხა', text: 'ხელშეკრულებას აპში ეთანხმები და თანხა მაშინვე გერიცხება.' },
 ];
 
 // Where the page shows only the names of `who`, their texts are answered here

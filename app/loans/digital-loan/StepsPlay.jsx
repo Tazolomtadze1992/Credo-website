@@ -23,6 +23,7 @@ import { drawCubes, placeCubes } from '../../expats/video/cubes.mjs';
 import { useScene } from '../../expats/video/shared';
 import { loans } from '../loans-data.mjs';
 import { steps, stepsTitle, title } from './digital-data.mjs';
+import LiveIcon from '../../../components/LiveIcon';
 import { Marks } from './parts';
 import { lari } from './use-loan';
 import s from './steps-play.module.css';
@@ -99,7 +100,7 @@ export default function StepsPlay({ loan: now, link }) {
         const on = i === open;
         return <li key={x.name} data-on={on || undefined}>
           <button type="button" className={list.step} aria-pressed={on} onClick={() => { go(i); setPaused(false); }}>
-            <span className={list.top}><span className={s.number}>{i + 1}</span><strong>{x.name}</strong></span>
+            <span className={list.top}><LiveIcon kind={x.icon} size={24} /><strong>{x.name}</strong></span>
           </button>
           <div className={list.fold} aria-hidden={!on}><div><p className={list.text}><span className={list.line} aria-hidden="true">{on && !still && <i key={visit} className={list.fill} {...timer} />}</span>{x.text}</p></div></div>
         </li>;

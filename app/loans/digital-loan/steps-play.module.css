@@ -4,7 +4,6 @@
 .play{display:grid;grid-template-columns:calc((100% - 6*var(--grid-gap))/7*3 + 2*var(--grid-gap)) minmax(0,1fr);column-gap:var(--grid-gap)}
 .left{display:flex;flex-direction:column}
 .list.list.list{margin:var(--space-32) 0 0}
-.number{width:24px;font:var(--type-strong);text-align:center;font-variant-numeric:tabular-nums}
 .link{margin-top:auto;padding-top:var(--space-24)}
 
 .stage{position:relative;height:500px;border-radius:var(--round-card);background:var(--color-surface)}

@@ -51,6 +51,11 @@ const ICONS = {
   // on 12 like the card. The calendar's pins stay inside: sticking out, they pushed the sheet below the other icons
   calendar: [m('sheet', 'M4 4h16v16H4zM4 9h16M8.500 4v2.500M15.500 4v2.500'), m('day', 'M13.250 13h3.250v3.250H13.250z')],
   face: [m('frame', 'M4 8.500V4h4.500M15.500 4H20v4.500M20 15.500V20h-4.500M8.500 20H4v-4.500'), m('look', 'M9 9v1.750M15 9v1.750M8.500 14.250c.9 1.200 2.100 1.800 3.500 1.800s2.600-.6 3.500-1.800')],
+  // the steps of /loans/digital-loan, still for the same reason: get the app, pick from the list, fill in, the answer (the money is `loan`)
+  download: [m('arrow', 'M12 4v11.500M7.500 11l4.500 4.500 4.500-4.500'), m('tray', 'M4 15v5h16v-5')],
+  list: [m('boxes', 'M4 4.500h5v5H4zM4 14.500h5v5H4z'), m('rows', 'M12.500 7H20M12.500 17H20')],
+  form: [m('page', 'M5 4h14v16H5z'), m('lines', 'M8.500 8.500h7M8.500 12h7M8.500 15.500h3.500')],
+  answer: [m('bubble', 'M4 4h16v12.500h-5.500L12 20l-2.500-3.500H4z'), m('tick', 'm8.500 10.250 2.500 2.500 4.500-4.500')],
   // the door swings open on its left side
   home: [m('house', 'm3 11 9-8 9 8M5 9.5V21h14V9.5'), m('door', 'M10 21v-6.5h4V21', { scaleX: [1, .35, 1.12] }, [0, .5])],
   // the coin turns
@@ -69,7 +74,7 @@ export const KINDS = Object.keys(ICONS);
 
 // The empty space left of each drawing, in its 24px box, measured. Where an icon stands over a title, `margin-left:var(--flush)`
 // takes it out, so the icon starts exactly where the letters do (they begin .75px into their own box).
-const EDGE = { remittance: 1.75, transfer: 4, deposit: 2.6, card: 2.3, calendar: 3.3, face: 3.3, home: 2.55, loan: 3.05, qr: 3.3, services: 2.75, globe: 2.3, calc: 4.3 };
+const EDGE = { remittance: 1.75, transfer: 4, deposit: 2.6, card: 2.3, calendar: 3.3, face: 3.3, home: 2.55, loan: 3.05, qr: 3.3, services: 2.75, globe: 2.3, calc: 4.3, download: 3.3, list: 3.3, form: 4.3, answer: 3.3 };
 
 export default function LiveIcon({ kind, size = 28 }) {
   const ref = useRef(null);
