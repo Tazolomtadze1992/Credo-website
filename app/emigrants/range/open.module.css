@@ -1,0 +1,27 @@
+/* Rows that open (Open.jsx) */
+.item+.item{background:repeating-linear-gradient(90deg,var(--gray-300) 0 4px,transparent 4px 8px) top/100% 1px no-repeat}
+.item h3{margin:0}
+.item button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:4px var(--grid-gap);width:100%;min-height:92px;padding:var(--space-16) 0;background:none;text-align:left;color:var(--color-text);font:var(--type-title);letter-spacing:var(--type-title-track)}
+.inside{grid-row:2;font:var(--type-text);color:var(--color-text-secondary);letter-spacing:0;transition:opacity 200ms ease}
+.item[data-open] .inside{opacity:0}
+.item i{position:relative;grid-column:2;grid-row:1;width:20px;height:20px}
+.item i::before,.item i::after{content:'';position:absolute;inset:9px 1px;height:2px;border-radius:1px;background:currentColor}
+.item i::after{rotate:90deg;transition:rotate 400ms var(--ease-out)}
+.item[data-open] i::after{rotate:0deg}
+.item button:focus-visible{outline:var(--focus-ring);outline-offset:-3px;border-radius:12px}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 600ms var(--ease-out)}
+.item[data-open] .body{grid-template-rows:1fr}
+.body>div{overflow:hidden;min-height:0;margin-inline:-16px;padding-inline:16px}
+.in{display:grid;gap:var(--space-16);padding-bottom:var(--space-32)}
+.in img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:var(--radius-block)}
+/* the phone: the names under an open title are gone, so the photo moves up into their place */
+@media(max-width:1023px){.body{transition-property:grid-template-rows,margin-top}.item[data-open] .body{margin-top:-20px}}
+@media(min-width:1024px){
+  .item button{grid-template-columns:calc((100% + var(--grid-gap))/12*5 - var(--grid-gap)) minmax(0,1fr) 20px}
+  .inside{grid-row:1;grid-column:2;font-size:16px}
+  .item i{grid-column:3}
+  .in{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap);align-items:center;padding-bottom:var(--space-40)}
+  .in img{grid-column:span 5;aspect-ratio:1.7}
+  .in ul{grid-column:6/-1}
+}
+@media(prefers-reduced-motion:reduce){.body,.item i::after{transition:none}}

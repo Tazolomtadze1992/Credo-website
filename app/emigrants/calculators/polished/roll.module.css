@@ -1,0 +1,7 @@
+/* Roll.jsx. One line of the number shows; the ten digits stand under each other behind it. */
+.roll{display:inline-flex;white-space:pre;font-variant-numeric:tabular-nums;user-select:none}
+.digit{display:block;height:1lh;overflow:clip}
+.digit>span{display:block;translate:0 calc(var(--d)*-1lh);transition:translate 420ms var(--ease-out)}
+.roll[data-still] .digit>span{transition:none}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.digit>span{transition:none}}

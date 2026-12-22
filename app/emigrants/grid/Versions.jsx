@@ -1,12 +1,12 @@
 'use client';
 
-// One page with two switches in DialKit (VersionPanel.jsx, ThemePanel.jsx): its design, as it is or with the lines of the Swiss grid (lines.jsx), and its
+// One page with two switches in DialKit (VersionPanel.jsx, ThemePanel.jsx): its design, as it is, with the lines of the Swiss grid or with the changes the bank asked for (lines.jsx), and its
 // colours, blue or orange (theme.jsx). The buttons being tried are in ../buttons. Once both are picked, this file, the two panels and the contexts that lost go away.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Buttons from '../buttons/Buttons';
 import Dials from './Dials';
 import { setSceneColors } from '../steps/canvas-stage.mjs';
-import { FIRST_LOOKS, Lines, Looks } from './lines';
+import { CalculatorLook, Design, FIRST_LOOKS, Looks, RangeLook } from './lines';
 import { Theme } from './theme';
 
 const SECTIONS = ['steps', 'offers', 'transfers', 'loans', 'mycredo', 'products', 'booking'];
@@ -32,21 +32,23 @@ function paint(theme) {
 }
 
 export default function Versions({ children }) {
-  const [lines, setLines] = useState(false);
+  const [design, setDesign] = useState('now');
   const [looks, setLooks] = useState(FIRST_LOOKS);
+  const [range, setRange] = useState('open');
+  const [calculator, setCalculator] = useState('big');
   const [theme, setTheme] = useState('blue');
   const [buttons, setButtons] = useState({ look: null, colour: 'var(--blue-500)', tray: true });
   const place = useRef(null);
-  const pickDesign = useCallback(version => { place.current = readPlace(); setLines(version === 'swiss'); }, []);
+  const pickDesign = useCallback(version => { place.current = readPlace(); setDesign(version); }, []);
   const pickTheme = useCallback(next => { paint(next); setTheme(next); }, []);
   // the other pages are blue
   useEffect(() => () => paint('blue'), []);
 
-  // The same section stays on the screen, so the two can be compared
+  // The same section stays on the screen, so the three can be compared
   useLayoutEffect(() => {
     const section = place.current && document.getElementById(place.current.id);
     if (section) scrollTo({ top: scrollY + section.getBoundingClientRect().top - place.current.top, behavior: 'instant' });
-  }, [lines]);
+  }, [design]);
 
-  return <Theme value={theme}><Lines value={lines}><Looks value={looks}><Buttons {...buttons}>{children}</Buttons><Dials onDesign={pickDesign} onLooks={setLooks} onTheme={pickTheme} onButtons={setButtons} /></Looks></Lines></Theme>;
+  return <Theme value={theme}><Design value={design}><Looks value={looks}><RangeLook value={range}><CalculatorLook value={calculator}><Buttons {...buttons}>{children}</Buttons><Dials onDesign={pickDesign} onLooks={setLooks} onRange={setRange} onCalculator={setCalculator} onTheme={pickTheme} onButtons={setButtons} /></CalculatorLook></RangeLook></Looks></Design></Theme>;
 }

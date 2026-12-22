@@ -1,0 +1,77 @@
+/* Calculator.jsx */
+.card{--pad:var(--space-48);display:grid;margin-top:var(--head-gap);border-radius:var(--radius-block);background:var(--color-raised);box-shadow:var(--shadow-border)}
+/* the three panels in one place; the one that comes in fades, the one that goes is gone at once */
+.panel{grid-area:1/1;display:grid;visibility:hidden;opacity:0}
+.panel[data-on]{visibility:visible;opacity:1;transition:opacity 150ms ease}
+
+/* ── The question ── */
+.ask{display:grid;align-content:start;gap:var(--space-24);min-width:0;padding:var(--pad)}
+.money{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-12)}
+/* What is wrong stands on the label's line, at its end, so nothing moves when it comes */
+.ask label>span[data-on]{position:absolute;top:0;right:0;font-variant-numeric:tabular-nums}
+.ask span:has(>input[aria-invalid=true]){--edge:1.5px;--edge-color:var(--color-error)}
+.pair{position:relative;display:grid;gap:var(--space-24)}
+/* half way between the two fields, at the end of the second one's label; 44 for a finger */
+.swap{position:absolute;z-index:1;right:0;top:calc(50% - 4px);display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--fill-secondary);color:var(--color-secondary-text);cursor:pointer;transition:background-color 150ms ease,scale 150ms var(--ease-out)}
+.swap::before{content:'';position:absolute;inset:-4px}
+.swap span{display:grid;transition:rotate 420ms var(--ease-out)}
+.swap:active{scale:.97}
+.swap:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ── The answer ── */
+.result{display:flex;flex-direction:column;min-width:0;padding:var(--pad)}
+.answer.answer{display:grid;gap:var(--space-4);margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.answer>span{color:var(--color-text-secondary)}
+.answer output{position:relative;display:flex;align-items:baseline;gap:6px;font:var(--type-number);letter-spacing:var(--type-number-track);white-space:nowrap;transition:color 150ms ease}
+.answer small{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.answer[data-off] output{color:var(--color-disabled)}
+.lines.lines{margin:var(--space-24) 0 var(--space-32);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.lines dt{color:var(--color-text-secondary)}
+.lines dd{margin:0;color:var(--color-text)}
+.lines dd[data-tone=up]{color:var(--color-up)}
+.answer[data-off]~.lines dd[data-tone=sum]{color:var(--color-disabled)}
+.lines dd{transition:color 150ms ease}
+.action{width:100%;margin-top:auto}
+
+/* ── Fine, after the homepage's ── */
+.fine .panel{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.fine .result{border-left:1px solid var(--color-line)}
+/* a switch as tall as the fields it stands with */
+.fine [role=radiogroup] label{min-height:44px}
+.fine .money{grid-template-columns:minmax(0,1fr) 168px}
+.fine .lines{display:grid;gap:var(--space-12)}
+.fine .lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
+.fine .lines dd{font:var(--type-strong);letter-spacing:var(--type-strong-track);text-align:right}
+
+/* ── Big, after the second design's ── */
+.big .panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big .ask{--field-high:64px;padding-right:var(--space-32)}
+.big .result{padding-left:var(--space-32)}
+.big .ask :is(input,select){font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.big .money{grid-template-columns:minmax(0,1fr) 132px}
+.big .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-24)}
+/* names share a line and so do values, also when one name needs two lines */
+.big .lines>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:2px}
+.big .lines dt{align-self:end}
+.big .lines dd{font:var(--type-heading);letter-spacing:var(--type-heading-track);white-space:nowrap}
+
+@media(hover:hover) and (pointer:fine){.swap:hover{background:var(--fill-secondary-hover)}}
+@media(max-width:1100px){.card{--pad:var(--space-32)}.big .ask{padding-right:var(--space-20)}.big .result{padding-left:var(--space-20)}}
+@media(max-width:860px){
+  .card .panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .card .ask{padding-right:var(--pad)}
+  .card .result{padding-left:var(--pad)}
+  .fine .result{border-left:0;border-top:1px solid var(--color-line)}
+  .big .result{padding-top:var(--space-8)}
+}
+@media(max-width:640px){
+  .card{--pad:var(--space-20)}
+  .big .ask{--field-high:60px}
+  .fine .money{grid-template-columns:minmax(0,1fr) 132px}
+  /* one fact in a line, or long rates meet each other */
+  .big .lines{grid-template-columns:minmax(0,1fr);gap:var(--space-12)}
+  .big .lines>div{grid-row:auto;grid-template:auto/minmax(0,1fr) auto;align-items:baseline;column-gap:var(--space-16)}
+  .big .lines dd{font:var(--type-strong);letter-spacing:var(--type-strong-track)}
+}
+@media(prefers-reduced-motion:reduce){.swap,.swap span{transition:none}}

@@ -44,15 +44,32 @@ function SwissPanel({ onLooks }) {
   return null;
 }
 
-// Without its Page panel (put away 21 Dec 2026, back at ?dials=all) the page is what he looks at: the Swiss grid, names at 20
-export function SwissOnly({ onDesign, onLooks }) {
-  useEffect(() => { onDesign('swiss'); }, [onDesign]);
-  return <SwissPanel onLooks={onLooks} />;
+// Variant 3 only: loans, deposits and products as one section, his two picks and five polished versions of them (../range/Range.jsx)
+const RANGE = [{ value: 'now', label: 'Now' }, { value: 'open', label: '4 Rows that open' }, { value: 'expats', label: '5 Expats bento' },
+  { value: 'rows', label: '4A Rows, all rates open' }, { value: 'follow', label: '4B Rows, photo follows' }, { value: 'calm', label: '5A Bento, polished' },
+  { value: 'rates', label: '5B Bento, all rates' }, { value: 'both', label: '4+5 Bento and rows' }];
+
+function RangePanel({ onRange }) {
+  const { look } = useDialKit('Section 4', { look: { type: 'select', default: 'open', options: RANGE } }, { id: 'emigrants-range', ...saved });
+  useEffect(() => { onRange(look); }, [look, onRange]);
+  return null;
 }
 
-export default function VersionPanel({ onDesign, onLooks }) {
+// Variant 3 only: the two calculators he kept, as they were and polished (../calculators/CalculatorSection.jsx)
+const CALCULATORS = [{ value: 'none', label: 'Hidden' }, { value: 'home', label: '4 Homepage' }, { value: 'fine', label: '4 Polished' },
+  { value: 'second', label: '7 Second design' }, { value: 'big', label: '7 Polished' }];
+
+function CalculatorPanel({ onCalculator }) {
+  const { look } = useDialKit('Section 5', { look: { type: 'select', default: 'big', options: CALCULATORS } }, { id: 'emigrants-calculator-2', ...saved });
+  useEffect(() => { onCalculator(look); }, [look, onCalculator]);
+  return null;
+}
+
+export default function VersionPanel({ onDesign, onLooks, onRange, onCalculator }) {
   const { design, titles } = useDialKit('Page', {
-    design: { type: 'select', default: 'now', options: [{ value: 'now', label: 'Now' }, { value: 'swiss', label: 'Swiss grid' }] },
+    // Swiss grid by default (21 Dec 2026); Before is the page as it was before the Swiss grid, still here to compare.
+    // Variant 3 (called Requested until its rename, 22 Dec 2026) starts from Before and takes the changes the bank asked for, step by step (22 Dec 2026)
+    design: { type: 'select', default: 'swiss', options: [{ value: 'swiss', label: 'Swiss grid' }, { value: 'now', label: 'Before Swiss grid' }, { value: 'asked', label: 'Variant 3' }] },
     // Cell names: countries and products at 20 (his pick, 21 Dec 2026), or all 14 semibold as the loans, offers and steps
     titles: { type: 'select', default: 'big', options: [{ value: 'big', label: 'Countries, products 20' }, { value: 'same', label: 'All 14' }] },
   }, { id: 'emigrants-version', ...saved });
@@ -62,5 +79,6 @@ export default function VersionPanel({ onDesign, onLooks }) {
     if (titles === 'same') dataset.cellNames = 'same'; else delete dataset.cellNames;
     return () => { delete dataset.cellNames; };
   }, [titles]);
-  return design === 'swiss' ? <SwissPanel onLooks={onLooks} /> : null;
+  if (design === 'swiss') return <SwissPanel onLooks={onLooks} />;
+  return design === 'asked' ? <><RangePanel onRange={onRange} /><CalculatorPanel onCalculator={onCalculator} /></> : null;
 }

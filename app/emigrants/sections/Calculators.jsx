@@ -19,7 +19,8 @@ const termOptions = terms => terms.map(m => ({ id: m, label: terms.every(n => n 
 const percent = v => `${String(v).replace('.', ',')}%`;
 
 // Whole money, grouped while typing (60 000). The caret stays after the digit it was on.
-function Amount({ label, symbol, value, onChange }) {
+// `error` and `wrong` as in Field.jsx; the rest goes to the input.
+export function Amount({ label, symbol, value, onChange, error, wrong, ...rest }) {
   const input = useRef(null), caret = useRef(null);
   useLayoutEffect(() => {
     if (caret.current == null) return;
@@ -29,15 +30,15 @@ function Amount({ label, symbol, value, onChange }) {
     input.current.setSelectionRange(at, at);
     caret.current = null;
   });
-  return <Field label={label}><FieldBox large after={symbol}>
-    <input ref={input} inputMode="numeric" autoComplete="off" value={value ? ka(value) : ''} placeholder="0"
+  return <Field label={label} error={error} wrong={wrong}>{described => <FieldBox large after={symbol}>
+    <input ref={input} inputMode="numeric" autoComplete="off" value={value ? ka(value) : ''} placeholder="0" {...described} {...rest}
       onChange={e => {
         const { value: text, selectionStart } = e.target;
         caret.current = text.slice(0, selectionStart).replace(/\D/g, '').length;
         // A pasted 1,000.50 loses its tetri, not its point.
         onChange(Number(text.replace(/[.,]\d{1,2}$/, '').replace(/\D/g, '').slice(0, 8)));
       }} />
-  </FieldBox></Field>;
+  </FieldBox>}</Field>;
 }
 
 const Pick = ({ label, ...rest }) => <div role="radiogroup" aria-label={label}><RadioSwitch wide name={useId()} {...rest} /></div>;

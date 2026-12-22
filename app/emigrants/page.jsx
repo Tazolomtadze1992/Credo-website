@@ -5,9 +5,13 @@ import Booking from './booking/Booking';
 import HeroGlobe from './globe/HeroGlobe';
 import Versions from './grid/Versions';
 import Products from './products/Products';
+import Range, { WithoutRange } from './range/Range';
 import Rcheuli from './rcheuli/Rcheuli';
 import BookCall from './sections/BookCall';
+import CalculatorSection from './calculators/CalculatorSection';
 import CalculatorWindow from './sections/Calculators';
+import Community from './sections/Community';
+import HeroOffers from './sections/HeroOffers';
 import LoansDeposits from './sections/LoansDeposits';
 import Mycredo from './sections/Mycredo';
 import Transfers from './sections/Transfers';
@@ -35,6 +39,7 @@ export default function EmigrantsPage() {
           <p className={styles.lede}>{heroCampaign.text}</p>
           <div className={styles.heroActions} data-hero-button="like-text" data-hero-button-size="big">
             <BookCall />
+            <HeroOffers />
           </div>
         </div>
         <HeroGlobe className={styles.globeStage} />
@@ -59,22 +64,26 @@ export default function EmigrantsPage() {
           <Transfers />
         </section>
 
-        <section className={styles.section} id="loans" aria-labelledby="loans-heading">
+        {/* In Variant 3 loans, deposits and products are one section, here (range/) */}
+        <Range className={styles.section}><section className={styles.section} id="loans" aria-labelledby="loans-heading">
           <SectionHeading id="loans-heading" title="სესხები და ანაბრები" />
           <LoansDeposits />
           <CalculatorWindow />
-        </section>
+        </section></Range>
+        <CalculatorSection className={styles.section} />
 
         <Mycredo className={styles.appBanner} />
 
-        <section className={styles.section} id="products" aria-labelledby="products-heading">
+        <WithoutRange><section className={styles.section} id="products" aria-labelledby="products-heading">
           <SectionHeading id="products-heading" title="პროდუქტები და სერვისები"><MoreLink href={ALL_SERVICES_URL}>ყველა სერვისი</MoreLink></SectionHeading>
           <Products />
-        </section>
+        </section></WithoutRange>
 
         <Rcheuli className={styles.rcheuliBlock} />
 
         <Booking />
+
+        <Community className={styles.section} />
 
         <footer className={styles.footer}>
           <a href="/#site-top">კრედო ბანკი</a>

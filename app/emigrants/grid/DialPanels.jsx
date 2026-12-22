@@ -1,6 +1,6 @@
 'use client';
 
-// The Swiss grid's panel. The page's design and the buttons' test (../buttons) are put away like the older panels (colours, type, spacing, globe, hero button …) are put away, their
+// The page's design (Swiss grid or before it) and the Swiss grid's panel. The buttons' test (../buttons) are put away like the older panels (colours, type, spacing, globe, hero button …) are put away, their
 // defaults are in the CSS; /emigrants?dials=all brings them back. Shift + G and Shift + F work with or without them.
 import { DialRoot } from 'dialkit';
 import 'dialkit/styles.css';
@@ -14,15 +14,15 @@ import SpacePanel from './SpacePanel';
 import SpacingView from './SpacingView';
 import ThemePanel from './ThemePanel';
 import TypePanel from './TypePanel';
-import VersionPanel, { SwissOnly } from './VersionPanel';
+import VersionPanel from './VersionPanel';
 import WidthPanel from './WidthPanel';
 
-export default function DialPanels({ onDesign, onLooks, onTheme, onButtons }) {
+export default function DialPanels({ onDesign, onLooks, onRange, onCalculator, onTheme, onButtons }) {
   // loaded in the browser only (Dials.jsx), so the address is there
   const all = new URLSearchParams(location.search).get('dials') === 'all';
   return <>
-    {/* Page and Buttons put away on 21 Dec 2026 (his word: "for now"); ?dials=all shows them again */}
-    {all ? <VersionPanel onDesign={onDesign} onLooks={onLooks} /> : <SwissOnly onDesign={onDesign} onLooks={onLooks} />}
+    {/* Page is back (21 Dec 2026) to flip to the design before the Swiss grid; Buttons stays put away, ?dials=all shows it */}
+    <VersionPanel onDesign={onDesign} onLooks={onLooks} onRange={onRange} onCalculator={onCalculator} />
     {all && <><ButtonPanel onButtons={onButtons} /><ThemePanel onTheme={onTheme} /><HeroButtonPanel /><HeroPanel /><GlobePanel /><LayoutPanel /><WidthPanel /><SpacePanel /><TypePanel /></>}
     <ColumnsView />
     <SpacingView />
