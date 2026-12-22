@@ -1,0 +1,131 @@
+.section{container-type:inline-size;margin-top:var(--section-gap);scroll-margin-top:40px}
+
+/* The title, the steps and the link on columns 1 to 3, from the picture's top to its foot; the picture on 4 to 7 */
+.play{display:grid;grid-template-columns:calc((100% - 6*var(--grid-gap))/7*3 + 2*var(--grid-gap)) minmax(0,1fr);column-gap:var(--grid-gap)}
+.left{display:flex;flex-direction:column}
+.list.list.list{margin:var(--space-32) 0 0}
+.number{width:24px;font:var(--type-strong);text-align:center;font-variant-numeric:tabular-nums}
+.link{margin-top:auto;padding-top:var(--space-24)}
+
+.stage{position:relative;height:500px;border-radius:var(--round-card);background:var(--color-surface)}
+.cubes{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.window{--high:372px;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;display:grid;overflow:hidden;width:min(296px,100% - 32px);height:var(--high);border-radius:var(--radius-tile);background:var(--color-raised);box-shadow:var(--shadow-border),0 24px 48px -24px oklch(.3 .02 232 / .18)}
+[data-design=swiss] .window{border-radius:8px}
+.pause{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;padding:0 var(--space-16);background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);transition:color 150ms ease}
+.pause:focus-visible{outline:var(--focus-ring);outline-offset:-3px;border-radius:12px}
+@media(hover:hover) and (pointer:fine){.pause:hover{color:var(--color-text)}}
+
+/* ── A screen: its name at the top, what it is about, its button at the foot, always on the same three places ── */
+.scene{grid-area:1/1;position:relative;display:flex;flex-direction:column;min-width:0;padding:var(--space-24);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.scene :is(p,ul,dl,dd){margin:0;padding:0;list-style:none}
+.scene b{font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+.name.name{font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+.body{flex:1;margin-top:var(--space-20)}
+.middle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* one thing in place of another, on the same spot */
+.press,.get,.words,.mark{display:grid;place-items:center}
+:is(.press,.get,.words,.mark)>*{grid-area:1/1}
+.before.before{opacity:0}
+.after{display:inline-flex;align-items:center;gap:var(--space-8)}
+.press,.get{min-height:44px;padding:0 var(--space-24);border-radius:var(--radius-pill);background:var(--fill-secondary);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-secondary-text);white-space:nowrap}
+.ring,.tick{width:100%;height:100%;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ring{rotate:-90deg}
+.ring circle{stroke:var(--blue-100)}
+.ring circle+circle{stroke:var(--color-secondary-text);stroke-dasharray:1}
+.tick path{stroke:var(--color-secondary-text);stroke-dasharray:1}
+.mark{width:64px;height:64px;margin-bottom:var(--space-20)}
+
+.icon{display:grid;place-items:center;width:88px;height:88px;margin-bottom:var(--space-16);border-radius:22px;background:var(--color-raised);box-shadow:var(--shadow-border),0 12px 24px -16px oklch(.3 .02 232 / .25)}
+.icon img{display:block}
+.icon+b{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.get{min-width:144px;margin-top:var(--space-24)}
+.get .ring{width:22px;height:22px;stroke-width:2.5;opacity:0}
+
+.pick{display:grid;gap:var(--space-4);margin:0 calc(-1*var(--space-12))!important}
+.pick li{display:grid;gap:2px;padding:10px var(--space-12);border-radius:12px}
+.pick li[data-on]{background:var(--color-picked);color:var(--color-picked-text)}
+.pick li[data-on] b{color:inherit}
+[data-design=swiss] .pick li{border-radius:6px}
+
+.form{display:grid;gap:var(--space-16)}
+.form p{display:grid;gap:var(--space-8)}
+.form p b{display:flex;align-items:center;height:48px;padding:0 var(--space-16);border-radius:var(--field-radius,14px);background:var(--color-surface);font:var(--type-heading);letter-spacing:var(--type-heading-track);font-variant-numeric:tabular-nums}
+.form i{font-style:normal;white-space:nowrap}
+
+/* the check stands a little lower, clear of the message */
+.answer{padding-top:var(--space-48)}
+/* a message as a phone shows it, dropped in from the top of the screen */
+.sms{position:absolute;inset:var(--space-12) var(--space-12) auto;display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:14px;background:var(--color-raised);box-shadow:var(--shadow-border),0 12px 24px -12px oklch(.3 .02 232 / .22)}
+.sms img{display:block;margin-top:1px}
+.sms p{display:grid;gap:2px}
+.sms span{text-wrap:pretty}
+[data-design=swiss] .sms{border-radius:8px}
+
+.contract{position:absolute;inset:0;display:flex;flex-direction:column;padding:inherit;opacity:0}
+.contract dl{display:grid;gap:var(--space-16)}
+.contract dl>div{display:flex;justify-content:space-between;gap:var(--space-16)}
+.contract dd{font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);font-variant-numeric:tabular-nums}
+.sum.sum{margin-top:var(--space-4);font:var(--type-number);font-size:40px;letter-spacing:var(--type-number-track);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ── Playing. --t is when. Without these rules a screen is its last frame. ── */
+.scene:not([data-first]){animation:next 320ms var(--ease-out) both}
+.scene[data-leaving]{animation:gone 120ms ease-out both}
+.scene[data-held] *{animation-play-state:paused!important}
+[data-play] :is(.press,.get){animation:press 320ms ease-out var(--t) both}
+[data-play] .before{animation:leave 100ms ease-out calc(var(--t) + .2s) both}
+[data-play] .after{animation:come 180ms ease-out calc(var(--t) + .28s) both}
+[data-play] .get .after{animation-delay:calc(var(--t) + 1.9s)}
+[data-play] .get .ring{animation:while 1.7s linear calc(var(--t) + .24s) both}
+[data-play] .get .ring circle+circle{animation:draw 1.4s cubic-bezier(.65,0,.35,1) calc(var(--t) + .34s) both}
+[data-play] .pick [data-on]{animation:press 320ms ease-out var(--t) both,plate 160ms ease-out calc(var(--t) + .1s) backwards}
+[data-play] .pick [data-on] b{animation:ink 160ms ease-out calc(var(--t) + .1s) backwards}
+[data-play] .form i{animation:type 560ms steps(7,end) var(--t) both}
+/* the turning quarter grows into the whole ring, then the check is drawn */
+[data-play] .mark .ring circle+circle{animation:draw 420ms var(--ease-out) var(--t) both}
+[data-play] .mark[data-turns] .ring{animation:turn 900ms linear infinite}
+[data-play] .mark[data-turns] .ring circle+circle{animation-name:close}
+[data-play] .mark .tick path{animation:draw 280ms var(--ease-out) calc(var(--t) + .24s) both}
+[data-play] .sms{animation:drop 420ms var(--ease-out) var(--t) both}
+[data-play] .contract{animation:leave 120ms ease-out calc(var(--t) + .4s) both}
+[data-play] .paid{animation:come 200ms ease-out var(--t) both}
+[data-play] .sum{animation:rise 420ms var(--ease-out) calc(var(--t) + .16s) both}
+@keyframes next{from{opacity:0;translate:16px 0}}
+@keyframes gone{to{opacity:0}}
+@keyframes press{45%{scale:.96;background-color:var(--fill-secondary-hover)}}
+@keyframes leave{from{opacity:1}to{opacity:0}}
+@keyframes come{from{opacity:0}to{opacity:1}}
+@keyframes while{0%,100%{opacity:0}8%,92%{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes close{from{stroke-dashoffset:.72}to{stroke-dashoffset:0}}
+@keyframes turn{from{rotate:-90deg}to{rotate:270deg}}
+@keyframes plate{from{background-color:transparent;color:var(--color-text-secondary)}}
+@keyframes ink{from{color:var(--color-text)}}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes drop{from{opacity:0;translate:0 -24px}}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+
+/* Over the whole page: the steps on columns 1 to 4, the picture on 6 to 12, as the questions under it stand */
+@container(min-width:860px){
+  .play{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .left{grid-column:span 4}
+  .stage{grid-column:6/-1}
+}
+/* Where the column is narrow: the title, the picture, the steps, the link */
+@container(max-width:639px){
+  .play{display:flex;flex-direction:column}
+  .left{display:contents}
+  .title{order:-2}
+  .stage{order:-1;margin-top:var(--space-32)}
+  .list.list.list{min-height:292px;margin-top:var(--space-24)} /* room for a text of two lines, so nothing under it moves */
+  .link{margin:0;padding-top:var(--space-16)}
+}
+/* On a phone the picture and all five steps are in view together, over the bar with the monthly amount. No room for cubes. */
+@container(max-width:479px){
+  .stage{height:400px;margin-top:var(--space-24)}
+  .window{--high:344px;top:44px;translate:-50% 0}
+  .body{margin-top:var(--space-16)}
+  .cubes{display:none}
+  .list.list.list{margin-top:var(--space-12)}
+}
+@media(prefers-reduced-motion:reduce){.scene.scene{animation:none}.scene[data-leaving]{display:none}.pause{transition:none}}

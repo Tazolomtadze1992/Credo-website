@@ -1,0 +1,14 @@
+.ask{display:grid;align-content:start;gap:var(--space-24);min-width:0}
+.fields{--field-high:64px}
+.fields.fields :is(input,select):not([type]){font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+/* what is wrong stands at the end of the label's line, so nothing moves when it comes */
+.fields label>span[data-on]{position:absolute;top:0;right:0;font-variant-numeric:tabular-nums}
+.answer.answer{display:grid;gap:var(--space-4);margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.answer>span{color:var(--color-text-secondary)}
+.answer output{position:relative;display:flex;align-items:baseline;gap:6px;min-height:calc(var(--type-number-size)*var(--type-number-line));font:var(--type-number);letter-spacing:var(--type-number-track);white-space:nowrap;transition:color 150ms ease}
+.answer small{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+.answer[data-off] output{color:var(--color-disabled)}
+.lines.lines{display:grid;gap:var(--space-12);margin:var(--space-24) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
+.lines dt{color:var(--color-text-secondary)}
+.lines dd{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);white-space:nowrap}

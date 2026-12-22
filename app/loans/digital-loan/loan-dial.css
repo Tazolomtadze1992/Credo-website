@@ -1,0 +1,4 @@
+/* Over the bar with the monthly amount, not on it */
+body:has([data-bottom-bar]) .dialkit-panel[data-position=bottom-left]{bottom:96px}
+@media(max-width:860px){.dialkit-panel[data-position=bottom-left]{bottom:96px}}
+@media(max-width:860px){body:has([data-bottom-bar=controls]) .dialkit-panel[data-position=bottom-left]{bottom:152px}}
