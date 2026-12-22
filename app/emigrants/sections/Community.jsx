@@ -1,13 +1,10 @@
-'use client';
-
-// The emigrants' group on Facebook, the last section before the footer. Only in Variant 3; picked from ten looks (22 Dec 2026).
+// The emigrants' group on Facebook, the last section before the footer. In all three designs; picked from ten looks (22 Dec 2026).
 // The title and the reasons are the bank's. Left out from its wireframe: four faces that would pass for real members, and a small note.
 // Stand-ins: the button opens the bank's Facebook page until there is a link to the group, and the photo is from Unsplash.
 import Button from '../../../components/Button';
 import SectionHeading from '../../../components/SectionHeading';
 import { Check } from '../../../components/icons';
 import { FACEBOOK_URL } from '../emigrants-data.mjs';
-import { useAsked } from '../grid/lines';
 import s from './community.module.css';
 
 const REASONS = ['გაუზიარე გამოცდილება სხვა ემიგრანტებს', 'დასვი კითხვები და მიიღე პასუხი თემისგან', 'გაეცანი კრედო ბანკის სიახლეებს პირველმა'];
@@ -17,7 +14,6 @@ const LOGO = 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5
 const Logo = props => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d={LOGO} /></svg>;
 
 export default function Community({ className }) {
-  if (!useAsked()) return null;
   return <section className={`${className} ${s.community}`} id="community" aria-labelledby="community-heading">
     <div>
       <Logo className={s.logo} width={72} height={72} />

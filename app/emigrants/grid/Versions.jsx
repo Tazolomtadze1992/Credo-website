@@ -9,7 +9,7 @@ import { setSceneColors } from '../steps/canvas-stage.mjs';
 import { CalculatorLook, Design, FIRST_LOOKS, Looks, RangeLook } from './lines';
 import { Theme } from './theme';
 
-const SECTIONS = ['steps', 'offers', 'transfers', 'loans', 'mycredo', 'products', 'booking'];
+const SECTIONS = ['steps', 'offers', 'transfers', 'loans', 'mycredo', 'products', 'booking', 'community'];
 
 // Where the reader is: the last section whose top has passed the middle of the screen, and where that top stands
 function readPlace() {
