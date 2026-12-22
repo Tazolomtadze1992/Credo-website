@@ -17,6 +17,7 @@ import J from './menu-j.json';
 import { Frame, MobileMenu } from './VariantHeader';
 import { href } from './data.mjs';
 import './nav-variants.css';
+import './nav-looks.css';
 
 const PANEL_IDS = ['products', 'packages'];
 const bankHref = 'https://onelink.to/mycredo';
@@ -334,8 +335,9 @@ const MOBILE_MODES = [{ id: 'slide', label: 'Slide-in' }, { id: 'dropdown', labe
 
 // layout="bar" (default): white row with logo + segments, sections on a Credo-blue bar (BOG-style).
 // layout="classic": yesterday's version, logo + actions, a segment row, then the sections, all on white.
+// look: five ways to mark the two levels, on top of bar (22 Dec 2026, being tried on /emigrants): 'tabs', 'line', 'plate', 'quiet', 'strip'. Styles in nav-looks.css.
 // switchable={false}: a page with its design settled, without the drawer's review switcher.
-export function MenuJHeader({ layout = 'bar', switchable = true }) {
+export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
   const [mobileMode, setMobileMode] = useState('slide');
   // `?embed=1` comes from the phone-frame showcase (/prototypes/mobile-menu): menu open, no floating switcher, mode set by postMessage.
   const [embedded, setEmbedded] = useState(false);
@@ -435,7 +437,30 @@ export function MenuJHeader({ layout = 'bar', switchable = true }) {
     </div>
   </header>;
 
-  return <header className="site-header nvx-header nvj-header nvj-bar-header" id="site-top" data-variant="j" data-nav-input={nav.input}>
+  // The segments on a blue strip of their own, the sections beside the logo: the row people use most is the big one
+  if (look === 'strip') return <header className="site-header nvx-header nvj-header nvl-strip" id="site-top" data-variant="j" data-nav-input={nav.input}>
+    <div className="site-nav-backdrop" data-open={Boolean(nav.value)} aria-hidden="true" onPointerDown={nav.close} />
+    <div className="nvl-strip-top nvx-desktop-only">
+      <div className="nvl-strip-inner">
+        <div {...segmentProps}><Segments seg={seg} vert={vert} home={home} onPick={pick} /></div>
+        <Destination className="nvl-strip-link" href={videoHref}>ვიდეო ბანკი</Destination>
+        <Destination className="nvl-strip-link" href={englishHref} lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
+      </div>
+    </div>
+    <div className="nvl-strip-row"><div className="site-header-layout">
+      <div className="nvj-top">
+        <Brand onClick={nav.close} />
+        {sectionFrame}
+        <div className="nvx-row-actions">
+          <Search onOpen={nav.close} />
+          <Destination className="site-action site-action-primary nvx-desktop-only" href={bankHref}>ინტერნეტბანკი</Destination>
+          {mobileMenu}
+        </div>
+      </div>
+    </div></div>
+  </header>;
+
+  return <header className={`site-header nvx-header nvj-header nvj-bar-header${look ? ` nvl-${look}` : ''}`} id="site-top" data-variant="j" data-nav-input={nav.input}>
     <div className="site-nav-backdrop" data-open={Boolean(nav.value)} aria-hidden="true" onPointerDown={nav.close} />
     {/* Top row (white): logo, who you are (segments) and the actions. */}
     <div className="site-header-layout">

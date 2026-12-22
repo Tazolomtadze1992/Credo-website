@@ -1,16 +1,20 @@
-/* The tabs over a section (SectionTabs.jsx): 36 high, 16 beside a word, 4 of gray around the pill. The curve is the portfolio's
-   spring without its overshoot. */
-.rail{--glide:linear(0,.025,.075,.143,.221,.304,.387,.468,.544,.615,.679,.736,.786,.829,.867,.898,.924,.945,.963,.976,.987,.996,1);
+/* The tabs over a section (SectionTabs.jsx): 36 high, 16 beside a word, 4 of gray around the pill. The curve is Switch.jsx's. */
+.rail{
   position:relative;isolation:isolate;display:flex;width:max-content;max-width:100%;padding:0 var(--space-4);border-radius:var(--radius-pill);background:var(--color-surface)}
-.tab{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 var(--space-16);border:0;border-radius:var(--radius-pill);background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);white-space:nowrap;cursor:pointer;transition:color 150ms ease}
-.tab[aria-selected=true]{color:var(--color-text)}
+.tab,.word{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 var(--space-16);font:var(--type-strong);letter-spacing:var(--type-strong-track);white-space:nowrap}
+.tab{border:0;border-radius:var(--radius-pill);background:none;color:var(--color-text-secondary);cursor:pointer;transition:color 150ms ease}
+/* before the pill is measured the picked word is dark by itself; from then on the dark words are a second row, cut to the pill */
+.rail:not([data-placed]) .tab[aria-selected=true]{color:var(--color-text)}
+.words{position:absolute;inset:0;display:flex;padding:inherit;background:var(--color-raised);color:var(--color-text);pointer-events:none;clip-path:inset(50%);transition:clip-path var(--glide-ms) var(--glide)}
 /* 44 high for a finger */
 .tab::before{content:'';position:absolute;inset:-4px 0}
 .tab:focus-visible{outline:var(--focus-ring);outline-offset:2px}
-.pill{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:var(--shadow-border);pointer-events:none;transition:translate 280ms var(--glide),width 280ms var(--glide)}
-.rail[data-keys] .pill{transition:none}
+.pill{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:var(--shadow-border);pointer-events:none;transition:translate var(--glide-ms) var(--glide),width var(--glide-ms) var(--glide)}
+.rail[data-keys] :is(.pill,.words){transition:none}
 
 @media(hover:hover) and (pointer:fine){.tab:hover{color:var(--color-text)}}
+/* A finger has no hover: the word darkens under it, and waits for the pill before it lets go of the colour */
+@media(hover:none){.tab{transition-delay:120ms}.tab:active{color:var(--color-text);transition-delay:0s}}
 @media(max-width:640px){.rail{margin-bottom:var(--space-8)}}
-@media(forced-colors:active){.pill{display:none}.tab[aria-selected=true]{text-decoration:underline}}
-@media(prefers-reduced-motion:reduce){.pill,.tab{transition:none}}
+@media(forced-colors:active){.pill,.words{display:none}.tab[aria-selected=true]{text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){.pill,.words,.tab{transition:none}}

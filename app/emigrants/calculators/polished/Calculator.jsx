@@ -12,7 +12,7 @@ import { RadioSwitch } from '../../../../components/Switch';
 import { Swap } from '../../../../components/icons';
 import { Amount } from '../../sections/Calculators';
 import TabFrame from '../../sections/TabFrame';
-import Roll from './Roll';
+import Roll, { Fade } from './Roll';
 import { SYMBOL, TABS, useCurrency, useDeposit, useLoan } from './use-calculator';
 import s from './calculator.module.css';
 
@@ -39,7 +39,7 @@ function Exchange({ calc, Pick }) {
   </div>;
 }
 
-// `still`: the last change came from the keys, typed or picked. Then the answer jumps; after a press it rolls.
+// `still`: the last change came from the keys, typed or picked. Then the answer changes at once; after a press it moves (Roll.jsx).
 function Panel({ id, tab, on, use, big }) {
   const calc = use(), [still, setStill] = useState(false), [left, setLeft] = useState(false);
   const Pick = big ? Menu : Choice, money = calc.currencies && !calc.from;
@@ -48,17 +48,17 @@ function Panel({ id, tab, on, use, big }) {
     <form className={s.ask} onSubmit={e => { e.preventDefault(); document.activeElement.blur(); }}>
       {calc.products && <Menu label={tab === 'loan' ? 'სესხი' : 'ანაბარი'} options={calc.products} value={calc.product} onChange={calc.setProduct} />}
       <div className={money ? s.money : undefined}>
-        {/* what the bank lends is said once you leave the field, and goes as soon as the amount fits */}
-        <Amount label={calc.amountLabel} symbol={calc.symbol} value={calc.amount} onChange={calc.setAmount} error={calc.error} wrong={left && calc.wrong} onBlur={() => setLeft(true)} enterKeyHint="done" />
+        {/* too much is said at once, as more digits can't mend it; too little once you leave the field. It goes as soon as the amount fits */}
+        <Amount label={calc.amountLabel} symbol={calc.symbol} value={calc.amount} onChange={calc.setAmount} error={calc.error} wrong={calc.over || (left && calc.wrong)} onBlur={() => setLeft(true)} enterKeyHint="done" />
         {money && (big ? <Menu label="ვალუტა" options={codes(calc.currencies)} value={calc.currency} onChange={calc.setCurrency} />
           : <Choice label="ვალუტა" options={symbols(calc.currencies)} value={calc.currency} onChange={calc.setCurrency} />)}
       </div>
       {calc.terms ? <Pick label="ვადა" options={calc.terms} value={calc.term} onChange={calc.setTerm} /> : <Exchange calc={calc} Pick={Pick} />}
     </form>
     <div className={s.result}>
-      <p className={s.answer} data-off={(left && calc.wrong) || undefined}><span>{calc.answer.label}</span>
-        <output aria-live="polite"><Roll value={calc.answer.value} still={still} /><small>{calc.answer.symbol}</small></output></p>
-      <dl className={s.lines}>{calc.lines.map(([name, value, tone]) => <div key={name}><dt>{name}</dt><dd data-tone={tone}>{value}</dd></div>)}</dl>
+      <p className={s.answer} data-off={calc.wrong || undefined} data-long={calc.answer.value.length > 12 || undefined}><span>{calc.answer.label}</span>
+        <output aria-live="polite"><Roll value={calc.answer.value} symbol={calc.answer.symbol} still={still} /></output></p>
+      <dl className={s.lines}>{calc.lines.map(([name, value, tone], i) => <div key={i}><dt><Fade text={name} still={still} /></dt><dd data-tone={tone}><Fade text={value} still={still} /></dd></div>)}</dl>
       <Button className={s.action} href={calc.action.href} target={calc.action.target} rel={calc.action.rel}>{calc.action.label}</Button>
     </div>
   </div>;

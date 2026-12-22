@@ -19,6 +19,9 @@ export const useRangeLook = () => { const look = useContext(RangeLook); return u
 export const CalculatorLook = createContext('big');
 export const useCalculatorLook = () => { const look = useContext(CalculatorLook); return useAsked() && look !== 'none' ? look : null; };
 
+// The navigation over the page, in all three designs: 'ours', 'tabs', 'line', 'plate', 'quiet' or 'strip' (Header.jsx)
+export const NavigationLook = createContext('ours');
+
 // What is still being tried there in DialKit. Once picked, this goes away.
 // loans: 'lines' as in the present design, 'open' under a line with plus marks, 'full' in the whole grid.
 // steps: left of the picture, as /expats (../steps/Steps.jsx): 'open' short rows of which the picked one opens, on a round gray

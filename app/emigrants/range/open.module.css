@@ -6,10 +6,10 @@
 .item[data-open] .inside{opacity:0}
 .item i{position:relative;grid-column:2;grid-row:1;width:20px;height:20px}
 .item i::before,.item i::after{content:'';position:absolute;inset:9px 1px;height:2px;border-radius:1px;background:currentColor}
-.item i::after{rotate:90deg;transition:rotate 400ms var(--ease-out)}
+.item i::after{rotate:90deg;transition:rotate var(--glide-ms) var(--glide)}
 .item[data-open] i::after{rotate:0deg}
 .item button:focus-visible{outline:var(--focus-ring);outline-offset:-3px;border-radius:12px}
-.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 600ms var(--ease-out)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--glide-ms) var(--glide)}
 .item[data-open] .body{grid-template-rows:1fr}
 .body>div{overflow:hidden;min-height:0;margin-inline:-16px;padding-inline:16px}
 .in{display:grid;gap:var(--space-16);padding-bottom:var(--space-32)}
@@ -24,4 +24,6 @@
   .in img{grid-column:span 5;aspect-ratio:1.7}
   .in ul{grid-column:6/-1}
 }
+/* the plate of the product rows inside, clear of the dashed lines */
+@media(hover:hover) and (pointer:fine){.item button{isolation:isolate}.item button::before{content:'';position:absolute;z-index:-1;inset:8px -16px;border-radius:16px}.item button:hover::before{background:var(--color-surface)}}
 @media(prefers-reduced-motion:reduce){.body,.item i::after{transition:none}}

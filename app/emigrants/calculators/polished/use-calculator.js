@@ -30,15 +30,17 @@ export function useLoan() {
   const product = LOANS.find(p => p.id === id), { sum } = product, { amount, months } = asked[id];
   const symbol = sum.symbol ?? '₾', m = sum.rate / 1200, [min, max] = LIMITS[id];
   const set = change => setAsked(all => ({ ...all, [id]: { ...all[id], ...change } }));
+  // The bank does not lend this much or this little, so there is no sum to show
+  const wrong = amount < min || amount > max, shown = v => wrong ? '–' : `${ka(v, 2)} ${symbol}`;
   const payment = amount * m / (1 - (1 + m) ** -months), total = payment * months;
   return {
     products: names(LOANS), product: id, setProduct: setId,
     amountLabel: 'სესხის თანხა', amount, setAmount: v => set({ amount: v }), symbol,
-    error: `${ka(min)}–${ka(max)} ${symbol}`, wrong: amount < min || amount > max,
+    error: amount > max ? `მაქსიმუმ ${ka(max)} ${symbol}` : `მინიმუმ ${ka(min)} ${symbol}`, wrong, over: amount > max,
     terms: sum.terms.map(t => ({ id: t, label: length(t, sum.terms) })), term: months, setTerm: v => set({ months: v }),
-    answer: { label: 'ყოველთვიური შენატანი', value: ka(payment, 2), symbol },
+    answer: { label: 'ყოველთვიური შენატანი', value: wrong ? '–' : ka(payment, 2), symbol: wrong ? '' : symbol },
     lines: [['საორიენტაციო განაკვეთი', percent(sum.rate)], ['ეფექტური განაკვეთი', percent(sum.effective)],
-      ['სულ პროცენტი', `${ka(total - amount, 2)} ${symbol}`, 'sum'], ['სულ დასაფარი', `${ka(total, 2)} ${symbol}`, 'sum']],
+      ['სულ პროცენტი', shown(total - amount)], ['სულ დასაფარი', shown(total)]],
     action: { label: 'შეავსე განაცხადი', href: product.apply, target: '_blank', rel: 'noreferrer' },
   };
 }

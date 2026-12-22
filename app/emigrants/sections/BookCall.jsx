@@ -29,7 +29,7 @@ export default function BookCall({ link = false }) {
 export function VideoGuides({ className = '' }) {
   return <ul className={`${b.videos} ${className}`.trim()}>
     {videoGuides.new.map(v => <li key={v.title}><a href={v.href} target="_blank" rel="noreferrer">
-      <span className={b.poster} aria-hidden="true"><img src={v.poster} alt="" /><span className={b.play}><Play size={12} />{v.length}</span></span>
+      <span className={b.poster} aria-hidden="true"><img src={v.poster} alt="" loading="lazy" decoding="async" /><span className={b.play}><Play size={12} />{v.length}</span></span>
       <span className={b.videoTitle}>{v.title}<span className={b.srOnly}> · {v.length} წუთი, იხსნება Facebook-ზე</span></span>
     </a></li>)}
   </ul>;

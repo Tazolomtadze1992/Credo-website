@@ -1,5 +1,5 @@
 import MoreLink from '../../components/MoreLink';
-import { MenuJHeader } from '../../components/nav-variants/MenuJHeader';
+import Header from './grid/Header';
 import SectionHeading from '../../components/SectionHeading';
 import Booking from './booking/Booking';
 import HeroGlobe from './globe/HeroGlobe';
@@ -30,7 +30,7 @@ export const metadata = {
 export default function EmigrantsPage() {
   return <Versions><div className={styles.root} data-ends="card-middle">
     <a className="skip-link" href="#emigrants-main">მთავარ შინაარსზე გადასვლა</a>
-    <MenuJHeader switchable={false} />
+    <Header />
     <main id="emigrants-main" className={styles.main}>
       <section className={styles.hero} aria-labelledby="emigrants-title">
         <div className={styles.heroCopy}>

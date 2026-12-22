@@ -1,8 +1,13 @@
 /* Calculator.jsx */
 .card{--pad:var(--space-48);display:grid;margin-top:var(--head-gap);border-radius:var(--radius-block);background:var(--color-raised);box-shadow:var(--shadow-border)}
-/* the three panels in one place; the one that comes in fades, the one that goes is gone at once */
-.panel{grid-area:1/1;display:grid;visibility:hidden;opacity:0}
-.panel[data-on]{visibility:visible;opacity:1;transition:opacity 150ms ease}
+/* The three panels in one place. The one that comes in fades over the one that goes, which waits underneath until it is covered:
+   what both have in the same place, the fields and the button, never blinks. With the arrow keys the change is at once. */
+.panel{grid-area:1/1;display:grid;border-radius:inherit;background:var(--color-raised);visibility:hidden;opacity:0;transition:opacity 0s 200ms,visibility 0s 200ms}
+.panel[data-on]{z-index:1;visibility:visible;opacity:1;transition:opacity 200ms ease}
+/* its words go first, in 80ms, so two texts are never read on top of each other; the fields and the button stay */
+.panel:not([data-on]) :is(.ask *,.action){color:transparent;transition:color 80ms linear}
+.panel:not([data-on]) :is(.answer,.lines,.swap){opacity:0;transition:opacity 80ms linear}
+[role=tablist][data-keys]~.card .panel,[role=tablist][data-keys]~.card .panel:not([data-on]) *{transition:none}
 
 /* ── The question ── */
 .ask{display:grid;align-content:start;gap:var(--space-24);min-width:0;padding:var(--pad)}
@@ -24,13 +29,16 @@
 .answer.answer{display:grid;gap:var(--space-4);margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
 .answer>span{color:var(--color-text-secondary)}
 .answer output{position:relative;display:flex;align-items:baseline;gap:6px;font:var(--type-number);letter-spacing:var(--type-number-track);white-space:nowrap;transition:color 150ms ease}
+/* from ten million up it takes the titles' size, on a line as high, so nothing under it moves */
+.answer output{min-height:calc(var(--type-number-size)*var(--type-number-line))}
+.answer[data-long] output{font:var(--type-title);line-height:calc(var(--type-number-size)*var(--type-number-line));letter-spacing:var(--type-title-track)}
 .answer small{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
 .answer[data-off] output{color:var(--color-disabled)}
 .lines.lines{margin:var(--space-24) 0 var(--space-32);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
+.lines>div{position:relative}
 .lines dt{color:var(--color-text-secondary)}
 .lines dd{margin:0;color:var(--color-text)}
 .lines dd[data-tone=up]{color:var(--color-up)}
-.answer[data-off]~.lines dd[data-tone=sum]{color:var(--color-disabled)}
 .lines dd{transition:color 150ms ease}
 .action{width:100%;margin-top:auto}
 

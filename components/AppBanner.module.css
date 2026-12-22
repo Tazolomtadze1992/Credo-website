@@ -11,6 +11,7 @@
 .appleBadge{display:block;width:142px;height:auto}
 .googleBadge{position:absolute;left:-10.6px;top:-10.6px;width:163.5px;height:auto;max-width:none;pointer-events:none}
 .downloads a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+@media(pointer:coarse){.storeLink::before{content:'';position:absolute;z-index:1;inset:-2px 0}} /* 44 and more for a finger, also over the badge's empty edge */
 .storeLink:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.storeLink:hover{opacity:.8}}
 .artwork{position:absolute;inset:0 0 0 52%;pointer-events:none;perspective:1100px}

@@ -82,6 +82,9 @@
   .top [role=tablist][style]>i{width:calc(var(--w)*.3);translate:0 0;transition-property:translate,width}
   .top [role=tablist][style]:has([role=tab]:nth-of-type(2)[aria-selected=true])>i{width:calc(var(--w)*.38);translate:78.947% 0}
   .top [role=tablist][style]:has([role=tab]:nth-of-type(3)[aria-selected=true])>i{width:calc(var(--w)*.32);translate:212.5% 0}
-  .top [role=tablist][style]>[role=tab]{padding:0 4px}
+  .top [role=tablist][style]>[role=tab],.top [role=tablist][style]>[data-words]>span{padding:0 4px}
+  .top [role=tablist][style]>[data-words]{clip-path:inset(4px calc(4px + var(--w)*.7) 4px 4px round 99px)}
+  .top [role=tablist][style]:has([role=tab]:nth-of-type(2)[aria-selected=true])>[data-words]{clip-path:inset(4px calc(4px + var(--w)*.32) 4px calc(4px + var(--w)*.3) round 99px)}
+  .top [role=tablist][style]:has([role=tab]:nth-of-type(3)[aria-selected=true])>[data-words]{clip-path:inset(4px 4px 4px calc(4px + var(--w)*.68) round 99px)}
 }
 @media(prefers-reduced-motion:reduce){.top .search.search,.top .search input::placeholder,.chip{transition:none}}

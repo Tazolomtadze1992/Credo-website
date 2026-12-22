@@ -5,7 +5,7 @@
 // how the steps and the loans and deposits stand in them, five looks of the tabs, and the booking form's fields in a thin line; the present design keeps its own.
 import { useDialKit } from 'dialkit';
 import { useEffect, useLayoutEffect } from 'react';
-import { FIRST_LOOKS } from './lines';
+import { clearOthers, FIRST, IDS, writeLink } from './share-link.mjs';
 
 // Numbered, so they are easy to talk about
 const numbered = looks => [{ value: 'now', label: 'Now' }, ...looks.map(([value, label], i) => ({ value, label: `${i + 1} ${label}` }))];
@@ -16,14 +16,15 @@ const saved = { persist: { storage: 'sessionStorage' } };
 
 function SwissPanel({ onLooks }) {
   const { corners, overhang, lines, steps, loans, tabs, fields } = useDialKit('Swiss grid', {
-    corners: { type: 'select', default: '8', options: ['4', '8', '12', '16', '20'] },
-    overhang: [12, 0, 96, 4],
-    lines: { type: 'select', default: 'now', options: [{ value: 'now', label: 'Now' }, { value: 'dashed', label: 'All dashed' }, { value: 'solid', label: 'All solid' }] },
-    steps: { type: 'select', default: FIRST_LOOKS.steps, options: [{ value: 'plate', label: 'Steps left, plate' }, { value: 'side', label: 'Steps left, frame' }, { value: 'open', label: 'One open, plate' }, { value: 'window', label: 'One open, window' }, { value: 'openFrame', label: 'One open, frame' }, { value: 'rail', label: 'Rail, plate' }] },
-    loans: { type: 'select', default: FIRST_LOOKS.loans, options: [{ value: 'lines', label: 'Now' }, { value: 'open', label: 'Open grid' }, { value: 'full', label: 'Full grid' }] },
-    tabs: { type: 'select', default: FIRST_LOOKS.tabs, options: TABS },
-    fields: { type: 'select', default: FIRST_LOOKS.fields, options: FIELDS },
-  }, { id: 'emigrants-swiss-2', ...saved });
+    corners: { type: 'select', default: FIRST.swiss.corners, options: ['4', '8', '12', '16', '20'] },
+    overhang: [FIRST.swiss.overhang, 0, 96, 4],
+    lines: { type: 'select', default: FIRST.swiss.lines, options: [{ value: 'now', label: 'Now' }, { value: 'dashed', label: 'All dashed' }, { value: 'solid', label: 'All solid' }] },
+    steps: { type: 'select', default: FIRST.swiss.steps, options: [{ value: 'plate', label: 'Steps left, plate' }, { value: 'side', label: 'Steps left, frame' }, { value: 'open', label: 'One open, plate' }, { value: 'window', label: 'One open, window' }, { value: 'openFrame', label: 'One open, frame' }, { value: 'rail', label: 'Rail, plate' }] },
+    loans: { type: 'select', default: FIRST.swiss.loans, options: [{ value: 'lines', label: 'Now' }, { value: 'open', label: 'Open grid' }, { value: 'full', label: 'Full grid' }] },
+    tabs: { type: 'select', default: FIRST.swiss.tabs, options: TABS },
+    fields: { type: 'select', default: FIRST.swiss.fields, options: FIELDS },
+  }, { id: IDS.swiss, ...saved });
+  useEffect(() => writeLink('swiss', { corners, overhang, lines, steps, loans, tabs, fields }), [corners, overhang, lines, steps, loans, tabs, fields]);
   useLayoutEffect(() => {
     const { style } = document.documentElement;
     style.setProperty('--swiss-corner', `${corners}px`);
@@ -50,8 +51,8 @@ const RANGE = [{ value: 'now', label: 'Now' }, { value: 'open', label: '4 Rows t
   { value: 'rates', label: '5B Bento, all rates' }, { value: 'both', label: '4+5 Bento and rows' }];
 
 function RangePanel({ onRange }) {
-  const { look } = useDialKit('Section 4', { look: { type: 'select', default: 'open', options: RANGE } }, { id: 'emigrants-range', ...saved });
-  useEffect(() => { onRange(look); }, [look, onRange]);
+  const { look } = useDialKit('Section 4', { look: { type: 'select', default: FIRST.range.look, options: RANGE } }, { id: IDS.range, ...saved });
+  useEffect(() => { onRange(look); writeLink('range', { look }); }, [look, onRange]);
   return null;
 }
 
@@ -60,19 +61,24 @@ const CALCULATORS = [{ value: 'none', label: 'Hidden' }, { value: 'home', label:
   { value: 'second', label: '7 Second design' }, { value: 'big', label: '7 Polished' }];
 
 function CalculatorPanel({ onCalculator }) {
-  const { look } = useDialKit('Section 5', { look: { type: 'select', default: 'big', options: CALCULATORS } }, { id: 'emigrants-calculator-2', ...saved });
-  useEffect(() => { onCalculator(look); }, [look, onCalculator]);
+  const { look } = useDialKit('Section 5', { look: { type: 'select', default: FIRST.calculator.look, options: CALCULATORS } }, { id: IDS.calculator, ...saved });
+  useEffect(() => { onCalculator(look); writeLink('calculator', { look }); }, [look, onCalculator]);
   return null;
 }
 
-export default function VersionPanel({ onDesign, onLooks, onRange, onCalculator }) {
-  const { design, titles } = useDialKit('Page', {
+export default function VersionPanel({ onDesign, onNavigation, onLooks, onRange, onCalculator }) {
+  const { design, navigation, titles } = useDialKit('Page', {
     // Swiss grid by default (21 Dec 2026); Before is the page as it was before the Swiss grid, still here to compare.
     // Variant 3 (called Requested until its rename, 22 Dec 2026) starts from Before and takes the changes the bank asked for, step by step (22 Dec 2026)
-    design: { type: 'select', default: 'swiss', options: [{ value: 'swiss', label: 'Swiss grid' }, { value: 'now', label: 'Before Swiss grid' }, { value: 'asked', label: 'Variant 3' }] },
+    design: { type: 'select', default: FIRST.page.design, options: [{ value: 'swiss', label: 'Swiss grid' }, { value: 'now', label: 'Before Swiss grid' }, { value: 'asked', label: 'Variant 3' }] },
+    // Ours, or one of five ways to mark its two levels (Header.jsx, nav-looks.css)
+    navigation: { type: 'select', default: FIRST.page.navigation, options: [{ value: 'ours', label: 'Ours' }, { value: 'tabs', label: '1 Connected tabs' }, { value: 'line', label: '2 White line' }, { value: 'plate', label: '3 Soft plate' }, { value: 'quiet', label: '4 Quiet bar' }, { value: 'strip', label: '5 Segments on top' }] },
     // Cell names: countries and products at 20 (his pick, 21 Dec 2026), or all 14 semibold as the loans, offers and steps
-    titles: { type: 'select', default: 'big', options: [{ value: 'big', label: 'Countries, products 20' }, { value: 'same', label: 'All 14' }] },
-  }, { id: 'emigrants-version', ...saved });
+    titles: { type: 'select', default: FIRST.page.titles, options: [{ value: 'big', label: 'Countries, products 20' }, { value: 'same', label: 'All 14' }] },
+  }, { id: IDS.page, ...saved });
+  // after the panels of this design have written theirs
+  useEffect(() => { writeLink('page', { design, navigation, titles }); clearOthers(design); }, [design, navigation, titles]);
+  useEffect(() => { onNavigation(navigation); }, [navigation, onNavigation]);
   useEffect(() => { onDesign(design); }, [design, onDesign]);
   useLayoutEffect(() => {
     const { dataset } = document.documentElement;

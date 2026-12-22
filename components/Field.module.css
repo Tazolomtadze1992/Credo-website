@@ -32,7 +32,7 @@
 
 @media(hover:hover) and (pointer:fine){
   /* a fine edge under the mouse */
-  .field :is(input:not([type=radio],.box>input),select,.box):hover:not(:focus,:focus-within,[aria-expanded=true],[aria-invalid=true],:user-invalid,:has(:user-invalid)){--edge:1px;--edge-color:var(--color-edge-hover)}
+  .field :is(input:not([type=radio],.box>input),select,.box):hover:not(:focus,:focus-within,[aria-expanded=true],[aria-invalid=true],:user-invalid,:has(:user-invalid,[aria-invalid=true])){--edge:1px;--edge-color:var(--color-edge-hover)}
 }
 /* 16 and up, or iPhone zooms in on every field */
 @media(max-width:640px){.field :is(input:not([type=radio]),select),.box>span{font-size:16px}}

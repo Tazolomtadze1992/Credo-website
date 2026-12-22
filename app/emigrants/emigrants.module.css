@@ -43,6 +43,14 @@
 .footerLinks{display:flex;gap:var(--space-24);flex-wrap:wrap;justify-content:flex-end}
 .credit{flex-basis:100%;margin:0}
 .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* 44 for a finger: the links' own lines are that high and touch each other; the licence grows down, into the empty end of the page */
+@media(pointer:coarse){
+  .footer{row-gap:0}
+  .footer>a,.footerLinks a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}
+  .credit{margin-top:var(--space-8)}
+  .credit a{position:relative}
+  .credit a::before{content:'';position:absolute;inset:-6px -12px -21px}
+}
 
 @media(hover:hover) and (pointer:fine){
   .footer a:hover{text-decoration:underline;text-underline-offset:4px}

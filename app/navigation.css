@@ -169,6 +169,8 @@
  .site-brand .art-0{scale:.666}
  .site-search-dialog{top:16px;max-height:calc(100dvh - 32px);padding:20px}
 }
+/* 44 for a finger; they stand 8 apart, so the areas never meet */
+@media(pointer:coarse){:is(.site-icon-button,.site-mobile-toggle,.site-brand){position:relative}:is(.site-icon-button,.site-mobile-toggle,.site-brand)::before{content:'';position:absolute;inset:-2px}}
 @media(max-width:360px){.site-mobile-footer .site-action{font-size:13px;padding-inline:6px;gap:6px}}
 @media(min-width:1200px){
  .site-header[data-nav-input=keyboard] .site-nav-viewport,.site-header[data-nav-input=keyboard] .site-nav-content,.site-header[data-nav-input=keyboard] .site-chevron path,.site-header[data-nav-input=keyboard] .site-nav-backdrop,.site-header[data-nav-input=keyboard] .site-nav-frame,.site-header[data-nav-input=keyboard] .site-nav-link,.site-header[data-nav-input=keyboard] .site-product-title>.site-hover-arrow,.site-header[data-nav-input=keyboard] .site-product-group h3::after{transition-duration:0ms;transition-delay:0ms}

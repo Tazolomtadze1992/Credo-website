@@ -1,0 +1,81 @@
+/* Five ways to mark the two levels of our menu (MenuJHeader, look=..., 22 Dec 2026). Ours has a blue line on top and a coral one in the bar;
+   here each look has one kind of mark. The panels, search, buttons and phone menu are ours, in nav-variants.css. */
+.nvj-bar-header:is(.nvl-tabs,.nvl-line,.nvl-plate,.nvl-quiet) .nvj-bar-link{line-height:1.4}
+:is(.nvl-tabs,.nvl-line,.nvl-plate,.nvl-quiet) .nvj-segments .nvx-segment::after{display:none}
+.nvj-bar-header:is(.nvl-line,.nvl-plate,.nvl-quiet) .nvj-segments .nvx-segment[aria-pressed=true]{color:var(--nav-ink)}
+
+/* 10px of room on both sides of a section, so the focus ring goes around the word and not through it */
+:is(.nvl-tabs,.nvl-line,.nvl-plate,.nvl-quiet,.nvl-strip) .site-nav-link{margin:0 -10px;padding:0 10px}
+:is(.nvl-line,.nvl-quiet,.nvl-strip) .site-nav-link::after{left:10px;right:10px}
+
+/* 1 Connected tabs: the segment is a tab of the bar, the open section a tab of its panel. Feet curve into what the tab belongs to */
+.nvl-tabs{--tab:var(--nav-blue)}
+.nvj-bar-header.nvl-tabs .nvj-segments .nvx-segment[aria-pressed=true]{color:#fff}
+.nvl-tabs :is(.nvj-segments .nvx-segment,.nvj-bar .site-nav-link){position:relative;isolation:isolate}
+.nvl-tabs .nvj-bar .site-nav-link{--tab:#fff}
+.nvl-tabs .nvj-bar .site-nav-link[data-nav-trigger=products]{--tab:var(--nav-mist)}
+.nvl-tabs :is(.nvj-segments .nvx-segment,.nvj-bar .site-nav-link)::before{content:'';position:absolute;z-index:-1;inset:14px -20px 0;border:0 solid transparent;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 0 0,transparent 7.5px,var(--tab) 8px) 0 100%/8px 8px no-repeat,radial-gradient(circle at 100% 0,transparent 7.5px,var(--tab) 8px) 100% 100%/8px 8px no-repeat;transition:opacity 150ms ease}
+.nvl-tabs :is(.nvj-segments .nvx-segment,.nvj-bar .site-nav-link)::after{content:'';display:block;position:absolute;z-index:-1;inset:14px -12px 0;width:auto;height:auto;border-radius:10px 10px 0 0;background:var(--tab);transform:none;opacity:0;transition:opacity 150ms ease}
+.nvl-tabs .nvj-bar .site-nav-link::before{inset:8px -10px 0}
+.nvl-tabs .nvj-bar .site-nav-link::after{inset:8px -2px 0}
+.nvl-tabs :is(.nvj-segments .nvx-segment[aria-pressed=true],.nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]))::before,
+.nvl-tabs :is(.nvj-segments .nvx-segment[aria-pressed=true],.nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]))::after{opacity:1;transform:none}
+.nvl-tabs .nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]){color:var(--nav-blue)}
+.nvl-tabs .nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]):focus-visible{outline:none}
+.nvl-tabs .nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]):focus-visible::after{outline:var(--focus-ring);outline-color:var(--nav-blue);outline-offset:-5px}
+.nvl-tabs .site-nav-viewport{border-top:0}
+/* a small laptop: the names stand closer, the tab is narrower */
+@media(max-width:1399px){.nvl-tabs .nvj-segments .nvx-segment::before{inset-inline:-14px}.nvl-tabs .nvj-segments .nvx-segment::after{inset-inline:-7px}}
+
+/* 2 White line: the segment is only dark and bold, the one line is in the bar and runs into the white panel */
+.nvl-line .nvj-bar .site-nav-link::after{background:#fff}
+
+/* 3 Soft plate: no lines at all, the open section lies on a lighter blue */
+.nvl-plate .nvj-bar .site-nav-link{isolation:isolate}
+.nvl-plate .nvj-bar .site-nav-link::after{z-index:-1;inset:8px -4px;height:auto;border-radius:999px;background:#ffffff2e;transform:none;opacity:0;transition:opacity 150ms ease}
+.nvl-plate .nvj-bar .site-nav-link:is([aria-current=page],[data-state=open])::after{transform:none;opacity:1}
+
+/* 4 Quiet bar: the bar is pale, blue is left for the open section, the links and the button */
+.nvl-quiet .nvj-bar{background:var(--nav-mist)}
+.nvl-quiet .nvj-bar :is(.site-nav-link,.nvj-bar-link){color:var(--nav-ink)}
+.nvl-quiet .nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]){color:var(--nav-blue)}
+.nvl-quiet .nvj-bar .site-nav-link::after{background:var(--nav-blue)}
+.nvl-quiet .nvj-bar :is(a,button):focus-visible{outline-color:var(--nav-blue)}
+
+/* 5 Segments on top: a low blue strip says who you are, the white row under it holds the logo and the sections */
+.nvl-strip-top{background:var(--nav-blue)}
+.nvl-strip-inner{display:flex;align-items:center;gap:24px;max-width:calc(var(--page-width) + 68px);height:44px;margin-inline:auto;padding:0 34px}
+.nvl-strip-inner>div{height:100%;margin-right:auto}
+.nvl-strip .nvj-segments{gap:28px;height:100%}
+.nvl-strip .nvj-segments .nvx-segment,.nvl-strip-link{color:#ffffffde;font-size:14px;font-weight:400;line-height:1.4;white-space:nowrap}
+.nvl-strip .nvj-segments .nvx-segment[aria-pressed=true]{color:#fff;font-weight:600}
+.nvl-strip .nvj-segments .nvx-segment::after{display:none}
+.nvl-strip .nvj-more-menu{top:calc(100% - 4px)}
+.nvl-strip-link{display:inline-flex;align-items:center;gap:6px;height:100%;transition:color 150ms ease}
+.nvl-strip-link svg{width:16px;height:16px}
+.nvl-strip-top :is(a,button):focus-visible{outline-color:#fff;outline-offset:-4px}
+.nvl-strip .nvj-more-menu button:focus-visible{outline-color:var(--nav-blue)}
+.nvl-strip-row{position:relative;background:#fff}
+@media(min-width:1200px){
+  .nvl-strip .site-header-layout{position:relative;padding-block:0}
+  .nvl-strip .nvj-top{gap:36px;height:72px}
+  .nvl-strip .site-nav-frame,.nvl-strip .site-nav-frame[data-open=true]{position:static;background:none;box-shadow:none}
+  .nvl-strip .site-nav-list{height:72px;padding:0;gap:26px}
+  .nvl-strip .site-nav-link{position:relative;height:72px}
+  .nvl-strip .site-nav-link::after{content:'';position:absolute;inset:auto 10px 0;height:3px;border-radius:3px 3px 0 0;background:var(--nav-blue);transform:scaleX(0);transition:transform 250ms ease-out}
+  .nvl-strip .site-nav-link:focus-visible{outline-offset:-5px}
+  .nvl-strip .site-nav-link:is([aria-current=page],[data-state=open]){color:var(--nav-blue)}
+  .nvl-strip .site-nav-link:is([aria-current=page],[data-state=open])::after{transform:scaleX(1)}
+}
+@media(min-width:1200px) and (max-width:1319px){.nvl-strip .nvj-top{gap:24px}.nvl-strip .site-nav-list{gap:16px}.nvl-strip .site-nav-link{margin:0 -8px;padding:0 8px}.nvl-strip .site-nav-link::after{inset-inline:8px}}
+
+@media(hover:hover) and (pointer:fine){
+  .nvj-bar-header.nvl-tabs .nvj-segments .nvx-segment[aria-pressed=true]:hover{color:#fff}
+  .nvl-tabs .nvj-bar .site-nav-link:is([aria-current=page],[data-state=open]):hover{color:var(--nav-blue)}
+  .nvj-bar-header:is(.nvl-line,.nvl-plate,.nvl-quiet) .nvj-segments .nvx-segment[aria-pressed=true]:hover{color:var(--nav-ink)}
+  .nvl-quiet .nvj-bar :is(.site-nav-link,.nvj-bar-link):hover{color:var(--nav-blue)}
+  .nvl-strip .nvj-segments .nvx-segment:hover,.nvl-strip-link:hover{color:#fff}
+}
+.site-header[data-nav-input=keyboard]:is(.nvl-tabs,.nvl-plate,.nvl-strip) .site-nav-link::after,.site-header[data-nav-input=keyboard].nvl-tabs .site-nav-link::before{transition:none}
+@media(prefers-reduced-motion:reduce){.nvl-strip .site-nav-link::after{transition:none}}

@@ -4,10 +4,13 @@
 //   <Switch tabs={[{ id, label }]} value onChange id label />          tabs in a row with buttons (/promotions)
 //   <RadioSwitch options={[{ id, label }]} name value onChange />       an answer in a form
 // The tabs over a section are smaller: SectionTabs.jsx. The pill slides by index, so nothing is measured.
+// The dark words are a second row, cut to the pill's shape: a letter turns dark exactly where the pill's edge passes.
 import { useRef } from 'react';
 import s from './Switch.module.css';
 
 const place = (list, value) => ({ '--n': list.length, '--i': list.findIndex(x => x.id === value) });
+
+export const Words = ({ list, className, look }) => <span className={className} data-words aria-hidden="true">{list.map(x => <span key={x.id} className={look}>{x.label}</span>)}</span>;
 
 // Arrow keys, Home and End on a row of tabs. With the keys everything jumps: nothing to wait for.
 export function useTabKeys(tabs, value, onChange) {
@@ -33,6 +36,7 @@ export default function Switch({ tabs, value, onChange, id, label }) {
   return <div className={s.switch} style={place(tabs, value)} role="tablist" aria-label={label} {...keys}>
     <i className={s.thumb} aria-hidden="true" />
     <Tabs tabs={tabs} value={value} onChange={onChange} id={id} look={s.tab} />
+    <Words list={tabs} className={s.words} look={s.word} />
   </div>;
 }
 
@@ -42,5 +46,6 @@ export function RadioSwitch({ options, name, value, onChange, wide }) {
   return <div className={`${s.switch} ${s.radios}`} data-wide={wide || undefined} style={place(options, value)}>
     <i className={s.thumb} aria-hidden="true" />
     {options.map(o => <label key={o.id} className={s.tab}><input type="radio" name={name} value={o.id} disabled={o.off} checked={value === o.id} onChange={() => onChange(o.id)} /><span>{o.label}</span></label>)}
+    <Words list={options} className={s.words} look={s.word} />
   </div>;
 }
