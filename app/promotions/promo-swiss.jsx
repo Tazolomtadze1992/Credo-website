@@ -24,25 +24,26 @@ export const LimitCells = ({ ways }) => <ul className={w.cells}>
 // What the page's lists look like: the design, and how many cards stand in a row on a computer (DialKit); in the Swiss grid also the lines between the columns and down the two sides, and the photos' corners, in the cards and the windows.
 // Defaults since 21 Dec 2026: Swiss grid, 3 in a row, both lines on, corners 8. The address keeps only what differs: ?design=now, ?row=4, ?columns=0, ?sides=0, ?corners=20.
 // The card at the top of the screen is held in its place when either changes, so the two can be compared.
-export function useLook(initial) {
-  const [design, setDesign] = useState(initial.design === 'now' ? 'now' : 'swiss');
+// /loans and /insurance have the same choices (app/products/product-list.jsx): `design` is the one it opens with, `main` its page, `lines` its own classes for the two kinds of lines, `designs` its list when it has more than these two.
+export function useLook(initial, { design: first = 'swiss', main = '#promotions-main', lines = w, designs = DESIGNS } = {}) {
+  const [design, setDesign] = useState(designs.some(o => o.value === initial.design) ? initial.design : first);
   const [row, setRow] = useState(initial.row === '4' ? '4' : '3');
   const [columns, setColumns] = useState(initial.columns !== '0');
   const [sides, setSides] = useState(initial.sides !== '0');
   const [corners, setCorners] = useState(CORNERS.includes(initial.corners) ? initial.corners : '8');
   const held = useRef(null);
   const hold = useCallback(() => {
-    const cards = [...document.querySelectorAll('#promotions-main section li')];
+    const cards = [...document.querySelectorAll(`${main} section li`)];
     const at = cards.findIndex(card => card.getBoundingClientRect().bottom > 80);
     held.current = scrollY > 0 && at >= 0 ? { at, top: cards[at].getBoundingClientRect().top } : null;
-  }, []);
+  }, [main]);
   const chooseDesign = useCallback(next => { hold(); setDesign(next); }, [hold]);
   const chooseRow = useCallback(next => { hold(); setRow(next); }, [hold]);
   useLayoutEffect(() => {
-    const card = held.current && document.querySelectorAll('#promotions-main section li')[held.current.at];
+    const card = held.current && document.querySelectorAll(`${main} section li`)[held.current.at];
     if (card) scrollTo({ top: scrollY + card.getBoundingClientRect().top - held.current.top, behavior: 'instant' });
     held.current = null;
-  }, [design, row]);
+  }, [design, row, main]);
   const swiss = design === 'swiss', three = row === '3';
   const corner = swiss && corners !== '20' ? corners : null;
   // on the document, as the windows stand outside the page
@@ -52,6 +53,6 @@ export function useLook(initial) {
     style.setProperty('--swiss-corner', `${corner}px`);
     return () => style.removeProperty('--swiss-corner');
   }, [corner]);
-  const list = { ...(swiss && LINED), className: `${swiss ? LINED.className : ''} ${three ? w.three : ''} ${swiss && columns ? w.columns : ''} ${swiss && sides ? w.sides : ''}`.trim() };
+  const list = { ...(swiss && LINED), className: `${swiss ? LINED.className : ''} ${three ? w.three : ''} ${swiss && columns ? lines.columns : ''} ${swiss && sides ? lines.sides : ''}`.trim() };
   return { design, chooseDesign, row, chooseRow, columns, setColumns, sides, setSides, corners, setCorners, corner, swiss, three, list };
 }

@@ -11,6 +11,7 @@
 .card:focus-visible{outline:var(--focus-ring);outline-offset:8px;border-radius:var(--round)}
 /* 4:3 unless a page sets --photo-ratio on the list (/promotions: 16:9, like its logo tiles and its window) */
 .photo{position:relative;flex:none;display:block;overflow:hidden;border-radius:var(--round);aspect-ratio:var(--photo-ratio,4/3);background:var(--color-surface)}
+.photo[data-cutout]{transition:background-color 150ms ease}
 .photo>img{width:100%;height:100%;object-fit:cover;transition:scale 500ms var(--ease-out)}
 /* A partner's logo on the light gray, lower than a photo; on hover the tile turns white on the gray plate, so gray never
    sits on gray (21 Dec 2026, was white with a gray stroke). Multiply drops the white box some files carry. */
@@ -65,6 +66,10 @@
 /* an ended offer: its words in the white pill, no gray one inside it */
 .onPhoto .pill.pill{margin:0;padding:0;background:none}
 .end[data-moved]{display:none}
+/* A product's type in the same pill, its icon in the clock's place; the part of the name it stands for is hidden, not removed (ProductCard) */
+.kind{display:flex;align-items:flex-start;gap:6px;color:var(--color-text)}
+.kind>svg{flex:none;margin-top:4px}
+.before{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* An offer that has ended. A gray pill where the days left stand, white on the gray plate; it takes the line's own height, so
    the dates beside it stay in line */
 .pill{display:block;flex:none;align-self:flex-start;width:fit-content;max-width:100%;margin:2px 0 -6px;padding:2px 10px;border-radius:999px;background:var(--color-selected);color:var(--color-text);transition:background-color 150ms ease}
@@ -78,7 +83,7 @@
   .card:hover .photo:not(.logo)>img{scale:1.04}
   .card:hover .pill{background:var(--page)}
   .card:hover .empty{background:var(--page);color:var(--color-text)}
-  .card:hover .logo:not(.empty){background:var(--page)}
+  .card:hover :is(.logo:not(.empty),.photo[data-cutout]){background:var(--page)}
 }
 
 /* Three columns: the sidebar view, and windows where four would squeeze the titles */
@@ -100,6 +105,7 @@
   .end{margin-top:var(--space-4)}
   .end[data-moved]{display:flex}
   .onPhoto{display:none}
+  .before{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
   .list .empty{padding:0 16px;font:var(--type-text);letter-spacing:0;text-align:center;line-height:1.35}
   /* a title alone stands in the middle of its picture */
   .card:has(.empty){align-items:center}
