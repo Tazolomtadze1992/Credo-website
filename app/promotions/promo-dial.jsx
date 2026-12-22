@@ -11,7 +11,8 @@ import { WINDOWS } from './promo-windows';
 import { FACTS } from './promo-info';
 import ColumnsView from '../emigrants/grid/ColumnsView';
 import SpacingView from '../emigrants/grid/SpacingView';
-import DialTips from './promo-dial-tips';
+import DialTips from '../../components/DialTips';
+import { TIPS } from './promo-dial-tips.mjs';
 
 export default function PromoDial({ design, onDesign, row, onRow, columns, onColumns, sides, onSides, corners, onCorners, look, onLook, lines, onLines }) {
   const [initial] = useState({ design, row, columns, sides, corners, look, lines });
@@ -43,6 +44,6 @@ export default function PromoDial({ design, onDesign, row, onRow, columns, onCol
     <DialRoot position="bottom-right" theme="light" defaultOpen={window.innerWidth > 700} productionEnabled />
     <ColumnsView />
     <SpacingView />
-    <DialTips />
+    <DialTips tips={TIPS} />
   </>;
 }

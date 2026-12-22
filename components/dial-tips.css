@@ -1,0 +1,4 @@
+/* The Georgian tips beside the panel's rows (DialTips.jsx): dark, the page's text colour as the ground, on the page's type */
+.dial-tip{position:fixed;z-index:2147483300;max-width:280px;padding:10px 12px;border-radius:12px;background:var(--gray-900);box-shadow:0 4px 16px #0e152b33;font:var(--type-text);letter-spacing:var(--type-text-track);color:#fff;text-wrap:pretty;pointer-events:none;box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){.dial-tip{animation:dial-tip .15s ease-out both}}
+@keyframes dial-tip{from{opacity:0}}

@@ -4,8 +4,10 @@
 // defaults are in the CSS; /emigrants?dials=all brings them back. Shift + G and Shift + F work with or without them.
 import { DialRoot } from 'dialkit';
 import 'dialkit/styles.css';
+import DialTips from '../../../components/DialTips';
 import ButtonPanel from '../buttons/ButtonPanel';
 import ColumnsView from './ColumnsView';
+import { TIPS } from './dial-tips.mjs';
 import GlobePanel from './GlobePanel';
 import HeroButtonPanel from './HeroButtonPanel';
 import HeroPanel from './HeroPanel';
@@ -27,5 +29,6 @@ export default function DialPanels({ onDesign, onLooks, onRange, onCalculator, o
     <ColumnsView />
     <SpacingView />
     <DialRoot position="bottom-right" theme="light" productionEnabled />
+    <DialTips tips={TIPS} />
   </>;
 }
