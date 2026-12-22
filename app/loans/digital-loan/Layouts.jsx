@@ -42,8 +42,8 @@ export function CalculatorLayout({ loan }) {
 
 // What the loan is and the button. It comes when the page's first button has gone up out of view and leaves while the calculator's own
 // is there, so the same button never stands twice. No amount in it: one that can't be changed there reads as already decided.
-// `controls`: with the amount, the length and what they cost a month, all to change right there. They are the calculator's own, so what
-// is picked here is picked there too, and this one leaves as soon as the calculator itself is in view.
+// `controls`: with the amount, the length and what they cost a month, all to change right there. The bar is the calculator then, so the
+// page has no other one (Tazo, 22 Dec 2026).
 function BottomBar({ loan, controls }) {
   const bar = useRef(null), [on, setOn] = useState(false);
   useEffect(() => {
@@ -56,7 +56,7 @@ function BottomBar({ loan, controls }) {
       }
       setOn(passed && inView.size === 0);
     });
-    (controls ? [first, document.querySelector(`main .${l.across}`)] : buttons).forEach(b => seen.observe(b));
+    buttons.forEach(b => seen.observe(b));
     return () => seen.disconnect();
   }, [controls]);
   return <div ref={bar} className={l.follow} data-bottom-bar={controls ? 'controls' : ''} data-on={on || undefined} inert={!on}>
@@ -66,9 +66,9 @@ function BottomBar({ loan, controls }) {
   </div>;
 }
 
-export const BottomBarLayout = ({ loan, bar, purpose }) => <><PhotoLayout loan={loan} purpose={purpose} /><BottomBar loan={loan} controls={bar === 'controls'} /></>;
+export const BottomBarLayout = ({ loan, bar, purpose }) => <><PhotoLayout loan={loan} purpose={purpose} calculator={bar !== 'controls'} /><BottomBar loan={loan} controls={bar === 'controls'} /></>;
 
-export function PhotoLayout({ loan, purpose }) {
+export function PhotoLayout({ loan, purpose, calculator = true }) {
   const [still, setStill] = useState(true);
   return <>
     <div className={l.top}><Hero button /></div>
@@ -76,7 +76,7 @@ export function PhotoLayout({ loan, purpose }) {
     <section className={l.terms} aria-label="პირობები"><Terms /></section>
     <Section title={purposeTitle}>{purpose === 'picker' ? <PurposePicker /> : <PurposeList />}</Section>
     <Section title={whoTitle}><Who n={4} /></Section>
-    <Section title="გამოთვალე შენატანი"><div className={`${l.card} ${l.across} ${p.framed}`} onKeyDownCapture={() => setStill(true)} onPointerDownCapture={() => setStill(false)}><Fields loan={loan} /><div className={l.reply}><Answer loan={loan} still={still} /><Apply /></div><Marks /></div></Section>
+    {calculator && <Section title="გამოთვალე შენატანი"><div className={`${l.card} ${l.across} ${p.framed}`} onKeyDownCapture={() => setStill(true)} onPointerDownCapture={() => setStill(false)}><Fields loan={loan} /><div className={l.reply}><Answer loan={loan} still={still} /><Apply /></div><Marks /></div></Section>}
     <StepsPlay loan={loan} link={<Video />} />
     <Questions />
   </>;
