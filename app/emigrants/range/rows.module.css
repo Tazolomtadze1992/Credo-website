@@ -6,7 +6,7 @@
 .rate{text-align:right;font:var(--type-text);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .rate b{margin-right:1px;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
 .rows small{text-align:right;font:var(--type-text);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
-.rows svg{color:var(--color-link)}
+.rows svg{color:var(--color-text)}
 .rows a:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 @media(hover:hover) and (pointer:fine){.rows a:hover{background:var(--color-surface)}}
 /* the phone: name and rate on one line, the rest of the rate under them */
