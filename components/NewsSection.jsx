@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Button from './Button';
 import { HOME_NEWS } from '../data/home-news.mjs';
 import { wrapIndex } from '../lib/news-carousel-layout.mjs';
 
@@ -111,7 +112,7 @@ export default function NewsSection() {
           </div>
           <div className="news-details">{HOME_NEWS.map((story, i) => <div className="news-detail" key={story.id} aria-hidden={i !== active} inert={i !== active} data-active={i === active}>
             <div className="news-detail-copy"><p>{story.description}</p></div>
-            <button className="action action-secondary news-read-more" type="button" tabIndex={i === active ? 0 : -1} ref={element => { captionLinks.current[i] = element; }} onClick={event => openArticle(event, story)} aria-label={`${story.cta}: ${story.title}`}>{story.cta.toUpperCase()}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            <Button variant="secondary" className="news-read-more" tabIndex={i === active ? 0 : -1} ref={element => { captionLinks.current[i] = element; }} onClick={event => openArticle(event, story)} aria-label={`${story.cta}: ${story.title}`}>{story.cta}</Button>
           </div>)}</div>
         </div>
 
@@ -120,7 +121,7 @@ export default function NewsSection() {
             <article className="news-mobile-card">
               <div className="news-mobile-media"><img className="news-mobile-image" src={story.mobileImage} alt="" width="1632" height="918" loading="lazy" /></div>
               <div className="news-mobile-copy"><p>{story.description}</p></div>
-              <button type="button" className="action action-secondary news-read-more" onClick={event => openArticle(event, story)} aria-label={`${story.cta}: ${story.title}`}>{story.cta.toUpperCase()}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+              <Button variant="secondary" className="news-read-more" onClick={event => openArticle(event, story)} aria-label={`${story.cta}: ${story.title}`}>{story.cta}</Button>
             </article>
           </li>)}</ul>
         </div>
@@ -129,9 +130,9 @@ export default function NewsSection() {
     </section>
 
     <dialog className="news-story-dialog" ref={dialogRef} aria-labelledby="news-story-title" onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }} onClose={() => { setArticle(null); returnFocus.current?.focus({ preventScroll: true }); }}>
-      <div className="news-story-toolbar"><span>კრედოს სიახლეები</span><button type="button" className="action action-secondary news-read-more" onClick={() => dialogRef.current.close()}>{'დახურვა'.toUpperCase()}</button></div>
+      <div className="news-story-toolbar"><span>კრედოს სიახლეები</span><Button variant="secondary" className="news-read-more" onClick={() => dialogRef.current.close()}>დახურვა</Button></div>
       <img className="news-story-image" src={dialogStory.image} alt="" />
-      <div className="news-story-content"><h2 id="news-story-title">{dialogStory.title}</h2><p className="news-story-lead">{dialogStory.description}</p>{dialogStory.body.map(text => <p key={text}>{text}</p>)}<a className="action action-secondary news-source-link" href={dialogStory.sourceUrl} target="_blank" rel="noopener noreferrer">{'სრული ამბავი კრედოს ვებსაიტზე'.toUpperCase()}</a></div>
+      <div className="news-story-content"><h2 id="news-story-title">{dialogStory.title}</h2><p className="news-story-lead">{dialogStory.description}</p>{dialogStory.body.map(text => <p key={text}>{text}</p>)}<Button variant="secondary" className="news-source-link" href={dialogStory.sourceUrl} target="_blank" rel="noopener noreferrer">სრული ამბავი კრედოს ვებსაიტზე</Button></div>
     </dialog>
   </>;
 }

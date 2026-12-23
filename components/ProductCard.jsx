@@ -53,7 +53,7 @@ export default function ProductCard({ title, kind, onExplore, children, backgrou
       <div className="bento-border-color"><div ref={glowRef} className="bento-border-gradient" /></div>
     </div>
     <div className="product-heading">
-      <h3>{title.toUpperCase()}</h3>
+      <h3>{title}</h3>
       <button ref={buttonRef} type="button" className="expand" onClick={onExplore} aria-label={`${title} — გაიგე მეტი`}>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M13.75 6.75L10.25 6.75L10.25 5L15.5 5L15.5 10.25L13.75 10.25L13.75 6.75Z" />

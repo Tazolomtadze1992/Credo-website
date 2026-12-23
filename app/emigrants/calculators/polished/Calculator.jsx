@@ -40,8 +40,8 @@ function Exchange({ calc, Pick }) {
 }
 
 // `still`: the last change came from the keys, typed or picked. Then the answer changes at once; after a press it moves (Roll.jsx).
-function Panel({ id, tab, on, use, big }) {
-  const calc = use(), [still, setStill] = useState(false), [left, setLeft] = useState(false);
+function Panel({ id, tab, on, use, big, loan }) {
+  const calc = tab === 'loan' ? use(loan) : use(), [still, setStill] = useState(false), [left, setLeft] = useState(false);
   const Pick = big ? Menu : Choice, money = calc.currencies && !calc.from;
   return <div className={s.panel} id={`${id}-${tab}-panel`} role="tabpanel" aria-labelledby={`${id}-${tab}`} data-on={on || undefined} inert={!on}
     onKeyDownCapture={() => setStill(true)} onPointerDownCapture={() => setStill(false)}>
@@ -66,12 +66,13 @@ function Panel({ id, tab, on, use, big }) {
 
 const USE = { loan: useLoan, deposit: useDeposit, currency: useCurrency };
 
-function Calculator({ big }) {
-  const id = useId(), [tab, setTab] = useState('loan');
+// `loan`: the one it starts with. `tab` and `onTab`: for a page whose other parts open a tab (the homepage)
+function Calculator({ big, id: given, loan, tab: asked, onTab }) {
+  const made = useId(), id = given ?? made, [own, setOwn] = useState('loan'), tab = asked ?? own, setTab = onTab ?? setOwn;
   return <TabFrame tabs={TABS} value={tab} onChange={setTab} id={id} label="კალკულატორი" className={`${s.card} ${big ? s.big : s.fine}`}>
-    {TABS.map(t => <Panel key={t.id} id={id} tab={t.id} on={t.id === tab} use={USE[t.id]} big={big} />)}
+    {TABS.map(t => <Panel key={t.id} id={id} tab={t.id} on={t.id === tab} use={USE[t.id]} big={big} loan={loan} />)}
   </TabFrame>;
 }
 
 export const Fine = () => <Calculator />;
-export const Big = () => <Calculator big />;
+export const Big = props => <Calculator big {...props} />;

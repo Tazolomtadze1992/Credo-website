@@ -21,6 +21,12 @@ const THEMES = {
     minor: '#ffffff', major: '#ffffff', casing: '#d7e0e5', rail: '#dbe3e7', boundary: '#b4c2ca',
     text: '#7d8a93', halo: '#eef3f5', place: '#2c4553', extrude: '#f7f9fa',
   },
+  // the homepage's: grays with a trace of blue, like the rest of that page
+  gray: {
+    bg: '#f3f5f5', park: '#e9eeea', water: '#d5e2e8', residential: '#eef0f1', wood: '#e8ede9', building: '#e8eaeb', buildingLine: '#dee1e2',
+    minor: '#ffffff', major: '#ffffff', casing: '#dfe2e4', rail: '#e1e4e5', boundary: '#bcc1c4',
+    text: '#6d7173', halo: '#f3f5f5', place: '#363839', extrude: '#f7f9fa',
+  },
   dark: {
     bg: '#0e171d', park: '#102019', water: '#08121a', residential: '#111c23', wood: '#0f1c19', building: '#16232b', buildingLine: '#1b2a33',
     minor: '#1c2b34', major: '#283c48', casing: '#0e171d', rail: '#1a262e', boundary: '#2f414c',
@@ -29,11 +35,12 @@ const THEMES = {
 };
 
 const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name_int'], ['get', 'name']];
+const IN = { ka: ['coalesce', ['get', 'name:ka'], NAME] };
 const styles = {};
 
 /* Fetches the base style once and recolors every layer by what it draws. */
-export function loadStyle(theme = 'light', { extrude = false } = {}) {
-  const key = `${theme}${extrude ? '3d' : ''}`;
+export function loadStyle(theme = 'light', { extrude = false, lang } = {}) {
+  const key = `${theme}${extrude ? '3d' : ''}${lang ?? ''}`;
   styles[key] ??= fetch(STYLE_URL).then(r => r.json()).then(style => {
     const c = THEMES[theme];
     const paint = (l, k, v) => { l.paint = { ...l.paint, [k]: v }; };
@@ -54,7 +61,7 @@ export function loadStyle(theme = 'light', { extrude = false } = {}) {
       else if (l.type === 'line' && /highway|path/.test(id)) paint(l, 'line-color', c.minor);
       else if (l.type === 'fill' && /road|pier/.test(id)) paint(l, 'fill-color', c.bg);
       if (l.type === 'symbol') {
-        l.layout = { ...l.layout, 'text-field': NAME };
+        l.layout = { ...l.layout, 'text-field': IN[lang] ?? NAME };
         const place = /label_(city|town|country|state)/.test(id);
         paint(l, 'text-color', place ? c.place : c.text);
         paint(l, 'text-halo-color', c.halo);
@@ -82,8 +89,8 @@ export function loadStyle(theme = 'light', { extrude = false } = {}) {
 }
 
 /* Creates a map in `container`; resolves with { map, lib }. */
-export async function createMap(container, { theme = 'light', extrude = false, interactive = true, ...options } = {}) {
-  const [m, style] = await Promise.all([loadMaplibre(), loadStyle(theme, { extrude })]);
+export async function createMap(container, { theme = 'light', extrude = false, lang, interactive = true, ...options } = {}) {
+  const [m, style] = await Promise.all([loadMaplibre(), loadStyle(theme, { extrude, lang })]);
   const map = new m.Map({
     container, style, interactive,
     attributionControl: { compact: true },

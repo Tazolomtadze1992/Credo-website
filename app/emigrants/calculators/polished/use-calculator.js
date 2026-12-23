@@ -24,8 +24,8 @@ const LIMITS = { mortgage: [Math.ceil(10000 / usd / 100) * 100, Math.floor(50000
 const LOANS = byKind('loan', ['mortgage', 'consumer', 'credit']).map(p => ({ ...p, sum: calcLoans.find(l => l.id === p.calc) }));
 
 // Every loan remembers its own amount and length
-export function useLoan() {
-  const [id, setId] = useState(LOANS[0].id);
+export function useLoan(first = LOANS[0].id) {
+  const [id, setId] = useState(first);
   const [asked, setAsked] = useState(() => Object.fromEntries(LOANS.map(p => [p.id, { amount: p.sum.amount, months: p.sum.months }])));
   const product = LOANS.find(p => p.id === id), { sum } = product, { amount, months } = asked[id];
   const symbol = sum.symbol ?? '₾', m = sum.rate / 1200, [min, max] = LIMITS[id];

@@ -1,0 +1,42 @@
+/* The homepage on the design system (23 Dec 2026). What is new here has its own classes. The bento and the news keep theirs from
+   globals.css and news.css, and take the page's width, gaps, corners and colours from the names set on .main.
+   A rule about a class from another file starts with .main, so it wins in any order of loading. */
+.main{--gutter:34px;--section-gap:160px;--heading-gap:var(--head-gap);--radius-card:var(--radius-tile);
+  --swiss-room:12px; /* the lines of the products' grid run out this far: the gaps start where they end */
+  --ink:var(--color-text);--muted:var(--color-text-secondary);
+  padding-bottom:var(--section-gap);color:var(--color-text)}
+.section,.main .banner{width:min(var(--page-width),calc(100% - var(--gutter)*2));margin:var(--section-gap) auto 0;scroll-margin-top:40px}
+
+/* ── The top: the campaign's words and its photo in one gray block ── */
+.hero{width:min(var(--page-width),calc(100% - var(--gutter)*2));margin:var(--space-48) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:var(--grid-gap);
+  padding:var(--space-48);border-radius:var(--radius-block);background:var(--color-surface)}
+.hero h1{margin:0;font:var(--type-display);letter-spacing:var(--type-display-track);text-wrap:balance}
+.lead{max-width:474px;margin-top:var(--space-20);font:var(--type-lead);letter-spacing:var(--type-lead-track);color:var(--color-text-secondary);text-wrap:pretty}
+.main .hero .action{min-height:52px;margin-top:var(--space-40);padding-inline:28px;font-size:16px}
+.photo{width:100%;height:auto;aspect-ratio:1.2;object-fit:cover;border-radius:var(--radius-tile)}
+.turn{grid-column:2;display:flex;justify-content:flex-end;gap:var(--space-8);margin-top:var(--space-24)}
+.turn button{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-control);background:var(--color-selected);color:var(--color-disabled)}
+
+/* ── The bento. Its corner buttons stay light gray squares: circles were crossed out (23 Dec 2026) ── */
+.main :global(.product-grid){margin-top:0;gap:var(--grid-gap)}
+.main :global(.shared-bento-field) rect{rx:calc(var(--radius-card) - 1px)}
+.main :global(.product-heading) h3{font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+
+/* ── Mycredo, as on /emigrants ── */
+.main .banner{border-radius:var(--radius-block)}
+.main .banner h2{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
+
+.window{margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+
+@media(max-width:1100px){.hero{padding:var(--space-32)}}
+/* the loan's title takes two lines here: the phone starts under it */
+@media(min-width:761px) and (max-width:1100px){.main :global(.product-loan .art-stage){translate:0 24px;scale:.93;transform-origin:50% 0}}
+@media(max-width:760px){
+  .main{--gutter:16px}
+  .hero{grid-template-columns:minmax(0,1fr);row-gap:var(--space-32);margin-top:var(--space-16);padding:var(--space-24) var(--space-20) var(--space-20)}
+  .lead{margin-top:var(--space-12)}
+  .main .hero .action{margin-top:var(--space-24)}
+  .photo{aspect-ratio:1.4}
+  .turn{grid-column:1;margin-top:calc(-1*var(--space-16))}
+}
+@media(max-width:640px){.main{--section-gap:72px;--swiss-room:0px}.main .hero .action{width:100%}}

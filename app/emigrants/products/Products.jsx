@@ -16,8 +16,8 @@ export const ProductCell = ({ product: item }) => <a className={`${g.product} ${
   <Corners />
 </a>;
 
-export default function Products() {
+export default function Products({ items = products }) {
   return <div className={g.products} data-line-ends><SwissGrid className={g.productsGrid}>
-    {products.map(item => <li key={item.id}><ProductCell product={item} /></li>)}
+    {items.map(item => <li key={item.id}><ProductCell product={item} /></li>)}
   </SwissGrid></div>;
 }
