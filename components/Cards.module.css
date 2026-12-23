@@ -119,13 +119,22 @@
 }
 @media(prefers-reduced-motion:reduce){.photo>img{transition:none}.card:hover .photo:not(.logo)>img{scale:none}}
 
-/* The new phone version: the bank's offers have big photos like the products. A list of four is one row to swipe, a longer one goes down.
-   The shops' cards stay rows: a logo needs no big picture. */
+/* The new phone version: every card has a big picture over its words, like the products, and the shops too (his word, 23 Dec 2026: "similar to
+   offers"). A list of four is one row to swipe, a longer one goes down. A bare Card stays a row (the auto loan's dealers). */
 @media(max-width:640px){
-  :global(html[data-phone=new]) .list .offer{flex-direction:column;gap:0}
-  :global(html[data-phone=new]) .list .offer .photo{flex:none;align-self:stretch;aspect-ratio:var(--photo-ratio,16/9)}
-  :global(html[data-phone=new]) .list .offer .text{padding-top:var(--space-12)}
-  :global(html[data-phone=new]) .list:has(.offer):not([data-even]){gap:var(--space-32)}
+  :global(html[data-phone=new]) .list :is(.offer,.dayavi,.partner,.card:has(.empty)){flex-direction:column;align-items:stretch;gap:0}
+  :global(html[data-phone=new]) .list :is(.offer,.dayavi,.partner,.card:has(.empty)) .photo{flex:none;align-self:stretch;aspect-ratio:var(--photo-ratio,16/9)}
+  :global(html[data-phone=new]) .list :is(.offer,.dayavi,.partner,.card:has(.empty)) .text{padding-top:var(--space-12)}
+  :global(html[data-phone=new]) .list:has(.offer,.dayavi,.partner):not([data-even]){gap:var(--space-32)}
+  /* the logos and the words as big as on a computer, where the tile is as wide; the days left are back on the photo */
+  :global(html[data-phone=new]) .list .partner .logo>img{max-width:56%;max-height:30%}
+  :global(html[data-phone=new]) .list .partner .logo>img[data-logo=ispace]{max-width:42%}
+  :global(html[data-phone=new]) .list .partner .logo>img[data-logo=veli]{max-width:40%}
+  :global(html[data-phone=new]) .list .partner .logo>img:is([data-logo=citrus],[data-logo=megatechnica]){max-height:42%}
+  :global(html[data-phone=new]) .list .empty{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
+  :global(html[data-phone=new]) .dayavi .brandRow{margin-bottom:12px}
+  :global(html[data-phone=new]) .dayavi .onPhoto{display:block}
+  :global(html[data-phone=new]) .dayavi .end[data-moved]{display:none}
   /* Sideways only: the hover plate reaches under the cards, so the row could slide up and cut the photos. 12 over and under it is for the focus ring */
   :global(html[data-phone=new]) .list[data-even] .card::before{display:none}
   :global(html[data-phone=new]) .list[data-even]{display:flex;gap:var(--space-12);margin:-12px -16px;padding:12px 16px;overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding-inline:16px;overscroll-behavior-x:contain;scrollbar-width:none}

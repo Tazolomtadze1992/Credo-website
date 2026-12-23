@@ -50,7 +50,8 @@ export const KeepzMark = ({ className = '' }) => <span className={`${c.keepz} ${
 // A shop's small logo over the title. Its name is written out when there is no logo, or when the logo is only a symbol.
 export const Brand = ({ logo, name }) => <span className={c.brand}>{logo.src && <img src={logo.src} data-logo={logo.id} alt={logo.symbol ? '' : name} />}{(!logo.src || logo.symbol) && <span>{name}</span>}</span>;
 
-// In the new phone version (components/phone-version) its photo is big: one under another, or in a row to swipe when the list is `even`
+// In the new phone version (components/phone-version) the pictures of an offer, a და-ყა-ვი offer and a shop are big: one under another, or in a
+// row to swipe when the list is `even`
 export const OfferCard = ({ photo, end, className = '', ...card }) => <Card {...card} className={`${c.offer} ${className}`.trim()} picture={<Photo src={photo} phone="94vw" />}><Deadline {...end} /></Card>;
 
 // `at`: which part of the photo shows. `cutout`: a thing without a background, on a gray tile that turns white on the gray plate, like the logos.
@@ -63,9 +64,9 @@ export const ProductCard = ({ photo, at, cutout, fact, kind, before, title, clas
 // `rows`, if given, stand in place of the terms: each line with an icon before it, like the clock ({ text, icon }; the offers page tries them)
 const Rows = ({ rows }) => rows.map(r => <span key={r.text} className={c.row}>{r.icon}<span>{r.text}</span></span>);
 
-// `endOnPhoto`: the days left in a white pill on the photo's top right (the offers page); a phone's small photo keeps them under the text
-export const DayaviCard = ({ photo, logo, shop, keepz, terms, rows, end, endOnPhoto, ...card }) => <Card {...card}
-  picture={<Photo src={photo}>{endOnPhoto && <span className={c.onPhoto}><Deadline {...end} /></span>}</Photo>}
+// `endOnPhoto`: the days left in a white pill on the photo's top right (the offers page); the old phone version's small photo keeps them under the text
+export const DayaviCard = ({ photo, logo, shop, keepz, terms, rows, end, endOnPhoto, className = '', ...card }) => <Card {...card} className={`${c.dayavi} ${className}`.trim()}
+  picture={<Photo src={photo} phone="94vw">{endOnPhoto && <span className={c.onPhoto}><Deadline {...end} /></span>}</Photo>}
   above={<span className={c.brandRow}><Brand logo={logo} name={shop} />{keepz && <KeepzMark />}</span>}>
   {rows ? <Rows rows={rows} /> : <span className={c.terms}>{terms.map((term, i) => <span key={term}>{i > 0 && ' '}{term}</span>)}</span>}
   <span className={c.end} data-moved={endOnPhoto || undefined}><Deadline {...end} /></span>
