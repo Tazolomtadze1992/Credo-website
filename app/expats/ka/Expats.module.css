@@ -1,0 +1,248 @@
+/* ---------- Lens hero (from Credo-website app/expats/hero, variant D) ---------- */
+
+.heroWrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 var(--page-inline-padding);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  align-items: center;
+  width: var(--content-width);
+  min-height: 720px;
+  margin: 0 auto;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding-block: 56px;
+}
+
+.lockup {
+  display: block;
+  width: max-content;
+}
+
+.lockup svg {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+.title {
+  font: var(--type-display);
+  letter-spacing: var(--type-display-track);
+  margin: var(--space-32) 0 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lede {
+  font: var(--type-lead);
+  letter-spacing: var(--type-lead-track);
+  max-width: 470px;
+  margin: var(--space-20) 0 0;
+  color: var(--sub);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-24);
+  margin-top: var(--space-32);
+}
+
+/* The lens sits at a fixed spot (72% across, mid-height); only the arrows ring turns */
+.lensField {
+  --r: 170px;
+  --x: 72%;
+  --y: 50%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lensBase,
+.lensColor {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/expats/carpet.svg") center / 240px;
+}
+
+.lensBase {
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.1;
+}
+
+.lensWash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #fff calc(50% - 360px), rgb(255 255 255 / 0.75) calc(50% - 120px), transparent calc(50% + 80px)),
+    linear-gradient(0deg, #fff, transparent 18%);
+}
+
+.lensColor {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(var(--r) - 1.5px), transparent var(--r));
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(var(--r) - 1.5px), transparent var(--r));
+}
+
+/* The arrows ring is 2.675 × the lens radius wide */
+.lensRing {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--r) * 2.675);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 12px 24px rgb(34 57 70 / 0.25));
+  animation: lensSpin 18s linear infinite;
+}
+
+@keyframes lensSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* The offer ticket under the buttons, from Credo-website's app/expats/hero/hero.module.css: a carpet badge, until when, the prices */
+.ticket {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  max-width: 100%;
+  margin-top: var(--space-32);
+  padding: 10px 18px 10px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tile);
+  background: #fff;
+  box-shadow: var(--shadow-border);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 150ms ease-out;
+}
+
+.ticket:focus-visible {
+  outline: 3px solid var(--secondary-500);
+  outline-offset: 3px;
+}
+
+.ticketBadge {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: linear-gradient(rgb(217 72 40 / 0.78), rgb(217 72 40 / 0.78)), url("/assets/expats/carpet.svg") center / 120px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(60 10 5 / 0.6);
+}
+
+.ticketText {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.ticketText b {
+  font-weight: var(--type-strong-weight);
+  color: var(--color-text);
+}
+
+.ticketText s {
+  color: var(--color-text-secondary);
+}
+
+.ticketArrow {
+  flex: none;
+  color: var(--color-text);
+  transition: translate 250ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ticket:hover {
+    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 2px -1px oklch(0 0 0 / 0.08), 0 2px 4px 0 oklch(0 0 0 / 0.06);
+  }
+
+  .ticket:hover .ticketArrow {
+    translate: 3px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lensRing {
+    animation: none;
+  }
+}
+
+/* Below 960 the copy stacks and the lens moves under it, centred */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 0;
+    padding-bottom: 440px;
+  }
+
+  .copy {
+    padding-block: 40px 8px;
+  }
+
+  .lensField {
+    --r: 130px;
+    --x: 50%;
+    --y: calc(100% - var(--r) * 1.3375 - 28px);
+  }
+
+  .lensWash {
+    background: linear-gradient(180deg, #fff 48%, rgb(255 255 255 / 0.7) 58%, transparent 70%);
+  }
+}
+
+@media (max-width: 640px) {
+  /* the ticket takes the whole width on a phone, as on Credo-website */
+  .ticket {
+    display: flex;
+  }
+}
+
+
+@media (max-width: 640px) {
+
+
+  .lockup svg {
+    height: 28px;
+  }
+
+  .lensField {
+    --r: 100px;
+  }
+
+  .hero {
+    padding-bottom: 340px;
+  }
+}

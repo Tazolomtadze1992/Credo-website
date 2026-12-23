@@ -40,3 +40,10 @@
   .turn{grid-column:1;margin-top:calc(-1*var(--space-16))}
 }
 @media(max-width:640px){.main{--section-gap:72px;--swiss-room:0px}.main .hero .action{width:100%}}
+
+/* The new phone version: the photo first, then the words and the button, the arrows under it */
+@media(max-width:640px){
+  :global(html[data-phone=new]) .hero{row-gap:var(--space-20);padding-top:var(--space-20)}
+  :global(html[data-phone=new]) .photo{order:-1}
+  :global(html[data-phone=new]) .turn{margin-top:0}
+}

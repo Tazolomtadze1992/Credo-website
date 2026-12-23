@@ -159,7 +159,7 @@ export default function Calculator({
               <div className={styles.detail}>
                 <dt>წლიური განაკვეთი (საილუსტრ.)</dt>
                 <dd>
-                  {Math.round(product.rate * 100)}%{from}
+                  {Math.round(product.rate * 100)}%{from || (mode === "loan" && "-დან")}
                 </dd>
               </div>
               {!startingFrom && <div className={styles.detail}>

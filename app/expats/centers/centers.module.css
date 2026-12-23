@@ -30,7 +30,7 @@
 .hoursDark>div[data-today] dt{color:#ffb3a5}
 
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.go,.goGhost{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:scale 150ms ease-out,background-color 150ms ease,box-shadow 150ms ease}
+.go,.goGhost{font-family:var(--font-button);text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:scale 150ms ease-out,background-color 150ms ease,box-shadow 150ms ease}
 .go{background:var(--ink);color:#fff}
 .goGhost{background:#fff;color:var(--ink);box-shadow:var(--shadow-border)}
 .actions[data-dark] .go{background:#fff;color:var(--night)}

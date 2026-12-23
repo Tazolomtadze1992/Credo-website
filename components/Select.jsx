@@ -16,7 +16,7 @@ const GAP = 6, TALL = 350; // eight rows and a half: the topics fit whole, and a
 export default function Select({ value, options, onChange, placeholder, before, ...rest }) {
   const [open, setOpen] = useState(false);
   const [keys, setKeys] = useState(false); // opened or closed from the keyboard: no motion
-  const [place, setPlace] = useState({ style: { minWidth: 0 } }); // closed it takes no more room than its words, so a field at the edge can't widen the page
+  const [place, setPlace] = useState({ style: { minWidth: 0, maxWidth: 0 } }); // until it opens it takes no room, so its words can't widen the page
   const field = useRef(null), menu = useRef(null), touch = useRef(false);
   const [near, setNear] = useState(false);
   const at = options.findIndex(([v]) => v === value);
@@ -25,7 +25,7 @@ export default function Select({ value, options, onChange, placeholder, before, 
     const el = field.current, box = el.getBoundingClientRect(), need = Math.min(TALL, options.length * 40 + 12);
     const under = window.innerHeight - box.bottom - GAP - 12, over = box.top - GAP - 12;
     const up = under < need && over > under;
-    setPlace({ up, style: { left: el.offsetLeft, minWidth: el.offsetWidth, maxHeight: Math.max(132, Math.min(TALL, up ? over : under)),
+    setPlace({ up, style: { left: el.offsetLeft, minWidth: el.offsetWidth, maxWidth: `calc(100vw - ${Math.round(box.left) + 12}px)`, maxHeight: Math.max(132, Math.min(TALL, up ? over : under)),
       ...(up ? { top: 'auto', bottom: el.offsetParent.clientHeight - el.offsetTop + GAP } : { top: el.offsetTop + el.offsetHeight + GAP }) } });
     setKeys(byKeys);
     setOpen(true);

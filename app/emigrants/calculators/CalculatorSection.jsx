@@ -5,7 +5,7 @@
 import SectionHeading from '../../../components/SectionHeading';
 import { useCalculatorLook } from '../grid/lines';
 import Homepage from './Homepage';
-import { Big, Fine } from './polished/Calculator';
+import { Big, EMIGRANT_TABS, Fine } from './polished/Calculator';
 import SecondDesign from './SecondDesign';
 import s from './calculators.module.css';
 
@@ -16,6 +16,6 @@ export default function CalculatorSection({ className }) {
   const look = useCalculatorLook(), Old = OLD[look], Polished = POLISHED[look] ?? Big;
   if (!look) return null;
   return <section className={className} id="calculators" aria-labelledby={Old ? undefined : 'calculators-heading'} aria-label={Old ? 'კალკულატორი' : undefined}>
-    {Old ? <Old key={look} /> : <><SectionHeading id="calculators-heading" title="გამოთვალე მარტივად" /><Polished key={look} /></>}
+    {Old ? <Old key={look} /> : <><SectionHeading id="calculators-heading" title="გამოთვალე მარტივად" /><Polished key={look} tabs={EMIGRANT_TABS} /></>}
   </section>;
 }

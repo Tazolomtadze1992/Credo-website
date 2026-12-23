@@ -70,7 +70,7 @@ function mobileGroups(section) {
   if (section.kind === 'compact') return section.groups;
   return [];
 }
-/* Dropdown mode: sections expand in place; sections with several groups nest one more level. */
+/* Dropdown mode: sections expand in place, one level deep. */
 // Only one section is open at a time, so opening one can collapse another above it. While heights
 // change, the scroll position follows the tapped row so it stays under the finger.
 function holdInPlace(row, ms = 650) {
@@ -108,20 +108,14 @@ function AccordionLinks({ group, onChoose }) {
   </ul>;
 }
 function AccordionSection({ section, open, onToggle, onChoose, buttonRef }) {
-  const [groupId, setGroupId] = useState('');
   const groups = mobileGroups(section);
   const id = `nvx-acc-${section.id}`;
   return <>
     <button ref={buttonRef} aria-expanded={open} aria-controls={id} data-state={open ? 'open' : 'closed'} onClick={event => { holdInPlace(event.currentTarget); onToggle(); }}>{section.label}<Chevron /></button>
     <Collapse open={open} id={id}>
+      {/* Only the section opens. A category in it leads to its page (Tazo, 23 Dec 2026); '#' until there is one. */}
       {groups.length === 1 ? <AccordionLinks group={groups[0]} onChoose={onChoose} /> : <ul className="nvx-acc-groups">
-        {groups.map(g => {
-          const on = g.id === groupId, gid = `${id}-${g.id}`;
-          return <li key={g.id}>
-            <button aria-expanded={on} aria-controls={gid} data-state={on ? 'open' : 'closed'} onClick={event => { holdInPlace(event.currentTarget); setGroupId(on ? '' : g.id); }}><span>{g.label}{g.count != null && <span className="nvx-count"> {g.count}</span>}</span><Chevron /></button>
-            <Collapse open={on} id={gid}><AccordionLinks group={g} onChoose={onChoose} /></Collapse>
-          </li>;
-        })}
+        {groups.map(g => <li key={g.id}><Destination href={g.href ?? '#'} onClick={onChoose}><span>{g.label}{g.count != null && <span className="nvx-count"> {g.count}</span>}</span><Arrow /></Destination></li>)}
       </ul>}
     </Collapse>
   </>;

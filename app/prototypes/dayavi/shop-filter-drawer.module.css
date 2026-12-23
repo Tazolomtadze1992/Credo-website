@@ -1,4 +1,4 @@
-.trigger{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 17px;background:#f1f6f8;color:#1e6e91;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;transition:background-color 150ms ease,transform 150ms cubic-bezier(.25,.46,.45,.94)}
+.trigger{font-family:var(--font-button);text-transform:uppercase;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 17px;background:#f1f6f8;color:#1e6e91;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;transition:background-color 150ms ease,transform 150ms cubic-bezier(.25,.46,.45,.94)}
 .triggerCount,.groupCount{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding-inline:5px;border-radius:6px;background:#e5eff4;color:#1e6e91;font-size:12px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
 .triggerCount{border-radius:999px;background:#1e6e91;color:#fff;margin-left:2px}
 .trigger:active{transform:scale(.97)}

@@ -1,4 +1,4 @@
-/* 5A, 5B and 4+5 (Bentos.jsx) */
+/* 5A (Bentos.jsx) */
 .look.look h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
 .look p{margin:0}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-16)}
@@ -32,27 +32,12 @@
 .look a:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 .card:focus-visible{outline-offset:3px!important}
 
-.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--space-32);border-top:1px solid var(--color-line)}
-.rates>div{padding:28px 32px 12px 0}
-.rates>div+div{padding:28px 0 12px 32px;border-left:1px solid var(--color-line)}
-.look.look .rates h3{font-size:24px;letter-spacing:var(--type-title-track)}
-.rates li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:0 var(--space-16);min-height:84px;isolation:isolate}
-.rates li>p{grid-column:2;grid-row:1/3;text-align:right}
-.rates ul{margin-top:var(--space-8)!important}
-.rates+.cells{margin-top:0!important}
-.cells[data-four]{grid-template-columns:repeat(4,minmax(0,1fr))}
-.cells[data-four]>li+li{border-left:1px solid var(--color-line)}
-.cells[data-four]>li .cell{padding:28px 24px;gap:var(--space-12)}
-.cells[data-four]>li:first-child .cell{padding-left:0}
-.groups{margin-top:var(--space-32)}
 
 @media(hover:hover) and (pointer:fine){
   .money:hover .list{transform:none}
   .cards:hover .front{transform:rotate(-2deg) translateY(-52px)}
   .cards:hover .back{transform:rotate(8deg) translate(30px,-36px)}
   .cell:hover{background:var(--color-surface)}
-  .rates li::before{content:'';position:absolute;z-index:-1;inset:0 -16px;border-radius:16px}
-  .rates li:hover::before{background:var(--color-surface)}
 }
 @media(hover:none){.list{transform:none}} /* touch has no hover: the newest row is there from the start */
 @media(min-width:761px) and (max-width:1100px){
@@ -60,16 +45,16 @@
   .card{padding:var(--space-24)}
   .feed{margin-bottom:-24px;padding:0 var(--space-20)}
   .stage{margin-bottom:-24px}
-  .cells:not([data-four]){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cells:not([data-four])>li{border-left:0}
-  .cells:not([data-four])>li:nth-child(even){border-left:1px solid var(--color-line)}
-  .cells:not([data-four])>li:nth-child(n) .cell{padding-left:28px}
-  .cells:not([data-four])>li:nth-child(odd) .cell{padding-left:0}
+  .cells.cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cells.cells>li{border-left:0}
+  .cells.cells>li:nth-child(even){border-left:1px solid var(--color-line)}
+  .cells.cells>li:nth-child(n) .cell{padding-left:28px}
+  .cells.cells>li:nth-child(odd) .cell{padding-left:0}
 }
 @media(max-width:760px){
-  .two,.rates,.cells,.cells[data-four]{grid-template-columns:minmax(0,1fr)}
+  .two,.cells{grid-template-columns:minmax(0,1fr)}
   .card{min-height:0;padding:var(--space-24)}
-  .look.look .copy h3,.look.look .rates h3{font-size:22px}
+  .look.look .copy h3{font-size:22px}
   .feed{margin-bottom:-24px;padding:0 var(--space-20)}
   .stage{height:152px;margin-bottom:-24px}
   .row em{display:none}
@@ -77,19 +62,7 @@
   .row b{grid-column:3}
   .feed{height:216px}
   .front,.back{bottom:-62px;width:296px;margin-left:-148px}
-  .cells>li:nth-child(n),.cells[data-four]>li:nth-child(n){border-left:0}
-  .cells>li:nth-child(n) .cell,.cells[data-four]>li:nth-child(n) .cell{grid-template-columns:24px minmax(0,1fr);gap:var(--space-16);padding:var(--space-20) 0}
-  .rates li{min-height:0}
-  .rates>div,.rates>div+div{padding:var(--space-24) 0 var(--space-8);border-left:0}
-  .rates>div+div{border-top:1px solid var(--color-line)}
-}
-@media(min-width:761px) and (max-width:1279px){.rates li{min-height:106px}} /* loans and deposits stand on the same lines */
-@media(max-width:1279px){
-  .rates li{align-content:start;gap:2px var(--space-12);padding-block:var(--space-12)}
-  .rates li>p{display:contents;text-align:left}
-  .rates li>p>span{grid-column:2;grid-row:1;align-self:baseline}
-  .rates li>p>small{grid-column:1/-1;grid-row:2}
-  .rates li>button{grid-column:1;grid-row:3}
-  .rates li>p:not(:has(small))+*,.rates li:not(:has(small))>button{grid-row:2}
+  .cells>li:nth-child(n){border-left:0}
+  .cells>li:nth-child(n) .cell{grid-template-columns:24px minmax(0,1fr);gap:var(--space-16);padding:var(--space-20) 0}
 }
 @media(prefers-reduced-motion:reduce){.list,.front,.back{transition:none}.cards:hover .front,.cards:hover .back{transform:none}}

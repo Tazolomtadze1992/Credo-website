@@ -1,0 +1,11 @@
+/* 16px corner = 10px row corner + 6px padding. */
+.menu{position:absolute;z-index:15;min-width:212px;padding:6px;border-radius:16px;background:var(--color-raised);outline:1px solid transparent;box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 12px 32px -12px #19374640,0 2px 6px oklch(0 0 0 / .05);font:var(--type-text);letter-spacing:var(--type-text-track);transform-origin:top left;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity 100ms ease,transform 100ms ease,visibility 0s 100ms}
+.menu[data-up]{transform-origin:bottom left}
+.menu[data-open]{opacity:1;visibility:visible;transform:none;transition:opacity 150ms ease,transform 150ms var(--ease-out),visibility 0s}
+.menu[data-keys]{transition:none}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-20);min-height:40px;padding:0 var(--menu-row-pad,12px);border-radius:10px;color:var(--color-text);white-space:nowrap;cursor:pointer;transition:background-color 120ms ease}
+.row svg{flex-shrink:0;color:var(--color-link);visibility:hidden}
+.row[data-on]{font-weight:var(--type-strong-weight)}
+.menu[data-open] .row[data-on] svg{visibility:visible}
+@media(hover:hover) and (pointer:fine){.row:hover{background:var(--color-surface)}}
+@media(prefers-reduced-motion:reduce){.menu,.menu[data-open]{transform:none;transition-property:opacity,visibility}}

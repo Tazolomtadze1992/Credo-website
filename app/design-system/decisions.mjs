@@ -3,16 +3,18 @@
 // Open ones are in OPEN, with their options drawn in OpenDecisions.jsx; once picked, move the answer to DECIDED.
 export const DECIDED = [
   { group: 'Type', items: [
-    { rule: 'Seven styles: Display, Lead, Title, Number, Heading, Strong, Text. Colour does the rest.', why: 'The section had 12 sizes and weights, and nothing led. Number came a day later, for rates and calculators, then Display and Lead for the top of the page.', date: '16 Dec 2026' },
+    { rule: 'The words on every button are capitals, in Georgian and Latin. Links, tabs and steps stay in small letters.', why: 'Asked for on 23 Dec 2026. It lives in the Button style, with a font that draws Georgian letters as capitals, so nobody types them by hand.', date: '23 Dec 2026' },
+    { rule: 'Eight styles: Display, Lead, Title, Number, Heading, Strong, Button, Text. Colour does the rest.', why: 'Button is Strong in capitals. It came last, when all buttons became uppercase.', date: '23 Dec 2026' },
     { rule: 'Inter for Latin letters, numbers and signs, Noto Sans Georgian for Georgian. Nothing else.', why: 'Inter has no Georgian letters. Both have every weight from 100 to 900, and their letters are almost the same height. Helvetica Neue, used before, skipped weights, so EUR looked bolder than the Georgian beside it.', date: '16 Dec 2026' },
     { rule: 'Text and Lead are 450, Heading, Title and Display 550.', why: 'Tuned by eye in DialKit, once Inter made the weights in between possible.', date: '16 Dec 2026' },
     { rule: 'Strong is 600.', why: 'At 500 a title looked like the text under it, and Georgian letters paler than the Latin ones beside them.', date: '15 Dec 2026' },
     { rule: 'A title right above its text is Strong: offers and steps.', why: 'Heading was too big for offers. A fifth style, 16 at 500, was tried; a heavier Strong does the job.', date: '15 Dec 2026' },
-    { rule: 'Number is for the one thing a cell or a calculator is about: a rate, an answer.', why: 'On the expats page one big number made each product quick to read.', date: '16 Dec 2026' },
+    { rule: 'Number is for the one thing a cell is about, like a rate.', why: 'On the expats page one big number made each product quick to read.', date: '16 Dec 2026' },
     { rule: 'One change marks a state: colour or weight, not both.', why: 'A red deadline that was also bold was crossed out.', date: '16 Dec 2026' },
     { rule: 'Small text is 14.', why: 'At 16 the cells were tight.', date: '15 Dec 2026' },
     { rule: 'The text under the h1 is Lead, 18.', why: 'At 14 it got lost beside the big title.', date: '16 Dec 2026' },
     { rule: 'What you press is Strong: links, buttons, actions and tabs, picked or not.', why: 'In the Text style they read as plain text.', date: '15 Dec 2026' },
+    { rule: 'Seven styles: Display, Lead, Title, Number, Heading, Strong, Text.', date: '16 Dec 2026', replacedBy: 'Eight, with Button.' },
     { rule: 'Four styles: Title, Heading, Strong, Text.', date: '15 Dec 2026', replacedBy: 'Seven, with Number, Display and Lead.' },
     { rule: 'Strong is 500.', date: '15 Dec 2026', replacedBy: 'Strong is 600.' },
     { rule: 'The action word in a cell is 600, heavier than Strong.', date: '15 Dec 2026', replacedBy: 'All of Strong is 600.' },
@@ -83,8 +85,9 @@ export const DECIDED = [
     { rule: 'A few answers are the same switch as the tabs.', why: 'Two switches that differ a little look like a mistake.', date: '16 Dec 2026' },
     { rule: 'There is one window: in the middle of a computer’s screen, from the bottom on a phone. Its button is always in view.', why: 'Three windows had three looks.', date: '16 Dec 2026' },
     { rule: 'There are three cards: the bank’s offer, the და-ყა-ვი offer and the partner. Every page uses these, with the days left written the same way.', why: 'Two pages had their own copy of the offer card, and the clock, the hover and the dates had drifted apart.', date: '17 Dec 2026' },
+    { rule: 'Under the name, every card has 8 (--text-gap), whatever stands there.', why: 'The offer cards had 12 and the shops’ cards 8, in the same place.', date: '23 Dec 2026' },
     { rule: 'A window looks like the card that opens it.', why: 'When only the card was new, opening it felt like another product.', date: '16 Dec 2026' },
-    { rule: 'A calculator’s answer is a big number, not a box.', why: 'In a box it looked like one more field to fill.', date: '16 Dec 2026' },
+    { rule: 'A calculator’s answer is plain rows, not a box: names in Text, numbers in Strong, all at 14.', why: 'In a box it looked like one more field to fill, and big numbers were too loud beside the fields.', date: '23 Dec 2026' },
   ] },
   { group: 'Behaviour', items: [
     { rule: 'A decoration appears once and stays. Only the visitor’s own click changes it.', why: 'A logo that left by itself every 20 seconds looked broken beside a form.', date: '16 Dec 2026' },

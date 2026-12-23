@@ -38,22 +38,11 @@
 .content>.appBanner{margin-top:var(--section-gap);border-radius:var(--swiss-corner,var(--radius-block))}
 .content>.appBanner h2{font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
 .rcheuliBlock{margin-top:var(--section-gap)}
-.footer{margin-top:var(--section-gap);border-top:1px solid var(--color-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16) var(--space-24);padding:var(--space-24) 0 var(--space-32);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
-.footer>a{font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
-.footerLinks{display:flex;gap:var(--space-24);flex-wrap:wrap;justify-content:flex-end}
-.credit{flex-basis:100%;margin:0}
-.credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* 44 for a finger: the links' own lines are that high and touch each other; the licence grows down, into the empty end of the page */
 @media(pointer:coarse){
-  .footer{row-gap:0}
-  .footer>a,.footerLinks a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}
-  .credit{margin-top:var(--space-8)}
-  .credit a{position:relative}
-  .credit a::before{content:'';position:absolute;inset:-6px -12px -21px}
 }
 
 @media(hover:hover) and (pointer:fine){
-  .footer a:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media(max-width:1023px){
   .hero{grid-template-columns:minmax(0,480px) minmax(0,1fr)}
@@ -64,10 +53,12 @@
   .globeStage{height:auto;aspect-ratio:1.15;margin-inline:calc((100vw - var(--em-frame))/-2);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
 }
 @media(max-width:640px){
-  .heroActions{flex-direction:column}
+  /* on a phone the globe comes before the buttons. It has empty room above it and fades out below, so both neighbours move into that */
+  .hero{padding-top:var(--hero-top)}
+  .heroCopy{display:contents}
+  .globeStage{margin-top:-28px}
+  .heroActions{order:1;position:relative;z-index:1;flex-direction:column;margin-top:-12px}
   .root{--section-gap:var(--dial-section-gap-phone,72px)}
-  .footer{flex-direction:column;align-items:flex-start}
-  .footerLinks{justify-content:flex-start}
 }
 /* Header drops its outer padding at 760px; the logo then sits 16px from the edge. */
 @media(max-width:760px){.root{--em-frame:calc(100% - 32px)}}

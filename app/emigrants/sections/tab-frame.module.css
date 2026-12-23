@@ -9,3 +9,8 @@
   .frame{grid-template-columns:minmax(0,1fr)}
   .link{grid-area:auto;justify-self:start;margin-block:var(--space-8) 0}
 }
+/* A long row on a narrow screen: it slides from one edge of the page to the other. 4 over and under it for the focus ring. */
+@media(max-width:1100px){
+  .long{--side:calc((100vw - 100%)/2);grid-column:1/-1;min-width:0;margin:-4px calc(var(--side)*-1);padding:4px var(--side);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .long>*{max-width:none}
+}

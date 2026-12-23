@@ -1,0 +1,467 @@
+/* 11 · Expat service centers, from Credo-website's app/expats/centers/centers.module.css (variant A, "the locator") */
+
+.section {
+  padding: 80px var(--page-inline-padding) 0;
+  scroll-margin-top: 24px;
+}
+
+.section :is(ul, dl) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* heading: the title, a grey second line, the text; the contacts on the right */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.section .heading h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.heading h2 span {
+  display: block;
+  color: var(--sub);
+}
+
+.section .heading p {
+  max-width: 440px;
+  margin: var(--space-16) 0 0;
+  text-wrap: pretty;
+}
+
+.contacts {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contacts a {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contacts svg {
+  color: var(--exp-blue);
+}
+
+/* the frame: a list on the left, the map on the right */
+.frame {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  height: 600px;
+  margin-top: var(--head-gap);
+  overflow: hidden;
+  border-radius: var(--radius-block);
+  background: #fff;
+  box-shadow: var(--shadow-border);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px;
+  border-right: 1px solid var(--color-line);
+}
+
+/* city filter */
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.seg button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sub);
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  gap: 6px;
+  padding: 0 8px;
+  min-height: 40px;
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+}
+
+.seg button span {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--type-text-weight);
+}
+
+.seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-border);
+}
+
+.seg button[aria-pressed="true"] span {
+  color: var(--color-text-secondary);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin-top: 10px !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list li + li {
+  border-top: 1px solid rgb(0 0 0 / 0.05);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  padding: 14px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.item:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.num {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  padding-top: 2px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.text b {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  color: var(--ink);
+}
+
+.text span {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--sub);
+}
+
+.text small {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--faint);
+}
+
+.list li[data-active] .num {
+  color: var(--exp-coral);
+}
+
+.list li[data-active] .item {
+  background: var(--color-surface);
+}
+
+/* hours and directions open under the picked row */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 400ms var(--ease);
+}
+
+.more > div {
+  overflow: hidden;
+  padding: 0 10px 0 50px;
+}
+
+.list li[data-active] .more {
+  grid-template-rows: 1fr;
+}
+
+.list li[data-active] .more > div {
+  padding-top: 12px;
+  padding-bottom: 16px;
+}
+
+.foot {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 14px 10px 4px;
+  border-top: 1px solid var(--color-line);
+  color: var(--faint);
+}
+
+/* open now / closed, with its dot */
+.status {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c3ccd2;
+}
+
+.status[data-ready] {
+  color: var(--ink);
+}
+
+.status[data-ready] i {
+  background: #e5484d;
+  box-shadow: 0 0 0 3px rgb(229 72 77 / 0.15);
+}
+
+.status[data-open] i {
+  background: #1f9d6b;
+  box-shadow: 0 0 0 3px rgb(31 157 107 / 0.18);
+}
+
+.hours {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: grid;
+  gap: 2px;
+  margin-top: 12px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--sub);
+}
+
+.hours dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.hours > div[data-today] {
+  background: var(--color-surface);
+}
+
+.hours > div[data-today] dt {
+  color: var(--color-text);
+  font-weight: var(--type-strong-weight);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* the map */
+.map {
+  position: relative;
+  min-width: 0;
+  background: var(--color-surface);
+}
+
+.mapBox {
+  position: absolute !important;
+  inset: 0;
+}
+
+.mapBox :global(.maplibregl-ctrl-attrib) {
+  font-size: 10px;
+}
+
+.mapBox :global(.maplibregl-ctrl-group) {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 6px 16px -8px rgb(2 48 66 / 0.35);
+}
+
+.mapBox :global(.maplibregl-cooperative-gesture-screen) {
+  font-size: 15px;
+  background: rgb(14 23 29 / 0.55);
+}
+
+/* a pin: the carpet medallion in a white ring on a short stem */
+.pin {
+  width: 36px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.pinHead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 8px 18px -6px rgb(2 48 66 / 0.5);
+  transform-origin: 50% 130%;
+  transition: scale 300ms var(--ease), box-shadow 200ms ease;
+}
+
+.pinHead img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pinPulse {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 26px;
+  height: 10px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: rgb(217 72 40 / 0.35);
+  opacity: 0;
+}
+
+.pin[data-active] .pinHead {
+  scale: 1.14;
+  box-shadow: 0 0 0 2px var(--exp-coral), 0 10px 22px -6px rgb(217 72 40 / 0.55);
+}
+
+.pin[data-active] .pinPulse {
+  animation: groundPulse 1.8s ease-out infinite;
+}
+
+@keyframes groundPulse {
+  0% { opacity: 0.8; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    background: var(--color-surface);
+  }
+
+  .list li[data-active] .item:hover {
+    background: var(--color-surface);
+  }
+
+  .seg button[aria-pressed="false"]:hover {
+    color: var(--ink);
+  }
+
+  .contacts a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+
+
+  .pin:hover .pinHead {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more,
+  .pinHead {
+    transition: none;
+  }
+
+  .pin[data-active] .pinPulse {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 380px auto;
+    height: auto;
+  }
+
+  .panel {
+    border-right: 0;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  }
+
+  .list {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .map {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .frame {
+    grid-template-rows: 320px auto;
+    border-radius: 20px;
+  }
+
+  .more > div {
+    padding-left: 10px;
+  }
+}

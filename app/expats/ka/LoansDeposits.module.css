@@ -1,0 +1,197 @@
+/* 7 / 8 · Loans and deposits: one block, a switch, three columns split by rules */
+
+.head {
+  margin-bottom: var(--head-gap);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: var(--space-32);
+}
+
+/* Both panels stand in one cell; the one that is off keeps its room but can't be seen, read or reached */
+.panels {
+  display: grid;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  visibility: hidden;
+}
+
+.panel[data-on] {
+  visibility: visible;
+  animation: show 300ms var(--ease);
+}
+
+@keyframes show {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+.col {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 28px;
+}
+
+.col:first-child {
+  padding-left: 0;
+}
+
+.col:last-child {
+  padding-right: 0;
+}
+
+.col + .col {
+  border-left: 1px solid var(--alpha-8);
+}
+
+/* The tile: a tinted square with line art, and a square in full colour turned behind it */
+.tile {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 0 22px 16px;
+  border-radius: 18px;
+  /* The tint is translucent: laid on white, the square behind doesn't show through */
+  background: linear-gradient(var(--tone-soft), var(--tone-soft)), #fff;
+  box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.25);
+  color: var(--tone);
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--tone-back);
+  opacity: 0.45;
+  rotate: 45deg;
+}
+
+.tile svg {
+  width: 40px;
+  height: 40px;
+}
+
+.tile[data-tone="positive"] {
+  --tone: var(--positive-700);
+  --tone-back: var(--positive-600);
+  --tone-soft: var(--background-positive);
+}
+
+.tile[data-tone="primary"] {
+  --tone: var(--primary-500);
+  --tone-back: var(--primary-500);
+  --tone-soft: var(--background-primary);
+}
+
+.tile[data-tone="secondary"] {
+  --tone: var(--secondary-500);
+  --tone-back: var(--informative-500);
+  --tone-soft: var(--background-secondary);
+}
+
+.tile svg {
+  width: 36px;
+  height: 36px;
+}
+
+.name {
+  font: var(--type-heading);
+  letter-spacing: var(--type-heading-track);
+  margin: 0 0 var(--text-gap);
+  color: var(--ink);
+}
+
+.text {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  margin: 0 0 var(--space-16);
+  color: var(--sub);
+}
+
+.points {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0 0 var(--space-24);
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.points svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Under a loan or a deposit: "გამოთვალე" as a light blue pill, "გაიგე მეტი" as a link beside it */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel[data-on] {
+    animation: none;
+  }
+}
+
+/* Columns stack, split by rules across instead of down */
+@media (max-width: 1024px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .col,
+  .col:first-child,
+  .col:last-child {
+    padding: 28px 0;
+  }
+
+  .col:first-child {
+    padding-top: 0;
+  }
+
+  .col + .col {
+    border-top: 1px solid var(--alpha-8);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .bar {
+    margin-top: 20px;
+  }
+}
+
+/* The new phone version: no coloured drawings over the names */
+@media(max-width:640px){:global(html[data-phone=new]) .tile{display:none}}

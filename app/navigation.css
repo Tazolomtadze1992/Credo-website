@@ -21,7 +21,7 @@
 .site-nav-list>.site-bank-item{margin-left:-16px}
 .site-nav-list>.site-search-item{margin-left:-16px}
 .site-nav-list>.site-language-item{margin-left:-20px}
-.site-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:4px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease}
+.site-action{font-family:var(--font-button);text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:4px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease}
 .site-action-secondary{background:transparent;border-color:#1e6e9140;color:var(--nav-blue,#1e6e91)}
 .site-action-primary{background:var(--nav-blue,#1e6e91);color:#fff}
 .site-icon-button{width:32px;height:40px;display:grid;place-items:center;border-radius:4px;background:transparent;color:var(--nav-ink,#193746);padding:0}

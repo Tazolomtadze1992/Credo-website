@@ -1,0 +1,892 @@
+/* 2 · Open an account, from Credo-website's app/expats/video/video.module.css (variant A, "interface") and the
+   expat card of app/expats/offers/offers.module.css. Resting styles are each animation's final frame; animations
+   only play from the start under [data-play] (on screen, motion allowed). */
+
+.section {
+  padding: 80px var(--page-inline-padding) 0;
+  scroll-margin-top: 24px;
+}
+
+.section :is(ul, ol, h2, h3, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ───── the copy ───── */
+
+.agWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-64);
+  align-items: start;
+}
+
+.agCopy {
+  padding-top: 28px;
+}
+
+/* two-tone heading: the claim in ink, the qualifier quiet */
+.section .heading h2 {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.heading h2 span {
+  display: block;
+  color: var(--sub);
+}
+
+.section .heading p {
+  max-width: 460px;
+  margin-top: var(--space-16);
+  color: var(--sub);
+  text-wrap: pretty;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-32);
+}
+
+.stepBtn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* the step list: icon and short title; the active one in a tinted pill with its text under it */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-48) !important;
+}
+
+.stepBtn {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  margin-left: -12px;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sub);
+  text-align: left;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.steps li[data-active] .stepBtn {
+  background: var(--color-picked);
+  color: var(--color-picked-text);
+}
+
+.stepBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms var(--ease);
+}
+
+.steps li[data-active] .stepBody {
+  grid-template-rows: 1fr;
+}
+
+.stepBody > div {
+  overflow: hidden;
+}
+
+.section .stepBody p {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  position: relative;
+  max-width: 400px;
+  margin: 10px 0 16px 7px;
+  padding-left: 22px;
+  color: var(--sub);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.steps li[data-active] .stepBody p {
+  opacity: 1;
+  transition-delay: 150ms;
+}
+
+.stepBody p::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 1.5px;
+  background: var(--color-line);
+}
+
+.stepBody b {
+  font-weight: var(--type-strong-weight);
+  color: var(--ink);
+}
+
+/* the timer: a thin rule that fills; its animation end moves to the next step */
+.timer {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 1.5px;
+  overflow: hidden;
+}
+
+.timer > i {
+  position: absolute;
+  inset: 0;
+  background: var(--exp-coral);
+  transform-origin: top;
+  scale: 1 0;
+  animation: fillY linear both;
+}
+
+/* ───── the stage and its dialog: the original animation, with its own colours, font and sizes; the design system stays out of it ───── */
+
+.agStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 660px;
+  padding: 56px 24px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f3f5f6;
+  --ink: #223946;
+  --sub: #71808a;
+  --faint: #a3b1b9;
+  --exp-blue: #006393;
+  --exp-coral: #d94828;
+  --navy: #023042;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --font-family: Inter, Georgian, "Noto Sans Georgian", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  font-feature-settings: "cv11";
+}
+
+.cubes {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 420px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04), 0 30px 60px -30px rgb(2 48 66 / 0.3);
+  transition: height 500ms var(--ease);
+}
+
+.modalInner {
+  padding: 22px;
+}
+
+.modalInner[data-play] > * {
+  animation: in 450ms var(--ease) both;
+}
+
+.modalInner[data-play] > :nth-child(2) { animation-delay: 60ms; }
+.modalInner[data-play] > :nth-child(3) { animation-delay: 120ms; }
+.modalInner[data-play] > :nth-child(4) { animation-delay: 180ms; }
+.modalInner[data-play] > :nth-child(n + 5) { animation-delay: 240ms; }
+.modalInner[data-play] > [style] { animation-delay: var(--d); }
+
+.section .mHead h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.section .mHead p {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+
+.section .mLabel {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09);
+  color: var(--sub);
+}
+
+.tile svg {
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.tile b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tile small {
+  font-size: 12px;
+}
+
+.tile[data-pick] {
+  background: rgb(0 99 147 / 0.04);
+  box-shadow: inset 0 0 0 1.5px var(--exp-blue);
+}
+
+.tile[data-pick] svg {
+  color: var(--exp-blue);
+}
+
+[data-play] .tile[data-pick] {
+  animation: unpickTile 250ms ease 600ms backwards;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.days span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.days small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.days [data-pick],
+.slots [data-pick] {
+  background: var(--exp-blue);
+  color: #fff;
+  box-shadow: none;
+}
+
+.days [data-pick] small {
+  color: rgb(255 255 255 / 0.75);
+}
+
+[data-play] .days [data-pick] {
+  animation: unpickPlain 250ms ease 1.2s backwards;
+}
+
+[data-play] .days [data-pick] small {
+  animation: unpickSmall 250ms ease 1.2s backwards;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.slots span {
+  padding: 9px 0;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09);
+  font-size: 13px;
+  text-align: center;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-play] .slots [data-pick] {
+  animation: unpickSlot 250ms ease 1.9s backwards;
+}
+
+.mFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(0 0 0 / 0.06);
+}
+
+.zone {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.section .zone b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* the dialog's button: it is pressed, and its words change */
+.mBtn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: var(--exp-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mBtn > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mBtn:not([data-press]) > span:last-child,
+.mBtn[data-late] > span:last-child {
+  visibility: hidden;
+}
+
+.mBtn[data-press] > span:first-child {
+  opacity: 0;
+}
+
+.mBtn[data-late] > span:first-child {
+  opacity: 1;
+}
+
+[data-play] .mBtn[data-press] {
+  animation: press 260ms ease 2.8s;
+}
+
+[data-play] .mBtn[data-press] > span:first-child {
+  animation: showThenHide 3.05s step-end backwards;
+}
+
+[data-play] .mBtn[data-press] > span:last-child {
+  animation: in 300ms var(--ease) 3.05s backwards;
+}
+
+[data-play] .mBtn[data-late] {
+  animation-delay: 3.9s;
+}
+
+/* the details form types itself in */
+.fields {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+.input small {
+  font-size: 11px;
+  color: var(--sub);
+}
+
+.input > span {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.input > span > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-play] .input {
+  animation: focusRing 700ms ease calc(300ms + var(--i) * 650ms) backwards;
+}
+
+[data-play] .input > span > span {
+  animation: type 600ms steps(14) calc(300ms + var(--i) * 650ms) both;
+}
+
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.consent i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--exp-blue);
+  color: #fff;
+}
+
+[data-play] .consent i {
+  animation: untick 250ms ease 3.2s backwards;
+}
+
+/* the identity check: the camera feed with the face scan */
+.feed {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(70% 70% at 50% 40%, #fff, #eef3f6);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+.feed canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rec,
+.agent {
+  position: absolute;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.rec {
+  left: 10px;
+}
+
+.rec i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5484d;
+}
+
+[data-play] .rec i {
+  animation: beat 1.4s ease-in-out infinite;
+}
+
+.agent {
+  right: 10px;
+  padding-left: 4px;
+}
+
+.agentMark {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.agentMark img {
+  position: absolute;
+  inset: 12.55%;
+  width: 74.9%;
+  height: 74.9%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.agentArrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.checks {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px !important;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.checks svg {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  color: #1b8a5e;
+}
+
+.spin {
+  position: absolute;
+  top: 3px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid rgb(34 57 70 / 0.15);
+  border-top-color: var(--exp-blue);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+[data-play] .checks li {
+  animation: dim var(--d) step-end backwards;
+}
+
+[data-play] .checks svg {
+  animation: pop 350ms var(--ease) var(--d) both;
+}
+
+[data-play] .spin {
+  animation: spin 700ms linear infinite, showThenHide var(--d) step-end both;
+}
+
+/* the account: a welcome, the account number, the currencies, the card */
+.badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: rgb(31 157 107 / 0.12);
+  color: #1b8a5e;
+}
+
+[data-play] .badge path {
+  stroke-dasharray: 1;
+  animation: draw 500ms var(--ease) 250ms both;
+}
+
+.iban {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4f7f9;
+}
+
+.iban small {
+  font-size: 11px;
+  color: var(--sub);
+}
+
+.iban span {
+  grid-column: 1;
+  overflow: hidden;
+  font-family: Inter, var(--font-family);
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iban svg {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: var(--sub);
+}
+
+.ccy {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ccy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ccy i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #eef3f6;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.07);
+}
+
+.cardRow b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cardRow small {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* the expat card in miniature */
+.miniCard {
+  display: block;
+  flex: none;
+  width: 108px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 1.586;
+  padding: 7% 7.5%;
+  overflow: hidden;
+  border-radius: clamp(8px, 5.5cqi, 22px);
+  background: radial-gradient(120% 90% at 0% 0%, #0a7fb5, transparent 60%), linear-gradient(135deg, #006393, #023b55 70%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 14px 28px -16px rgb(2 30 44 / 0.55);
+  color: #fff;
+  text-align: left;
+  container-type: inline-size;
+}
+
+.cardMedallion {
+  position: absolute;
+  right: -9%;
+  bottom: -16%;
+  width: 54%;
+  aspect-ratio: 1;
+}
+
+.cardMedallion img {
+  position: absolute;
+  inset: 12.55%;
+  width: 74.9%;
+  height: 74.9%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.9);
+}
+
+.cardArrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.25));
+}
+
+.cardArrows path[data-arrow="blue"] {
+  fill: #fff;
+}
+
+.cardTop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardTop span {
+  font-size: clamp(5px, 3cqi, 12px);
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.cardExp {
+  display: block;
+  width: 30%;
+  height: auto;
+  margin-top: 4px;
+}
+
+.cardExp path {
+  fill: #ff8f7f;
+}
+
+.cardChip {
+  position: relative;
+  width: 11%;
+  aspect-ratio: 1.3;
+  margin-top: 7%;
+  border-radius: 18%;
+  background: linear-gradient(135deg, #ecdcae, #b99a5b 52%, #e7cf95);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+
+.cardFoot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  font-size: clamp(5px, 4.2cqi, 17px);
+  letter-spacing: 0.12em;
+  color: rgb(255 255 255 / 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardSheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 90% at 30% 0%, rgb(255 255 255 / 0.22), transparent 60%);
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@keyframes fillY { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes in { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }
+@keyframes pop { from { opacity: 0; scale: 0.6; filter: blur(3px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes beat { 50% { opacity: 0.3; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes press { 50% { scale: 0.96; } }
+@keyframes showThenHide { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dim { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes unpickTile { from { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09); background: transparent; } }
+@keyframes unpickPlain { from { background: transparent; color: var(--ink); } }
+@keyframes unpickSmall { from { color: var(--sub); } }
+@keyframes unpickSlot { from { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09); } }
+@keyframes untick { from { background: transparent; box-shadow: inset 0 0 0 1.5px #c3d0d7; color: transparent; } }
+@keyframes focusRing {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); }
+  12%, 88% { box-shadow: inset 0 0 0 1.5px var(--exp-blue), 0 0 0 3px rgb(0 99 147 / 0.12); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepBtn:hover {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agWrap * {
+    animation: none !important;
+  }
+
+  .modal,
+  .stepBody,
+  .stepBody p {
+    transition-property: opacity;
+    transition-duration: 200ms;
+  }
+}
+
+@media (max-width: 1100px) {
+  .agWrap {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 960px) {
+  .agWrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agCopy {
+    padding-top: 0;
+  }
+
+  .agStage {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ctas > * {
+    flex: 1 1 100%;
+  }
+
+  .steps {
+    margin-top: 32px !important;
+  }
+
+  .agStage {
+    min-height: 0;
+    padding: 40px 12px;
+    border-radius: 20px;
+  }
+
+  .modalInner {
+    padding: 18px;
+  }
+}
+
+/* The new phone version: the picked step's pill starts where everything else does */
+@media(max-width:640px){:global(html[data-phone=new]) .stepBtn{margin-left:0}}

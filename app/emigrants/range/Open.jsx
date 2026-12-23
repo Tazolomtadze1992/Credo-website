@@ -7,10 +7,11 @@ import { PHOTOS, sets } from './range-data.mjs';
 import Rows from './Rows';
 import s from './open.module.css';
 
-export default function Open() {
-  const [open, setOpen] = useState([0]);
+// `groups` and `first`, the rows open at the start: under the two big cards (polished/Live.jsx) only the other two groups, closed
+export default function Open({ groups = sets, first = [0] }) {
+  const [open, setOpen] = useState(first);
   const toggle = i => setOpen(o => o.includes(i) ? o.filter(x => x !== i) : [...o, i]);
-  return <div className={s.look}>{sets.map((x, i) => <div key={x.id} className={s.item} data-open={open.includes(i) || undefined}>
+  return <div className={s.look}>{groups.map((x, i) => <div key={x.id} className={s.item} data-open={open.includes(i) || undefined}>
     <h3><button type="button" aria-expanded={open.includes(i)} aria-controls={`range-${x.id}`} onClick={() => toggle(i)}>
       <span>{x.title}</span><span className={s.inside}>{x.items.map(p => p.name ?? p.title).join(', ')}</span><i aria-hidden="true" />
     </button></h3>

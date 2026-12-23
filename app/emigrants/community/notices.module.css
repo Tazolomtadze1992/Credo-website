@@ -1,0 +1,26 @@
+/* Notices.jsx: a phone at its real size on light gray, its foot cut by the stage under the last notification */
+.stage{position:relative;overflow:hidden;width:100%;height:520px;border-radius:var(--swiss-corner,var(--radius-block));background:var(--color-surface);isolation:isolate}
+.pause{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;padding:0 var(--space-16);background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text-secondary);transition:color 160ms ease-out}
+.pause:focus-visible{outline:var(--focus-ring);outline-offset:-3px;border-radius:12px}
+@media(hover:hover) and (pointer:fine){.pause:hover{color:var(--color-text)}}
+
+.phone{position:absolute;top:44px;left:50%;translate:-50% 0;width:min(372px,100% - 24px);height:780px;padding:9px;border-radius:58px;background:#0b0b0c;box-shadow:0 0 0 1.5px #2c2c2e,0 0 0 4px #c9cacf,0 0 0 4.5px #9a9ba0,0 32px 64px -16px oklch(0 0 0 / .28)}
+.screen{position:relative;overflow:hidden;height:100%;border-radius:49px;background:radial-gradient(120% 60% at 80% 0%,var(--blue-400),transparent 70%),linear-gradient(170deg,var(--blue-500),var(--blue-800) 60%);color:#fff}
+.status{display:flex;justify-content:space-between;align-items:center;height:52px;padding:4px 28px 0 38px;font:var(--type-strong);font-size:15px;font-variant-numeric:tabular-nums}
+.status span{display:flex;align-items:center;gap:6px}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:104px;height:30px;border-radius:15px;background:#000}
+.clock{display:grid;justify-items:center;padding-top:var(--space-12);font:var(--type-strong);font-size:16px}
+.clock b{font-family:var(--font-ui);font-weight:600;font-size:84px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+.list{position:relative;display:grid;gap:var(--space-8);margin-top:var(--space-20);padding:0 12px}
+.notice{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:var(--space-12);min-height:80px;padding:12px 14px;border-radius:22px;background:oklch(1 0 0 / .92);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.app{display:block;border-radius:10px}
+.notice p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--space-8);margin:0;min-width:0}
+.notice b{overflow:hidden;font:var(--type-strong);letter-spacing:var(--type-strong-track);white-space:nowrap;text-overflow:ellipsis}
+.notice p span{grid-column:1/-1}
+.notice time{color:var(--color-text-secondary);white-space:nowrap}
+
+/* a narrower phone: the text may take two lines, so the rows are all as high as that and the stage holds three */
+@media(max-width:1023px){.stage{height:500px}.clock b{font-size:64px}.list{margin-top:var(--space-16);padding:0 8px}.notice{padding-block:10px}}
+@media(max-width:359px){.stage{height:520px}.notice{grid-template-columns:32px minmax(0,1fr);gap:var(--space-8);padding-inline:10px}.app{width:32px;height:32px;border-radius:8px}}
+@media(prefers-reduced-motion:reduce){.pause{transition:none}}

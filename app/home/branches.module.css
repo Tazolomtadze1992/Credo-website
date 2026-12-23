@@ -47,3 +47,10 @@
   .canvas :global(.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group){display:none}
 }
 @media(prefers-reduced-motion:reduce){.item i::after,.item .body{transition:none}}
+
+/* The new phone version: the page scrolls, not the list */
+@media(max-width:640px){
+  :global(html[data-phone=new]) .frame{grid-template-rows:320px auto}
+  :global(html[data-phone=new]) .list{flex:none;overflow:visible}
+  :global(html[data-phone=new]) .side .more{margin:var(--space-4) var(--space-20) var(--space-20)}
+}

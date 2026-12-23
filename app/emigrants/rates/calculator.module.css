@@ -9,6 +9,7 @@
 .lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
 .lines dt{color:var(--color-text-secondary)}
 .lines dd{margin:0;text-align:right;color:var(--color-text)}
+.facts{margin-top:var(--space-32)}
 .lines s{color:var(--color-text-secondary)}
 .lines [data-total]{margin-top:var(--space-8)}
 .lines [data-total] :is(dt,dd){font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}

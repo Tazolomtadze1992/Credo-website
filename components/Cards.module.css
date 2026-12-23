@@ -54,9 +54,11 @@
 .until>svg{flex:none;margin:4px 0 0 -1px}
 /* A term or place with its icon (rows): the icons stand in the clock's column, at its height */
 .row{display:flex;align-items:flex-start;gap:6px;min-width:0}
-/* rows with icons need air: 4 between them, so the icons don't stack into one column, and 12 under the title, more than
-   inside the group (21 Dec 2026, he found them dumped on each other) */
-.lines:has(>.row){gap:var(--space-4);padding-top:var(--space-12)}
+/* 8 under the name in every card, whatever stands there (his word, 23 Dec 2026: these were 12 and 8, "stop doing this random
+   spacing"); 4 between two rows with icons, so the icons don't stack into one column */
+.lines:has(>.row){gap:var(--space-4)}
+/* Keepz is 2px taller than the shop's name and must not push the lines down */
+.partner .keepz{margin-bottom:-3px}
 .marks{display:flex;flex:none;gap:2px;margin:4px 0 0 -1px}
 .marks>svg{display:block}
 .until[data-urgent]{color:var(--urgent);transition:color 150ms ease}
@@ -74,15 +76,14 @@
    the dates beside it stay in line */
 .pill{display:block;flex:none;align-self:flex-start;width:fit-content;max-width:100%;margin:2px 0 -6px;padding:2px 10px;border-radius:999px;background:var(--color-selected);color:var(--color-text);transition:background-color 150ms ease}
 
-/* An empty place among the shops, as big as a shop's card */
-.empty{border:1.5px dashed var(--coral-500);background:none;box-shadow:none;font:var(--type-heading);letter-spacing:var(--type-heading-track);transition:background-color 150ms ease,color 150ms ease}
+/* A place for the next shop, as big as a shop's card: the main button's gradient, and white words. It keeps its colours on hover */
+.empty.empty{isolation:isolate;background:var(--fill-action);color:#fff;font:var(--type-heading);letter-spacing:var(--type-heading-track)}
 
 @media(hover:hover) and (pointer:fine){
   .card:hover{--urgent:var(--color-urgent-plate)}
   .card:hover::before{opacity:1}
   .card:hover .photo:not(.logo)>img{scale:1.04}
   .card:hover .pill{background:var(--page)}
-  .card:hover .empty{background:var(--page);color:var(--color-text)}
   .card:hover :is(.logo:not(.empty),.photo[data-cutout]){background:var(--page)}
 }
 
@@ -107,7 +108,27 @@
   .onPhoto{display:none}
   .before{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
   .list .empty{padding:0 16px;font:var(--type-text);letter-spacing:0;text-align:center;line-height:1.35}
+  /* a product: its photo big, over the words */
+  .list .product{flex-direction:column;gap:0}
+  .list .product .photo{flex:none;align-self:stretch;aspect-ratio:var(--photo-ratio,4/3)}
+  .list .product .text{padding-top:var(--space-12)}
+  .product .onPhoto{display:flex}
+  .product .before{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   /* a title alone stands in the middle of its picture */
   .card:has(.empty){align-items:center}
 }
-@media(prefers-reduced-motion:reduce){.photo>img,.empty{transition:none}.card:hover .photo:not(.logo)>img{scale:none}}
+@media(prefers-reduced-motion:reduce){.photo>img{transition:none}.card:hover .photo:not(.logo)>img{scale:none}}
+
+/* The new phone version: the bank's offers have big photos like the products. A list of four is one row to swipe, a longer one goes down.
+   The shops' cards stay rows: a logo needs no big picture. */
+@media(max-width:640px){
+  :global(html[data-phone=new]) .list .offer{flex-direction:column;gap:0}
+  :global(html[data-phone=new]) .list .offer .photo{flex:none;align-self:stretch;aspect-ratio:var(--photo-ratio,16/9)}
+  :global(html[data-phone=new]) .list .offer .text{padding-top:var(--space-12)}
+  :global(html[data-phone=new]) .list:has(.offer):not([data-even]){gap:var(--space-32)}
+  /* Sideways only: the hover plate reaches under the cards, so the row could slide up and cut the photos. 12 over and under it is for the focus ring */
+  :global(html[data-phone=new]) .list[data-even] .card::before{display:none}
+  :global(html[data-phone=new]) .list[data-even]{display:flex;gap:var(--space-12);margin:-12px -16px;padding:12px 16px;overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding-inline:16px;overscroll-behavior-x:contain;scrollbar-width:none}
+  :global(html[data-phone=new]) .list[data-even]::-webkit-scrollbar{display:none}
+  :global(html[data-phone=new]) .list[data-even]>li{flex:0 0 min(288px,78vw);scroll-snap-align:start}
+}

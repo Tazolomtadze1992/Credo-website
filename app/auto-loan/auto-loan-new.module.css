@@ -1,0 +1,36 @@
+/* What only the auto loan has (AutoLoanNew.jsx); the rest is the digital loan's page */
+.words .tabs{grid-column:1;margin-top:var(--space-32)}
+
+/* The car on light gray; the other one takes its place without a jump */
+.stage{position:relative;border-radius:var(--round-photo);background:var(--color-surface);overflow:hidden}
+.stage img{position:absolute;inset:6% 0 4%;width:100%;height:90%;object-fit:contain;opacity:0;transition:opacity 250ms ease}
+.stage img[data-on]{opacity:1}
+
+.steps.steps{gap:var(--space-32) var(--grid-gap)}
+.steps i{display:grid;place-items:center;width:32px;height:32px;margin-bottom:var(--space-20);border-radius:50%;background:var(--color-surface);font:var(--type-strong);font-style:normal;color:var(--color-text)}
+.steps p{margin:var(--space-8) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
+
+.logo{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;border-radius:var(--radius-tile);background:var(--color-surface);transition:background-color 150ms ease}
+.logo img{max-width:56%;max-height:34%;object-fit:contain;mix-blend-mode:multiply}
+/* these two files have a lot of air of their own around the mark */
+.logo[data-square] img{position:absolute;inset:0;max-width:none;max-height:none;width:100%;height:100%}
+@media(hover:hover) and (pointer:fine){a:hover>.logo{background:var(--page)}}
+@media(min-width:1100px){.partners.partners{--cols:5}}
+
+@media(max-width:860px){
+  .words .tabs{margin-top:var(--space-24)}
+  .stage.stage{height:auto;aspect-ratio:16/10;margin-top:var(--space-24)}
+}
+@media(max-width:640px){
+  .steps.steps{gap:var(--space-24)}
+  .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--space-16)}
+  .steps i{grid-row:1/3;margin:0}
+  .steps h3{align-self:center;min-height:32px;display:flex;align-items:center}
+  .steps p{grid-column:2;margin-top:var(--space-4)}
+  .partners.partners.partners{gap:var(--space-16)}
+  .partners.partners a{align-items:center}
+  .partners .logo{flex:0 0 112px}
+}
+/* the three words side by side on the narrowest phones */
+@media(max-width:359px){.words .tabs [role=tab],.words .tabs [data-words]>span{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}

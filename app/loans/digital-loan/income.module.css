@@ -1,0 +1,126 @@
+.section{margin-top:var(--section-gap)}
+.section ul{margin:0;padding:0;list-style:none}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:16px;background:var(--color-raised);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+
+/* ── 1 Photos ── */
+.shot{position:relative}
+.shot img{aspect-ratio:4/5}
+.shot .pill{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px)}
+.photos h3{margin:var(--space-20) 0 0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+@media(max-width:1079px){.shot img{aspect-ratio:4/3}}
+/* on a phone a row to swipe, the next one looks in at the edge */
+@media(max-width:640px){
+  .photos.photos{display:flex;gap:var(--space-12);margin-inline:-16px;padding-inline:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none}
+  .photos.photos::-webkit-scrollbar{display:none}
+  .photos.photos>li{flex:0 0 72%;scroll-snap-align:start}
+  .photos.photos.photos>li{padding:0}
+  .photos.photos.photos>li::after{content:none}
+  .photos .shot img{aspect-ratio:4/5}
+}
+
+/* ── 2 Big words ── */
+.words{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:var(--space-48) var(--grid-gap)}
+.huge{grid-column:span 8;display:grid;margin:0 0 0 -.04em;font:var(--type-display);font-size:clamp(52px,7.2vw,104px);line-height:1.18;letter-spacing:-.05em;color:var(--color-text);white-space:nowrap}
+.counts{color:var(--color-disabled)}
+.roll{position:relative;display:block;overflow:hidden;padding:.06em .04em .16em;margin:-.06em -.04em -.16em} /* room for the tails of ფ and ლ */
+.roll>span{display:block}
+.roll>.out{position:absolute;inset:.06em .04em auto}
+.in{animation:in 520ms var(--ease-out) both}
+.out{animation:out 520ms var(--ease-out) both}
+@keyframes in{from{translate:0 125%}}
+@keyframes out{to{translate:0 -125%}}
+.words ul{grid-column:9/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--grid-gap);padding-bottom:calc(clamp(52px,7.2vw,104px)*.1)}
+.words button{width:100%;min-height:44px;padding:0;background:none;text-align:left;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text-secondary);cursor:pointer;transition:color 150ms ease}
+.words [aria-pressed=true]{color:var(--color-text)}
+.words button:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:8px}
+@media(hover:hover) and (pointer:fine){.words button:hover{color:var(--color-text)}}
+@media(max-width:1023px){.words>*,.words ul{grid-column:1/-1}}
+
+/* ── 3 Lines ── */
+.map{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;column-gap:var(--grid-gap)}
+.map ul{grid-column:span 5;display:grid;gap:var(--space-32)}
+.map li{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:var(--space-20)}
+.face{display:block;width:72px;height:72px;border-radius:50%;overflow:hidden}
+.face img{height:100%;border-radius:0}
+.map h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+.map li p{margin:var(--space-4) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--gray-400);stroke-width:1.5;stroke-dasharray:4 6}
+.run{stroke:var(--color-text);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.14 2;stroke-dashoffset:.15;animation:run 1100ms cubic-bezier(.5,0,.3,1) 150ms both}
+@keyframes run{0%{stroke-dashoffset:.15}100%{stroke-dashoffset:-1.01}}
+.goal{grid-column:9/-1;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:var(--space-24)}
+.hub{position:relative;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--color-raised);box-shadow:var(--shadow-border)}
+/* the stroke arrives and the hub answers */
+.ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px var(--gray-400);opacity:0;animation:ring 700ms var(--ease-out) 1050ms both}
+@keyframes ring{0%{opacity:0;scale:1}10%{opacity:1}100%{opacity:0;scale:1.3}}
+.goal p{margin:0;font:var(--type-title);letter-spacing:var(--type-title-track);color:var(--color-text)}
+@media(max-width:1079px){.goal{grid-column:8/-1}}
+@media(max-width:860px){
+  .map{grid-template-columns:minmax(0,1fr);gap:var(--space-32)}
+  .map ul,.goal{grid-column:auto}
+  .goal{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:var(--space-20)}
+  .hub{width:72px;height:72px}
+  .hub img{width:34px;height:34px}
+  .goal p{font-size:22px}
+}
+
+/* ── 4 Open one ── */
+.open{display:flex;gap:var(--space-12);height:480px}
+.open li{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:var(--round-photo);background:var(--color-surface);container-type:size;transition:flex-grow 550ms var(--ease-out)}
+.open [data-open]{flex-grow:2.7}
+/* the photo keeps its size, the panel is a window that opens over it */
+.open li>img{position:absolute;top:0;left:var(--across);width:max(100%,640px);max-width:none;height:100%;border-radius:0;translate:calc(var(--across)*-1) 0}
+.open button{position:absolute;inset:0;z-index:1;width:100%;padding:0;background:none;cursor:pointer}
+.open button h3{overflow:hidden;width:1px;height:1px;margin:0;clip-path:inset(50%)}
+.open button:focus-visible{outline:var(--focus-ring);outline-offset:-3px;border-radius:inherit}
+.plate{position:absolute;left:12px;bottom:12px;max-width:min(380px,calc(100% - 24px));padding:10px 12px;border-radius:min(20px,var(--round-photo));background:var(--color-raised);transition:padding 550ms var(--ease-out)}
+[data-open]>.plate{padding:16px 20px}
+.plate b{display:block;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text);white-space:nowrap}
+.more{display:grid;grid-template-columns:0fr;grid-template-rows:0fr;transition:grid-template-rows 550ms var(--ease-out),grid-template-columns 550ms var(--ease-out)}
+.more>div{min-width:0;min-height:0;overflow:hidden;opacity:0;transition:opacity 100ms ease}
+.more p{width:320px;margin:0;padding-top:var(--space-4);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+[data-open]>.plate .more{grid-template-columns:1fr;grid-template-rows:1fr}
+[data-open]>.plate .more>div{opacity:1;transition:opacity 260ms ease 140ms}
+.told{position:absolute;overflow:hidden;width:1px;height:1px;margin:0;clip-path:inset(50%)}
+.swipe.swipe{display:none}
+@media(max-width:860px){
+  .open.open{display:none}
+  /* from edge to edge of the screen, the next card looks in at the right */
+  .swipe.swipe{--edge:34px;display:flex;gap:var(--space-12);margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
+  .swipe li{position:relative;flex:0 0 min(300px,80%);height:380px;overflow:hidden;border-radius:var(--round-photo);scroll-snap-align:start}
+  .swipe img{height:100%;border-radius:0}
+  .swipe li>div{position:absolute;inset:auto 12px 12px;padding:16px 20px;border-radius:min(20px,var(--round-photo));background:var(--color-raised)}
+  .swipe h3{margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+  .swipe p{margin:var(--space-4) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
+}
+@media(max-width:760px){.swipe.swipe{--edge:16px}}
+
+/* ── 5 Photo and list ── */
+.rows{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap)}
+.stage{position:relative;grid-column:span 6;height:540px}
+.stage img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 0s 350ms}
+.stage .shown{z-index:1;opacity:1;transition:opacity 350ms ease}
+.side{grid-column:8/-1;display:flex;flex-direction:column;justify-content:space-between}
+.rows button{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:var(--space-16);width:100%;min-height:84px;padding:0;background:none;text-align:left;cursor:pointer}
+.rows button:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:12px}
+.what{display:grid;gap:var(--space-4);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+.what b{font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text-secondary);transition:color 150ms ease}
+.rows [data-on] .what b{color:var(--color-text)}
+.sum{font:var(--type-heading);letter-spacing:var(--type-heading-track);font-variant-numeric:tabular-nums;color:var(--color-text);white-space:nowrap}
+.tick{width:28px;height:28px;border-radius:50%;background:var(--color-surface);fill:none;stroke:var(--color-raised);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:background-color 200ms ease}
+.tick path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+[data-done] .tick{background:var(--color-accent)}
+[data-done] .tick path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 260ms ease-out 120ms,opacity 0s 120ms}
+@media(max-width:860px){
+  .rows{grid-template-columns:minmax(0,1fr);gap:var(--space-32)}
+  .rows>*{grid-column:auto}
+  .stage{height:auto;aspect-ratio:4/3;order:1}
+  .rows button{min-height:76px}
+}
+@media(prefers-reduced-motion:reduce){.open li,.plate,.more,.more>div,.stage img,.stage .shown,.tick,[data-done] .tick path{transition:none}}
+/* The page's main button beside the title of Open one. On a phone it stands under the title, as wide as the hero's. */
+@media(max-width:640px){.apply{width:100%;margin-top:var(--space-12)}}
+
+/* The new phone version: the same button stands just above, under the photo */
+@media(max-width:640px){:global(html[data-phone=new]) .apply.apply{display:none}}

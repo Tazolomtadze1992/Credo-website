@@ -1,0 +1,30 @@
+/* Look 6 (Live.jsx). The cards, their words and the link are 5A's (bentos.module.css) */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
+.rows{margin-top:var(--space-32)}
+
+/* the white panel runs off the bottom of the card */
+.panel{display:flex;flex-direction:column;height:264px;margin-bottom:calc(var(--space-32)*-1);padding:var(--space-24) var(--space-24) 0;overflow:hidden;border-radius:16px 16px 0 0;background:var(--color-raised);font:var(--type-text);font-size:16px}
+.head{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
+.big{position:relative;font:var(--type-title);letter-spacing:var(--type-title-track);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{margin-left:.24em;font-size:inherit;font-weight:inherit}
+.up{color:var(--color-up)}
+.when{position:relative;white-space:nowrap}
+.label>span{display:inline-block}
+.label{margin-top:var(--space-4);font:var(--type-text);color:var(--color-text-secondary)}
+
+.months{display:block;margin-top:var(--space-16)}
+.month{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--space-12);align-items:center;height:52px;border-top:1px solid var(--color-line)}
+.month b{font-weight:550;font-variant-numeric:tabular-nums}
+.month i{position:relative;display:block;width:24px;height:24px}
+.month i::before{content:'';position:absolute;inset:2px;border:1.5px solid var(--gray-300);border-radius:50%}
+.month svg{position:relative;display:block;color:var(--blue-500);opacity:0;transform:scale(.8);transition:opacity 160ms ease,transform 260ms var(--ease-out)}
+.month[data-paid] svg{opacity:1;transform:none}
+
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;flex:1;min-height:0;margin-top:var(--space-20)}
+.bars i{position:relative;display:block;overflow:hidden;border-radius:6px 6px 0 0;background:var(--color-surface)}
+.bars i::before{content:'';position:absolute;inset:0;background:var(--blue-500);transform:translateY(101%);transition:transform 420ms var(--ease-out)}
+.bars i[data-full]::before{transform:none;transition-delay:calc(var(--i)*60ms)}
+
+@media(max-width:1100px){.panel{padding-inline:var(--space-20);margin-bottom:-24px}.bars{gap:6px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}.panel{height:280px}.rows{margin-top:var(--space-16)}}
+@media(prefers-reduced-motion:reduce){.month svg,.bars i::before{transition:none}}

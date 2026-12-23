@@ -3,7 +3,7 @@
 // The site's buttons. Primary: the coral gradient, for the one main action. Secondary: Blue 50 with Blue 500 text, for the
 // rest, also when two stand side by side. Going to another page from a section is a link (MoreLink), not a button.
 //   <Button href="…">…</Button>   <Button variant="secondary" onClick={…}>…</Button>
-// There is one size, 44px high, in the Strong style.
+// There is one size, 44px high, in the Button style: capitals. Write the words as usual, the style turns them into capitals.
 // `href` makes it a link, otherwise it is a <button>. The shape and the colours come from .action in app/globals.css, which the older,
 // bigger buttons use too.
 import b from './Button.module.css';

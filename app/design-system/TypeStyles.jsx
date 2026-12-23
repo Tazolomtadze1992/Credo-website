@@ -10,6 +10,7 @@ const STYLES = [
   { id: 'number', name: 'Number', use: 'The one big number: a rate, a calculator’s answer', sample: '743,91 $' },
   { id: 'heading', name: 'Heading', use: 'A cell’s title, a window’s title, a typed amount', sample: 'საბერძნეთი 3.0450' },
   { id: 'strong', name: 'Strong', use: 'A title right above its text, a value, a tab, a link', sample: 'ტარიფები და პირობები' },
+  { id: 'button', name: 'Button', use: 'The words on a button, always in capitals. Typed as usual', sample: 'მოითხოვე კონსულტაცია' },
   { id: 'text', name: 'Text', use: 'Everything else', sample: 'MoneyGram, Western Union, Ria' },
 ];
 const WEIGHT = { 400: 'Regular', 500: 'Medium', 600: 'Semibold' };
@@ -27,7 +28,7 @@ export default function TypeStyles() {
   return <>
     <ul className={d.types}>
       {STYLES.map(({ id, name, use, sample }) => <li key={id}>
-        <p className={d.sample} lang="ka" style={{ font: `var(--type-${id})`, letterSpacing: `var(--type-${id}-track)` }}>{sample}</p>
+        <p className={d.sample} lang="ka" style={{ font: `var(--type-${id})`, letterSpacing: `var(--type-${id}-track)`, textTransform: id === 'button' ? 'uppercase' : undefined }}>{sample}</p>
         <div><h3>{name}</h3><p>{use}</p></div>
         <dl>
           <div><dt>Weight</dt><dd>{now ? WEIGHT[now[id].weight] ?? now[id].weight : ' '}</dd></div>

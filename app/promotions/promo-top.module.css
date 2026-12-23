@@ -24,7 +24,7 @@
 .search input::placeholder{color:var(--color-text-secondary);opacity:1}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none}
 .search:has(input:focus-visible){outline:1px solid var(--blue-500);outline-offset:-1px}
-.top button[aria-haspopup=dialog]{min-height:44px;gap:8px;padding:0 20px 0 16px;background:var(--blue-50);color:var(--blue-500);font:var(--type-strong);letter-spacing:var(--type-strong-track)}
+.top button[aria-haspopup=dialog]{min-height:44px;gap:8px;padding:0 20px 0 16px;background:var(--blue-50);color:var(--blue-500);font:var(--type-button);letter-spacing:var(--type-button-track)}
 .top button[aria-haspopup=dialog]>span[aria-label]{background:var(--blue-500);font-variant-numeric:tabular-nums}
 .top button[aria-haspopup=dialog]:focus-visible,.chip:focus-visible,.clear:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 
@@ -88,3 +88,10 @@
   .top [role=tablist][style]:has([role=tab]:nth-of-type(3)[aria-selected=true])>[data-words]{clip-path:inset(4px 4px 4px calc(4px + var(--w)*.68) round 99px)}
 }
 @media(prefers-reduced-motion:reduce){.top .search.search,.top .search input::placeholder,.chip{transition:none}}
+
+/* The new phone version: when the header is back (components/phone-version), the search stands under it */
+@media(max-width:599px){
+  :global(html[data-phone=new]) .tools{transition:box-shadow 200ms ease,top 250ms var(--ease-out)}
+  :global(html[data-phone=new][data-head=over]) .tools{top:var(--head-high)}
+}
+@media(max-width:599px) and (prefers-reduced-motion:reduce){:global(html[data-phone=new]) .tools{transition:none}}

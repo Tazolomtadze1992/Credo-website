@@ -1,0 +1,15 @@
+/* LoanAnswer.jsx. Doubled names win over /expats, which takes the margins off its own lists and texts */
+.answer.answer dl{display:grid;gap:var(--space-12);margin:0;font:var(--type-text);letter-spacing:var(--type-text-track)}
+.answer dl>div{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
+.answer dt{color:var(--color-text-secondary)}
+.answer.answer dd{position:relative;margin:0;font:var(--type-strong);letter-spacing:var(--type-strong-track);font-variant-numeric:tabular-nums;text-align:right;color:var(--color-text);white-space:nowrap}
+.answer output{position:relative;display:flex;align-items:baseline;gap:.25em;transition:color 150ms ease}
+.answer small{font:inherit;letter-spacing:inherit}
+.answer [data-off] output{color:var(--color-disabled)}
+.answer.answer dd[data-tone=up]{color:var(--color-up)}
+/* names in a row, not a number: they may take two lines, each name whole */
+.answer.answer dd[data-tone=words]{min-width:0;white-space:normal;text-wrap:balance}
+.answer.answer p{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-8);margin:var(--space-24) 0 0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
+
+/* The new phone version: a number stands on the first line of its words, not on the last */
+@media(max-width:640px){:global(html[data-phone=new]) .answer dl>div{align-items:flex-start}}

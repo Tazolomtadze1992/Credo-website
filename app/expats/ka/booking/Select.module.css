@@ -1,0 +1,3 @@
+/* A menu under its field (its place is set in Select.jsx). Short until it opens, so it can't make the page longer. Words start
+   where the field's own words do: 6 + 10 = 16. */
+.menu{--menu-row-pad:10px;max-height:132px;overflow-y:auto;overscroll-behavior:contain;font-variant-numeric:tabular-nums}

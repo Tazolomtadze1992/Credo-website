@@ -3,7 +3,7 @@
 .tabs{margin-bottom:var(--head-gap)}
 /* wider than a phone: the row scrolls, out to the screen's edges */
 @media(max-width:640px){
-  .tabs{margin:0 calc(var(--gutter)*-1) 24px;padding-inline:var(--gutter);overflow-x:auto;scrollbar-width:none}
+  .tabs{margin:0 calc(var(--gutter)*-1) 24px;padding-inline:var(--gutter);overflow:auto hidden;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tabs>[role=tablist]{max-width:none;margin-bottom:0}
 }
@@ -21,8 +21,8 @@
 .gray [data-cutout]{background:var(--page)}
 @media(hover:hover) and (pointer:fine){.gray>li>a:hover{background:var(--color-surface-hover)}}
 @container (max-width:559px){
-  .gray.gray{gap:12px}
-  .gray>li>a{padding:12px}
+  .list.list{gap:var(--space-32)}
+  .gray.gray.gray{gap:12px}
 }
 
 /* The Swiss grid's lines between the columns and down the sides (DialKit). Every card draws the line on its left, and the last

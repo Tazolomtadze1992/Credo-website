@@ -1,0 +1,20 @@
+/* The new phone version, the parts with site-wide class names: the header, the homepage's five product cards and the news.
+   Everything else stands in the parts' own files, under html[data-phone=new]. */
+@media(max-width:640px){
+  /* ── The header. It stays in its place in the page, so nothing under it moves when it leaves or comes back ── */
+  html[data-phone=new] .site-header{position:sticky;top:0;background:var(--page);transition:translate 250ms var(--ease-out)}
+  html[data-phone=new][data-head=away] .site-header{translate:0 -100%;visibility:hidden;transition:translate 250ms var(--ease-out),visibility 0s 250ms}
+  html[data-phone=new][data-head=over] .site-header{box-shadow:0 1px 0 var(--color-line)}
+
+  /* ── Five products in one row to swipe ── */
+  html[data-phone=new] .product-grid.product-grid{display:flex;flex-direction:row;gap:var(--space-12);width:auto;max-width:none;margin:0 -16px;padding:0 16px;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-padding-inline:16px;overscroll-behavior-x:contain;scrollbar-width:none}
+  html[data-phone=new] .product-grid::-webkit-scrollbar{display:none}
+  html[data-phone=new] .product-grid.product-grid>.product-card.product-card{flex:0 0 min(312px,82vw);width:auto;height:424px;min-height:0;aspect-ratio:auto;scroll-snap-align:start}
+  html[data-phone=new] .product-grid.product-grid>.product-card .bank-card-3d{--bank-card-center:.63} /* clear of a title of three lines */
+
+  /* ── News: enough of the next photo to see there is one. The room at the end lets the last one stand where the others do ── */
+  html[data-phone=new] .news-mobile-scroller{--w:min(318px,82vw);gap:12px;padding-right:calc(100vw - 16px - var(--w))}
+  html[data-phone=new] .news-mobile-item{flex-basis:var(--w)}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){html[data-phone=new] .site-header.site-header{transition:none}}

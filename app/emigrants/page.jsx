@@ -1,5 +1,6 @@
 import MoreLink from '../../components/MoreLink';
 import Header from './grid/Header';
+import SiteFooter, { HeadScanCredit } from '../../components/SiteFooter';
 import SectionHeading from '../../components/SectionHeading';
 import Booking from './booking/Booking';
 import HeroGlobe from './globe/HeroGlobe';
@@ -11,10 +12,11 @@ import BookCall from './sections/BookCall';
 import CalculatorSection from './calculators/CalculatorSection';
 import CalculatorWindow from './sections/Calculators';
 import Community from './sections/Community';
-import HeroOffers from './sections/HeroOffers';
+import HeroRequest from './sections/HeroRequest';
 import LoansDeposits from './sections/LoansDeposits';
 import Mycredo from './sections/Mycredo';
 import Transfers from './sections/Transfers';
+import WithTransfers from './sections/WithTransfers';
 import Offers from './sections/Offers';
 import Steps from './steps/Steps';
 import StepsLink from './steps/StepsLink';
@@ -39,7 +41,7 @@ export default function EmigrantsPage() {
           <p className={styles.lede}>{heroCampaign.text}</p>
           <div className={styles.heroActions} data-hero-button="semibold" data-hero-button-size="big">
             <BookCall />
-            <HeroOffers />
+            <HeroRequest />
           </div>
         </div>
         <HeroGlobe className={styles.globeStage} />
@@ -59,10 +61,10 @@ export default function EmigrantsPage() {
           <Offers />
         </section>
 
-        <section className={styles.section} id="transfers" aria-labelledby="transfers-heading">
+        <WithTransfers><section className={styles.section} id="transfers" aria-labelledby="transfers-heading">
           <SectionHeading id="transfers-heading" title="გზავნილები და ვალუტის კურსები" />
           <Transfers />
-        </section>
+        </section></WithTransfers>
 
         {/* In Variant 3 loans, deposits and products are one section, here (range/) */}
         <Range className={styles.section}><section className={styles.section} id="loans" aria-labelledby="loans-heading">
@@ -84,16 +86,8 @@ export default function EmigrantsPage() {
         <Booking />
 
         <Community className={styles.section} />
-
-        <footer className={styles.footer}>
-          <a href="/#site-top">კრედო ბანკი</a>
-          <span className={styles.footerLinks}>
-            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">ემიგრანტების Facebook გვერდი <span aria-hidden="true">↗</span></a>
-          </span>
-          {/* the licence of the head in step 2 asks for this line */}
-          <p className={styles.credit}>3D სკანი: „Infinite“, Lee Perry-Smith (Infinite Realities), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a></p>
-        </footer>
       </div>
     </main>
+    <SiteFooter room facebook={FACEBOOK_URL}><HeadScanCredit /></SiteFooter>
   </div></Versions>;
 }

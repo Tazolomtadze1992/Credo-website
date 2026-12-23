@@ -5,6 +5,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useState } from 'react';
 import HeaderSwitch from '../../components/nav-variants/HeaderSwitch';
+import SiteFooter from '../../components/SiteFooter';
 import { normaliseSearch } from '../../data/site-search.mjs';
 import D from './promo-bank.json';
 import { Icon, L, LINE_ICON, P } from './bank-offer-card';
@@ -222,7 +223,10 @@ export default function Promotions({ initial }) {
   }, [variant, swiss, three, columns, sides, corner, look, lines, marks, limit, where, tab, offerId, partnerId, biz, f, dvKey, pvKey, tabSort, query]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const url = new URL(window.location.href);
+    const footer = url.searchParams.get('footer'), phone = url.searchParams.get('phone'); // written by components/FooterPanel.jsx and phone-version/PhonePanel.jsx
     url.search = qs;
+    if (footer) url.searchParams.set('footer', footer);
+    if (phone) url.searchParams.set('phone', phone);
     window.history.replaceState(null, '', url);
   }, [qs]);
 
@@ -294,6 +298,7 @@ export default function Promotions({ initial }) {
       <OfferSheet lined={swiss} look={look} lines={lines} limit={limit} where={where} id={offerId} onClose={() => setOfferId(null)} />
       <PartnerSheet lined={swiss} look={look} lines={lines} limit={limit} where={where} id={partnerId} onClose={() => setPartnerId(null)} onOffer={openOffer} />
     </main>
+    <SiteFooter />
     {!initial.embed && <PromoDial design={design} onDesign={chooseDesign} row={row} onRow={chooseRow} columns={columns} onColumns={setColumns} sides={sides} onSides={setSides} corners={corners} onCorners={setCorners} look={look} onLook={setLook} lines={lines} onLines={setLines} />}
   </div>;
 }

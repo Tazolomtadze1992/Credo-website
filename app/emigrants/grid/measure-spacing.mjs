@@ -5,6 +5,8 @@ const WIDEST = 100;    // a wider gap between two neighbours in a row is what is
 const CONTROL = 64;    // a button, a link or a field up to this height counts as one thing
 
 const px = value => parseFloat(value) || 0;
+// an icon, also when it stands in a small box of its own (the calendar and the bag on the shops' cards)
+const isIcon = (el, rect) => el.matches('svg,img') || (rect.bottom - rect.top <= 24 && !el.textContent.trim() && !!el.querySelector('svg,img'));
 const hasText = el => [...el.childNodes].some(node => node.nodeType === 3 && node.data.trim());
 
 // What takes up room inside `el`: not what floats over it, and for a group with no box of its own, its children
@@ -77,7 +79,7 @@ export function measureSpacing(root) {
     lay(parts, box, clip);
     // the first and the last one's own margin, when it holds the box open; an icon's only centres it on its words
     for (const { el: part, css: c, rect: r } of parts) {
-      if (part.matches('svg,img')) continue;
+      if (isIcon(part, r)) continue;
       const above = px(c.marginTop), below = px(c.marginBottom);
       if (above > 0 && Math.abs(r.top - box.top - above) < 1) add(box.left, box.top, box.right, r.top, above, clip);
       if (below > 0 && Math.abs(box.bottom - r.bottom - below) < 1) add(box.left, r.bottom, box.right, box.bottom, below, clip);

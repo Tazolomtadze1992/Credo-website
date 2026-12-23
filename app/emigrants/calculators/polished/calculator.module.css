@@ -6,8 +6,8 @@
 .panel[data-on]{z-index:1;visibility:visible;opacity:1;transition:opacity 200ms ease}
 /* its words go first, in 80ms, so two texts are never read on top of each other; the fields and the button stay */
 .panel:not([data-on]) :is(.ask *,.action){color:transparent;transition:color 80ms linear}
-.panel:not([data-on]) :is(.answer,.lines,.swap){opacity:0;transition:opacity 80ms linear}
-[role=tablist][data-keys]~.card .panel,[role=tablist][data-keys]~.card .panel:not([data-on]) *{transition:none}
+.panel:not([data-on]) :is(.facts,.swap){opacity:0;transition:opacity 80ms linear}
+:is([role=tablist][data-keys],:has(>[role=tablist][data-keys]))~.card :is(.panel,.panel:not([data-on]) *){transition:none}
 
 /* ── The question ── */
 .ask{display:grid;align-content:start;gap:var(--space-24);min-width:0;padding:var(--pad)}
@@ -26,20 +26,8 @@
 
 /* ── The answer ── */
 .result{display:flex;flex-direction:column;min-width:0;padding:var(--pad)}
-.answer.answer{display:grid;gap:var(--space-4);margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
-.answer>span{color:var(--color-text-secondary)}
-.answer output{position:relative;display:flex;align-items:baseline;gap:6px;font:var(--type-number);letter-spacing:var(--type-number-track);white-space:nowrap;transition:color 150ms ease}
-/* from ten million up it takes the titles' size, on a line as high, so nothing under it moves */
-.answer output{min-height:calc(var(--type-number-size)*var(--type-number-line))}
-.answer[data-long] output{font:var(--type-title);line-height:calc(var(--type-number-size)*var(--type-number-line));letter-spacing:var(--type-title-track)}
-.answer small{font:var(--type-heading);letter-spacing:var(--type-heading-track)}
-.answer[data-off] output{color:var(--color-disabled)}
-.lines.lines{margin:var(--space-24) 0 var(--space-32);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums}
-.lines>div{position:relative}
-.lines dt{color:var(--color-text-secondary)}
-.lines dd{margin:0;color:var(--color-text)}
-.lines dd[data-tone=up]{color:var(--color-up)}
-.lines dd{transition:color 150ms ease}
+/* what it shows: components/LoanAnswer.jsx */
+.facts{margin-bottom:var(--space-32)}
 .action{width:100%;margin-top:auto}
 
 /* ── Fine, after the homepage's ── */
@@ -48,9 +36,6 @@
 /* a switch as tall as the fields it stands with */
 .fine [role=radiogroup] label{min-height:44px}
 .fine .money{grid-template-columns:minmax(0,1fr) 168px}
-.fine .lines{display:grid;gap:var(--space-12)}
-.fine .lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}
-.fine .lines dd{font:var(--type-strong);letter-spacing:var(--type-strong-track);text-align:right}
 
 /* ── Big, after the second design's ── */
 .big .panel{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -58,11 +43,6 @@
 .big .result{padding-left:var(--space-32)}
 .big .ask :is(input,select){font:var(--type-heading);letter-spacing:var(--type-heading-track)}
 .big .money{grid-template-columns:minmax(0,1fr) 132px}
-.big .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-24)}
-/* names share a line and so do values, also when one name needs two lines */
-.big .lines>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:2px}
-.big .lines dt{align-self:end}
-.big .lines dd{font:var(--type-heading);letter-spacing:var(--type-heading-track);white-space:nowrap}
 
 @media(hover:hover) and (pointer:fine){.swap:hover{background:var(--fill-secondary-hover)}}
 @media(max-width:1100px){.card{--pad:var(--space-32)}.big .ask{padding-right:var(--space-20)}.big .result{padding-left:var(--space-20)}}
@@ -77,9 +57,7 @@
   .card{--pad:var(--space-20)}
   .big .ask{--field-high:60px}
   .fine .money{grid-template-columns:minmax(0,1fr) 132px}
-  /* one fact in a line, or long rates meet each other */
-  .big .lines{grid-template-columns:minmax(0,1fr);gap:var(--space-12)}
-  .big .lines>div{grid-row:auto;grid-template:auto/minmax(0,1fr) auto;align-items:baseline;column-gap:var(--space-16)}
-  .big .lines dd{font:var(--type-strong);letter-spacing:var(--type-strong-track)}
 }
+/* the narrowest phones: the currency goes under the amount, which was cut beside it */
+@media(max-width:359px){.card .money{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}}
 @media(prefers-reduced-motion:reduce){.swap,.swap span{transition:none}}

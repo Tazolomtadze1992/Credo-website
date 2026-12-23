@@ -1,0 +1,253 @@
+/* The calculator window, from Credo-website's components/Window.module.css, Field.module.css, Switch.module.css and
+   app/emigrants/rates/calculator.module.css, on a native <dialog>. */
+
+.window {
+  --surface: var(--color-surface);
+  --surface-hover: var(--color-surface-hover);
+  --edge-hover: var(--color-edge-hover);
+  --edge-focus: var(--color-edge-focus);
+  --pad: 32px;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  width: min(480px, 100vw - 32px);
+  max-width: none;
+  max-height: min(860px, 100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px oklch(0.2 0.002 232 / 0.24);
+  font-family: var(--font-family);
+}
+
+.window[open] {
+  display: flex;
+}
+
+.window::backdrop {
+  background: oklch(0.2 0.002 232 / 0.45);
+}
+
+/* the page stays put while the window is open */
+html:has(.window[open]) {
+  overflow: hidden;
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px var(--pad);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.window .title {
+  font: var(--type-heading);
+  letter-spacing: var(--type-heading-track);
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* its round edge stands a little past the text, where the cross itself would line up */
+.close {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -4px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.close::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* what scrolls fades out above the button instead of ending on a line */
+.foot {
+  position: relative;
+  display: grid;
+  flex: none;
+  padding: 4px var(--pad) var(--pad);
+}
+
+.foot::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 24px;
+  background: linear-gradient(to top, #fff, transparent);
+  pointer-events: none;
+}
+
+/* What you type and pick, close together */
+.ask {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--sub);
+}
+
+/* the amount: a gray box that turns white with a clearer edge while you are in it */
+.box {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-radius: 16px;
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 var(--edge, 0) var(--edge-color, transparent);
+  transition: box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.box > input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 16px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  outline: none;
+}
+
+.box > input::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+
+.box > span {
+  flex: none;
+  padding-right: 16px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--sub);
+}
+
+.box:focus-within {
+  background-color: #fff;
+  --edge: 1.5px;
+  --edge-color: var(--edge-focus);
+}
+
+.facts {
+  margin-top: 32px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--surface-hover);
+  }
+
+  .box:hover:not(:focus-within) {
+    --edge: 1px;
+    --edge-color: var(--edge-hover);
+  }
+
+}
+
+@media (min-width: 641px) {
+  .window[open] {
+    animation: pop 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .window[open]::backdrop {
+    animation: fade 200ms ease-out;
+  }
+}
+
+/* phone: a sheet from the bottom */
+@media (max-width: 640px) {
+  .window {
+    --pad: 20px;
+    inset: auto 0 0;
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    margin: 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .window[open] {
+    animation: sheet 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .window[open]::backdrop {
+    animation: fade 200ms ease-out;
+  }
+
+  .foot {
+    padding-top: 0;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  /* 16 and up, or iPhone zooms in on the field */
+  .box > input {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window[open],
+  .window[open]::backdrop {
+    animation: fade 150ms ease-out !important;
+  }
+
+  .close {
+    transition: none;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+}
+
+@keyframes sheet {
+  from { transform: translateY(100%); }
+}

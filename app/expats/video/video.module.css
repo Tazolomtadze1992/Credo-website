@@ -12,7 +12,7 @@
 .heading[data-center]{max-width:720px;margin:0 auto;text-align:center}
 .heading[data-center] p{margin-inline:auto}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn,.btnGhost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:scale 150ms ease-out,box-shadow 150ms ease,opacity 150ms ease}
+.btn,.btnGhost{font-family:var(--font-button);text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:scale 150ms ease-out,box-shadow 150ms ease,opacity 150ms ease}
 .btn{background:var(--fill-action);color:#fff}
 .btnGhost{background:#fff;color:var(--ink);box-shadow:var(--shadow-border)}
 .btnLight{background:#fff;color:var(--night)}

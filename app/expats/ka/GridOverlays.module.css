@@ -1,0 +1,48 @@
+/* The 12 columns over the page (Shift + G), from 1024 up, as smaller screens have no 12 columns. They stand on the page's
+   content width, with Credo-website's 24px between them. */
+.columns {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    position: fixed;
+    z-index: 50;
+    inset: 0 var(--page-inline-padding);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    pointer-events: none;
+  }
+
+  .columns i {
+    background: oklch(0.692 0.192 29.5 / 0.08);
+  }
+}
+
+/* The distances over the page (Shift + F), in the design system page's pink: not a token, so it is never mistaken for the
+   design. Above the page, under the header and the windows. */
+.layer {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: oklch(0.65 0.25 0 / 0.16);
+  box-shadow: inset 0 0 0 0.5px oklch(0.65 0.25 0 / 0.3);
+}
+
+.band b {
+  font-family: Inter, var(--font-family);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: oklch(0.5 0.22 0);
+  font-variant-numeric: tabular-nums;
+}

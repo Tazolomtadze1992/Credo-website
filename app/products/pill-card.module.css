@@ -1,0 +1,33 @@
+/* PillCard.jsx: white cards with a thin edge, apart from each other. The five parts of a card stand on the rows of the list
+   (subgrid), so in every row the names, texts, facts and photos start level, however long a name is. */
+.list.list.list{row-gap:0;margin-bottom:calc(var(--grid-gap)*-1)}
+.list.list>li{grid-row:span var(--parts,5);grid-template-rows:subgrid;row-gap:0;margin-bottom:var(--grid-gap)}
+/* the photo stands 12 in, the words 24; the card's corner runs around the photo's */
+.card{--round:var(--radius-tile);grid-row:span var(--parts,5);display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0;padding:12px;border:1px solid var(--color-line);border-radius:calc(var(--round) + 12px);background:var(--page);color:var(--color-text);text-decoration:none;transition:background-color 150ms ease}
+.card>:not(:last-child){margin-inline:12px}
+.card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.pill{justify-self:start;align-self:start;display:flex;align-items:flex-start;gap:6px;margin-top:12px;padding:4px 12px 4px 10px;border-radius:var(--radius-pill);background:var(--plate);color:var(--word);font:var(--type-text);letter-spacing:var(--type-text-track);transition:background-color 150ms ease}
+/* centred on the letters, as in the white pill on a photo (Cards.module.css) */
+.pill>svg{flex:none;margin-top:3px}
+.pill[data-type=health]{--plate:oklch(.95 .025 159);--word:oklch(.43 .09 159)}
+.pill[data-type=auto]{--plate:var(--blue-50);--word:var(--blue-600)}
+.pill[data-type=property]{--plate:var(--coral-50);--word:var(--coral-800)}
+.pill[data-type=agro]{--plate:oklch(.95 .035 105);--word:oklch(.45 .08 105)}
+.pill[data-type=other]{--plate:var(--color-surface);--word:var(--color-text-secondary)}
+.title{margin:var(--space-16) 0 0;font:var(--type-heading);letter-spacing:var(--type-heading-track);text-wrap:balance;overflow-wrap:anywhere}
+.text{margin-top:var(--space-8);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary);text-wrap:pretty}
+.fact{margin-top:var(--space-16);padding:var(--space-16) 0;border-top:1px solid var(--color-line);font:var(--type-strong);letter-spacing:var(--type-strong-track);font-variant-numeric:tabular-nums;transition:border-color 150ms ease}
+/* The fact on the photo: four parts are left, no line, and the white pill the other designs have there (Cards.module.css) */
+.four{--parts:4}
+.four .text{margin-bottom:var(--space-20)}
+.onPhoto{position:absolute;top:12px;right:12px;max-width:calc(100% - 24px);padding:4px 12px;border-radius:16px;background:var(--page);box-shadow:0 1px 4px #0e152b24;color:var(--color-text);font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;text-wrap:balance}
+/* the photo keeps its shape on a phone too, where the other cards' turns 4:3 */
+.list.list .card>:last-child{aspect-ratio:var(--photo-ratio)}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{background:var(--color-surface)}
+  .card:hover .pill[data-type=auto]{--plate:var(--blue-100)}
+  .card:hover .fact{border-color:var(--color-edge-hover)}
+  .card:hover :is(.pill[data-type=other],[data-cutout]){background:var(--page)}
+  .card:hover>:last-child>img{scale:1.04}
+}
+@media(prefers-reduced-motion:reduce){.card:hover>:last-child>img{scale:none}}

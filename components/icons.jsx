@@ -16,6 +16,8 @@ export const Change = ({ up }) => <Line box={10} size={10} d={up ? 'M5 8.5V1.5M2
 export const Cross = ({ size = 20 }) => <Line size={size} width={1.5} d="M6 6l12 12M18 6 6 18" />;
 // The two currencies change places
 export const Swap = ({ size = 20 }) => <Line size={size} width={1.5} d="M8 4v16M8 4 4.5 7.5M8 4l3.5 3.5M16 20V4m0 16-3.5-3.5M16 20l3.5-3.5" />;
+// Before a note that explains the numbers above it
+export const Info = ({ size = 20 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11.500v4.500M12 8v.01" /></svg>;
 // On a video's picture
 export const Play = ({ size = 18 }) => <Shape box={24} size={size} d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />;
 // Beside its word: stop or carry on an animation

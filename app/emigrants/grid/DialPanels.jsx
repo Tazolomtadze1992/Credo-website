@@ -21,13 +21,13 @@ import TypePanel from './TypePanel';
 import VersionPanel from './VersionPanel';
 import WidthPanel from './WidthPanel';
 
-export default function DialPanels({ onDesign, onNavigation, onLooks, onRange, onCalculator, onTheme, onButtons }) {
+export default function DialPanels({ onDesign, onNavigation, onLooks, onTransfers, onRange, onCalculator, onTheme, onButtons }) {
   useState(readLink); // once, before the panels below look for their saved picks
   // loaded in the browser only (Dials.jsx), so the address is there
   const all = new URLSearchParams(location.search).get('dials') === 'all';
   return <>
     {/* Page is back (21 Dec 2026) to flip to the design before the Swiss grid; Buttons stays put away, ?dials=all shows it */}
-    <VersionPanel onDesign={onDesign} onNavigation={onNavigation} onLooks={onLooks} onRange={onRange} onCalculator={onCalculator} />
+    <VersionPanel onDesign={onDesign} onNavigation={onNavigation} onLooks={onLooks} onTransfers={onTransfers} onRange={onRange} onCalculator={onCalculator} />
     {all && <><ButtonPanel onButtons={onButtons} /><ThemePanel onTheme={onTheme} /><HeroButtonPanel /><HeroPanel /><GlobePanel /><LayoutPanel /><WidthPanel /><SpacePanel /><TypePanel /></>}
     <ColumnsView />
     <SpacingView />

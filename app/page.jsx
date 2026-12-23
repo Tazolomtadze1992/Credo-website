@@ -17,6 +17,7 @@ import Button from '../components/Button';
 import MoreLink from '../components/MoreLink';
 import SectionHeading from '../components/SectionHeading';
 import Window from '../components/Window';
+import SiteFooter from '../components/SiteFooter';
 import { Caret } from '../components/icons';
 import { Big as Calculator } from './emigrants/calculators/polished/Calculator';
 import Products from './emigrants/products/Products';
@@ -82,6 +83,7 @@ export default function Home() {
         <Branches />
       </section>
     </main>
+    <SiteFooter dial />
     <Window open={Boolean(dialog)} onClose={() => setDialog('')} title={dialog} foot={() => <Button onClick={() => setDialog('')}>დახურვა</Button>}>
       <p className={h.window}>ეს დიზაინის ინტერაქტიული პროტოტიპია. საბანკო განაცხადის გაგზავნა და აპის გადმოწერის პროცესი მოგვიანებით დაემატება.</p>
     </Window>

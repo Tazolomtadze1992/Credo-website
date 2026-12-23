@@ -1,0 +1,404 @@
+/* Expats landing blocks from the "სეგმენტების ჯორნი" wireframe (ექსპატები tab, level 1). */
+
+.section {
+  padding: 80px var(--page-inline-padding) 0;
+  scroll-margin-top: 24px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-32);
+  margin-bottom: var(--head-gap);
+}
+
+.title {
+  margin: 0;
+}
+
+.head .title,
+.section > .title {
+  margin-bottom: var(--head-gap);
+}
+
+.section > .title {
+  margin-bottom: 32px;
+}
+
+.lead {
+  max-width: 620px;
+  margin: 0;
+}
+
+.text {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  margin: 0;
+  color: var(--alpha-700);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  outline: none;
+  background: var(--base-white);
+  color: var(--alpha-900);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.input:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--secondary-500);
+}
+
+/* ---------- 9 · Mycredo banner ---------- */
+
+.mycredo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: var(--space-40);
+  align-items: center;
+  overflow: hidden;
+  padding: 48px 48px 0;
+  border-radius: var(--radius-block);
+  background: var(--color-surface);
+  isolation: isolate;
+}
+
+/* The expats carpet pattern, faint */
+.mycredo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/assets/expats/carpet.svg") center / 300px repeat;
+  opacity: 0.05;
+}
+
+.mycredoCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 48px;
+}
+
+.mycredoGet {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.qr {
+  padding: 8px;
+  border-radius: var(--radius-field);
+  background: var(--base-white);
+}
+
+.qr img {
+  display: block;
+}
+
+.mycredoPhone {
+  position: relative;
+  align-self: end;
+  height: 380px;
+}
+
+/* ---------- 10 · Transfers and exchange: two plain cards ---------- */
+
+.transfers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+
+.plainCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  border: 0;
+  border-radius: var(--radius-block);
+  background: var(--background-additional);
+  box-shadow: var(--shadow-border);
+}
+
+.plainHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.plainTitle {
+  font: var(--type-heading);
+  letter-spacing: var(--type-heading-track);
+  margin: 0;
+  color: var(--grayscale-900);
+}
+
+.updated {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--alpha-600);
+  white-space: nowrap;
+}
+
+/* Transfers: name, then currencies and timing; the fee on the right */
+.transferList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transferList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--alpha-8);
+}
+
+.transferList li > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.transferList strong {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  color: var(--grayscale-900);
+}
+
+.transferList li > span:first-child > span {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--alpha-600);
+}
+
+.fee {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--alpha-4);
+  color: var(--grayscale-900);
+  white-space: nowrap;
+}
+
+/* Rates: Mycredo only, buy and sell */
+.rates {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rates th,
+.rates td {
+  padding: 10px 0;
+  text-align: right;
+}
+
+.rates thead th {
+  color: var(--alpha-600);
+  font-weight: var(--type-text-weight);
+}
+
+.rates tbody th {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: var(--type-strong-weight);
+  text-align: left;
+}
+
+.rates tbody tr > * {
+  border-top: 1px solid var(--alpha-8);
+}
+
+/* Converter: amount and currency, a swap, the result */
+.converter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding: 20px;
+  border-radius: var(--radius-tile);
+  background: var(--alpha-4);
+}
+
+.convertLabel {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--alpha-700);
+}
+
+.convertRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.convertField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 8px 0 16px;
+  border-radius: var(--radius-field);
+  background: var(--base-white);
+}
+
+.convertField:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--color-edge-focus);
+}
+
+.convertInput {
+  font: var(--type-heading);
+  letter-spacing: var(--type-heading-track);
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--grayscale-900);
+}
+
+.convertResult {
+  font: var(--type-heading);
+  letter-spacing: var(--type-heading-track);
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.convertSelect,
+.convertFixed {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--alpha-4);
+  color: var(--grayscale-900);
+}
+
+.convertSelect {
+  cursor: pointer;
+}
+
+.swap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--base-white);
+  color: var(--color-text);
+  transition: rotate 0.2s ease;
+}
+
+.swap:hover {
+  rotate: 180deg;
+}
+
+.swap:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Tablet / mobile ---------- */
+
+@media (max-width: 1024px) {
+  .section {
+    padding-top: 56px;
+  }
+
+
+  .mycredo,
+  .transfers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mycredo {
+    padding: 32px 24px 0;
+  }
+
+  .mycredoCopy {
+    padding-bottom: 0;
+  }
+
+  .mycredoPhone {
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .plainCard {
+    padding: 24px;
+  }
+
+  /* Converter: the result goes under the amount */
+  .convertRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swap {
+    justify-self: center;
+    rotate: 90deg;
+  }
+
+  /* QR only on desktop; on phones the store buttons open the store */
+  .qr {
+    display: none;
+  }
+}

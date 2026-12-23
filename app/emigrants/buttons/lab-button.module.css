@@ -3,6 +3,7 @@
 .button{--h-in:var(--lab-h,44px);--px:var(--lab-px,20px);--out:cubic-bezier(.25,.46,.45,.94);--pop:cubic-bezier(.34,1.56,.64,1);
   --elastic:linear(0,.063,.217,.412,.613,.794,.939,1.044,1.109,1.14,1.144,1.129,1.104,1.075,1.047,1.022,1.003,.99,.982,.979,.98,.982,.986,.991,.994,.998,1,1.002,1.003,1.003,1.002,1.001,1);
   position:relative;display:inline-flex;flex:none;min-height:0!important;height:var(--h-in);padding:0!important;border:0;border-radius:999px;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--text);white-space:nowrap;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.button:is([data-kind=fill],[data-kind=soft]){font:var(--type-button);letter-spacing:var(--type-button-track);text-transform:uppercase}
 .button:focus-visible{outline:3px solid var(--bt-ink);outline-offset:3px}
 .button[data-kind=fill]{--face:var(--bt-fill);--text:var(--bt-on);--face-2:var(--bt-deep);--text-2:var(--bt-on-deep);--chip:var(--bt-on);--chip-ink:var(--bt-fill);--chip-2:var(--bt-deep);--chip-ink-2:var(--bt-on-deep)}
 .button[data-kind=soft]{--face:var(--bt-soft);--text:var(--bt-ink);--face-2:var(--bt-fill);--text-2:var(--bt-on);--chip:var(--bt-fill);--chip-ink:var(--bt-on);--chip-2:var(--bt-deep);--chip-ink-2:var(--bt-on-deep)}

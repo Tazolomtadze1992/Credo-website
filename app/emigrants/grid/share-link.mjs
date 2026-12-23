@@ -6,28 +6,32 @@ import { FIRST_LOOKS } from './lines';
 export const FIRST = {
   page: { design: 'swiss', navigation: 'ours', titles: 'big' },
   swiss: { corners: '8', overhang: 12, lines: 'now', ...FIRST_LOOKS },
-  range: { look: 'open' },
+  transfers: { transfers: false },
+  range: { look: 'app' },
   calculator: { look: 'big' },
 };
-export const IDS = { page: 'emigrants-version', swiss: 'emigrants-swiss-2', range: 'emigrants-range', calculator: 'emigrants-calculator-2' };
+export const IDS = { page: 'emigrants-version', swiss: 'emigrants-swiss-2', transfers: 'emigrants-transfers', range: 'emigrants-range', calculator: 'emigrants-calculator-2' };
 
-// Both sections call their row Look, so in the address they go by their number
-const NAMES = { range: { look: 'section4' }, calculator: { look: 'section5' } };
+// These sections go by their number in the address: section3=on, section4=rates
+const NAMES = { transfers: { transfers: 'section3' }, range: { look: 'section4' }, calculator: { look: 'section5' } };
 const nameOf = (panel, key) => NAMES[panel]?.[key] ?? key;
 // Two of the designs have old names in the code
 const DESIGNS = { now: 'before', asked: 'variant-3' };
-// Two menus removed on 23 Dec 2026: an old link to one, or a tab that has it saved, opens with ours
-const GONE = ['tabs', 'quiet'];
+// Removed on 23 Dec 2026: an old link to one of them, or a tab that has it saved, opens with the default
+const GONE = { navigation: ['tabs', 'quiet'], section4: ['now', 'rows', 'follow', 'expats', 'rates', 'both', 'photos', 'photosRates', 'panel', 'bigRate', 'cardsOpen'] };
+const isGone = (panel, key, value) => Boolean(GONE[nameOf(panel, key)]?.includes(value));
 const fromLink = word => Object.keys(DESIGNS).find(key => DESIGNS[key] === word) ?? word;
 
-const OF_DESIGN = { swiss: ['swiss'], asked: ['range', 'calculator'] };
+const OF_DESIGN = { swiss: ['swiss'], asked: ['transfers', 'range', 'calculator'] };
 const panelsOf = design => ['page', ...(OF_DESIGN[design] ?? [])];
 const namesOf = panel => Object.keys(FIRST[panel]).map(key => nameOf(panel, key));
 
 function forget() {
-  try {
-    const at = `dialkit:${IDS.page}`, saved = JSON.parse(sessionStorage.getItem(at));
-    if (GONE.includes(saved?.values?.navigation)) { saved.values.navigation = FIRST.page.navigation; sessionStorage.setItem(at, JSON.stringify(saved)); }
+  for (const [panel, first] of Object.entries(FIRST)) try {
+    const at = `dialkit:${IDS[panel]}`, saved = JSON.parse(sessionStorage.getItem(at));
+    const gone = Object.keys(first).filter(key => isGone(panel, key, saved?.values?.[key]));
+    for (const key of gone) saved.values[key] = first[key];
+    if (gone.length) sessionStorage.setItem(at, JSON.stringify(saved));
   } catch { /* storage is off or broken */ }
 }
 
@@ -40,8 +44,8 @@ export function readLink() {
   for (const panel of panelsOf(design)) {
     const values = {};
     for (const [key, first] of Object.entries(FIRST[panel])) {
-      const asked = query.get(nameOf(panel, key)), picked = key === 'navigation' && GONE.includes(asked) ? null : asked;
-      values[key] = picked === null ? first : typeof first === 'number' ? Number(picked) : key === 'design' ? design : picked;
+      const asked = query.get(nameOf(panel, key)), picked = isGone(panel, key, asked) ? null : asked;
+      values[key] = picked === null ? first : typeof first === 'number' ? Number(picked) : typeof first === 'boolean' ? picked === 'on' : key === 'design' ? design : picked;
     }
     try {
       const at = `dialkit:${IDS[panel]}`, saved = JSON.parse(sessionStorage.getItem(at)) ?? {};
@@ -60,7 +64,7 @@ function change(edit) {
 export const writeLink = (panel, values) => change(query => {
   for (const [key, first] of Object.entries(FIRST[panel])) {
     if (values[key] === first) query.delete(nameOf(panel, key));
-    else query.set(nameOf(panel, key), key === 'design' ? DESIGNS[values[key]] ?? values[key] : values[key]);
+    else query.set(nameOf(panel, key), key === 'design' ? DESIGNS[values[key]] ?? values[key] : typeof first === 'boolean' ? (values[key] ? 'on' : 'off') : values[key]);
   }
 });
 

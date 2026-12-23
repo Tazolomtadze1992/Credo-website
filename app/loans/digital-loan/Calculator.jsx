@@ -1,12 +1,12 @@
 'use client';
 
-// The two ways to ask (bars to drag, or fields to type and pick in) and the answer. The number's motion and the fields are the ones
-// of the calculator on /emigrants.
+// The two ways to ask (bars to drag, or fields to type and pick in) and the answer. The fields are the ones of the
+// calculator on /emigrants and the answer is every calculator's (components/LoanAnswer.jsx).
 import { useState } from 'react';
 import Button from '../../../components/Button';
 import Field from '../../../components/Field';
+import LoanAnswer from '../../../components/LoanAnswer';
 import Select from '../../../components/Select';
-import Roll from '../../emigrants/calculators/polished/Roll';
 import { Amount } from '../../emigrants/sections/Calculators';
 import Bar from './Bar';
 import { APPLY, applyLabel } from './digital-data.mjs';
@@ -18,9 +18,9 @@ const TERMS = [4, 6, 12, 18, 24, 36, 48];
 
 export const Apply = props => <Button href={APPLY} target="_blank" rel="noreferrer" {...props}>{applyLabel}</Button>;
 
-export const Bars = ({ loan, small, className = c.ask }) => <div className={className}>
-  <Bar small={small} label="სესხის თანხა" steps={AMOUNTS} value={loan.amount} onChange={loan.setAmount} format={lari} />
-  <Bar small={small} label="ვადა" steps={MONTHS} value={loan.months} onChange={loan.setMonths} format={months} />
+export const Bars = ({ loan }) => <div className={c.ask}>
+  <Bar label="სესხის თანხა" steps={AMOUNTS} value={loan.amount} onChange={loan.setAmount} format={lari} />
+  <Bar label="ვადა" steps={MONTHS} value={loan.months} onChange={loan.setMonths} format={months} />
 </div>;
 
 export function Fields({ loan }) {
@@ -32,11 +32,4 @@ export function Fields({ loan }) {
   </form>;
 }
 
-// The digits move only after a pick from the list; under a dragged bar or while typing they change at once
-export function Answer({ loan, still = true, lines = loan.lines }) {
-  return <>
-    <p className={c.answer} data-off={loan.wrong || undefined}><span>ყოველთვიური შენატანი</span>
-      <output aria-live="polite"><Roll value={loan.payment} symbol={loan.wrong ? '' : '₾'} still={still} /></output></p>
-    {lines.length > 0 && <dl className={c.lines}>{lines.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
-  </>;
-}
+export const Answer = ({ loan, ...rest }) => <LoanAnswer payment={loan.payment} rate={loan.rate} effective={loan.effective} off={loan.wrong} {...rest} />;

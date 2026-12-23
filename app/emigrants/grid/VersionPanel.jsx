@@ -45,10 +45,16 @@ function SwissPanel({ onLooks }) {
   return null;
 }
 
-// Variant 3 only: loans, deposits and products as one section, his two picks and five polished versions of them (../range/Range.jsx)
-const RANGE = [{ value: 'now', label: 'Now' }, { value: 'open', label: '4 Rows that open' }, { value: 'expats', label: '5 Expats bento' },
-  { value: 'rows', label: '4A Rows, all rates open' }, { value: 'follow', label: '4B Rows, photo follows' }, { value: 'calm', label: '5A Bento, polished' },
-  { value: 'rates', label: '5B Bento, all rates' }, { value: 'both', label: '4+5 Bento and rows' }];
+// Variant 3 only: transfers and currency rates, on the page or not (../sections/WithTransfers.jsx)
+function TransfersPanel({ onTransfers }) {
+  const { transfers } = useDialKit('Section 3', { transfers: FIRST.transfers.transfers }, { id: IDS.transfers, ...saved });
+  useEffect(() => { onTransfers(transfers); writeLink('transfers', { transfers }); }, [transfers, onTransfers]);
+  return null;
+}
+
+// Variant 3 only: loans, deposits and products as one section, six looks (../range/Range.jsx)
+const RANGE = [{ value: 'open', label: '4 Rows that open' }, { value: 'calm', label: '5A Bento, polished' }, { value: 'live', label: '6 Two cards, rows' },
+  { value: 'months', label: '6A Month by month' }, { value: 'downUp', label: '6B Down and up' }, { value: 'app', label: '6C In the app' }];
 
 function RangePanel({ onRange }) {
   const { look } = useDialKit('Section 4', { look: { type: 'select', default: FIRST.range.look, options: RANGE } }, { id: IDS.range, ...saved });
@@ -66,7 +72,7 @@ function CalculatorPanel({ onCalculator }) {
   return null;
 }
 
-export default function VersionPanel({ onDesign, onNavigation, onLooks, onRange, onCalculator }) {
+export default function VersionPanel({ onDesign, onNavigation, onLooks, onTransfers, onRange, onCalculator }) {
   const { design, navigation, titles } = useDialKit('Page', {
     // Swiss grid by default (21 Dec 2026); Before is the page as it was before the Swiss grid, still here to compare.
     // Variant 3 (called Requested until its rename, 22 Dec 2026) starts from Before and takes the changes the bank asked for, step by step (22 Dec 2026)
@@ -86,5 +92,5 @@ export default function VersionPanel({ onDesign, onNavigation, onLooks, onRange,
     return () => { delete dataset.cellNames; };
   }, [titles]);
   if (design === 'swiss') return <SwissPanel onLooks={onLooks} />;
-  return design === 'asked' ? <><RangePanel onRange={onRange} /><CalculatorPanel onCalculator={onCalculator} /></> : null;
+  return design === 'asked' ? <><TransfersPanel onTransfers={onTransfers} /><RangePanel onRange={onRange} /><CalculatorPanel onCalculator={onCalculator} /></> : null;
 }

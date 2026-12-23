@@ -122,3 +122,10 @@
   :global(html[data-swiss-lines=dashed]) .grid>li{background:var(--h) 10px 100%/calc(100% - 20px) 1px no-repeat;background-origin:border-box}
   :global(html[data-swiss-lines=dashed]) .productsGrid>li:last-child{background:none}
 }
+
+/* The new phone version: a dark arrow at the end of each product's row */
+.go{display:none}
+@media(max-width:640px){
+  :global(html[data-phone=new]) .product{grid-template-columns:28px minmax(0,1fr) 20px}
+  :global(html[data-phone=new]) .product .go{grid-area:1/3/3/4;align-self:center;display:grid;color:var(--color-text)}
+}

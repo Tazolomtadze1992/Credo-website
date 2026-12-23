@@ -6,11 +6,13 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import Button from '../../../components/Button';
 import Field, { FieldBox } from '../../../components/Field';
+import LoanAnswer, { CalcAnswer } from '../../../components/LoanAnswer';
 import { RadioSwitch } from '../../../components/Switch';
 import Window from '../../../components/Window';
-import { Answer, Ask, Lines } from '../rates/calculator';
+import { Ask } from '../rates/calculator';
 import { calcLoans } from '../emigrants-data.mjs';
 import { ka, products } from './loans-data.mjs';
+import c from '../rates/calculator.module.css';
 
 const SYMBOL = { GEL: '₾', USD: '$', EUR: '€' };
 const DEPOSIT_TERMS = [3, 6, 12, 24];
@@ -48,14 +50,13 @@ function Loan({ product }) {
   const [amount, setAmount] = useState(loan.amount);
   const [months, setMonths] = useState(loan.months);
   const monthly = loan.rate / 100 / 12;
-  const payment = amount * monthly / (1 - (1 + monthly) ** -months), total = payment * months;
+  const payment = amount * monthly / (1 - (1 + monthly) ** -months);
   return <>
     <Ask>
       <Amount label="სესხის თანხა" symbol={symbol} value={amount} onChange={setAmount} />
       <Pick label="ვადა" options={termOptions(loan.terms)} value={months} onChange={setMonths} />
     </Ask>
-    <Answer label="ყოველთვიური შენატანი" value={ka(payment, 2)} symbol={symbol} />
-    <Lines rows={[['საორიენტაციო განაკვეთი', percent(loan.rate)], ['ეფექტური განაკვეთი', percent(loan.effective)], ['სულ პროცენტი', `${ka(total - amount, 2)} ${symbol}`], ['სულ დასაფარი', `${ka(total, 2)} ${symbol}`, true]]} />
+    <LoanAnswer className={c.facts} payment={ka(payment, 2)} symbol={symbol} rate={percent(loan.rate)} effective={percent(loan.effective)} />
   </>;
 }
 
@@ -78,8 +79,7 @@ function Deposit({ product }) {
       <Pick label="ვალუტა" options={Object.keys(calc).map(c => ({ id: c, label: `${SYMBOL[c]} ${c}` }))} value={currency} onChange={pickCurrency} />
       <Pick label="ვადა" options={termOptions(DEPOSIT_TERMS).map(o => ({ ...o, off: !calc[currency][o.id] }))} value={months} onChange={setMonths} />
     </Ask>
-    <Answer label="სარგებელი" value={ka(interest, 2)} symbol={symbol} />
-    <Lines rows={[['საორიენტაციო განაკვეთი', percent(rate)], ['საშუალოდ თვეში', `${ka(interest / months, 2)} ${symbol}`], [flexible ? `${months} თვეში გექნება` : 'ვადის ბოლოს მიიღებ', `${ka(amount + interest, 2)} ${symbol}`, true]]} />
+    <CalcAnswer className={c.facts} symbol={symbol} rows={[['სარგებელი', ka(interest, 2)], ['საორიენტაციო განაკვეთი', percent(rate)], ['საშუალოდ თვეში', `${ka(interest / months, 2)} ${symbol}`], [flexible ? `${months} თვეში გექნება` : 'ვადის ბოლოს მიიღებ', `${ka(amount + interest, 2)} ${symbol}`]]} />
   </>;
 }
 

@@ -11,21 +11,20 @@ import ColumnsView from '../emigrants/grid/ColumnsView';
 import SpacingView from '../emigrants/grid/SpacingView';
 import { TIPS as OFFER_TIPS } from '../promotions/promo-dial-tips.mjs';
 import { CORNERS, ROWS } from '../promotions/promo-swiss';
-import { DESIGNS } from './product-designs.mjs';
 
 const PHOTOS = [{ value: 'new', label: 'New' }, { value: 'bank', label: "Bank's" }];
 const TIPS = {
   ...OFFER_TIPS,
-  Design: 'გვერდის მთელი სახე. Rounded: მომრგვალებული ფოტოები თეთრ ფონზე, ხაზების გარეშე. Swiss grid: ბარათები ბადეში, ხაზებითა და პლიუსებით. Gray cards: Rounded, ოღონდ ბარათებს ნაცრისფერი ფონი ყოველთვის აქვს.',
+  Design: 'გვერდის მთელი სახე. Rounded: მომრგვალებული ფოტოები თეთრ ფონზე, ხაზების გარეშე. Swiss grid: ბარათები ბადეში, ხაზებითა და პლიუსებით. Gray cards: Rounded, ოღონდ ბარათებს ნაცრისფერი ფონი ყოველთვის აქვს. Pill and photo (მხოლოდ დაზღვევებში): ფერადი ტიპი ხატულით, სახელი, ტექსტი, ფაქტი და ფოტო ბოლოში. Price on photo: იგივე ბარათი, ოღონდ ფასი თეთრ პილშია ფოტოზე.',
   Photos: 'ბარათების ფოტოები. New: ახალი ფოტოები. Bank\'s: ბანკის საიტის ახლანდელი სურათები.',
   Pill: 'დაზღვევის ტიპი ფოტოს კუთხეში, მხოლოდ ყველა-ს ტაბში. On: ტიპი ფოტოზეა და სახელი მოკლეა. Off: ფოტო სუფთაა და სახელი სრულად წერია.',
 };
 
-export default function ProductDial({ name, look, photos, setPhotos, pill, setPill }) {
+export default function ProductDial({ name, designs, look, photos, setPhotos, pill, setPill }) {
   const { chooseDesign, chooseRow, setColumns, setSides, setCorners } = look;
   const [initial] = useState({ ...look, photos, pill });
   const picked = useDialKit(name, {
-    design: { type: 'select', options: DESIGNS, default: initial.design },
+    design: { type: 'select', options: designs, default: initial.design },
     photos: { type: 'select', options: PHOTOS, default: initial.photos },
     ...(initial.pill !== undefined && { pill: initial.pill }), // only for cards that say their type
     inARow: { type: 'select', options: ROWS, default: initial.row },

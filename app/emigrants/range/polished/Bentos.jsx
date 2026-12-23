@@ -1,11 +1,9 @@
-// Looks 5A, 5B and 4+5: the expats bento polished. The two cards are fuller and easier to read: larger words, a higher list with one
-// chip instead of four, Credo's real card. What stands below differs: six cells (5A), all six rates and four cells (5B), the
-// opening rows of look 4 (4+5). Icons and their motion come from the shared bento (../../products).
+// Look 5A: the expats bento polished. Two cards on top, with larger words, a higher list with one chip instead of four and Credo's real
+// card; six cells below. Icons and their motion come from the shared bento (../../products).
 import ProductIcon from '../../products/ProductIcon';
 import p from '../../products/products.module.css';
 import BlueCard from '../BlueCard';
 import { deposits, external, loans, only, range } from '../range-data.mjs';
-import Groups, { GROUPS, Product } from './Groups';
 import s from './bentos.module.css';
 
 const byId = id => range.find(x => x.id === id);
@@ -38,18 +36,8 @@ const VIDEO = { ...byId('video'), icon: 'services' };
 const Wrap = ({ children }) => <div className={`${p.variantBody} ${s.look}`}><Two />{children}</div>;
 
 const [mortgage] = loans, [term] = deposits;
-export const Calm = () => <Wrap><ul className={s.cells}>
+export default function Calm() { return <Wrap><ul className={s.cells}>
   <Cell x={byId('loans')} text={`იპოთეკური ${mortgage.number}${mortgage.after}, ${mortgage.second}`} />
   <Cell x={byId('deposits')} text={`ვადიანი ${term.number}${term.after}, ლარში`} />
   {[...only(['binoteka', 'transfers', 'keepz']), VIDEO].map(x => <Cell key={x.id} x={x} />)}
-</ul></Wrap>;
-
-export const AllRates = () => <Wrap>
-  <div className={s.rates}>{GROUPS.slice(0, 2).map(({ id, title, items }) => <div key={id}>
-    <h3><a href={byId(id).href} {...external}>{title}</a></h3><ul>{items.map(x => <Product key={x.id} p={x} />)}</ul>
-  </div>)}</div>
-  <ul className={s.cells} data-four>{[...only(['binoteka', 'transfers', 'keepz']), VIDEO].map(x => <Cell key={x.id} x={x} text={null} />)}</ul>
-</Wrap>;
-
-const THREE = [GROUPS[0], GROUPS[1], { id: 'services', title: 'სერვისები', items: only(['binoteka', 'transfers', 'keepz', 'video']) }];
-export const Both = () => <Wrap><div className={s.groups}><Groups groups={THREE} columns /></div></Wrap>;
+</ul></Wrap>; }

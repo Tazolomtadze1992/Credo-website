@@ -5,6 +5,9 @@ import Button from './Button';
 import { HOME_NEWS } from '../data/home-news.mjs';
 import { wrapIndex } from '../lib/news-carousel-layout.mjs';
 
+// From one card's edge to the next: they are narrower in the new phone version
+const stepOf = scroller => scroller.children.length > 1 ? scroller.children[1].offsetLeft - scroller.children[0].offsetLeft : 0;
+
 export default function NewsSection() {
   const sectionRef = useRef(null), canvasRef = useRef(null), engineRef = useRef(null);
   const scrollerRef = useRef(null), activeRef = useRef(0), reducedRef = useRef(false);
@@ -18,7 +21,7 @@ export default function NewsSection() {
     activeRef.current = next; setActive(next); setInstant(immediately);
     if (window.matchMedia('(max-width:639px)').matches) {
       const scroller = scrollerRef.current;
-      scroller?.scrollTo({ left: next * (scroller.clientWidth - 16), behavior: immediately || reducedRef.current ? 'instant' : 'smooth' });
+      scroller?.scrollTo({ left: next * stepOf(scroller), behavior: immediately || reducedRef.current ? 'instant' : 'smooth' });
     } else engineRef.current?.move(amount, immediately);
     return next;
   }, []);
@@ -59,7 +62,7 @@ export default function NewsSection() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const step = scroller.clientWidth - 16;
+      const step = stepOf(scroller);
       if (step <= 0) return;
       const progress = scroller.scrollLeft / step;
       [...scroller.children].forEach((card, i) => card.style.setProperty('--news-progress', Math.max(-1, Math.min(1, i - progress)).toFixed(5)));
@@ -67,8 +70,8 @@ export default function NewsSection() {
       if (next !== activeRef.current) { activeRef.current = next; setActive(next); }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const restore = () => { scroller.scrollTo({ left: activeRef.current * (scroller.clientWidth - 16), behavior: 'instant' }); update(); };
-    const observer = new ResizeObserver(restore); observer.observe(scroller);
+    const restore = () => { scroller.scrollTo({ left: activeRef.current * stepOf(scroller), behavior: 'instant' }); update(); };
+    const observer = new ResizeObserver(restore); observer.observe(scroller); observer.observe(scroller.children[0]);
     scroller.addEventListener('scroll', onScroll, { passive: true });
     scroller.addEventListener('scrollend', update);
     restore();

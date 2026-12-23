@@ -1,0 +1,355 @@
+/* 4 · Packages, ported from Credo-website's expats offers variant A ("the cut",
+   app/expats/offers/offers.module.css) and set about a quarter smaller. */
+
+.cut {
+  --night: #14161d;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* heading: a large title, its lead, the period switch on the right */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-24);
+  margin-bottom: var(--head-gap);
+}
+
+.cut .head h2 {
+  margin: 0;
+}
+
+.cut .head p {
+  max-width: 480px;
+  margin: var(--space-16) 0 0;
+}
+
+/* coupons: a top and a bottom half, notched where they meet, a dashed tear line between */
+.coupons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* drop-shadow follows the notched mask; a box-shadow would be cut off */
+.coupon {
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.28)) drop-shadow(0 2px 4px rgb(0 0 0 / 0.05));
+}
+
+.top,
+.bottom {
+  --notch: 12px;
+  position: relative;
+  background: #fff;
+  --perf: var(--color-edge-hover);
+  padding: var(--space-24) var(--cell-pad) var(--cell-pad);
+  gap: var(--space-24);
+  border-radius: 0 0 var(--radius-block) var(--radius-block);
+}
+
+.top {
+  padding: var(--cell-pad) var(--cell-pad) var(--space-24);
+  border-radius: var(--radius-block) var(--radius-block) 0 0;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 100%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 0 100%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) right / 51% 100% no-repeat;
+}
+
+.bottom {
+  --perf: #d9e2e7;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 22px 28px 28px;
+  border-radius: 0 0 22px 22px;
+  background-color: #fff;
+  background-image: linear-gradient(90deg, var(--perf) 50%, transparent 0);
+  background-size: 12px 1.5px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 0, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 0 0, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) right / 51% 100% no-repeat;
+}
+
+/* Rcheuli: the night coupon */
+.coupon[data-plan="rcheuli"] {
+  filter: drop-shadow(0 14px 24px rgb(2 30 44 / 0.18));
+}
+
+.coupon[data-plan="rcheuli"] .top,
+.coupon[data-plan="rcheuli"] .bottom {
+  --ink: #fff;
+  --sub: rgb(255 255 255 / 0.62);
+  --perf: rgb(255 255 255 / 0.16);
+  background-color: var(--night);
+}
+
+.coupon[data-plan="rcheuli"] .top {
+  background: radial-gradient(90% 120% at 100% 0%, rgb(2 48 66 / 0.95), transparent 60%), var(--night);
+}
+
+.couponHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cut .couponHead h3 {
+  font: var(--type-heading);
+  letter-spacing: var(--type-heading-track);
+  margin: 0;
+  color: var(--ink);
+}
+
+.cut .couponHead p {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  margin: var(--text-gap) 0 0;
+  color: var(--sub);
+}
+
+.badge {
+  font: var(--type-strong);
+  letter-spacing: var(--type-strong-track);
+  flex: none;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--coral-50);
+  color: var(--coral-700);
+  white-space: nowrap;
+}
+
+.coupon[data-plan="rcheuli"] .badge {
+  background: rgb(255 91 70 / 0.16);
+  color: #ff8f7f;
+}
+
+/* the price stage: old price halves, the slash, the new price */
+.stage {
+  position: relative;
+  height: 64px;
+  margin-top: 20px;
+  font-size: 52px;
+  line-height: 64px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-family: var(--font-ui);
+}
+
+.oldHalf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--ink);
+}
+
+.oldHalf[data-h="top"] {
+  clip-path: polygon(-5% -10%, 105% -10%, 105% 44%, -5% 58%);
+}
+
+.oldHalf[data-h="bottom"] {
+  clip-path: polygon(-5% 58%, 105% 44%, 105% 110%, -5% 110%);
+}
+
+.slash {
+  position: absolute;
+  top: 51%;
+  left: -2%;
+  width: var(--slash-w, 62%);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--exp-coral);
+  rotate: -7deg;
+  transform-origin: 0 50%;
+  scale: 0 1;
+  box-shadow: 0 0 12px rgb(217 72 40 / 0.6);
+}
+
+.newPrice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--exp-blue);
+}
+
+.stage[data-promo] .newPrice {
+  opacity: 0;
+}
+
+.coupon[data-plan="rcheuli"] .newPrice {
+  color: #fff;
+}
+
+.newPrice span {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--sub);
+}
+
+.was {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  margin: var(--space-8) 0 0;
+  color: var(--sub);
+}
+
+.was s {
+  color: var(--faint);
+}
+
+.coupon[data-plan="rcheuli"] .was s {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.features {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  color: var(--ink);
+}
+
+.features svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--exp-coral);
+}
+
+/* the Rcheuli button is white on the night coupon */
+.cut .coupon[data-plan="rcheuli"] .bottom a[href] {
+  background: #fff;
+  color: var(--night);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cut .coupon[data-plan="rcheuli"] .bottom a[href]:hover {
+    background: #eef2f4;
+    color: var(--night);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cut[data-seen] .slash {
+    animation: slash 1150ms var(--ease) var(--delay, 0ms) both;
+  }
+
+  .cut[data-seen] .oldHalf[data-h="top"] {
+    animation: half-top 1100ms cubic-bezier(0.6, 0, 0.2, 1) var(--delay, 0ms) both;
+  }
+
+  .cut[data-seen] .oldHalf[data-h="bottom"] {
+    animation: half-bottom 1100ms cubic-bezier(0.6, 0, 0.2, 1) var(--delay, 0ms) both;
+  }
+
+  .cut[data-seen] .stage[data-promo] .newPrice {
+    animation: price-in 700ms var(--ease) calc(var(--delay, 0ms) + 650ms) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oldHalf,
+  .slash {
+    display: none;
+  }
+
+  .cut[data-seen] .stage[data-promo] .newPrice {
+    opacity: 1;
+    transition: opacity 300ms ease;
+  }
+}
+
+@keyframes slash {
+  0% { scale: 0 1; opacity: 1; }
+  32% { scale: 1 1; opacity: 1; }
+  62% { opacity: 1; }
+  100% { scale: 1 1; opacity: 0; }
+}
+
+@keyframes half-top {
+  0%, 34% { translate: 0 0; rotate: 0deg; opacity: 1; }
+  100% { translate: -4% -46%; rotate: -5deg; opacity: 0; }
+}
+
+@keyframes half-bottom {
+  0%, 34% { translate: 0 0; rotate: 0deg; opacity: 1; }
+  100% { translate: 5% 46%; rotate: 4deg; opacity: 0; }
+}
+
+@keyframes price-in {
+  from { opacity: 0; filter: blur(6px); translate: 0 14px; scale: 0.96; }
+  to { opacity: 1; filter: none; translate: 0 0; scale: 1; }
+}
+
+@media (max-width: 860px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .coupons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .top {
+    padding: 22px 20px 18px;
+  }
+
+  .bottom {
+    padding: 20px 20px 24px;
+  }
+
+  .stage {
+    height: 54px;
+    font-size: 44px;
+    line-height: 54px;
+  }
+
+  .badge {
+    white-space: normal;
+  }
+}
+
+/* The new phone version */
+@media (max-width: 640px) {
+  :global(html[data-phone=new]) .couponHead {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

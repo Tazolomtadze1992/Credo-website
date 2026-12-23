@@ -1,0 +1,61 @@
+/* Its words are as wide as the page's content and the menu; the line or the background above them runs the whole way across.
+   --gap: the empty space the page leaves above the footer, inside <main> or, with `room`, here. The divider stands in that space, --under
+   above the words, so they stay where they are. The gray one starts after it. */
+.footer{--gutter:34px;--gap:160px;--under:64px;margin-top:calc(-1*var(--under));padding:var(--under) max(var(--gutter),calc((100% - var(--page-width))/2)) var(--space-32);border-top:1px solid var(--color-line);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
+.footer[data-room]{margin-top:calc(var(--gap) - var(--under))}
+/* gray never sits on gray: the round buttons turn white, the thin line gets one step darker */
+:global(html[data-footer=gray]) .footer{margin-top:0;border-top:0;background:var(--gray-100);--color-surface:var(--color-raised);--color-surface-hover:var(--gray-200);--color-line:var(--gray-300)}
+:global(html[data-footer=gray]) .footer[data-room]{margin-top:var(--gap)}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--grid-gap)}
+.title.title{margin:0 0 var(--space-16);font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-text)}
+.links,.contacts,.socials{margin:0;padding:0;list-style:none}
+.links,.contacts{display:grid;justify-items:start;gap:var(--space-12)}
+.contacts :is(a,span){display:flex;align-items:center;gap:var(--space-8)}
+.contact{display:grid;align-content:start;gap:var(--space-32)}
+.socials{display:flex;gap:var(--space-8);margin-top:var(--space-20)}
+.socials :is(a,span){display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-surface);transition:background-color 150ms ease}
+.bottom{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12);margin-top:var(--space-48);padding-top:var(--space-24);border-top:1px solid var(--color-line);color:var(--color-text-secondary)}
+.bottom p{margin:0}
+.logo{flex:none}
+.legal{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-20);margin-left:auto}
+.note{margin:var(--space-16) 0 0;color:var(--color-text-secondary)}
+.note a{text-decoration:underline;text-underline-offset:4px}
+.footer a:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:4px}
+.footer .socials a:focus-visible{border-radius:50%}
+@media(hover:hover) and (pointer:fine){
+  :is(.links,.contacts,.legal,.note) a:hover{color:var(--color-link);text-decoration:underline;text-underline-offset:4px}
+  .socials a:hover{background:var(--color-surface-hover)}
+}
+@media(max-width:1023px){
+  .columns{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-40)}
+  .contact{grid-column:1/-1;grid-template-columns:subgrid}
+}
+@media(max-width:760px){.footer{--gutter:16px}}
+@media(max-width:640px){
+  .footer{--gap:72px;--under:36px}
+  :global(html[data-footer=gray]) .footer{--under:40px}
+  .columns,.contact{grid-template-columns:minmax(0,1fr)}
+  .links,.contacts{gap:0}
+  .links :is(a,span),.contacts :is(a,span),.legal :is(a,span){display:flex;align-items:center;min-height:44px}
+  .title.title{margin-bottom:var(--space-8)}
+  .contact>div:last-child .title{margin-bottom:var(--space-16)}
+  .legal{width:100%;margin-left:0;gap:0 var(--space-20)}
+}
+@media(prefers-reduced-motion:reduce){.socials :is(a,span){transition:none}}
+
+/* The new phone version (html[data-phone=new]): the two lists fold under their titles, the contacts stay open */
+@media(max-width:640px){
+  :global(html[data-phone=new]) .columns{row-gap:0}
+  :global(html[data-phone=new]) .title:has(button){margin:0}
+  .title button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left}
+  .title button:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:8px}
+  .title i{position:relative;width:20px;height:20px}
+  .title i::before,.title i::after{content:'';position:absolute;inset:9.250px 4px;border-radius:1px;background:currentColor}
+  .title i::after{rotate:90deg;transition:rotate var(--glide-ms) var(--glide)}
+  [data-open] .title i::after{rotate:0deg}
+  :global(html[data-phone=new]) .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--glide-ms) var(--glide),visibility 0s var(--glide-ms)}
+  :global(html[data-phone=new]) .fold>div{min-height:0;overflow:hidden}
+  :global(html[data-phone=new]) [data-open]>.fold{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--glide-ms) var(--glide),visibility 0s}
+  :global(html[data-phone=new]) .contact{margin-top:var(--space-20)}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){.title i::after,:global(html[data-phone=new]) :is(.fold,[data-open]>.fold){transition:none}}

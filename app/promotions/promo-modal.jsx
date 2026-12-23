@@ -32,8 +32,8 @@ import m from './promo-dayavi.module.css';
 import x from './promo-modal.module.css';
 import w from './promo-window.module.css';
 
-// The card opened up (Tazo's pick, 16 Dec 2026): the photo set in, the card's own rows and type under it
-const WINDOW = `${w.card} ${w.inset}`;
+// The card opened up: the photo from edge to edge and always in view (23 Dec 2026), the card's own rows and type scroll under it
+const WINDOW = `${w.card} ${w.full}`;
 const classOf = (lined, look) => [WINDOW, lined && LINED_WINDOW, windowClass[look]].filter(Boolean).join(' ');
 
 // Placeholder body text until the API sends each offer's own (marketing's brief: title + main text).
@@ -76,9 +76,9 @@ function Actions({ url, over, ask }) {
   </div>;
 }
 
-// The window's scrolling part and its fixed buttons. Groups are set apart by space, not lines; over the
+// The window's photo or logo (`cover`), its scrolling part and its buttons: only the middle scrolls. Groups are set apart by space, not lines; over the
 // buttons the content fades out, and only while there is more of it under them.
-function Frame({ url, ask, children }) {
+function Frame({ cover, url, ask, children }) {
   const [over, setOver] = useState(false);
   const scroller = useRef(null), end = useRef(null);
   useEffect(() => {
@@ -87,6 +87,7 @@ function Frame({ url, ask, children }) {
     return () => seen.disconnect();
   }, []);
   return <>
+    {cover}
     <div ref={scroller} className={`${m.scroll} ${x.scroller}`}>{children}<div ref={end} className={x.end} /></div>
     <Actions url={url} over={over} ask={ask} />
   </>;
@@ -114,12 +115,12 @@ export function OfferSheet({ id, onClose, limit = 'buttons', where = 'now', line
   useEffect(() => setNow(new Date()), []);
   const t = offer ? timing(offer, now) : null;
   return <Sheet open={!!current} onClose={onClose} describedBy={offer ? 'sheet-text' : undefined} overlayClassName={w.shade} className={classOf(lined, look)}>
-    {K => offer && <Frame url={p.url} ask={limit === 'ask'}>
+    {K => offer && <Frame url={p.url} ask={limit === 'ask'} cover={
         <div className={`${m.modalCover} ${w.photo}`} style={COVER[offer.id] ? { backgroundImage: `url(${COVER[offer.id]})` } : undefined}>
           {!COVER[offer.id] && <><PhotoIcon /><span>აქციის ფოტო</span></>}
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
           <UntilPill offer={offer} t={t} />
-        </div>
+        </div>}>
         <Info K={K} offer={offer} p={p} t={t} text={OFFER_TEXT[offer.id]} limit={<Limit kind={limit} lined={lined} />} addresses={p.branches.length > 0 && <Where p={p} kind={where} />} lines={lines} />
     </Frame>}
   </Sheet>;
@@ -146,10 +147,10 @@ function StoreOffers({ p, onOffer }) {
 export function PartnerSheet({ id, onClose, onOffer, limit = 'buttons', where = 'now', lined, look = 'now', lines }) {
   const p = useLast(PARTNERS.find(q => q.id === id));
   return <Sheet open={!!PARTNERS.find(q => q.id === id)} onClose={onClose} describedBy={p ? 'sheet-text' : undefined} overlayClassName={w.shade} className={classOf(lined, look)}>
-    {K => p && <Frame url={p.url} ask={limit === 'ask'}>
+    {K => p && <Frame url={p.url} ask={limit === 'ask'} cover={
         <Cover p={p} className={`${m.modalCover} ${w.photo} ${w.logo}`}>
           <K.Close className={`${m.close} ${x.close}`} aria-label="დახურვა"><CloseIcon /></K.Close>
-        </Cover>
+        </Cover>}>
         <div className={`${m.content} ${x.body}`} data-end="">
           <div className={x.head}>
             <K.Title className={x.name}>{p.name}</K.Title>

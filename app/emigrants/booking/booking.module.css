@@ -75,3 +75,5 @@
   .send{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.extra,.extra[data-open]{transition:opacity 150ms ease}}
+/* as wide as a flag (components/Flag.jsx) */
+.noFlag{flex:none;width:22px}

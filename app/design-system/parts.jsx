@@ -81,7 +81,7 @@ const partnerCards = <CardList>
 
 export const PARTS = [
   { name: 'Section title', code: 'SectionHeading', rules: ['Alone, without an intro', 'A link may stand on its right'], live: <SectionHeading alone id="ds-heading" title="სპეციალური შეთავაზებები"><MoreLink href="/emigrants#offers">ყველა შეთავაზება</MoreLink></SectionHeading> },
-  { name: 'Button', rules: ['Coral for the one main action', 'Light blue for the rest', 'One size, 44 high'], live: <div className={d.row}>
+  { name: 'Button', rules: ['Coral for the one main action', 'Light blue for the rest', 'One size, 44 high', 'Capitals, from the style: type the words as usual'], live: <div className={d.row}>
     <Button>მოითხოვე კონსულტაცია</Button><Button variant="secondary">გამოთვალე</Button></div> },
   { name: 'Link', code: 'MoreLink', rules: ['Goes to another page', 'Blue, ends in an arrow when it stands alone'], live: <div><MoreLink href="/emigrants#transfers">ტარიფები და პირობები</MoreLink></div> },
   { name: 'Button and link', code: 'Actions', rules: ['The link is quieter, words only'], live: <Actions><Button variant="secondary">გამოთვალე</Button><MoreLink plain href="/emigrants#loans">გაიგე მეტი</MoreLink></Actions> },
@@ -93,7 +93,7 @@ export const PARTS = [
   // drawn open, in its place: the real one opens over the page
   { name: 'Menu', rules: ['A tick on the picked row'], live: <div inert><Menu open className={d.menu}>{topics.slice(0, 4).map((topic, i) => <MenuRow key={topic} on={i === 1}>{topic}</MenuRow>)}</Menu></div> },
   { name: 'Tick box', code: 'TickBox', rules: ['Blue when ticked'], live: <div className={d.narrow}><TickBox defaultChecked>ვეთანხმები ჩემი პერსონალური მონაცემების დამუშავებას.</TickBox></div> },
-  { name: 'Calculator', code: 'Converter', rules: ['One big number is the answer', 'The total is Strong'], live: <div className={d.narrow}><Converter cta={false} /></div> },
+  { name: 'Calculator', code: 'Converter', rules: ['The answer and its facts in rows', 'All numbers in one size'], live: <div className={d.narrow}><Converter cta={false} /></div> },
   { name: 'Window', rules: ['In the middle, or from the bottom on a phone', 'One button, always in view'], live: <LiveWindow /> },
   { name: 'Offer card', code: 'OfferCard', rules: ['The whole card is the link', 'Red in the last six days', 'A gray pill once it is over'], live: offerCards },
   { name: 'და-ყა-ვი card', code: 'DayaviCard', rules: ['The shop’s logo is its name', 'Keepz when the shop takes it', 'Opens a window'], live: dayaviCards },

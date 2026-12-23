@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import Buttons from '../buttons/Buttons';
 import Dials from './Dials';
 import { setSceneColors } from '../steps/canvas-stage.mjs';
-import { CalculatorLook, Design, FIRST_LOOKS, Looks, NavigationLook, RangeLook } from './lines';
+import { CalculatorLook, Design, FIRST_LOOKS, Looks, NavigationLook, RangeLook, TransfersShown } from './lines';
 import { Theme } from './theme';
 
 const SECTIONS = ['steps', 'offers', 'transfers', 'loans', 'mycredo', 'products', 'booking', 'community'];
@@ -41,7 +41,8 @@ export default function Versions({ children }) {
   const [design, setDesign] = useState('now');
   const [looks, setLooks] = useState(FIRST_LOOKS);
   const [navigation, setNavigation] = useState('ours');
-  const [range, setRange] = useState('open');
+  const [transfers, setTransfers] = useState(false);
+  const [range, setRange] = useState('app');
   const [calculator, setCalculator] = useState('big');
   const [theme, setTheme] = useState('blue');
   const [buttons, setButtons] = useState({ look: null, colour: 'var(--blue-500)', tray: true });
@@ -68,5 +69,5 @@ export default function Versions({ children }) {
     if (performance.now() < landBy.current) readAnchor()?.scrollIntoView({ behavior: 'instant' });
   }, [design, ready]);
 
-  return <Theme value={theme}><Design value={design}><NavigationLook value={navigation}><Looks value={looks}><RangeLook value={range}><CalculatorLook value={calculator}><Buttons {...buttons}>{children}</Buttons><Dials onDesign={pickDesign} onNavigation={setNavigation} onLooks={setLooks} onRange={setRange} onCalculator={setCalculator} onTheme={pickTheme} onButtons={setButtons} /></CalculatorLook></RangeLook></Looks></NavigationLook></Design></Theme>;
+  return <Theme value={theme}><Design value={design}><NavigationLook value={navigation}><Looks value={looks}><TransfersShown value={transfers}><RangeLook value={range}><CalculatorLook value={calculator}><Buttons {...buttons}>{children}</Buttons><Dials onDesign={pickDesign} onNavigation={setNavigation} onLooks={setLooks} onTransfers={setTransfers} onRange={setRange} onCalculator={setCalculator} onTheme={pickTheme} onButtons={setButtons} /></CalculatorLook></RangeLook></TransfersShown></Looks></NavigationLook></Design></Theme>;
 }

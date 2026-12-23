@@ -1,0 +1,40 @@
+/* Looks 6A, 6B and 6C (LiveMore.jsx). The panel, its head and the label are look 6's (live.module.css) */
+.count{font-variant-numeric:tabular-nums}
+.per{margin-left:var(--space-8);font:var(--type-text);font-size:16px;letter-spacing:0}
+
+/* 6A: a square is a month, a row is a year */
+.squares{display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(12,minmax(0,1fr));flex:1;min-height:0;margin:var(--space-12) -4px 0;padding-bottom:var(--space-20)}
+.squares i{position:relative;margin:4px;border-radius:6px;overflow:hidden;background:var(--color-surface)}
+.squares i::before{content:'';position:absolute;inset:0;background:var(--blue-500);opacity:0;transition:opacity 160ms ease}
+.squares i[data-full]::before{opacity:1;transition-delay:calc(var(--i)*22ms)}
+.squares[data-read] i::before,.year[data-read] i::before{transition-duration:90ms!important;transition-delay:0s!important}
+
+/* 6B: the bars stand on the card itself and run off its bottom */
+.open{display:flex;flex-direction:column;font:var(--type-text);font-size:16px}
+.huge.huge{font-size:40px;line-height:48px}
+.name{margin-top:var(--space-4)}
+.tall{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));height:176px;margin:var(--space-20) -3px calc(var(--space-32)*-1)}
+.tall i{display:flex;align-items:flex-end;height:100%;padding:0 3px}
+.tall b{width:100%;border-radius:5px 5px 0 0;background:var(--color-raised);transition:background-color 160ms ease calc(var(--i)*22ms)}
+.tall i[data-full] b{background:var(--blue-500)}
+.tall[data-read] b{transition:background-color 90ms ease}
+
+/* 6C: two messages over the card. The second comes in front and the first steps back */
+.stage{position:relative;height:264px;margin-bottom:calc(var(--space-32)*-1)}
+.blue{position:absolute;left:50%;bottom:-72px;width:380px;margin-left:-190px}
+.message{position:absolute;top:0;left:50%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--space-12);align-items:center;width:min(100%,440px);height:64px;padding:0 var(--space-20);border-radius:16px;background:var(--color-raised);box-shadow:0 12px 32px -12px oklch(.33 .061 232/.28);font:var(--type-text);font-size:16px;translate:-50% 0;transition:transform 420ms var(--ease-out),opacity 200ms ease}
+.message svg{color:var(--blue-500)}
+.message b{font-weight:550;color:var(--color-up);font-variant-numeric:tabular-nums}
+.second{opacity:0;transform:translateY(-24px) scale(.97)}
+[data-on] .second{opacity:1;transform:none}
+[data-on] .first{transform:translateY(12px) scale(.94)}
+
+.feed{flex:1;min-height:0;margin-top:var(--space-16);overflow:hidden;border-top:1px solid var(--color-line);mask-image:linear-gradient(#000 72%,transparent)}
+.list{display:block;transform:translateY(-52px);transition:transform 420ms var(--ease-out)}
+[data-on] .list{transform:none}
+.row{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:1px solid var(--color-line)}
+.row b{font-weight:550;font-variant-numeric:tabular-nums}
+
+@media(max-width:1100px){.tall,.stage{margin-bottom:-24px}.tall{margin-inline:-2px}.tall i{padding:0 2px}}
+@media(max-width:760px){.squares{margin-inline:-3px}.squares i{margin:3px;border-radius:4px}.tall{height:148px}.huge.huge{font-size:34px;line-height:42px}.stage{height:228px}.blue{width:300px;margin-left:-150px;bottom:-52px}.message{padding:0 var(--space-16)}}
+@media(prefers-reduced-motion:reduce){.squares i::before,.list,.message{transition:none}}

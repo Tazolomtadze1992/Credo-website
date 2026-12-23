@@ -29,7 +29,7 @@ export default function AppShowcase({ id = 'mycredo', title = 'ყველა �
           </a>
         </div>
       </div> : <a href="https://onelink.to/mycredo" target="_blank" rel="noopener noreferrer" className={`action ${styles.download}`}>
-          {'გადმოწერე მობაილბანკი'.toUpperCase()}
+          გადმოწერე მობაილბანკი
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 13v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </a>}
       </div>

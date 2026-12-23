@@ -330,8 +330,9 @@ const showCurrentChip = row => {
   if (chip) row.scrollLeft += chip.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
 };
 
-// Two mobile drawer proposals, switchable from a floating picker inside the drawer; `?menu=slide|dropdown` picks one.
-const MOBILE_MODES = [{ id: 'slide', label: 'Slide-in' }, { id: 'dropdown', label: 'Dropdown' }];
+// Two mobile drawer proposals, switchable from a floating picker inside the drawer; `?menu=dropdown|slide` picks one.
+// It opens with the dropdowns (Tazo's pick, 23 Dec 2026).
+const MOBILE_MODES = [{ id: 'dropdown', label: 'Dropdown' }, { id: 'slide', label: 'Slide-in' }];
 
 // From the bank's prototype: all ten in a row with their icons, the chosen one a filled pill. Every item has the pill's room, so nothing moves.
 const SEGMENT_ICONS = Object.fromEntries([...J.segments.map(s => [s.k, s.icon]), ...J.verticals.map(v => [`v:${v.k}`, v.icon])]);
@@ -349,7 +350,7 @@ function PillSegments({ seg, vert, home, onPick }) {
 // 'pills' is the row marketing asked for: all ten segments with icons in a row of their own, the chosen one a pill. Kept to compare.
 // switchable={false}: a page with its design settled, without the drawer's review switcher.
 export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
-  const [mobileMode, setMobileMode] = useState('slide');
+  const [mobileMode, setMobileMode] = useState('dropdown');
   // `?embed=1` comes from the phone-frame showcase (/prototypes/mobile-menu): menu open, no floating switcher, mode set by postMessage.
   const [embedded, setEmbedded] = useState(false);
   // Only the menu screens ask for a mode; other framed pages (the offers screen) load with the menu closed.

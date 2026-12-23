@@ -1,5 +1,5 @@
-// What the calculators share (the currency one in RateCalculator.jsx, loans and deposits in ../sections/Calculators.jsx):
-// the answer as the one big number, and the lines under it.
+// What the calculators share (the currency one in RateCalculator.jsx, loans and deposits in ../sections/Calculators.jsx): the question.
+// The answer is in components/LoanAnswer.jsx; the big one and its lines here are only for the English converter on /expats-en.
 import c from './calculator.module.css';
 
 // `gain`: how much better it is than elsewhere, beside the number

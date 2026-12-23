@@ -15,11 +15,10 @@ export function useLoan() {
   const [amount, setAmount] = useState(10000), [months, setMonths] = useState(24);
   const wrong = amount < LOAN.min || amount > LOAN.max, m = LOAN.rate / 1200;
   const payment = amount * m / (1 - (1 + m) ** -months);
-  const shown = v => (wrong ? '–' : `${ka(v, 2)} ₾`);
   return {
     amount, setAmount, months, setMonths, wrong, over: amount > LOAN.max,
     error: amount > LOAN.max ? `მაქსიმუმ ${lari(LOAN.max)}` : `მინიმუმ ${lari(LOAN.min)}`,
     payment: wrong ? '–' : ka(payment, 2),
-    lines: [['საორიენტაციო განაკვეთი', `${LOAN.rate}%`], ['ეფექტური განაკვეთი', `${ka(LOAN.effective, 2)}%`], ['სულ პროცენტი', shown(payment * months - amount)], ['სულ დასაფარი', shown(payment * months)]],
+    rate: `${LOAN.rate}%`, effective: `${ka(LOAN.effective, 2)}%`,
   };
 }

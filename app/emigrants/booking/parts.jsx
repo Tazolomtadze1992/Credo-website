@@ -50,11 +50,13 @@ function Choice({ label, children }) {
 }
 export const Name = () => <Field label="სახელი" error="ჩაწერე სახელი">{described => <input name="name" autoComplete="given-name" required placeholder=" " {...described} />}</Field>;
 export const Surname = () => <Field label="გვარი" error="ჩაწერე გვარი">{described => <input name="surname" autoComplete="family-name" required placeholder=" " {...described} />}</Field>;
-export const Country = ({ b }) => <Field label="ქვეყანა, სადაც ცხოვრობ" error="ქვეყანა ჯერ არ აგირჩევია">{described => <Select {...described} name="country" required value={b.countryId} onChange={b.setCountryId} placeholder="აირჩიე ქვეყანა" options={countries.map(c => [c.id, c.name])} />}
+// A country's flag before its name; "another country" has none, so its name keeps the same place
+const flag = id => id === 'other' ? <i className={f.noFlag} /> : <Flag id={id} />;
+export const Country = ({ b }) => <Field label="ქვეყანა, სადაც ცხოვრობ" error="ქვეყანა ჯერ არ აგირჩევია">{described => <Select {...described} before={flag} name="country" required value={b.countryId} onChange={b.setCountryId} placeholder="აირჩიე ქვეყანა" options={countries.map(c => [c.id, c.name])} />}
 </Field>;
 // The code of the country above, until another is picked here: many keep a Georgian or an old number. Before that, of the country the
 // computer's clock is set to, as Revolut and Telegram fill it in from where you are: there is always a flag and a code, never an empty place.
-const CODES = phoneCodes.map(c => [c.id, c.name, c.dial]), flag = id => <Flag id={id} />;
+const CODES = phoneCodes.map(c => [c.id, c.name, c.dial]);
 export function Phone({ b }) {
   const id = useId(), code = phoneCodes.find(c => c.id === b.codeId);
   // A whole number, pasted or filled in by the browser, brings its own code
@@ -81,18 +83,14 @@ export const Channel = ({ b }) => { const look = useTabsLook(), Answers = look ?
   <Answers key={look} look={look} options={CHANNELS} name="channel" value={b.channel} onChange={b.setChannel} />
   <Extra b={b} />
 </Choice>; };
-// Only what the picked channel needs. It opens right under it, so what you pressed stays where it is.
-const EXTRA = {
-  whatsapp: { type: 'tel', inputMode: 'tel', autoComplete: 'off', placeholder: 'WhatsApp-ის ნომერი, თუ სხვაა' },
-  telegram: { autoComplete: 'off', placeholder: 'Telegram-ის მომხმარებელი', pattern: '@?[A-Za-z0-9_]{5,32}', required: true, error: 'მინიმუმ 5 ლათინური ასო ან ციფრი' },
-};
+// Telegram finds you by a username, so it asks for one; WhatsApp and a call use the phone below. It opens right under the
+// answers, so what you pressed stays where it is.
 function Extra({ b }) {
-  const id = useId(), open = b.channel !== 'phone';
-  // keeps its words while it closes
-  const [last, setLast] = useState('whatsapp');
-  if (open && last !== b.channel) setLast(b.channel);
-  const { error, ...field } = EXTRA[last];
-  return <div className={f.extra} data-open={open || undefined}><div><input key={last} name={last} aria-label={field.placeholder} aria-describedby={error && id} disabled={!open} {...field} />{error && <FieldError id={id}>{error}</FieldError>}</div></div>;
+  const id = useId(), open = b.channel === 'telegram';
+  return <div className={f.extra} data-open={open || undefined}><div>
+    <input name="telegram" autoComplete="off" placeholder="Telegram-ის მომხმარებელი" aria-label="Telegram-ის მომხმარებელი" aria-describedby={id} pattern="@?[A-Za-z0-9_]{5,32}" required disabled={!open} />
+    <FieldError id={id}>მინიმუმ 5 ლათინური ასო ან ციფრი</FieldError>
+  </div></div>;
 }
 export const Zone = ({ b }) => b.countryId === 'other' && <Select aria-label="შენი დროის სარტყელი" value={String(b.offset)} onChange={n => b.setOffset(Number(n))} options={OFFSETS.map(n => [String(n), utcLabel(n)])} />;
 export const Time = ({ b }) => <When label="სასურველი დრო, შენი დროით" day={b.day} time={b.from} utc={b.utc} wrong={b.lost}

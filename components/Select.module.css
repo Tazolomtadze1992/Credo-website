@@ -1,3 +1,6 @@
 /* A menu under its field (its place is set in Select.jsx). Short until it opens, so it can't make the page longer. Words start
    where the field's own words do: 6 + 10 = 16. */
 .menu{--menu-row-pad:10px;max-height:132px;overflow-y:auto;overscroll-behavior:contain;font-variant-numeric:tabular-nums}
+/* As wide as its words, up to 12 from the screen's edge (Select.jsx); there a long answer takes two lines */
+.menu{width:max-content}
+.menu>*{padding-block:var(--space-8);white-space:normal}

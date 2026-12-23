@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import SiteHeader from '../../components/SiteHeader';
+import HeaderSwitch from '../../components/nav-variants/HeaderSwitch';
+import { useNewVersion } from '../../components/phone-version/use-phone-version';
+import layout from '../loans/digital-loan/layouts.module.css';
+import AutoLoanNew from './AutoLoanNew';
+import SiteFooter from '../../components/SiteFooter';
 import { estimatePayment, products, resolveProduct, SOURCE_URL } from './loan-data.mjs';
 import styles from './auto-loan.module.css';
 
@@ -18,7 +23,7 @@ function StepIcon({ index }) {
 }
 
 function Apply({ product, secondary = false }) {
-  return <a className={`${styles.apply} ${secondary ? styles.secondary : ''}`} href={product.application} target="_blank" rel="noreferrer">{uppercase('მოითხოვე სესხი')}</a>;
+  return <a className={`${styles.apply} ${secondary ? styles.secondary : ''}`} href={product.application} target="_blank" rel="noreferrer">მოითხოვე სესხი</a>;
 }
 
 function VehicleScene({ product }) {
@@ -99,6 +104,8 @@ export default function AutoLoan({ initialType = 'new' }) {
   const [instant, setInstant] = useState(false);
   const tabs = useRef([]);
   const product = resolveProduct(type);
+  // The new version is another page around the same footer: the footer holds the switch, so it has to stay in place
+  const fresh = useNewVersion();
   useEffect(() => {
     const onPop = () => { setInstant(true); setType(resolveProduct(new URL(window.location.href).searchParams.get('type')).id); };
     window.addEventListener('popstate', onPop);
@@ -116,10 +123,10 @@ export default function AutoLoan({ initialType = 'new' }) {
     const next = event.key === 'ArrowRight' ? (index + 1) % products.length : event.key === 'ArrowLeft' ? (index + products.length - 1) % products.length : event.key === 'Home' ? 0 : event.key === 'End' ? products.length - 1 : null;
     if (next !== null) { event.preventDefault(); select(next, true); tabs.current[next]?.focus(); }
   }
-  return <div className={styles.root} data-instant={instant}>
+  return <div className={fresh ? layout.root : styles.root} data-design={fresh ? 'variant-3' : undefined} data-instant={instant}>
     <a className="skip-link" href="#auto-main">მთავარ შინაარსზე გადასვლა</a>
-    <SiteHeader />
-    <main id="auto-main" className={styles.main}>
+    {fresh ? <HeaderSwitch position="above" /> : <SiteHeader />}
+    {fresh ? <AutoLoanNew product={product} onType={id => select(products.findIndex(x => x.id === id))} /> : <main id="auto-main" className={styles.main}>
       <section className={styles.hero} aria-labelledby="auto-title">
         <h1 id="auto-title">{uppercase('ავტო სესხი')}</h1>
         <div className={styles.tabs} role="tablist" aria-label="ავტო სესხის მიზანი">
@@ -157,8 +164,8 @@ export default function AutoLoan({ initialType = 'new' }) {
           </ul>
         </section>
         <Conditions product={product} />
-        <footer className={styles.footer}><a href="/#site-top">კრედო ბანკი</a><a href={SOURCE_URL} target="_blank" rel="noreferrer">პირობები და დამატებითი ინფორმაცია <span aria-hidden="true">↗</span></a></footer>
       </div>
-    </main>
+    </main>}
+    <SiteFooter room={!fresh} dial><a href={SOURCE_URL} target="_blank" rel="noreferrer">პირობები და დამატებითი ინფორმაცია</a></SiteFooter>
   </div>;
 }

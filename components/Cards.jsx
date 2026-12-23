@@ -33,11 +33,11 @@ export function Card({ href, onOpen, picture, above, title, aside, over, classNa
 }
 
 // A photo from Unsplash comes as wide as it stands: up to 420 over the words; on a phone 132, as the 88 square is cut out of a wide one.
-const widths = src => /unsplash\.com.*[?&]w=\d+/.test(src) ? { srcSet: [400, 600, 900, 1200].map(w => `${src.replace(/([?&]w=)\d+/, `$1${w}`)} ${w}w`).join(', '), sizes: '(max-width:591px) 132px, 420px' } : {};
-const Photo = ({ src, at, cutout, children }) => <span className={c.photo} data-cutout={cutout || undefined}>{src && <img {...widths(src)} src={src} style={at && { objectPosition: at }} alt="" loading="lazy" decoding="async" />}{children}</span>;
+const widths = (src, phone = '132px') => /unsplash\.com.*[?&]w=\d+/.test(src) ? { srcSet: [400, 600, 900, 1200].map(w => `${src.replace(/([?&]w=)\d+/, `$1${w}`)} ${w}w`).join(', '), sizes: `(max-width:591px) ${phone}, 420px` } : {};
+export const Photo = ({ src, at, cutout, phone, children }) => <span className={c.photo} data-cutout={cutout || undefined}>{src && <img {...widths(src, phone)} src={src} style={at && { objectPosition: at }} alt="" loading="lazy" decoding="async" />}{children}</span>;
 // A shop's logo on white, or a shop sign without one. `id` sizes the few logos that need it (Cards.module.css).
 const LogoPicture = ({ logo }) => <span className={`${c.photo} ${c.logo}`}>{logo?.src ? <img src={logo.src} data-logo={logo.id} alt="" /> : <Store size={44} />}</span>;
-// In place of a picture: an empty frame with words (გახდი პარტნიორი)
+// In place of a picture: Credo's gradient with white words (გახდი პარტნიორი)
 export const EmptyPicture = ({ children }) => <span className={`${c.photo} ${c.logo} ${c.empty}`} aria-hidden="true">{children}</span>;
 
 // Until when. Red in the last days, a gray pill once it is over.
@@ -50,14 +50,15 @@ export const KeepzMark = ({ className = '' }) => <span className={`${c.keepz} ${
 // A shop's small logo over the title. Its name is written out when there is no logo, or when the logo is only a symbol.
 export const Brand = ({ logo, name }) => <span className={c.brand}>{logo.src && <img src={logo.src} data-logo={logo.id} alt={logo.symbol ? '' : name} />}{(!logo.src || logo.symbol) && <span>{name}</span>}</span>;
 
-export const OfferCard = ({ photo, end, ...card }) => <Card {...card} picture={<Photo src={photo} />}><Deadline {...end} /></Card>;
+// In the new phone version (components/phone-version) its photo is big: one under another, or in a row to swipe when the list is `even`
+export const OfferCard = ({ photo, end, className = '', ...card }) => <Card {...card} className={`${c.offer} ${className}`.trim()} picture={<Photo src={photo} phone="94vw" />}><Deadline {...end} /></Card>;
 
 // `at`: which part of the photo shows. `cutout`: a thing without a background, on a gray tile that turns white on the gray plate, like the logos.
-// `kind`: its type in a white pill on the photo, an icon and a word. `before`: the start of the name that repeats the type. It is read out always and
-// seen only on a phone, whose small photo has no room for the pill.
-export const ProductCard = ({ photo, at, cutout, fact, kind, before, title, ...card }) => <Card {...card}
+// `kind`: its type in a white pill on the photo, an icon and a word. `before`: the start of the name that repeats the type, only read out.
+// On a phone the photo stays big, over the words, one card under another (Tazo, 23 Dec 2026, after TBC's loans); the other cards are rows there.
+export const ProductCard = ({ photo, at, cutout, fact, kind, before, title, className = '', ...card }) => <Card {...card} className={`${c.product} ${className}`.trim()}
   title={before ? <><span className={c.before}>{before}</span>{title}</> : title}
-  picture={<Photo src={photo} at={at} cutout={cutout}>{kind && <span className={`${c.onPhoto} ${c.kind}`} aria-hidden="true">{kind}</span>}</Photo>}><span>{fact}</span></Card>;
+  picture={<Photo src={photo} at={at} cutout={cutout} phone="94vw">{kind && <span className={`${c.onPhoto} ${c.kind}`} aria-hidden="true">{kind}</span>}</Photo>}><span>{fact}</span></Card>;
 
 // `rows`, if given, stand in place of the terms: each line with an icon before it, like the clock ({ text, icon }; the offers page tries them)
 const Rows = ({ rows }) => rows.map(r => <span key={r.text} className={c.row}>{r.icon}<span>{r.text}</span></span>);
@@ -70,6 +71,6 @@ export const DayaviCard = ({ photo, logo, shop, keepz, terms, rows, end, endOnPh
   <span className={c.end} data-moved={endOnPhoto || undefined}><Deadline {...end} /></span>
 </Card>;
 
-export const PartnerCard = ({ logo, shop, keepz, terms, rows, ...card }) => <Card {...card} title={shop} aside={keepz && <KeepzMark />} picture={<LogoPicture logo={logo} />}>
+export const PartnerCard = ({ logo, shop, keepz, terms, rows, className = '', ...card }) => <Card {...card} className={`${c.partner} ${className}`.trim()} title={shop} aside={keepz && <KeepzMark />} picture={<LogoPicture logo={logo} />}>
   {rows ? <Rows rows={rows} /> : terms.map(term => <span key={term}>{term}</span>)}
 </Card>;

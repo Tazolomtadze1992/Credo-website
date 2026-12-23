@@ -1,0 +1,102 @@
+/* The expats page in this site's design system (app/globals.css): its type styles, colours, width and space. Only those change;
+   the sections, their layout and their animations stay as they came (his ask, 23 Dec 2026). */
+
+.theme {
+  /* the site's content width: 1230, with 34 beside it on a computer and 16 on a phone */
+  --page-gutter: 34px;
+  --content-width: min(var(--page-width), 100%);
+  --page-inline-padding: max(var(--page-gutter), calc((100% - var(--page-width)) / 2));
+  --section-gap: 160px;
+  --radius-field: 16px;
+
+  /* the names the parts use, with the site's values */
+  --ink: var(--color-text);
+  --sub: var(--color-text-secondary);
+  --faint: var(--color-text-secondary);
+  --exp-blue: var(--blue-500);
+  --exp-coral: var(--color-urgent);
+  --ease: var(--ease-out);
+  --font-family: var(--font-ui);
+  --base-white: var(--color-raised);
+  --background-additional: var(--color-raised);
+  --background-main: var(--color-surface);
+  --grayscale-900: var(--color-text);
+  --grayscale-800: var(--color-text);
+  --grayscale-600: var(--color-text-secondary);
+  --alpha-900: var(--color-text);
+  --alpha-700: var(--color-text-secondary);
+  --alpha-600: var(--color-text-secondary);
+  --alpha-4: var(--color-surface);
+  --alpha-8: var(--color-line);
+  --alpha-200: var(--color-line);
+  --secondary-50: var(--blue-50);
+  --secondary-500: var(--blue-500);
+  --primary-500: var(--coral-500);
+  --background-secondary: var(--blue-50);
+  --background-primary: var(--coral-50);
+  --positive-600: #73b76f;
+  --positive-700: #66a262;
+  --background-positive: rgba(128, 203, 123, 0.1);
+  --informative-500: #32ade6;
+
+  background: var(--page);
+  color: var(--color-text);
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+}
+
+:where(.theme) :where(button) {
+  padding: 0;
+  background: none;
+}
+
+:where(.theme) :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.theme main {
+  padding-bottom: 0;
+}
+
+/* a section's title and the text under it */
+.theme main h2 {
+  margin-bottom: 0;
+  font: var(--type-title);
+  letter-spacing: var(--type-title-track);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.theme main h3 {
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-track);
+}
+
+.theme main :is(h2 + p, h2 ~ p) {
+  font: var(--type-text);
+  letter-spacing: var(--type-text-track);
+  color: var(--color-text-secondary);
+}
+
+.theme main :is(strong, b) {
+  font-weight: var(--type-strong-weight);
+}
+
+/* Room between sections, as on /emigrants: 160, and 72 on a phone. The hero keeps its own place at the top. */
+.theme main > section:not(:first-child) {
+  padding-top: var(--section-gap);
+  /* a jump to a section stops at its content, under the sticky header */
+  scroll-margin-top: calc(-1 * var(--section-gap));
+}
+
+@media (max-width: 760px) {
+  .theme {
+    --page-gutter: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .theme {
+    --section-gap: 72px;
+  }
+}

@@ -2,6 +2,7 @@
 
 // Products and services: the one section that keeps the grid with plus marks, two rows of four.
 import LiveIcon from '../../../components/LiveIcon';
+import { Arrow } from '../../../components/icons';
 import { products } from '../emigrants-data.mjs';
 import SwissGrid, { Corners } from '../grid/SwissGrid';
 import g from '../grid/swiss-grid.module.css';
@@ -13,6 +14,8 @@ export const ProductCell = ({ product: item }) => <a className={`${g.product} ${
   <LiveIcon kind={item.icon} size={24} />
   <h3>{item.title}</h3>
   <p>{item.description}</p>
+  {/* only on a phone, in the new version: there is no hover to say it is a link */}
+  <span className={g.go}><Arrow size={20} /></span>
   <Corners />
 </a>;
 

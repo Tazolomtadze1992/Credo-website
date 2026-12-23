@@ -1,0 +1,64 @@
+/* The booking form (Booking.jsx), from Credo-website's app/emigrants/booking. Its colours, type and space are the site's tokens. */
+.booking{padding:80px var(--page-inline-padding) 0;scroll-margin-top:24px;color:var(--color-text)}
+/* the section's title, as Credo-website's SectionHeading */
+.booking .heading h2{max-width:640px;margin:0 0 var(--head-gap)}
+.booking{display:grid;gap:0 var(--split-gap)}
+.booking:focus{outline:none}
+.form{display:grid;gap:var(--space-24);align-content:start;min-width:0}
+.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24) var(--space-16)}
+.group>.wide{grid-column:1/-1}
+/* the zone belongs to the hours above it */
+.group>.wide{margin-top:calc(-1 * var(--space-16))}
+.group:has(:user-invalid,[aria-invalid=true])>.wide{margin-top:0}
+
+/* a longer name may take two lines: the boxes of a pair still stand level. Not while one has an error under it */
+.group:not(:has(:user-invalid,[aria-invalid=true]))>:not(.wide)>:nth-child(2){margin-top:auto}
+
+.end{display:grid;gap:28px;justify-items:start;margin-top:var(--space-16)}
+.back{position:relative;min-height:44px;padding:0;background:none;font:var(--type-strong);letter-spacing:var(--type-strong-track);color:var(--color-link);cursor:pointer}
+.back:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+
+.form.sent{justify-items:start;outline:none}
+.sent h3{margin:0;font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text)}
+.sent p>span{white-space:nowrap}
+.sent p{max-width:36em;margin:0;font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text-secondary)}
+
+/* What a channel needs opens under it */
+.extra{display:grid;grid-template-rows:0fr;margin-top:calc(-1 * var(--space-8));opacity:0;visibility:hidden;transition:grid-template-rows 280ms cubic-bezier(.32,.72,0,1),opacity 150ms ease,visibility 0s 280ms}
+.extra[data-open]{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 280ms cubic-bezier(.32,.72,0,1),opacity 200ms ease 80ms}
+.extra>div{overflow:hidden}
+.extra :is(input,input+span){margin-top:var(--space-8)}
+
+/* The mark in particles, in the half beside the form (Emblem.jsx) */
+.emblem{display:none}
+/* the burst fades out in a circle: on plain white the canvas's square edge showed */
+.dots{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;mask-image:radial-gradient(circle closest-side,#000 80%,transparent)}
+.dots[hidden]{display:none}
+
+@media(hover:hover) and (pointer:fine){
+  .back:hover{text-decoration:underline;text-underline-offset:4px}
+}
+/* What the channel needs is one field wide, as the fields below */
+@media(min-width:641px){.extra{width:calc((100% - var(--space-16)) / 2)}}
+/* Phones: the two names share a row; below 599 half a row is too short for the day and the hour */
+@media(max-width:599px){.group>:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:479px){.group{column-gap:var(--space-8)}}
+@media(min-width:861px) and (max-width:1119px){.group>:nth-child(n+5){grid-column:1/-1}}
+@media(min-width:861px){
+  /* Under the title, as wide as the text half of the lounge block above */
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heading{grid-column:1/-1}
+  /* a fixed square, a little over its half on every side so the mark can be bigger: it stays put when a field opens in the form */
+  .emblem{--out:clamp(24px,6vw - 32px,56px);display:block;position:relative;align-self:start;width:calc(100% + 2*var(--out));margin:calc(-1*var(--out));aspect-ratio:1;touch-action:pan-y}
+}
+/* Six of the 12 columns each, so a field is as wide as an offer above. The words and fields lie over the mark's empty edge. */
+@media(min-width:1024px){
+  .booking,.group{column-gap:var(--grid-gap)}
+  .extra{width:calc((100% - var(--grid-gap)) / 2)}
+  .form{position:relative;z-index:1}
+  .emblem{--out:clamp(12px,4.25vw - 26px,36px)}
+}
+@media(max-width:640px){
+  .send{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.extra,.extra[data-open]{transition:opacity 150ms ease}}

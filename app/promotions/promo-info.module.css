@@ -11,4 +11,4 @@
 .facts.facts[data-lines=two]{flex-direction:column}
 
 /* The days left on the photo, in the corner under the close button, like the card's pill */
-.pill.pill.pill{position:absolute;right:12px;bottom:12px;max-width:calc(100% - 24px);margin:0;padding:4px 12px 4px 10px;border-radius:16px;background:#fff;box-shadow:0 1px 4px #0e152b24;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text);text-wrap:balance}
+.pill.pill.pill{position:absolute;right:16px;bottom:16px;max-width:calc(100% - 32px);margin:0;padding:4px 12px 4px 10px;border-radius:16px;background:#fff;box-shadow:0 1px 4px #0e152b24;font:var(--type-text);letter-spacing:var(--type-text-track);font-variant-numeric:tabular-nums;color:var(--color-text);text-wrap:balance}

@@ -11,9 +11,13 @@ export const Design = createContext('now');
 export const useLines = () => useContext(Design) === 'swiss';
 export const useAsked = () => useContext(Design) === 'asked';
 
-// How loans, deposits and products stand there as one section (../range/Range.jsx), being tried in DialKit; null is the old two sections
-export const RangeLook = createContext('open');
-export const useRangeLook = () => { const look = useContext(RangeLook); return useAsked() && look !== 'now' ? look : null; };
+// How loans, deposits and products stand there as one section (../range/Range.jsx), in one of six looks; null in the other designs, which have the old two sections
+export const RangeLook = createContext('app');
+export const useRangeLook = () => { const look = useContext(RangeLook); return useAsked() ? look : null; };
+
+// Transfers and currency rates: off there unless DialKit turns them on (his ask, 23 Dec 2026); the other two designs always have them
+export const TransfersShown = createContext(false);
+export const useTransfersShown = () => { const shown = useContext(TransfersShown); return !useAsked() || shown; };
 
 // The calculators we have made, on the page in that design only (../calculators/CalculatorSection.jsx); null hides them
 export const CalculatorLook = createContext('big');

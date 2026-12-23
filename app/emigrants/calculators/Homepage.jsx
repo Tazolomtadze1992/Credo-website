@@ -8,7 +8,7 @@ const fmt = (value, digits = 2) => new Intl.NumberFormat('en-US', { minimumFract
 const exampleRates = { GEL: 1, USD: 2.7, EUR: 3.1 };
 
 function Action({ children, onClick, white = false, className = '' }) {
-  return <button type="button" onClick={onClick} className={`action ${white ? 'action-white' : ''} ${className}`}>{typeof children === 'string' ? children.toUpperCase() : children}</button>;
+  return <button type="button" onClick={onClick} className={`action ${white ? 'action-white' : ''} ${className}`}>{children}</button>;
 }
 
 function NumberField({ label, sublabel, value, onChange, unit, max = 1000000 }) {
@@ -65,7 +65,7 @@ export default function Homepage({ onAction = () => {} }) {
             <div className="result-rule"><img src="/assets/29889.svg" alt="" /></div>
             <dl className="result-details"><div><dt>{mode === 2 ? 'კურსი' : 'სულ თანხა'}</dt><dd>{mode === 2 ? `1 ${from} = ${fmt(exampleRates[from] / exampleRates[to], 4)} ${to}` : `${validAmount ? fmt(principal, 0) : '—'} ₾`}</dd></div><div><dt>{mode === 2 ? 'ვალუტის წყვილი' : mode === 0 ? 'სესხის ვადა' : 'ანაბრის ვადა'}</dt><dd>{mode === 2 ? `${from} / ${to}` : `${validTerm ? months : '—'} თვე`}</dd></div></dl>
             <div className="result-rule"><img src="/assets/29889.svg" alt="" /></div>
-            {mode !== 2 && <dl className="result-details"><div><dt>წლიური პროცენტი</dt><dd>{mode === 0 ? fmt(annual * 100, 0) : '8'}%</dd></div><div><dt>{mode === 0 ? 'ეფექტური პროცენტი' : 'საპროცენტო სარგებელი'}</dt><dd>{mode === 0 ? `${fmt((Math.pow(1 + monthlyRate, 12) - 1) * 100)}%` : `${valid ? fmt(savings - principal) : '—'} ₾`}</dd></div></dl>}
+            {mode !== 2 && <dl className="result-details"><div><dt>წლიური პროცენტი</dt><dd>{mode === 0 ? `${fmt(annual * 100, 0)}%-დან` : '8%'}</dd></div><div><dt>{mode === 0 ? 'ეფექტური პროცენტი' : 'საპროცენტო სარგებელი'}</dt><dd>{mode === 0 ? `${fmt((Math.pow(1 + monthlyRate, 12) - 1) * 100)}%-დან` : `${valid ? fmt(savings - principal) : '—'} ₾`}</dd></div></dl>}
             <p className="example-note">საილუსტრაციო გამოთვლა · პირობები და კურსები სატესტოა</p>
           </div>
           <Action onClick={() => onAction(mode === 2 ? 'ვალუტის გადაცვლა' : mode === 1 ? 'ანაბრის გახსნა' : 'გაიგე შენი ლიმიტი')}>{mode === 0 ? 'გაიგე შენი ლიმიტი' : mode === 1 ? 'გახსენი ანაბარი' : 'გადაცვალე MyCredo-ში'}</Action>

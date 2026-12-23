@@ -5,7 +5,7 @@
    tabs, search and rail, and the empty list. */
 .root{--p-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px -1px oklch(0 0 0 / .06),0 2px 4px 0 oklch(0 0 0 / .04);--p-shadow-hover:0 0 0 1px oklch(0 0 0 / .08),0 1px 2px -1px oklch(0 0 0 / .08),0 2px 4px 0 oklch(0 0 0 / .06);--p-ink:#193746;--p-muted:#5d717c;--p-line:#ebebeb;--p-soft:#f4f8f9;--p-hover:#eaf1f4;--p-blue:var(--blue,#1e6e91);--p-ease:cubic-bezier(.32,.72,0,1);--t-title:clamp(28px,3vw,34px);--t-card:15px;--t-body:14px;--t-small:12.5px;color:var(--p-ink)}
 /* As wide as the header, at every size, like /emigrants */
-.main{--gutter:34px;width:calc(100% - var(--gutter)*2);max-width:var(--page-width);margin-inline:auto;padding-top:32px;padding-bottom:64px}
+.main{--gutter:34px;width:calc(100% - var(--gutter)*2);max-width:var(--page-width);margin-inline:auto;padding-top:32px;padding-bottom:160px}
 @media(max-width:760px){.main{--gutter:16px}}
 
 /* Head: title, tabs */
@@ -53,7 +53,7 @@
 .hideRail:hover{background:var(--p-soft);color:var(--p-ink)}
 .railBar{display:flex;align-items:center;gap:12px}
 .railBar .search{flex:1}
-.showRail{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--p-soft);color:var(--p-ink);font-size:var(--t-body);font-weight:500;transition:background-color 150ms ease,transform 150ms ease}
+.showRail{font-family:var(--font-button);text-transform:uppercase;flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--p-soft);color:var(--p-ink);font-size:var(--t-body);font-weight:500;transition:background-color 150ms ease,transform 150ms ease}
 .showRail:hover{background:var(--p-hover)}
 .showRail:active{transform:scale(.97)}
 .showRailCount{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:600}
@@ -92,7 +92,7 @@
 
 .empty{display:grid;justify-items:center;gap:16px;padding:56px 24px;border:1px dashed var(--p-line);border-radius:16px;text-align:center}
 .empty p{font-size:var(--t-card);font-weight:600}
-.emptyAction{height:44px;padding:0 20px;border-radius:999px;background:var(--p-blue);color:#fff;font-size:var(--t-body);font-weight:600;transition:background-color 150ms ease,transform 150ms ease}
+.emptyAction{font-family:var(--font-button);text-transform:uppercase;height:44px;padding:0 20px;border-radius:999px;background:var(--p-blue);color:#fff;font-size:var(--t-body);font-weight:600;transition:background-color 150ms ease,transform 150ms ease}
 .emptyAction:hover{background:#185a77}
 .emptyAction:active{transform:scale(.97)}
 
@@ -112,7 +112,7 @@
   .filters[data-open=false] .filtersHead .textButton{display:none}
 }
 @media(max-width:599px){
-  .main{padding-top:20px}
+  .main{padding-top:20px;padding-bottom:72px}
   .tabs{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
   .search,.search:focus-within{width:auto;height:44px}
   /* 16px keeps iOS Safari from zooming the page when the field is focused. */

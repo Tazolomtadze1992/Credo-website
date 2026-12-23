@@ -14,52 +14,26 @@
 [data-design=swiss] .card{box-shadow:none}
 .across{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-64);padding:var(--space-48)}
 
-/* its facts two and two, so the answer is about as high as the question */
-.reply dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-24)}
-.reply dl>div{display:grid;gap:2px}
-.reply dd{font:var(--type-heading)!important;letter-spacing:var(--type-heading-track)!important}
 .reply>:last-child{width:100%;margin-top:var(--space-32)}
 
 /* ── 1 ── */
 .beside{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);padding-top:var(--space-64)}
 .first{grid-column:1/span 7;padding-block:var(--space-24) 0} /* the title stands level with the first line in the card */
 .first .lede{max-width:none}
-.firstPhoto{height:373px;margin-top:var(--head-gap)} /* ends level with the card */
+.firstPhoto{height:417px;margin-top:var(--head-gap)} /* ends level with the card */
 .side{grid-column:9/-1;grid-row:1/span 2}
 .side>div{position:sticky;top:var(--space-24)}
 .story{grid-column:1/span 7}
 @media(min-width:861px) and (max-width:1240px){.side{grid-column:8/-1}.first,.story{grid-column:1/span 6}}
 
 /* ── 2 ── */
-/* The title and its text on the left, the button at the right edge on their last line: as a section's title and link stand, and as the
-   name and the button do in the bar below */
+/* The title and its text on the left, the button at the right edge on their last line: as a section's title and link stand */
 .top .words{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:var(--grid-gap);padding-block:var(--space-64) var(--head-gap)}
 .top .lede{grid-column:1;max-width:none}
 .top .heroButton{grid-area:1/2/3/3;margin-top:0!important}
 .wide{height:clamp(320px,32vw,440px)}
 .terms{margin-top:var(--head-gap)}
 .terms dl{margin:0}
-
-/* ── The bar at the bottom: on a phone in 1, everywhere in 3. Its two ends stand on the page's own edges ── */
-.follow{--edge:max(34px,calc((100% - var(--page-width))/2));position:fixed;z-index:20;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-12) var(--edge) calc(var(--space-12) + env(safe-area-inset-bottom));background:var(--color-raised);box-shadow:0 -1px 0 var(--color-line);translate:0 100%;visibility:hidden;transition:translate 160ms var(--ease-out),visibility 0s 160ms}
-.follow[data-on]{translate:0 0;visibility:visible;transition:translate 240ms var(--ease-out),visibility 0s}
-.follow p{display:grid;margin:0;font:var(--type-text);color:var(--color-text-secondary)}
-.follow b{font:var(--type-heading);letter-spacing:var(--type-heading-track);color:var(--color-text);font-variant-numeric:tabular-nums;white-space:nowrap}
-html:has(.follow[data-on]){scroll-padding-bottom:96px} /* what the keyboard reaches is never under the bar */
-@media(min-width:861px){.phoneOnly{display:none}}
-/* With the amount and the length in it, on the page's columns: the name on 1 to 3, the two on 4 to 8, what they cost right after them.
-   Each has its own place, so nothing moves under the pointer when the number gets longer */
-.controls{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12)}
-.controls+p{min-width:116px}
-@media(min-width:1161px){
-  [data-bottom-bar=controls].follow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap)}
-  .barName{grid-column:span 3}
-  .controls{grid-column:span 5}
-  .controls+p{grid-column:span 2}
-  .controls~a{grid-column:span 2;justify-self:end}
-}
-@media(max-width:1160px){[data-bottom-bar=controls]>.barName{display:none}}
-@media(max-width:860px){[data-bottom-bar=controls].follow{flex-wrap:wrap;gap:var(--space-12) var(--space-16)}.controls{flex:1 0 100%;gap:var(--space-8)}}
 
 /* ── The end: the title on the left, the questions on the right ── */
 @media(min-width:861px){
@@ -74,17 +48,18 @@ html:has(.follow[data-on]){scroll-padding-bottom:96px} /* what the keyboard reac
   .first{padding-block:var(--space-32) var(--space-40)}
   .firstPhoto{display:none} /* on a phone the calculator comes right after the title */
   .side>div{position:static}
-  .top .words{display:block;padding-block:var(--space-32) var(--head-gap)}
-  .top .heroButton{margin-top:var(--space-40)!important}
+  /* the photo comes before the button, so the button stands right over the terms */
+  .opening{display:grid;grid-template-columns:minmax(0,1fr);padding-top:var(--space-32)}
+  .top,.top .words{display:contents}
+  .wide{margin-top:var(--space-32)}
+  .top .heroButton{order:1;grid-area:auto;justify-self:start;margin-top:var(--space-24)!important}
   .across{grid-template-columns:minmax(0,1fr);gap:var(--space-32);padding:var(--space-32)}
 }
-@media(max-width:760px){.main{width:calc(100% - 32px)}.follow{--edge:16px}}
+@media(max-width:760px){.main{width:calc(100% - 32px)}}
 @media(max-width:640px){
   .root{--section-gap:72px}
   .heroButton.heroButton.heroButton{width:100%}
+  .terms{margin-top:var(--space-40)}
   .card,.across{padding:var(--space-20)}
   [data-design=swiss] .card{padding:var(--space-24) var(--space-16)}
-  .follow[data-bottom-bar]>b{display:none} /* the name and the button don't fit side by side */
-  .follow[data-bottom-bar='']>a{flex:1}
 }
-@media(prefers-reduced-motion:reduce){.follow,.follow[data-on]{transition:none}}

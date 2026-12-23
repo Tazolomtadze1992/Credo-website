@@ -1,2 +1,5 @@
 /* გახდი პარტნიორი after a filtered list, see promo-join.jsx */
 .end{margin:40px 0 0}
+/* The moving gradient fills the picture, under its words (JoinGradient.jsx) */
+.gradient{position:absolute;inset:0;z-index:-1}
+.gradient canvas{display:block;width:100%;height:100%}
