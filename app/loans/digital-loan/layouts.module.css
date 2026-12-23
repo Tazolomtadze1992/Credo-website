@@ -1,8 +1,11 @@
+/* Space is the other pages': --section-gap between sections, --head-gap from a title to its block and from a block to what belongs to
+   it, 24 from the page's title to its text, 40 to the button (/emigrants), and every column on the 12 with --grid-gap */
 .root{--round-photo:var(--radius-tile);--round-card:var(--radius-block);--section-gap:160px;min-height:100svh;overflow-x:clip;background:var(--page);color:var(--color-text)}
 .root[data-design=swiss]{--round-photo:8px;--round-card:0px;--field-radius:8px}
 .main{width:min(var(--page-width),calc(100% - 68px));margin-inline:auto;padding-bottom:var(--section-gap)}
 
-.words h1{margin:0;font:var(--type-display);letter-spacing:var(--type-display-track);text-wrap:balance}
+/* 40, not the 47 of a hero that makes a promise: here the title is only the loan's name, and it still stands over the 32 of the sections */
+.words h1{margin:0;font:var(--type-display);font-size:clamp(32px,3.4vw,40px);letter-spacing:var(--type-display-track);text-wrap:balance}
 .lede{margin:var(--space-24) 0 0;max-width:440px;font:var(--type-lead);letter-spacing:var(--type-lead-track);color:var(--color-text-secondary);text-wrap:pretty}
 .heroButton.heroButton.heroButton{min-height:52px;margin-top:var(--space-40);padding-inline:28px;font-size:16px}
 
@@ -20,20 +23,21 @@
 /* ── 1 ── */
 .beside{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);padding-top:var(--space-64)}
 .first{grid-column:1/span 7;padding-block:var(--space-24) 0} /* the title stands level with the first line in the card */
-.first .lede{max-width:none;margin-top:var(--space-20)}
-.firstPhoto{height:376px;margin-top:var(--space-40)} /* ends level with the card */
+.first .lede{max-width:none}
+.firstPhoto{height:373px;margin-top:var(--head-gap)} /* ends level with the card */
 .side{grid-column:9/-1;grid-row:1/span 2}
 .side>div{position:sticky;top:var(--space-24)}
-.story{--section-gap:112px;grid-column:1/span 7}
+.story{grid-column:1/span 7}
 @media(min-width:861px) and (max-width:1240px){.side{grid-column:8/-1}.first,.story{grid-column:1/span 6}}
 
 /* ── 2 ── */
-.top .words{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:0 var(--grid-gap);padding-block:var(--space-64) var(--space-48)}
-.top h1{grid-column:span 6;grid-row:1/3;align-self:end}
-.top .lede{grid-column:8/-1;margin:0}
-.top .heroButton{grid-column:8/-1;justify-self:start;margin-top:var(--space-24)!important}
-.wide{height:clamp(320px,38vw,520px)}
-.terms{margin-top:var(--space-64)}
+/* The title and its text on the left, the button at the right edge on their last line: as a section's title and link stand, and as the
+   name and the button do in the bar below */
+.top .words{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:var(--grid-gap);padding-block:var(--space-64) var(--head-gap)}
+.top .lede{grid-column:1;max-width:none}
+.top .heroButton{grid-area:1/2/3/3;margin-top:0!important}
+.wide{height:clamp(320px,32vw,440px)}
+.terms{margin-top:var(--head-gap)}
 .terms dl{margin:0}
 
 /* ── The bar at the bottom: on a phone in 1, everywhere in 3. Its two ends stand on the page's own edges ── */
@@ -70,19 +74,16 @@ html:has(.follow[data-on]){scroll-padding-bottom:96px} /* what the keyboard reac
   .first{padding-block:var(--space-32) var(--space-40)}
   .firstPhoto{display:none} /* on a phone the calculator comes right after the title */
   .side>div{position:static}
-  .top .words{display:block;padding-block:var(--space-32) var(--space-32)}
-  .top .lede{margin-top:var(--space-16)}
+  .top .words{display:block;padding-block:var(--space-32) var(--head-gap)}
+  .top .heroButton{margin-top:var(--space-40)!important}
   .across{grid-template-columns:minmax(0,1fr);gap:var(--space-32);padding:var(--space-32)}
 }
 @media(max-width:760px){.main{width:calc(100% - 32px)}.follow{--edge:16px}}
 @media(max-width:640px){
   .root{--section-gap:72px}
-  .story{--section-gap:72px}
-  .lede{margin-top:var(--space-16)}
-  .heroButton.heroButton.heroButton{width:100%;margin-top:var(--space-32)}
+  .heroButton.heroButton.heroButton{width:100%}
   .card,.across{padding:var(--space-20)}
   [data-design=swiss] .card{padding:var(--space-24) var(--space-16)}
-  .terms{margin-top:var(--space-40)}
   .follow[data-bottom-bar]>b{display:none} /* the name and the button don't fit side by side */
   .follow[data-bottom-bar='']>a{flex:1}
 }

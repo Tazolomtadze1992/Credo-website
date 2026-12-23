@@ -2,7 +2,7 @@
 .section :is(ul,ol,dl){margin:0;padding:0;list-style:none}
 
 /* ── Cells ── */
-.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-48) var(--space-32)}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-48) var(--grid-gap)}
 .cells>*{position:relative;min-width:0}
 .mark{display:none}
 
@@ -18,7 +18,6 @@
 .names{row-gap:var(--space-24)}
 
 .photo{display:block;width:100%;object-fit:cover;border-radius:var(--round-photo);background:var(--color-surface)}
-.photos{column-gap:var(--grid-gap)}
 .photos .photo{aspect-ratio:4/3;margin-bottom:var(--space-20)}
 
 /* ── Rows: name on the left, the rest on the right ── */
@@ -64,7 +63,8 @@
 
 /* ── The Swiss grid: every cell draws its own sides, 12px past its corners, and a plus on each corner. Where two cells meet they
    draw the same line, so any number of cells and rows comes out right and nothing frames an empty place. ── */
-[data-design=swiss] .cells{gap:0}
+/* the lines' run-out has its own room, so the page's distances start where the lines end, as on /emigrants (--swiss-room) */
+[data-design=swiss] .cells{gap:0;padding-block:12px}
 [data-design=swiss] .cells>*{padding:var(--cell-pad)}
 [data-design=swiss] :is(.cells>*,.framed)::before,[data-design=swiss] :is(.cells>*,.framed)::after{content:'';position:absolute;pointer-events:none;border:0 solid var(--color-line)}
 [data-design=swiss] :is(.cells>*,.framed)::before{inset:-12px 0 -12px -1px;border-width:0 1px}
@@ -93,6 +93,7 @@
     .faq button{font-size:18px}
   .list button{font-size:22px}
   /* a cell here is a row, so only the lines between rows stay */
+  [data-design=swiss] .cells{padding-block:0}
   [data-design=swiss] .cells>*{padding:var(--space-24) 0}
   [data-design=swiss] .cells>*::before{content:none}
   [data-design=swiss] .cells>*::after{inset:-1px -16px 0}
