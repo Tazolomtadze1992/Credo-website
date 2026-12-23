@@ -65,8 +65,9 @@
    lines. The column keeps 24 clear of the frame's run-out lines. */
 .left{display:flex;flex-direction:column}
 .ctas{display:flex;flex-wrap:wrap;gap:var(--space-12);margin-top:var(--space-40)}
-/* the guides sit at the column's foot, level with the picture's, and never closer than 48 to the buttons */
-.videos{margin:auto 0 0;padding-top:var(--space-48)}
+/* the guides sit at the column's foot, level with the picture's, and never closer than 48 to the buttons.
+   .left> makes this stronger than the list's own margin in book-call.module.css: the build loads that file after this one */
+.left>.videos{margin:auto 0 0;padding-top:var(--space-48)}
 @media(min-width:1024px){
   .side{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);align-items:stretch}
   .side>.left{grid-column:1/span 5;grid-row:1;padding-right:var(--space-24)}
