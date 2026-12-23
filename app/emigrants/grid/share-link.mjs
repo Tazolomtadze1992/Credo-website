@@ -16,21 +16,31 @@ const NAMES = { range: { look: 'section4' }, calculator: { look: 'section5' } };
 const nameOf = (panel, key) => NAMES[panel]?.[key] ?? key;
 // Two of the designs have old names in the code
 const DESIGNS = { now: 'before', asked: 'variant-3' };
+// Two menus removed on 23 Dec 2026: an old link to one, or a tab that has it saved, opens with ours
+const GONE = ['tabs', 'quiet'];
 const fromLink = word => Object.keys(DESIGNS).find(key => DESIGNS[key] === word) ?? word;
 
 const OF_DESIGN = { swiss: ['swiss'], asked: ['range', 'calculator'] };
 const panelsOf = design => ['page', ...(OF_DESIGN[design] ?? [])];
 const namesOf = panel => Object.keys(FIRST[panel]).map(key => nameOf(panel, key));
 
+function forget() {
+  try {
+    const at = `dialkit:${IDS.page}`, saved = JSON.parse(sessionStorage.getItem(at));
+    if (GONE.includes(saved?.values?.navigation)) { saved.values.navigation = FIRST.page.navigation; sessionStorage.setItem(at, JSON.stringify(saved)); }
+  } catch { /* storage is off or broken */ }
+}
+
 // Before the panels start: puts the link's picks where DialKit looks for the saved ones. Saved versions stay.
 export function readLink() {
+  forget();
   const query = new URLSearchParams(location.search);
   if (!Object.keys(FIRST).flatMap(namesOf).some(name => query.has(name))) return;
   const design = fromLink(query.get('design') ?? FIRST.page.design);
   for (const panel of panelsOf(design)) {
     const values = {};
     for (const [key, first] of Object.entries(FIRST[panel])) {
-      const picked = query.get(nameOf(panel, key));
+      const asked = query.get(nameOf(panel, key)), picked = key === 'navigation' && GONE.includes(asked) ? null : asked;
       values[key] = picked === null ? first : typeof first === 'number' ? Number(picked) : key === 'design' ? design : picked;
     }
     try {

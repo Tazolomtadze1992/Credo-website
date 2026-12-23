@@ -19,7 +19,7 @@ export const useRangeLook = () => { const look = useContext(RangeLook); return u
 export const CalculatorLook = createContext('big');
 export const useCalculatorLook = () => { const look = useContext(CalculatorLook); return useAsked() && look !== 'none' ? look : null; };
 
-// The navigation over the page, in all three designs: 'ours', 'tabs', 'line', 'plate', 'quiet', 'strip' or 'pills' (Header.jsx)
+// The navigation over the page, in all three designs: 'ours', 'line', 'plate', 'strip' or 'pills' (Header.jsx)
 export const NavigationLook = createContext('ours');
 
 // What is still being tried there in DialKit. Once picked, this goes away.

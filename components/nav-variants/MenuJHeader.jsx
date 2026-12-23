@@ -345,7 +345,7 @@ function PillSegments({ seg, vert, home, onPick }) {
 
 // layout="bar" (default): white row with logo + segments, sections on a Credo-blue bar (BOG-style).
 // layout="classic": yesterday's version, logo + actions, a segment row, then the sections, all on white.
-// look: five ways to mark the two levels, on top of bar (22 Dec 2026, being tried on /emigrants): 'tabs', 'line', 'plate', 'quiet', 'strip'. Styles in nav-looks.css.
+// look: three ways to mark the two levels, on top of bar (22 Dec 2026, being tried on /emigrants): 'line', 'plate', 'strip'. Styles in nav-looks.css.
 // 'pills' is the row marketing asked for: all ten segments with icons in a row of their own, the chosen one a pill. Kept to compare.
 // switchable={false}: a page with its design settled, without the drawer's review switcher.
 export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {

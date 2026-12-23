@@ -71,8 +71,8 @@ export default function VersionPanel({ onDesign, onNavigation, onLooks, onRange,
     // Swiss grid by default (21 Dec 2026); Before is the page as it was before the Swiss grid, still here to compare.
     // Variant 3 (called Requested until its rename, 22 Dec 2026) starts from Before and takes the changes the bank asked for, step by step (22 Dec 2026)
     design: { type: 'select', default: FIRST.page.design, options: [{ value: 'swiss', label: 'Swiss grid' }, { value: 'now', label: 'Before Swiss grid' }, { value: 'asked', label: 'Variant 3' }] },
-    // Ours, one of five ways to mark its two levels, or the pills marketing asked for (Header.jsx, nav-looks.css)
-    navigation: { type: 'select', default: FIRST.page.navigation, options: [{ value: 'ours', label: 'Ours' }, { value: 'tabs', label: '1 Connected tabs' }, { value: 'line', label: '2 White line' }, { value: 'plate', label: '3 Soft plate' }, { value: 'quiet', label: '4 Quiet bar' }, { value: 'strip', label: '5 Segments on top' }, { value: 'pills', label: '6 Pills' }] },
+    // Ours, one of three ways to mark its two levels, or the pills marketing asked for (Header.jsx, nav-looks.css)
+    navigation: { type: 'select', default: FIRST.page.navigation, options: [{ value: 'ours', label: 'Ours' }, { value: 'line', label: '1 White line' }, { value: 'plate', label: '2 Soft plate' }, { value: 'strip', label: '3 Segments on top' }, { value: 'pills', label: '4 Pills' }] },
     // Cell names: countries and products at 20 (his pick, 21 Dec 2026), or all 14 semibold as the loans, offers and steps
     titles: { type: 'select', default: FIRST.page.titles, options: [{ value: 'big', label: 'Countries, products 20' }, { value: 'same', label: 'All 14' }] },
   }, { id: IDS.page, ...saved });
