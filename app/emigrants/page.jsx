@@ -37,7 +37,7 @@ export default function EmigrantsPage() {
           {/* The campaign copy comes from one CMS slot (heroCampaign); the button stays. */}
           <h1 id="emigrants-title">{heroCampaign.title}</h1>
           <p className={styles.lede}>{heroCampaign.text}</p>
-          <div className={styles.heroActions} data-hero-button="like-text" data-hero-button-size="big">
+          <div className={styles.heroActions} data-hero-button="semibold" data-hero-button-size="big">
             <BookCall />
             <HeroOffers />
           </div>

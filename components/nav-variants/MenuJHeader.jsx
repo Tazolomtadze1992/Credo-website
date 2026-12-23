@@ -333,9 +333,20 @@ const showCurrentChip = row => {
 // Two mobile drawer proposals, switchable from a floating picker inside the drawer; `?menu=slide|dropdown` picks one.
 const MOBILE_MODES = [{ id: 'slide', label: 'Slide-in' }, { id: 'dropdown', label: 'Dropdown' }];
 
+// From the bank's prototype: all ten in a row with their icons, the chosen one a filled pill. Every item has the pill's room, so nothing moves.
+const SEGMENT_ICONS = Object.fromEntries([...J.segments.map(s => [s.k, s.icon]), ...J.verticals.map(v => [`v:${v.k}`, v.icon])]);
+function PillSegments({ seg, vert, home, onPick }) {
+  return <nav className="nvp-segments" aria-label="სეგმენტი" data-nvj-keep-open="">
+    {[...SEGMENTS, ...VERTICALS].map(item => <SegmentItem key={item.key} item={item} home={home} on={item.vert ? seg === 'business' && vert === item.vert : item.key === seg && !vert} onPick={onPick} className="nvp-segment">
+      <Icon name={SEGMENT_ICONS[item.key]} className="nvp-segment-icon" />{item.label}
+    </SegmentItem>)}
+  </nav>;
+}
+
 // layout="bar" (default): white row with logo + segments, sections on a Credo-blue bar (BOG-style).
 // layout="classic": yesterday's version, logo + actions, a segment row, then the sections, all on white.
 // look: five ways to mark the two levels, on top of bar (22 Dec 2026, being tried on /emigrants): 'tabs', 'line', 'plate', 'quiet', 'strip'. Styles in nav-looks.css.
+// 'pills' is the row marketing asked for: all ten segments with icons in a row of their own, the chosen one a pill. Kept to compare.
 // switchable={false}: a page with its design settled, without the drawer's review switcher.
 export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
   const [mobileMode, setMobileMode] = useState('slide');
@@ -460,13 +471,14 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
     </div></div>
   </header>;
 
+  const pills = look === 'pills';
   return <header className={`site-header nvx-header nvj-header nvj-bar-header${look ? ` nvl-${look}` : ''}`} id="site-top" data-variant="j" data-nav-input={nav.input}>
     <div className="site-nav-backdrop" data-open={Boolean(nav.value)} aria-hidden="true" onPointerDown={nav.close} />
     {/* Top row (white): logo, who you are (segments) and the actions. */}
     <div className="site-header-layout">
       <div className="nvj-top">
         <Brand onClick={nav.close} />
-        <div className="nvj-segwrap nvx-desktop-only" {...segmentProps}><Segments seg={seg} vert={vert} home={home} onPick={pick} /></div>
+        {!pills && <div className="nvj-segwrap nvx-desktop-only" {...segmentProps}><Segments seg={seg} vert={vert} home={home} onPick={pick} /></div>}
         <div className="nvx-row-actions">
           <Search onOpen={nav.close} />
           <Destination href={englishHref} className="site-language nvx-desktop-only" lang="en" aria-label="English website"><GlobeIcon />EN</Destination>
@@ -474,6 +486,7 @@ export function MenuJHeader({ layout = 'bar', look = '', switchable = true }) {
           {mobileMenu}
         </div>
       </div>
+      {pills && <div className="nvx-desktop-only" {...segmentProps}><PillSegments seg={seg} vert={vert} home={home} onPick={pick} /></div>}
     </div>
     {/* Section bar (Credo blue, desktop): where to go, with ვიდეო ბანკი at the end. Panels open full-width beneath it. */}
     <div className="nvj-bar nvx-desktop-only">

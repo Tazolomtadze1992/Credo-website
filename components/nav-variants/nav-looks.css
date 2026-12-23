@@ -79,3 +79,17 @@
 }
 .site-header[data-nav-input=keyboard]:is(.nvl-tabs,.nvl-plate,.nvl-strip) .site-nav-link::after,.site-header[data-nav-input=keyboard].nvl-tabs .site-nav-link::before{transition:none}
 @media(prefers-reduced-motion:reduce){.nvl-strip .site-nav-link::after{transition:none}}
+
+/* 6 Pills: marketing's row, all ten segments with icons under the logo, the chosen one a pill. The bar and the panels are ours */
+@media(min-width:1200px){.nvl-pills .nvj-top{height:64px}}
+/* this header is 168 high: the panel ends above the bottom of a short screen */
+.nvl-pills :is(.site-nav-viewport,.site-nav-content){max-height:calc(100dvh - 180px)}
+/* the first icon stands under the logo, its pill reaches out past it */
+.nvp-segments{display:flex;justify-content:space-between;align-items:center;margin:0 3px;padding-bottom:12px}
+.nvp-segment{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;background:transparent;color:var(--nav-muted);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}
+.nvp-segment-icon{flex:none;width:16px;height:16px}
+/* gray, not blue: where you are, not a button. Blue stays with ინტერნეტბანკი */
+.nvp-segment[aria-pressed=true]{background:var(--color-selected);color:var(--nav-ink)}
+@media(hover:hover) and (pointer:fine){.nvp-segment:not([aria-pressed=true]):hover{background:var(--nav-mist);color:var(--nav-ink)}}
+/* a small laptop: no icons beside the ten names, except in the pill */
+@media(min-width:1200px) and (max-width:1319px){.nvp-segment:not([aria-pressed=true]) .nvp-segment-icon{display:none}}
