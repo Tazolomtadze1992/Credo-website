@@ -8,4 +8,6 @@
 .row[data-on]{font-weight:var(--type-strong-weight)}
 .menu[data-open] .row[data-on] svg{visibility:visible}
 @media(hover:hover) and (pointer:fine){.row:hover{background:var(--color-surface)}}
+.row .pair{display:flex;align-items:center;gap:var(--space-12)}
+.row .note{margin-left:auto;color:var(--color-text-secondary)}
 @media(prefers-reduced-motion:reduce){.menu,.menu[data-open]{transform:none;transition-property:opacity,visibility}}

@@ -15,7 +15,8 @@
 
 .docs{list-style:none;display:grid;gap:var(--space-8);margin:0;padding:0}
 .docs li{display:flex;gap:var(--space-12);font:var(--type-text);letter-spacing:var(--type-text-track);color:var(--color-text)}
-.docs svg{flex:none;margin-top:2px;color:var(--color-icon)}
+/* the ticks of community.module.css, smaller for the smaller text */
+.docs svg{flex:none;margin:calc((1lh - 20px)/2) 0 0 -1.67px;color:var(--color-accent)}
 
 @media(hover:hover) and (pointer:fine){.videos a:hover .poster{background:var(--color-surface-hover)}.videos a:hover .videoTitle{text-decoration:underline;text-underline-offset:4px}}
 /* Phones: a row per video, so all three are in view */

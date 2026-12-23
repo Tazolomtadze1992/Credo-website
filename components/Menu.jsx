@@ -11,6 +11,6 @@ export default function Menu({ open, up, keys, className = '', ...rest }) {
 }
 
 // `on` marks the picked row
-export function MenuRow({ on, children, ...rest }) {
-  return <div className={m.row} data-on={on || undefined} {...rest}><span>{children}</span><Tick /></div>;
+export function MenuRow({ on, note, before, children, ...rest }) {
+  return <div className={m.row} data-on={on || undefined} {...rest}><span className={before ? m.pair : undefined}>{before}{children}</span>{note && <span className={m.note}>{note}</span>}<Tick /></div>;
 }

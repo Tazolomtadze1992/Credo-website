@@ -3,7 +3,7 @@
 // Stand-ins: the button opens the bank's Facebook page until there is a link to the group, and the photo is from Unsplash.
 import Button from '../../../components/Button';
 import SectionHeading from '../../../components/SectionHeading';
-import { Check } from '../../../components/icons';
+import { CheckFilled } from '../../../components/icons';
 import { FACEBOOK_URL } from '../emigrants-data.mjs';
 import s from './community.module.css';
 
@@ -18,8 +18,8 @@ export default function Community({ className }) {
     <div>
       <Logo className={s.logo} width={72} height={72} />
       <SectionHeading id="community-heading" title="შემოუერთდი კრედოს ემიგრანტთა ჯგუფს Facebook-ზე" alone />
-      <ul className={s.reasons}>{REASONS.map(text => <li key={text}><Check size={20} />{text}</li>)}</ul>
-      <Button variant="secondary" href={FACEBOOK_URL} target="_blank" rel="noreferrer">შემოუერთდი ჯგუფს</Button>
+      <ul className={s.reasons}>{REASONS.map(text => <li key={text}><CheckFilled />{text}</li>)}</ul>
+      <Button href={FACEBOOK_URL} target="_blank" rel="noreferrer">შემოუერთდი ჯგუფს</Button>
     </div>
     <img className={s.photo} src={photo(1400)} srcSet={[750, 1080, 1400].map(w => `${photo(w)} ${w}w`).join(', ')} sizes="(max-width:860px) max(94vw, 480px), 800px" alt="" loading="lazy" draggable={false} />
   </section>;

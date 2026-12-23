@@ -1,6 +1,8 @@
 'use client';
 
 //   <Field label="…"><Select name value onChange options={[[id, text]]} placeholder="…" /></Field>
+//   options={[[id, text, note]]}: the note stands gray at the end of its row, as a country's phone code
+//   before={id => <Flag id={id} />}: a picture before the words. Not loaded until the mouse or the focus is on the field.
 // A select whose list is the page's own menu (Menu.jsx), not the system's.
 // The field is still a real <select>: its name, "required", typing a letter and screen readers work as the browser does it,
 // and the focus never leaves it. The menu only shows the same answers, for mouse and keyboard.
@@ -11,11 +13,12 @@ import s from './Select.module.css';
 
 const GAP = 6, TALL = 350; // eight rows and a half: the topics fit whole, and a longer list shows there is more
 
-export default function Select({ value, options, onChange, placeholder, ...rest }) {
+export default function Select({ value, options, onChange, placeholder, before, ...rest }) {
   const [open, setOpen] = useState(false);
   const [keys, setKeys] = useState(false); // opened or closed from the keyboard: no motion
-  const [place, setPlace] = useState({});
+  const [place, setPlace] = useState({ style: { minWidth: 0 } }); // closed it takes no more room than its words, so a field at the edge can't widen the page
   const field = useRef(null), menu = useRef(null), touch = useRef(false);
+  const [near, setNear] = useState(false);
   const at = options.findIndex(([v]) => v === value);
 
   function show(byKeys) {
@@ -69,14 +72,14 @@ export default function Select({ value, options, onChange, placeholder, ...rest 
     <select ref={field} value={value} data-menu={open || undefined} onChange={e => onChange(e.target.value)} {...rest}
       onPointerDown={e => { touch.current = e.pointerType === 'touch'; }}
       onMouseDown={e => { if (touch.current || e.button !== 0) return; e.preventDefault(); field.current.focus({ preventScroll: true }); if (open) close(false); else show(false); }}
-      onKeyDown={onKeyDown} onBlur={() => setOpen(false)}>
+      onKeyDown={onKeyDown} onBlur={() => setOpen(false)} onPointerEnter={before && (() => setNear(true))} onFocus={before && (() => setNear(true))}>
       {placeholder && <option value="" disabled>{placeholder}</option>}
-      {options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
+      {options.map(([v, text, note]) => <option key={v} value={v}>{note ? `${text} ${note}` : text}</option>)}
     </select>
     {/* inside the field's label: without preventDefault a click here would also press the label */}
     <Menu ref={menu} className={s.menu} style={place.style} aria-hidden="true" open={open} up={place.up} keys={keys}
       onMouseDown={e => e.preventDefault()} onClick={e => e.preventDefault()}>
-      {options.map(([v, text], i) => <MenuRow key={v} on={i === at} onClick={() => { onChange(v); close(false); }}>{text}</MenuRow>)}
+      {options.map(([v, text, note], i) => <MenuRow key={v} on={i === at} note={note} before={near && before?.(v)} onClick={() => { onChange(v); close(false); }}>{text}</MenuRow>)}
     </Menu>
   </>;
 }

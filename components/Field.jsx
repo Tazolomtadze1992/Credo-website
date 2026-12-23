@@ -8,10 +8,12 @@
 import { useId } from 'react';
 import s from './Field.module.css';
 
-export default function Field({ as: Tag = 'label', label, labelId, error, wrong, className = '', children, ...rest }) {
+export default function Field({ as: Tag = 'label', label, labelId, labelFor, error, wrong, className = '', children, ...rest }) {
   const id = useId(), described = { 'aria-describedby': error ? id : undefined, 'aria-invalid': wrong || undefined };
-  return <Tag className={`${s.field} ${className}`.trim()} {...rest}>{label && <span id={labelId} className={s.label}>{label}</span>}{typeof children === 'function' ? children(described) : children}{error && <FieldError id={id} on={wrong}>{error}</FieldError>}</Tag>;
+  return <Tag className={`${s.field} ${className}`.trim()} {...rest}>{label && (labelFor ? <label htmlFor={labelFor} className={s.label}>{label}</label> : <span id={labelId} className={s.label}>{label}</span>)}{typeof children === 'function' ? children(described) : children}{error && <FieldError id={id} on={wrong}>{error}</FieldError>}</Tag>;
 }
+
+// Two things to answer in one box, the country's code and the number: as="div" and labelFor, the id of the one the name belongs to.
 
 // The line itself, for what stands outside a Field. It shows while something beside it is wrong.
 export const FieldError = ({ on, children, ...rest }) => <span className={s.error} data-on={on || undefined} {...rest}>{children}</span>;

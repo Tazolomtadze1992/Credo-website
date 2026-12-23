@@ -3,8 +3,9 @@
 /* Facebook's own blue, on its logo only */
 .logo{display:block;margin-bottom:var(--space-32);color:#0866ff}
 .reasons{list-style:none;display:grid;gap:var(--space-12);margin:var(--space-32) 0 var(--space-40);padding:0;font:var(--type-lead);letter-spacing:var(--type-lead-track);color:var(--color-text)}
-.reasons li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-12)}
-.reasons svg{margin-top:3px;color:var(--color-icon)}
+.reasons li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+/* the circle is 20 in a box of 24: its edge stands under the logo's, its middle on the first line's */
+.reasons svg{margin:calc((1lh - 24px)/2) 0 0 -2px;color:var(--color-accent)}
 .photo{display:block;width:100%;height:520px;object-fit:cover;object-position:42% 40%;border-radius:var(--swiss-corner,var(--radius-block));background:var(--color-surface)}
 
 @media(max-width:1023px){.community{gap:var(--space-32)}.photo{height:420px}}

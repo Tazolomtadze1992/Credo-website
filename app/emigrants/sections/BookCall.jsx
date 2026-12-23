@@ -4,7 +4,7 @@
 // then goes on to the booking form. Without JavaScript it is a plain link to the form.
 import { useState } from 'react';
 import Button from '../../../components/Button';
-import { Check, Play } from '../../../components/icons';
+import { CheckFilled, Play } from '../../../components/icons';
 import MoreLink from '../../../components/MoreLink';
 import Window from '../../../components/Window';
 import { documents, videoGuides } from '../emigrants-data.mjs';
@@ -20,7 +20,7 @@ export default function BookCall({ link = false }) {
       <h3 className={b.label}>ვიდეოინსტრუქციები</h3>
       <VideoGuides />
       <h3 className={b.label}>რა დაგჭირდება</h3>
-      <ul className={b.docs}>{documents.new.map(d => <li key={d}><Check />{d}</li>)}</ul>
+      <ul className={b.docs}>{documents.new.map(d => <li key={d}><CheckFilled size={20} />{d}</li>)}</ul>
     </Window>
   </>;
 }

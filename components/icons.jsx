@@ -5,12 +5,12 @@ const Shape = ({ box, size, d }) => <svg width={size} height={size} viewBox={`0 
 
 // Goes somewhere: the end of a link or an action
 export const Arrow = ({ size = 18 }) => <Line size={size} d="M5 12h14M13 6l6 6-6 6" />;
-// One thing in a list of what you get or need
-export const Check = ({ size = 18 }) => <Line size={size} d="m5 12.5 4.5 4.5L19 7.5" />;
+// One thing in a list of what you get or need: a filled circle (Central Icons, round filled)
+export const CheckFilled = ({ size = 24 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM15.5805 9.97493C15.8428 9.65434 15.7955 9.18183 15.4749 8.91953C15.1543 8.65724 14.6818 8.70449 14.4195 9.02507L10.4443 13.8837L9.03033 12.4697C8.73744 12.1768 8.26256 12.1768 7.96967 12.4697C7.67678 12.7626 7.67678 13.2374 7.96967 13.5303L9.96967 15.5303C10.1195 15.6802 10.3257 15.7596 10.5374 15.7491C10.749 15.7385 10.9463 15.6389 11.0805 15.4749L15.5805 9.97493Z" /></svg>;
 // The picked row of a menu
 export const Tick = () => <Line box={16} size={16} width={1.7} d="m3.5 8.4 3 3 6-6.6" />;
-// One page back or forward
-export const Caret = ({ back }) => <Line box={16} size={16} width={1.5} d={back ? 'm9.75 4-4 4 4 4' : 'm6.25 4 4 4-4 4'} />;
+// One page back or forward; down: opens a list
+export const Caret = ({ back, down }) => <Line box={16} size={16} width={1.5} d={down ? 'm4 6.25 4 4 4-4' : back ? 'm9.75 4-4 4 4 4' : 'm6.25 4 4 4-4 4'} />;
 // Went up or down, beside the number
 export const Change = ({ up }) => <Line box={10} size={10} d={up ? 'M5 8.5V1.5M2 4.5l3-3 3 3' : 'M5 1.5v7M2 5.5l3 3 3-3'} />;
 export const Cross = ({ size = 20 }) => <Line size={size} width={1.5} d="M6 6l12 12M18 6 6 18" />;
